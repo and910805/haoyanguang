@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好眼光｜要有好眼光，先來驗個光</title>
+<meta name="description" content="做網站、App、簡報前，先給你看三種風格，選了才動手。給 Claude Code 與 Codex 用的設計 skill，免費開源。">
+<link rel="canonical" href="https://and910805.github.io/haoyanguang/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="https://and910805.github.io/haoyanguang/">
+<meta property="og:title" content="好眼光｜要有好眼光，先來驗個光"><meta property="og:description" content="叫 AI 做網站、App 或簡報，它會先給你看三種風格，選了才動手。">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/site/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6D7D3"><link rel="icon" type="image/svg+xml" href="site/img/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;800&display=swap">
+<link rel="stylesheet" href="site/style.css">
+<noscript><style>.tray, .test, .votes, .case, .scenes, details, .js, .seg, legend, #copy { display: none } .peek .after { clip-path: inset(0 0 0 50%) }</style></noscript>
+</head>
+<body>
+<main>
+<section class="hero" id="top" aria-label="好眼光">
+  <div class="spec" id="spec">
+    <header class="bar">
+      <a class="mark" href="#top">好眼光</a>
+      <nav aria-label="頁面段落"><a href="#blind">盲選</a><a href="#how">怎麼配</a><a href="#install">安裝</a><a href="https://github.com/and910805/haoyanguang">GitHub</a></nav>
+    </header>
+    <i class="orn" aria-hidden="true"></i>
+    <h1><span><i>要有</i><i>好眼<b class="g">光</b>，</i></span><span class="last"><i>先來</i><i>驗個<b class="g">光</b>。</i></span></h1>
+    <div class="lead">
+      <div class="say"><p><span class="nb">AI 做的畫面老是長一樣？</span><span class="nb">先從 <span data-n="styles">22</span> 種風格挑三種給你看，</span><span class="nb">選了再動手。</span></p><p class="fine">給 Claude Code 和 Codex 用的設計 skill，<span class="nb">免費開源</span></p></div>
+      <div class="cta"><a class="btn" href="#install">安裝好眼光</a><a class="btn quiet" href="https://github.com/and910805/haoyanguang">看原始碼</a></div>
+    </div>
+  </div>
+  <div class="tray" id="tray">
+    <div class="plate">
+      <p class="tip">點一片換鏡片，戴上就換整個畫面</p>
+      <p class="now"><b id="nowName">像素復古</b><span id="nowLine">8-bit 遊戲畫面，方塊字與有限色盤</span></p>
+      <button class="wear" id="wear" type="button">戴上這片</button>
+    </div>
+    <div class="rack"><p class="row">紅框<br>內斂</p><p class="row">黑框<br>大膽</p><div class="slots" id="slots"></div></div>
+  </div>
+</section>
+<section class="blind" id="blind">
+  <div class="wrap">
+    <h2><span>第一片清楚，</span><span>還是第二片清楚？</span></h2>
+    <p class="intro">驗光時一定會被問的那句。同一句需求請 AI 做了兩次，一次有裝好眼光，一次沒裝。<span class="js">選你比較喜歡的那片，點圖可以放大。</span></p>
+    <div class="test" id="test">
+      <p class="ask" id="ask" aria-live="polite"><b id="qNo">第 1 題，共 4 題</b><span id="qText">高雄的夜跑團要一頁網站，讓怕自己跑太慢的人也敢來。</span></p>
+      <div class="pair">
+        <figure><button type="button" class="card open"><picture><source id="src1" media="(max-width: 640px)" srcset="site/img/run-a-m.webp" width="585" height="1050"><img id="img1" src="site/img/run-a.webp" width="1120" height="700" alt="第一片：夜跑活動網站的第一個畫面"></picture></button><button type="button" class="choose" data-side="0">第一片</button></figure>
+        <figure><button type="button" class="card open"><picture><source id="src2" media="(max-width: 640px)" srcset="site/img/run-b-m.webp" width="585" height="1050"><img id="img2" src="site/img/run-b.webp" width="1120" height="700" alt="第二片：夜跑活動網站的第一個畫面"></picture></button><button type="button" class="choose" data-side="1">第二片</button></figure>
+      </div>
+      <p class="hint">這裡只放第一個畫面。三位 AI 評審看的是整頁，也會動手操作。</p><div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+    <div class="score">
+      <div class="big"><h3><span>有裝的 16 票，</span><span>沒裝的 5 票</span></h3>
+        <p>一共七題：上面四個網站，加上一個 App 和兩個店內螢幕。每題三位 AI 評審，不知道哪份有裝好眼光，分別從一般使用者、藝術指導、前端審查的角度選。</p>
+        <p>差距不大：16 票裡有 9 票是小勝。每題只做一次，製作和評審都是 Claude Opus 5.6，不是真的客人。</p>
+        <p>這是第三到第五輪的新題目。前兩輪的新題目輸了，<span class="nb">3 比 9</span>，改過規則才有這個結果。最後一輪之後又修過，還沒重測。</p>
+        <p><a href="https://github.com/and910805/haoyanguang/blob/main/docs/benchmark.md">看測試方法與逐票理由</a></p></div>
+      <div class="tables">
+        <table class="votes"><caption class="sr">七個題目的得票</caption><thead class="sr"><tr><th>題目</th><th>三票</th><th>有裝比沒裝</th></tr></thead><tbody id="votes"></tbody></table>
+        <table class="cost"><thead><tr><th><span class="sr">項目</span></th><th>有裝</th><th>沒裝</th></tr></thead><tbody>
+          <tr><th>第一印象（滿分 10）</th><td>8.5</td><td>8.0</td></tr><tr><th>細節做工（滿分 10）</th><td>8.3</td><td>7.7</td></tr>
+          <tr><th>做一題的時間（中位數）</th><td>24 分鐘</td><td>15 分鐘</td></tr><tr><th>最久的一題</th><td>81 分鐘</td><td>21 分鐘</td></tr><tr><th>對話長度（平均）</th><td>31 萬 token</td><td>19 萬 token</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2><span>這個網站，</span><span>就是這樣配出來的</span></h2>
+    <div class="exam">
+      <div class="txt"><h3>驗光：看圖選風格</h3><p>「溫潤」「俐落」每個人想的都不一樣，所以直接看圖選。好眼光拿這個專案的名稱和文案做了三張樣張，連主圖都畫進去。</p></div>
+      <ul class="boards">
+        <li><button type="button" class="card open"><img src="site/img/style-a.webp" width="1120" height="848" loading="lazy" alt="樣張 A：白底黑字，整頁像一張視力表"></button><p>A 視力表</p></li>
+        <li><button type="button" class="card open"><img src="site/img/style-b.webp" width="1120" height="848" loading="lazy" alt="樣張 B：左紅右綠的雙色測試，黑底大字"></button><p>B 紅綠測試</p></li>
+        <li class="won"><button type="button" class="card open"><img src="site/img/style-c.webp" width="1120" height="848" loading="lazy" alt="樣張 C：驗光試片箱，22 片圓形鏡片"></button><p>C 試片箱<b>選了這張</b></p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="drawer">
+    <div class="wrap">
+      <div class="txt"><h3>配鏡：挑用得到的 skill</h3><p>好眼光整理了一份 <b data-n="skills">164</b> 個設計 skill 的目錄，每次只挑用得到的幾個：先看適不適合，再比星數。全部裝起來反而更亂，就像三副眼鏡疊著戴。</p><p>這些是別人寫給 AI 讀的做法。要下載哪一個，會先告訴你來源，你同意才用。一個都不下載，靠內建的規則也做得完。</p></div>
+      <div class="scenes" id="scenes" role="radiogroup" aria-label="要做什麼"></div>
+      <div class="case"><ol class="picked" id="picked" aria-live="polite"></ol><div class="lot" aria-hidden="true"><p class="fine">一個圓點是一個 skill，亮的是這次會用的</p><div class="field" id="field"></div></div></div>
+      <details id="all"><summary>看全部 <span data-n="skills">164</span> 個</summary><p class="fine">依倉庫星數排序，資料日期 <span data-n="date">2026-12-23</span>。其中 <span data-n="zh">28</span> 個是繁體中文寫的。另外收錄 <span data-n="libs">79</span> 個元件庫、<span data-n="comps">7,593</span> 個元件。skill 沒有逐一實際跑過，用之前會先讀。</p><div class="box" id="box" tabindex="0" role="region" aria-label="全部 skill 清單"><ul class="list" id="list"></ul></div></details>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="step last">
+      <div class="txt"><h3>試戴：截圖檢查</h3><p>做完會檢查兩次：先用程式量版面，再自己打開截圖看。這次的樣張 A，程式沒查出問題，打開截圖才發現視力表的圓環全部不見了。</p><p>修好才拿出來選。<span class="js">拖著鏡片，看修好之後的樣子。</span></p></div>
+      <div class="peek" id="peek"><img src="site/img/chart-first.webp" width="1120" height="700" loading="lazy" alt="第一次截圖：視力表的圓環沒有顯示，只剩數字和一條綠線"><img class="after" src="site/img/chart-fixed.webp" width="1120" height="700" loading="lazy" alt="修好之後：五列缺口圓環由大到小"><span class="tag" aria-hidden="true">第一次截圖</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <div class="rx">
+      <h2><span>配鏡處方：</span><span>安裝好眼光</span></h2>
+      <div class="order">
+        <noscript><p>這裡是 Windows 加 Claude Code 的指令。其他組合看 <a href="https://github.com/and910805/haoyanguang#安裝">README 的安裝說明</a>。</p></noscript>
+        <fieldset><legend>裝在哪裡</legend><div class="seg" id="tool"><label><input type="radio" name="tool" value="claude" checked><span>Claude Code</span></label><label><input type="radio" name="tool" value="codex"><span>Codex</span></label><label><input type="radio" name="tool" value="app"><span>Claude 桌面版、網頁版</span></label></div></fieldset>
+        <fieldset id="osSet"><legend>你的電腦</legend><div class="seg" id="os"><label><input type="radio" name="os" value="win" checked><span>Windows</span></label><label><input type="radio" name="os" value="mac"><span>Mac、Linux</span></label></div></fieldset>
+        <div class="cmd" id="cmd"><p class="need">先有 Node 18 以上。自動截圖要 Node 22，加上 Chrome 或 Edge；沒有的話，AI 會改用它自己的瀏覽器工具。</p><p id="cmdHow">在 PowerShell 貼上：</p><pre tabindex="0" aria-label="安裝指令"><code id="code">git clone https://github.com/and910805/haoyanguang.git
+mkdir -Force "$HOME\.claude\skills"
+cp -r -Force haoyanguang\aesthetic-director "$HOME\.claude\skills"</code></pre><button type="button" class="btn" id="copy">複製指令</button><p class="fine">裝好後在清單裡的名稱是 aesthetic-director（美感總監），就是好眼光。</p></div>
+        <div class="cmd" id="file" hidden><p>下載這個檔案，到設定的 skill 頁面上傳。</p><a class="btn" href="https://github.com/and910805/haoyanguang/raw/main/aesthetic-director.skill">下載 aesthetic-director.skill</a><p class="fine">內容就是 ZIP。上傳畫面只收 .zip 時，把副檔名改成 .zip。裝好後的名稱是 aesthetic-director（美感總監），就是好眼光。</p><p class="fine">這個安裝方式還沒有實際測過，遇到問題請<a href="https://github.com/and910805/haoyanguang/issues">告訴我們</a>。</p></div>
+      </div>
+      <dl class="notes">
+        <div><dt>第一次用</dt><dd>開新對話，輸入「我想做一個網站」。它先給你三種風格選，就是裝好了。</dd></div>
+        <div><dt>副作用</dt><dd>比較慢，也比較花 token。測試裡做一題的中位數是 24 分鐘，最久一次 81 分鐘；沒裝的中位數是 <span class="nb">15 分鐘。</span></dd></div>
+        <div><dt>不想被問</dt><dd>加一句「不要問我，直接做」，它會自己選一個方向，再告訴你為什麼。</dd></div>
+        <div><dt>回診</dt><dd>要更新時，在同一個位置執行 <code>git -C haoyanguang pull</code>，再貼一次最後一行指令。桌面版、網頁版重新下載上傳。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p class="mark">好眼光</p><ul><li><a href="https://github.com/and910805/haoyanguang">GitHub</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/docs/benchmark.md">測試方法</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/aesthetic-director/CREDITS.md">規則的出處</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/LICENSE">MIT 授權</a></li></ul></div></footer>
+<div class="dock" id="dock"><a class="mark" href="#top">好眼光</a><nav aria-label="快速連結"><a href="#blind">盲選</a><a href="#how">怎麼配</a></nav><a class="btn" href="#install">安裝好眼光</a></div>
+<dialog id="zoom" aria-label="放大的圖"><div class="pan"><img alt=""></div><button type="button" class="btn">關閉</button></dialog>
+<script src="site/data.js"></script>
+<script src="site/app.js"></script>
+</body>
+</html>

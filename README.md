@@ -4,6 +4,10 @@
 
 讓 AI 先問你要什麼風格，再替你從網路上散落的設計資源裡挑出該用的，做完自己打開畫面檢查。
 
+**[打開示範網站](https://and910805.github.io/haoyanguang/)**，拿起鏡片，看同一頁換成 22 種風格。網站本身也是用這個 skill 做的。
+
+[![示範網站：透過鏡片看到的標題變成像素風格](docs/site/img/og.jpg)](https://and910805.github.io/haoyanguang/)
+
 這是一個 skill（安裝後的名稱是 `aesthetic-director`，美感總監）：一份給 AI 讀的做事指引，放進指定資料夾後，AI 遇到相關工作就會照著做。適用 Claude Code、Codex，以及其他支援 Agent Skills 的工具。說明、提問與規則都以繁體中文撰寫。
 
 ![同一份文案套用十二種風格的樣張](docs/styles.jpg)
@@ -84,6 +88,8 @@ git clone https://github.com/and910805/haoyanguang.git
 | Claude 桌面版與網頁版 | 在設定的 skill 頁面上傳倉庫根目錄的 [`aesthetic-director.skill`](aesthetic-director.skill)（內容就是 ZIP，介面只收 .zip 時改副檔名即可） |
 
 裝好後開新對話，輸入「我想做一個網站」。它先給你三種風格選，就是裝好了。
+
+要更新時，在下載的倉庫裡執行 `git pull`，再把資料夾複製過去一次。
 
 需要 Node 18 以上，沒有其他相依套件。自動截圖需要 Node 22 與 Chrome 或 Edge；沒有的話，AI 會改用環境裡的瀏覽器工具。
 
@@ -218,7 +224,7 @@ node aesthetic-director/scripts/refresh.mjs   # 建議每月一次
 node aesthetic-director/scripts/check.mjs     # 改過 data/ 之後執行
 ```
 
-新增 skill 或元件庫：編輯 `aesthetic-director/data/` 裡對應的 JSON，先跑 `refresh.mjs` 抓資料，再跑 `check.mjs`。新增風格只要跑 `check.mjs`。測試案例在 `aesthetic-director/evals/`，測試方法與完整結果在 [docs/benchmark.md](docs/benchmark.md)。
+新增 skill 或元件庫：編輯 `aesthetic-director/data/` 裡對應的 JSON，先跑 `refresh.mjs` 抓資料，再跑 `check.mjs`。新增風格只要跑 `check.mjs`。示範網站在 `docs/`，跑過 `refresh.mjs` 後執行 `node docs/site/build.mjs` 更新上面的數字，設計說明在 [docs/site/DESIGN.md](docs/site/DESIGN.md)。測試案例在 `aesthetic-director/evals/`，測試方法與完整結果在 [docs/benchmark.md](docs/benchmark.md)。
 
 ## 授權
 
