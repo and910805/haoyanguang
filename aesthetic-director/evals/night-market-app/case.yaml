@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: night-market-app
+expected_outcome: |
+  單手拇指就能記一筆支出，今天賣多少、賺多少一眼看到，要補的貨清楚列出，有標示示範資料。

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: repair-shop-one-pager
+expected_outcome: |
+  自己選風格並一句話說明，主視覺一眼看得出是修傘，已知的價格、時間、地點都正確，沒有編造電話或見證，桌面與手機都沒有版面問題。

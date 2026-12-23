@@ -1,0 +1,8 @@
+# 測試原始檔，約 277 MB，整理後的結果在 docs/
+aesthetic-director-workspace/
+
+.claude/
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

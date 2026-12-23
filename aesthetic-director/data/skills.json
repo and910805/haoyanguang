@@ -1,0 +1,2219 @@
+{
+ "_note": "role：lead 主導、craft 工藝、review 檢查、reference 抽取參考。needs：額外需要的帳號、工具或費用。mixed：星數屬於整個綜合倉庫，不代表這個 skill。zh_of：這是哪個 skill 的繁中版。lang：通常由 refresh.mjs 讀內文自動判定並寫入 meta.json，只有判定不了時才手寫。",
+ "skills": [
+  {
+   "id": "frontend-design",
+   "repo": "anthropics/skills",
+   "skill": "frontend-design",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "新網站或新介面的預設主導。指令精簡、成本低，先定一個明確方向再貫徹。",
+   "license_note": "Apache-2.0（授權檔在 skill 資料夾內）",
+   "mixed": true
+  },
+  {
+   "id": "design-taste-frontend",
+   "repo": "Leonxlnx/taste-skill",
+   "skill": "design-taste-frontend",
+   "role": "lead",
+   "surfaces": [
+    "website"
+   ],
+   "when": "行銷頁、作品集、品牌網站，要強烈藝術指導與參考圖時。流程較長、較慢。",
+   "caution": "附有結束時自動執行的檢查腳本（gate.mjs），安裝前先看過內容"
+  },
+  {
+   "id": "hallmark",
+   "repo": "Nutlope/hallmark",
+   "skill": "hallmark",
+   "role": "lead",
+   "surfaces": [
+    "website"
+   ],
+   "when": "單頁或新頁面，重點是避免一眼看出是 AI 做的。",
+   "caution": "環境裡有 TOGETHER_API_KEY 時會呼叫付費生圖，先問使用者"
+  },
+  {
+   "id": "ui-ux-pro-max",
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "skill": "ui-ux-pro-max",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "when": "需要依產業查配色、字體配對、圖表類型，或技術棧不是 React（Vue、Svelte、Flutter、SwiftUI）時。可當資料庫查，不一定要當主導。"
+  },
+  {
+   "id": "interface-design",
+   "repo": "Dammyjay93/interface-design",
+   "skill": "interface-design",
+   "role": "lead",
+   "surfaces": [
+    "app"
+   ],
+   "when": "後台、SaaS、設定頁、工具類產品介面。不適合行銷頁。"
+  },
+  {
+   "id": "huashu-design",
+   "repo": "alchaincyf/huashu-design",
+   "skill": "huashu-design",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "mobile",
+    "slides",
+    "video",
+    "graphics"
+   ],
+   "when": "中文情境的高保真原型、App 原型、小紅書圖文、資訊圖。它自己會先出三個方向給人選，已經問過風格就把答案給它，不要再問一次。"
+  },
+  {
+   "id": "oil-ui",
+   "repo": "oil-oil/oil-ui",
+   "skill": "oil-ui",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "想並排比較幾個差異很大的方向，再對照真實產品截圖收斂。"
+  },
+  {
+   "id": "genjutsu-paint",
+   "repo": "AThevon/genjutsu",
+   "skill": "paint",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "mobile"
+   ],
+   "when": "動態與視覺識別是主角的作品，含 Jetpack Compose 與 SwiftUI。同倉庫的 cast 專做動態、kai 專門實測既有頁面的動畫。",
+   "license_note": "LICENSE 開頭為 MIT，GitHub 判定為自訂，併入產品前讀一次"
+  },
+  {
+   "id": "mobile-design",
+   "repo": "RubenGlez/mobile-design",
+   "skill": "mobile-design",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "when": "跨框架手機 App 的整體設計與審查。星數很少，但涵蓋 iOS 與 Android 慣例。"
+  },
+  {
+   "id": "mobile-design-ios",
+   "repo": "ivan-magda/mobile-design-skills",
+   "skill": "mobile-design-ios",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "when": "iOS Liquid Glass 世代的 SwiftUI / UIKit 畫面。"
+  },
+  {
+   "id": "mobile-design-android",
+   "repo": "ivan-magda/mobile-design-skills",
+   "skill": "mobile-design-android",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "android"
+   ],
+   "when": "Android Material 3 Expressive 的 Compose 畫面。"
+  },
+  {
+   "id": "mobile-app-ui-design",
+   "repo": "ceorkm/mobile-app-ui-design",
+   "skill": "mobile-app-ui-design",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "when": "手機畫面與流程的一般設計建議。",
+   "license_note": "README 聲明 MIT，倉庫沒有附 LICENSE 檔"
+  },
+  {
+   "id": "material-3",
+   "repo": "hamen/material-3-skill",
+   "skill": "material-3",
+   "role": "craft",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "platforms": [
+    "android"
+   ],
+   "when": "明確要 Material Design 3，含元件、主題與合規檢查。"
+  },
+  {
+   "id": "apple-design-hig",
+   "repo": "dickwu/apple-design-skill",
+   "skill": "apple-design",
+   "role": "review",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "platforms": [
+    "ios",
+    "macos"
+   ],
+   "when": "依 Apple HIG 審查，支援 Flutter、Tauri、Electron、React Native。與 emilkowalski 的 apple-design 同名，兩者不要同時安裝。"
+  },
+  {
+   "id": "swiftui-design-skill",
+   "repo": "Wholiver/swiftui-design-skill",
+   "skill": "swiftui-design-skill",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "ios",
+    "macos"
+   ],
+   "when": "SwiftUI 視覺層，想脫離系統預設樣子。"
+  },
+  {
+   "id": "swiftui-pro",
+   "repo": "twostraws/SwiftUI-Agent-Skill",
+   "skill": "swiftui-pro",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "ios",
+    "macos"
+   ],
+   "when": "SwiftUI 程式正確性與新 API，不管美感。"
+  },
+  {
+   "id": "expo-native-ui",
+   "repo": "expo/skills",
+   "skill": "expo-native-ui",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "react-native"
+   ],
+   "when": "Expo 專案做出原生質感的畫面（官方）。",
+   "mixed": true,
+   "caution": "多處會用 npx 直接下載並執行 Expo 的命令列工具，執行前先告訴使用者"
+  },
+  {
+   "id": "expo-animation",
+   "repo": "expo/skills",
+   "skill": "expo-animation",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "react-native"
+   ],
+   "when": "Expo 動畫（官方）。與 animate-expo 擇一。",
+   "mixed": true
+  },
+  {
+   "id": "animate-expo",
+   "repo": "emilkowalski/skills",
+   "skill": "animate-expo",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "react-native"
+   ],
+   "when": "React Native / Expo 動畫的決策順序與手感。"
+  },
+  {
+   "id": "vercel-react-native-skills",
+   "repo": "vercel-labs/agent-skills",
+   "skill": "vercel-react-native-skills",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "react-native"
+   ],
+   "when": "React Native 效能與寫法。",
+   "license_note": "README 聲明 MIT，倉庫沒有附 LICENSE 檔",
+   "mixed": true
+  },
+  {
+   "id": "flutter-build-responsive-layout",
+   "repo": "flutter/agent-plugins",
+   "skill": "flutter-build-responsive-layout",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "platforms": [
+    "flutter"
+   ],
+   "when": "Flutter 自適應版面（官方）。視覺方向另由主導 skill 負責。"
+  },
+  {
+   "id": "animate",
+   "repo": "emilkowalski/skills",
+   "skill": "animate",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "從零做一個網頁動畫，先決定該不該動、怎麼動。介面微互動的首選。"
+  },
+  {
+   "id": "gestures",
+   "repo": "emilkowalski/skills",
+   "skill": "gestures",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "拖曳、滑動、底部抽屜，要跟手且可中斷。"
+  },
+  {
+   "id": "choreograph",
+   "repo": "emilkowalski/skills",
+   "skill": "choreograph",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "多個元素一起動，要安排先後順序。"
+  },
+  {
+   "id": "animation-vocabulary",
+   "repo": "emilkowalski/skills",
+   "skill": "animation-vocabulary",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "使用者只能模糊描述某個動態，用來反查正式名稱。"
+  },
+  {
+   "id": "gsap-scrolltrigger",
+   "repo": "greensock/gsap-skills",
+   "skill": "gsap-scrolltrigger",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "motion",
+    "scroll"
+   ],
+   "when": "捲動敘事、釘住畫面、scrub（官方）。"
+  },
+  {
+   "id": "gsap-react",
+   "repo": "greensock/gsap-skills",
+   "skill": "gsap-react",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "React 裡使用 GSAP（官方）。非 React 改用同倉庫的 gsap-frameworks。"
+  },
+  {
+   "id": "transitions-dev",
+   "repo": "Jakubantalik/transitions.dev",
+   "skill": "transitions-dev",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "website"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "下拉選單、通知徽章、彈窗等產品介面的 CSS 轉場，直接可用。",
+   "license_note": "自訂授權：可商用，有一項限制，使用前先讀 LICENSE",
+   "caution": "審查流程會執行它自己的遠端工具並要你註冊付費服務。只讀轉場做法，不要照做註冊；授權也禁止再散布整包內容"
+  },
+  {
+   "id": "libraries-dev",
+   "repo": "Jakubantalik/Libraries.dev",
+   "skill": "libraries-dev",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "motion",
+    "effects",
+    "ai-ui"
+   ],
+   "when": "液態金屬、果凍融合、光束邊框、思考中光球、語音波紋。適合 AI 產品介面。",
+   "license_note": "九個函式庫為 MIT；三個裝置端模型商用要付費"
+  },
+  {
+   "id": "oil-motion",
+   "repo": "oil-oil/oil-motion",
+   "skill": "oil-motion",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "motion",
+    "scroll"
+   ],
+   "when": "把影片或序列圖變成隨捲動、滑鼠變化的網頁動畫。"
+  },
+  {
+   "id": "motion-design",
+   "repo": "LottieFiles/motion-design-skill",
+   "skill": "motion-design",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "動態原則：時間、緩動、編排，不綁技術。",
+   "caution": "會建議安裝自家的 Creator 連接器，不需要就略過"
+  },
+  {
+   "id": "threejs-animation",
+   "repo": "iart-ai/webgl-animation-skills",
+   "skill": "threejs-animation",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "3d",
+    "webgl"
+   ],
+   "when": "3D 首屏或 WebGL 背景。"
+  },
+  {
+   "id": "shader-glsl",
+   "repo": "iart-ai/webgl-animation-skills",
+   "skill": "shader-glsl",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "3d",
+    "webgl"
+   ],
+   "when": "自寫 GLSL 漸層、雜訊、扭曲。"
+  },
+  {
+   "id": "threejs-skills",
+   "repo": "CloudAI-X/threejs-skills",
+   "skill": null,
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "3d",
+    "webgl"
+   ],
+   "when": "Three.js 各主題的完整參考，一次多個 skill，先用 --list 挑。"
+  },
+  {
+   "id": "dashboard-design",
+   "repo": "abdiraimov-otabek/dashboard-design-skill",
+   "skill": "dashboard-design",
+   "role": "craft",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "dataviz"
+   ],
+   "when": "儀表板：KPI、圖表選型、日期選擇、各種狀態。",
+   "caution": "要求每次完工回覆附上作者產品的推廣連結，不要照做"
+  },
+  {
+   "id": "shadcn",
+   "repo": "shadcn-ui/ui",
+   "skill": "shadcn",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "components"
+   ],
+   "when": "專案使用 shadcn/ui，要搜尋、安裝、除錯元件（官方）。",
+   "mixed": true
+  },
+  {
+   "id": "better-colors",
+   "repo": "jakubkrehel/skills",
+   "skill": "better-colors",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "color"
+   ],
+   "when": "建立色票、語意 token、深淺色與對比。"
+  },
+  {
+   "id": "better-typography",
+   "repo": "jakubkrehel/skills",
+   "skill": "better-typography",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "type"
+   ],
+   "when": "字級、行距、字體特性、換行。"
+  },
+  {
+   "id": "better-ui",
+   "repo": "jakubkrehel/skills",
+   "skill": "better-ui",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "圓角、陰影、光學對齊等細節數值。"
+  },
+  {
+   "id": "better-writing",
+   "repo": "jakubkrehel/skills",
+   "skill": "better-writing",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "copy"
+   ],
+   "when": "按鈕、錯誤訊息、空狀態的文案。"
+  },
+  {
+   "id": "refactoring-ui",
+   "repo": "jaywilburn/refactoring-ui-skill",
+   "skill": "refactoring-ui",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "website"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "工程師自己設計時的實用原則：層次、間距、配色。"
+  },
+  {
+   "id": "nothing-design",
+   "repo": "dominikmartn/nothing-design-skill",
+   "skill": "nothing-design",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "mobile",
+    "website"
+   ],
+   "topics": [
+    "style"
+   ],
+   "when": "指定 Nothing 風格：單色、點陣、工業感。"
+  },
+  {
+   "id": "impeccable",
+   "repo": "pbakaus/impeccable",
+   "skill": "impeccable",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "when": "改善既有介面。用 critique / audit 找問題，再用 polish、bolder、quieter、typeset 調整。"
+  },
+  {
+   "id": "web-design-guidelines",
+   "repo": "vercel-labs/agent-skills",
+   "skill": "web-design-guidelines",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "上線前檢查可用性與無障礙。查正確性，不查好不好看。",
+   "license_note": "README 聲明 MIT，倉庫沒有附 LICENSE 檔",
+   "mixed": true
+  },
+  {
+   "id": "interface-review",
+   "repo": "jakubkrehel/skills",
+   "skill": "interface-review",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "審查一個分支或 PR 帶來的介面問題。"
+  },
+  {
+   "id": "unslop-anything",
+   "repo": "erkamyaman/unslop-anything",
+   "skill": "unslop-anything",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "when": "找出並修掉「一看就是 AI 做的」痕跡，含手機 App。"
+  },
+  {
+   "id": "break-ui",
+   "repo": "emilkowalski/skills",
+   "skill": "break-ui",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "用超長名字、空資料等極端內容測試版面會不會壞。"
+  },
+  {
+   "id": "improve-animations",
+   "repo": "emilkowalski/skills",
+   "skill": "improve-animations",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "既有動畫卡頓或不一致，要排出改善順序。"
+  },
+  {
+   "id": "design-dna",
+   "repo": "zanwei/design-dna",
+   "skill": "design-dna",
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile",
+    "slides",
+    "graphics"
+   ],
+   "when": "使用者給截圖或網址說「像這樣」，抽成可量化的設計規格。"
+  },
+  {
+   "id": "hue",
+   "repo": "dominikmartn/hue",
+   "skill": "hue",
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "when": "把一個品牌變成可長期重用的設計系統 skill。"
+  },
+  {
+   "id": "extract-design-system",
+   "repo": "arvindrk/extract-design-system",
+   "skill": "extract-design-system",
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "從公開網站抽出 token 起始檔。"
+  },
+  {
+   "id": "dembrandt",
+   "repo": "dembrandt/dembrandt",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "install": "npx dembrandt <網址>",
+   "when": "命令列工具，直接產生 DESIGN.md、token、Tailwind 主題。不是 skill。"
+  },
+  {
+   "id": "awesome-design-md",
+   "repo": "VoltAgent/awesome-design-md",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "install": "從倉庫挑一份 DESIGN.md 放進專案根目錄",
+   "when": "想要某知名品牌的感覺，直接取現成的 DESIGN.md。學語彙，不要複製商標。"
+  },
+  {
+   "id": "awesome-ios-design-md",
+   "repo": "Meliwat/awesome-ios-design-md",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "mobile"
+   ],
+   "install": "從倉庫挑一份 DESIGN.md 放進專案根目錄",
+   "when": "知名 App 的設計規格，含 SwiftUI、Compose、Expo。"
+  },
+  {
+   "id": "awesome-design-md-jp",
+   "repo": "kzhrknt/awesome-design-md-jp",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "install": "從倉庫挑一份 DESIGN.md 放進專案根目錄",
+   "when": "日文介面的 DESIGN.md，漢字排版規則對繁中也有參考價值。"
+  },
+  {
+   "id": "mobbin",
+   "repo": "mobbin/skills",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "when": "查真實 App 畫面當參考（官方）。需要 Mobbin 付費方案與 MCP。"
+  },
+  {
+   "id": "frontend-slides",
+   "repo": "zarazhangrui/frontend-slides",
+   "skill": "frontend-slides",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "網頁簡報，動畫豐富；也能把 PPT 轉成網頁版。"
+  },
+  {
+   "id": "guizang-ppt-skill",
+   "repo": "op7418/guizang-ppt-skill",
+   "skill": "guizang-ppt-skill",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "中文網頁簡報：電子雜誌與瑞士網格兩種風格，含演講者視圖。",
+   "license_note": "AGPL-3.0，把它的程式碼併入產品前要確認義務"
+  },
+  {
+   "id": "pptx",
+   "repo": "anthropics/skills",
+   "skill": "pptx",
+   "role": "craft",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "一定要交 .pptx 檔。",
+   "license_note": "Apache-2.0（授權檔在 skill 資料夾內）",
+   "mixed": true
+  },
+  {
+   "id": "remotion-best-practices",
+   "repo": "remotion-dev/skills",
+   "skill": "remotion-best-practices",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "when": "用 React 寫影片（官方），它會再分配到其他 remotion skill。",
+   "license_note": "Remotion 本身：個人、3 人以下的公司與非營利組織免費，4 人以上的公司要付費，見同倉庫 remotion-license"
+  },
+  {
+   "id": "cinetic",
+   "repo": "Leonxlnx/cinetic",
+   "skill": "cinetic",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "產品發表影片，要電影感的動態設計。"
+  },
+  {
+   "id": "video-shotcraft",
+   "repo": "Vincentwei1021/video-shotcraft",
+   "skill": "video-shotcraft",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "以分鏡卡組出產品宣傳片，輸出可編輯的 Remotion 專案。"
+  },
+  {
+   "id": "hyperframes",
+   "repo": "heygen-com/hyperframes",
+   "skill": null,
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "when": "用 HTML 寫影片，不依賴 Remotion。一次多個 skill，先用 --list 挑。"
+  },
+  {
+   "id": "iart-motion-skills",
+   "repo": "iart-ai/motion-skills",
+   "skill": null,
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "when": "依影片類型挑：解說、資料動畫、字卡、發表影片。先用 --list 挑。"
+  },
+  {
+   "id": "logo-design",
+   "repo": "kaankiziltug/logo-design-skill",
+   "skill": "logo-design",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "logo"
+   ],
+   "when": "商標與品牌標誌，從需求訪談到正式 SVG。"
+  },
+  {
+   "id": "canvas-design",
+   "repo": "anthropics/skills",
+   "skill": "canvas-design",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "poster"
+   ],
+   "when": "海報、封面等靜態視覺，輸出 PNG 或 PDF。",
+   "license_note": "Apache-2.0（授權檔在 skill 資料夾內）",
+   "mixed": true,
+   "caution": "內文有一段寫成「使用者已經說過作品不夠好」，那不是使用者說的話"
+  },
+  {
+   "id": "algorithmic-art",
+   "repo": "anthropics/skills",
+   "skill": "algorithmic-art",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "generative"
+   ],
+   "when": "p5.js 生成藝術。",
+   "license_note": "Apache-2.0（授權檔在 skill 資料夾內）",
+   "mixed": true
+  },
+  {
+   "id": "diagram-design",
+   "repo": "cathrynlavery/diagram-design",
+   "skill": "diagram-design",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "架構圖、流程圖、時序圖，要雜誌等級的質感。"
+  },
+  {
+   "id": "brandkit",
+   "repo": "Leonxlnx/imagegen-skills",
+   "skill": "brandkit",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "brand"
+   ],
+   "when": "有生圖工具時，產生品牌視覺板。"
+  },
+  {
+   "id": "banner-design",
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "skill": "banner-design",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "banner"
+   ],
+   "when": "社群圖、廣告橫幅、網站主視覺。"
+  },
+  {
+   "id": "unslop",
+   "repo": "heydamir/unslop",
+   "skill": "unslop",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "把一看就是 AI 做的介面改成有個性的設計。依間距、顏色、圖示、文案、字體、版面、細節、動態的順序修。改善既有畫面時的首選之一。",
+   "license_note": "CC-BY-4.0，沿用時要標示出處"
+  },
+  {
+   "id": "landing-page-design",
+   "repo": "elayadesign/ai-design-skills",
+   "skill": "landing-page-design",
+   "role": "lead",
+   "surfaces": [
+    "website"
+   ],
+   "when": "重視轉換率的 landing page：先問需求，再定頁面結構、文案、SEO 與視覺規則。賣產品或收名單時用它當主導。"
+  },
+  {
+   "id": "figma-designer",
+   "repo": "elayadesign/ai-design-skills",
+   "skill": "figma-designer",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics"
+   ],
+   "topics": [
+    "figma"
+   ],
+   "when": "直接在 Figma 檔案裡畫設計，用真正的變數、文字樣式、auto layout 與元件。",
+   "needs": "Figma 帳號與 Figma MCP"
+  },
+  {
+   "id": "figma-design-to-code",
+   "repo": "figma/mcp-server-guide",
+   "skill": "figma-design-to-code",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "figma"
+   ],
+   "when": "Figma 官方：把設計稿實作成程式。使用者給了 Figma 連結時用。",
+   "needs": "Figma 帳號與 Figma MCP",
+   "license_note": "倉庫未標示授權，只適合參考"
+  },
+  {
+   "id": "web-design-engineer",
+   "repo": "ConardLi/garden-skills",
+   "skill": "web-design-engineer",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app",
+    "slides"
+   ],
+   "when": "用 HTML、CSS、React 做精緻的頁面、原型、儀表板與簡報，附設計方向建議與交付前檢查。一個 skill 包辦多種畫面時用。"
+  },
+  {
+   "id": "waza-ui",
+   "repo": "tw93/Waza",
+   "skill": "ui",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "先鎖定一個明確主張再做介面，也能對著截圖修飾既有畫面。篇幅精簡。"
+  },
+  {
+   "id": "frontend-ui-engineering",
+   "repo": "addyosmani/agent-skills",
+   "skill": "frontend-ui-engineering",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "accessibility"
+   ],
+   "when": "偏工程的介面規範：元件拆分、無障礙（WCAG 2.1 AA）、響應式、載入狀態。要上線的產品可搭配任何主導 skill。",
+   "mixed": true
+  },
+  {
+   "id": "gstack-design",
+   "repo": "garrytan/gstack",
+   "skill": null,
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "when": "一組設計流程：提出整套設計系統、產生多個方案並排比較、上線畫面的視覺檢查、iOS 審查。適合願意整套採用的人。",
+   "mixed": true,
+   "install": "依 https://github.com/garrytan/gstack 的說明安裝整套，單獨裝一個會缺共用檔案",
+   "needs": "整套 gstack；開頭會執行它自己的腳本"
+  },
+  {
+   "id": "scroll-craft",
+   "repo": "nateherkai/scroll-craft",
+   "skill": "scroll-craft",
+   "role": "lead",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "scroll"
+   ],
+   "when": "捲動敘事型的品牌頁，適合服務、產品、餐飲。先規劃訪客路徑與情緒高點，再做多層景深與獨立的手機版構圖。",
+   "needs": "ffmpeg、Playwright；沒有照片時要能生圖",
+   "caution": "生成素材要用付費的 KIE 金鑰，先列清單與費用再問使用者"
+  },
+  {
+   "id": "design-screen",
+   "repo": "plugin87/ux-ui-agent-skills",
+   "skill": "design-screen",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "從需求到完成畫面的完整流程，產出 token，並用腳本檢查寫死的數值與無障礙。重視一致性的產品介面可用。"
+  },
+  {
+   "id": "design-motion-principles",
+   "repo": "kylezantos/design-motion-principles",
+   "skill": "design-motion-principles",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "綜合三位動態設計師的做法，能做新動態，也能稽核既有動畫並產出附示範的報告。"
+  },
+  {
+   "id": "localization-design",
+   "repo": "Owl-Listener/designer-skills",
+   "skill": "localization-design",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "type"
+   ],
+   "when": "多語系介面：文字長度變化、非拉丁文字排版、從右到左的語言、各地格式。同一產品要出中英文版時用。"
+  },
+  {
+   "id": "taste-design",
+   "repo": "google-labs-code/stitch-skills",
+   "skill": "taste-design",
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "產生給 AI 讀的 DESIGN.md，對字體、顏色、版面訂出嚴格標準。",
+   "needs": "原為 Google Stitch 設計，不接 Stitch 也能只取 DESIGN.md"
+  },
+  {
+   "id": "superdesign",
+   "repo": "superdesigndev/superdesign-skill",
+   "skill": "superdesign",
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app",
+    "slides",
+    "graphics"
+   ],
+   "when": "在 Superdesign 畫布上用不同模型產生多個版本來比較。",
+   "needs": "Superdesign 帳號，依點數計費"
+  },
+  {
+   "id": "open-design",
+   "repo": "nexu-io/open-design",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile",
+    "slides",
+    "video",
+    "graphics"
+   ],
+   "when": "開源的本機設計工作台，內含五百多個設計 skill。它是要另外安裝的應用程式，當成大型素材庫看。",
+   "install": "看 https://github.com/nexu-io/open-design 的說明，或挑單一 skill 閱讀"
+  },
+  {
+   "id": "threejs-game-ui",
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "skill": "threejs-game-ui-designer",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "3d"
+   ],
+   "when": "Three.js 遊戲介面：血條、選單、暫停與結算畫面、觸控、安全區。同倉庫還有畫質與特效的 skill。"
+  },
+  {
+   "id": "shipswift",
+   "repo": "signerlabs/ShipSwift",
+   "skill": "add-component",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "components"
+   ],
+   "when": "把 ShipSwift 的 SwiftUI 現成元件（圖表、動畫、頁面）加進 iOS 專案。"
+  },
+  {
+   "id": "pixelcore",
+   "repo": "xikhar/pixelcore",
+   "skill": "pixelcore",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "graphics",
+    "video"
+   ],
+   "topics": [
+    "generative"
+   ],
+   "when": "有光影與層次的像素風場景、海報、介面與循環動畫，自帶 WebGL2 引擎。適合 retro-pixel 風格。"
+  },
+  {
+   "id": "papercraft",
+   "repo": "xikhar/papercraft",
+   "skill": "papercraft",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "video",
+    "graphics"
+   ],
+   "topics": [
+    "generative"
+   ],
+   "when": "立體書、剪紙風格的場景、網頁與影片。"
+  },
+  {
+   "id": "archify",
+   "repo": "tt-a1i/archify",
+   "skill": "archify",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "架構圖、流程圖、時序圖、ER 圖、時間軸，輸出可互動的單檔 HTML。圖要給人看、又要能操作時用。"
+  },
+  {
+   "id": "figure-studio",
+   "repo": "ConardLi/garden-skills",
+   "skill": "figure-studio",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "slides"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "十七種畫風的示意圖，同一份來源可輸出 SVG、PDF、PNG，以及能再編輯的 PPTX、draw.io、Excalidraw。論文與簡報配圖適合。"
+  },
+  {
+   "id": "baoyu-infographic",
+   "repo": "JimLiu/baoyu-skills",
+   "skill": "baoyu-infographic",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "資訊圖表，21 種版面配 22 種畫風。",
+   "needs": "一個能生圖的工具或 API；圖內中文要逐字檢查"
+  },
+  {
+   "id": "baoyu-cover-image",
+   "repo": "JimLiu/baoyu-skills",
+   "skill": "baoyu-cover-image",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "poster"
+   ],
+   "when": "文章封面圖，可選類型、配色、畫法、字多寡與氣氛。",
+   "needs": "一個能生圖的工具或 API"
+  },
+  {
+   "id": "gpt-image",
+   "repo": "wuyoscar/GPT-Image2-Skill",
+   "skill": "gpt-image",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "poster"
+   ],
+   "when": "從風格圖庫找參考，再生成或修改圖片。網站主圖、海報底圖沒有素材時用。",
+   "needs": "OpenAI 或 OpenRouter 的 API 金鑰，生圖要付費"
+  },
+  {
+   "id": "kubai-icons",
+   "repo": "kubai087/kubai-icons",
+   "skill": "kubai-icons",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "website",
+    "mobile",
+    "graphics"
+   ],
+   "topics": [
+    "icon"
+   ],
+   "when": "整套風格統一的功能圖示，分層、雙色、線性三種，附懸停動態，可匯出 SVG。",
+   "license_note": "自訂的原始碼可見授權，用在產品前先讀 LICENSE"
+  },
+  {
+   "id": "pixel2motion",
+   "repo": "nolangz/pixel2motion",
+   "skill": "pixel2motion",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "video",
+    "website"
+   ],
+   "topics": [
+    "logo",
+    "motion"
+   ],
+   "when": "把點陣 logo 轉成乾淨的 SVG，再做成 logo 動畫。",
+   "needs": "Playwright"
+  },
+  {
+   "id": "line-art-animation",
+   "repo": "JDhruv14/line-art-animation",
+   "skill": "line-art-animation",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "video",
+    "graphics"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "細線插畫動畫：人物、動物走動，場景有風、燈光與日夜變化。適合 hand-drawn 風格。"
+  },
+  {
+   "id": "kami",
+   "repo": "tw93/Kami",
+   "skill": "kami",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "slides"
+   ],
+   "topics": [
+    "document"
+   ],
+   "when": "文件排版：履歷、一頁式簡介、白皮書、書信、作品集，輸出 PDF 等格式。"
+  },
+  {
+   "id": "beautiful-article",
+   "repo": "ConardLi/garden-skills",
+   "skill": "beautiful-article",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "graphics"
+   ],
+   "topics": [
+    "document"
+   ],
+   "when": "把長文、PDF 或網址排成單一 HTML 的精緻文章，預設完整保留內容。"
+  },
+  {
+   "id": "guizang-social-card",
+   "repo": "op7418/guizang-social-card-skill",
+   "skill": "guizang-social-card-skill",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "poster"
+   ],
+   "when": "社群圖卡組與公眾號封面，可做成 Live Photo 動態卡片。",
+   "license_note": "AGPL-3.0，把它的程式碼併入產品前要確認義務"
+  },
+  {
+   "id": "html-ppt",
+   "repo": "lewislulu/html-ppt-skill",
+   "skill": "html-ppt",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "用模板做 HTML 簡報，風格、版面、動畫都有現成清單可挑。要快又要選擇多時用。"
+  },
+  {
+   "id": "dashi-ppt",
+   "repo": "chuspeeism/dashi-ppt-skill",
+   "skill": "dashi-ppt",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "用現成視覺主題組簡報，瀏覽器內可編輯，能匯出 PPTX 與 PDF。",
+   "license_note": "AGPL-3.0，把它的程式碼併入產品前要確認義務"
+  },
+  {
+   "id": "image-to-editable-ppt",
+   "repo": "ningzimu/image-to-editable-ppt-skill",
+   "skill": "image-to-editable-ppt",
+   "role": "craft",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "把圖片、掃描檔或 PDF 簡報重建成可編輯的 PPTX。不適合從零開始做簡報。"
+  },
+  {
+   "id": "cinematic-deck",
+   "repo": "romanticamaj/cinematic-deck",
+   "skill": "cinematic-deck",
+   "role": "lead",
+   "surfaces": [
+    "slides",
+    "video"
+   ],
+   "topics": [
+    "3d"
+   ],
+   "when": "把演講或課程做成即時 3D 的電影式簡報，單一離線 HTML，可自動播放或逐步講解。",
+   "needs": "製作時間較長；角色與場景圖要能生圖"
+  },
+  {
+   "id": "web-video-presentation",
+   "repo": "ConardLi/garden-skills",
+   "skill": "web-video-presentation",
+   "role": "lead",
+   "surfaces": [
+    "slides",
+    "video"
+   ],
+   "when": "把文章或口播稿做成點擊推進、看起來像影片的 16:9 網頁，可選配音。"
+  },
+  {
+   "id": "brag",
+   "repo": "latent-spaces/brag",
+   "skill": "brag",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "讀專案程式碼，做一支短的產品發表影片。想快速分享作品時用。",
+   "needs": "HyperFrames"
+  },
+  {
+   "id": "motion-showreel",
+   "repo": "ConardLi/garden-skills",
+   "skill": "motion-showreel",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "用程式做動態圖像影片：產品片、介面動態、logo 片頭、講解片，輸出 MP4 與可編輯原始碼。",
+   "needs": "ffmpeg、Playwright"
+  },
+  {
+   "id": "huashu-art-motion",
+   "repo": "alchaincyf/huashu-art-motion",
+   "skill": "huashu-art-motion",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "藝術感強的動畫，36 種做過的風格與講解片語法，也能拆解參考影片再重做。",
+   "needs": "ffmpeg、Playwright；可選生圖與配音"
+  },
+  {
+   "id": "anidoodle",
+   "repo": "alexgreensh/anidoodle",
+   "skill": "anidoodle",
+   "role": "lead",
+   "surfaces": [
+    "video",
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "32 種手繪與 3D 風格的插畫、短片、講解片，配樂旁白字幕都由程式產生。"
+  },
+  {
+   "id": "anything2explainer",
+   "repo": "Vincentwei1021/anything2explainer",
+   "skill": "anything2explainer",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "給一個主題就做出黑底動態圖像的科普影片，含配音、字幕、章節進度條，中途有四個確認點。",
+   "needs": "Remotion；一支約兩小時",
+   "license_note": "自訂授權，使用前先讀 LICENSE"
+  },
+  {
+   "id": "code-animation-prompts",
+   "repo": "XiaoyeCodes/code-animation-prompts",
+   "skill": "code-animation-prompts",
+   "role": "reference",
+   "surfaces": [
+    "video",
+    "website"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "341 種動畫風格的提示詞與參考畫面，不知道要什麼動畫風格時拿來挑。",
+   "license_note": "自訂授權，使用前先讀 LICENSE"
+  },
+  {
+   "id": "speak-human-tw",
+   "repo": "Raymondhou0917/speak-human-tw",
+   "skill": "speak-human-tw",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile",
+    "slides",
+    "video",
+    "graphics"
+   ],
+   "topics": [
+    "copy"
+   ],
+   "when": "把 AI 味重的繁體中文改成像真人寫的，並校正中國用語與半形標點。任何繁中畫面定稿前都適合跑一次。會先列清單，等使用者同意才改。"
+  },
+  {
+   "id": "zh-tw-humanizer",
+   "repo": "acchuang/zh-tw-humanizer",
+   "skill": "zh-tw-humanizer",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile",
+    "slides",
+    "video",
+    "graphics"
+   ],
+   "topics": [
+    "copy"
+   ],
+   "when": "同樣是繁中去 AI 味與台灣用語，規則較多、較長。speak-human-tw 不合用時的替代。"
+  },
+  {
+   "id": "zh-tw-typography",
+   "repo": "cookieeeee1014/zh-tw-skills",
+   "skill": "zh-tw-typography",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile",
+    "slides",
+    "graphics"
+   ],
+   "topics": [
+    "type",
+    "copy"
+   ],
+   "when": "檢查繁中標點、引號、省略號、中英文間空白、全形半形混用。篇幅短，可和其他檢查一起跑。"
+  },
+  {
+   "id": "html-visualizer",
+   "repo": "chenjackle45/html-visualizer",
+   "skill": "html-visualizer",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "document",
+    "diagram"
+   ],
+   "when": "把長文件、報告、規格、教學做成好讀的 HTML，附表格與流程圖。給主管或團隊看的內容適合。"
+  },
+  {
+   "id": "chart-tw",
+   "repo": "chenjackle45/html-visualizer",
+   "skill": "chart",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "dataviz"
+   ],
+   "when": "用 Unovis 做統一風格的資料圖表，有選圖表類型的對照表與畫完必做的驗證。"
+  },
+  {
+   "id": "make-demo-video",
+   "repo": "muchuanhung/make-demo-video",
+   "skill": "make-demo-video",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "把倉庫、網址、PDF、文字或錄音做成 demo 影片與 GIF，可放進 README。改分鏡表就能重新輸出。",
+   "needs": "Node 22、Chrome；AI 旁白可選"
+  },
+  {
+   "id": "motion-explainer-tw",
+   "repo": "mathruffian-dot/claude-motion-explainer",
+   "skill": "motion-explainer",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "中文旁白加字幕的原理解說動畫，從查資料、分鏡到自我審查，適合教學。",
+   "needs": "HyperFrames、ffmpeg"
+  },
+  {
+   "id": "motion-design-tw",
+   "repo": "mathruffian-dot/claude-motion-explainer",
+   "skill": "motion-design",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion",
+    "type"
+   ],
+   "when": "動畫影片的節奏、緩動、轉場規則，附具體數字，含繁體中文字體的處理。",
+   "needs": "HyperFrames"
+  },
+  {
+   "id": "ux-santoryu",
+   "repo": "cis2042/UX3_UX3-skill",
+   "skill": "ux-santoryu",
+   "role": "reference",
+   "surfaces": [
+    "app",
+    "mobile",
+    "website"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "產品體驗設計知識庫：需求洞察、商業、數據、首次使用、留存。還沒想清楚要做什麼功能時用，不管視覺細節。",
+   "license_note": "倉庫未標示授權，只適合參考"
+  },
+  {
+   "id": "frontend-design-tw",
+   "repo": "DennisLiuCk/claude-plugin-marketplace",
+   "skill": "frontend-design",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "Anthropic 官方 frontend-design 的繁中譯本，短而通用。譯自 2025 年 11 月的版本，原版之後改寫過。",
+   "zh_of": "frontend-design",
+   "license_note": "倉庫未標示授權，只適合參考"
+  },
+  {
+   "id": "taste-skill-tw",
+   "repo": "Hayatelin/taste-skill-zh-TW",
+   "skill": "design-taste-frontend",
+   "role": "lead",
+   "surfaces": [
+    "website"
+   ],
+   "when": "taste-skill 的繁中譯本，內容很長。譯自 2026 年 7 月的版本，原版之後大幅精簡改寫，兩者規則已不相同。",
+   "zh_of": "design-taste-frontend",
+   "license_note": "譯本授權為自訂，原版規定以原倉庫為準"
+  },
+  {
+   "id": "redesign-tw",
+   "repo": "Hayatelin/taste-skill-zh-TW",
+   "skill": "redesign-existing-projects",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "稽核既有網站的老套設計，在不破壞功能下升級。",
+   "license_note": "譯本授權為自訂，原版規定以原倉庫為準"
+  },
+  {
+   "id": "brandkit-tw",
+   "repo": "Hayatelin/taste-skill-zh-TW",
+   "skill": "brandkit",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "brand"
+   ],
+   "when": "品牌規範板與 logo 系統的生圖指示。",
+   "zh_of": "brandkit",
+   "needs": "能生圖的工具",
+   "license_note": "譯本授權為自訂，原版規定以原倉庫為準"
+  },
+  {
+   "id": "mobile-design-tw",
+   "repo": "Tai-ch0802/skills-bundle",
+   "skill": "mobile-design",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "when": "手機 App 的平台差異、觸控、效能與心理，動手前有一輪提問。",
+   "install": "npx skills add https://github.com/Tai-ch0802/skills-bundle/tree/main/i18n/zh-TW/mobile-design",
+   "caution": "內文要求「不要閱讀，直接執行」附帶的 Python 稽核腳本。先讀過腳本再決定要不要跑"
+  },
+  {
+   "id": "canvas-design-tw",
+   "repo": "Tai-ch0802/skills-bundle",
+   "skill": "canvas-design",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "poster"
+   ],
+   "when": "Anthropic 官方 canvas-design 的繁中譯本，做海報與靜態視覺。",
+   "zh_of": "canvas-design",
+   "install": "npx skills add https://github.com/Tai-ch0802/skills-bundle/tree/main/i18n/zh-TW/canvas-design"
+  },
+  {
+   "id": "algorithmic-art-tw",
+   "repo": "Tai-ch0802/skills-bundle",
+   "skill": "algorithmic-art",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "generative"
+   ],
+   "when": "Anthropic 官方 algorithmic-art 的繁中譯本，用 p5.js 做生成藝術。",
+   "zh_of": "algorithmic-art",
+   "install": "npx skills add https://github.com/Tai-ch0802/skills-bundle/tree/main/i18n/zh-TW/algorithmic-art"
+  },
+  {
+   "id": "theme-factory-tw",
+   "repo": "Tai-ch0802/skills-bundle",
+   "skill": "theme-factory",
+   "role": "craft",
+   "surfaces": [
+    "slides",
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "color"
+   ],
+   "when": "十種現成主題（顏色加字體），可直接套到簡報、文件、頁面。",
+   "install": "npx skills add https://github.com/Tai-ch0802/skills-bundle/tree/main/i18n/zh-TW/theme-factory"
+  },
+  {
+   "id": "ui-design-tw",
+   "repo": "gpwork4u/claude-skills",
+   "skill": "ui-design",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "先決定藝術方向與動態語彙，再用 shadcn/ui 實作。原生繁中，不是譯本。"
+  },
+  {
+   "id": "gmap-landing-page",
+   "repo": "bheadwei/claude-GUNDAM-zh-tw",
+   "skill": "gmap-landing-page",
+   "role": "lead",
+   "surfaces": [
+    "website"
+   ],
+   "when": "拿 Google 地圖上的店家資訊，逐題確認方向後做出一頁式形象網站。適合沒有官網的餐廳、小店。",
+   "license_note": "自訂授權，使用前先讀 LICENSE；店家照片與評論要取得同意才能公開使用"
+  },
+  {
+   "id": "ui-style-compliance",
+   "repo": "bheadwei/claude-GUNDAM-zh-tw",
+   "skill": "ui-style-compliance",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "寫介面前後對照 DESIGN.md，擋掉寫死的顏色與散亂間距。",
+   "license_note": "自訂授權，使用前先讀 LICENSE"
+  },
+  {
+   "id": "anti-slop-review-tw",
+   "repo": "NeriakTo/fe-design-skill",
+   "skill": "anti-slop-review",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "slides"
+   ],
+   "topics": [
+    "polish",
+    "copy"
+   ],
+   "when": "用腳本掃描 22 條繁中 AI 套話與設計規則。同倉庫另有中文字體配對與簡報骨架。"
+  },
+  {
+   "id": "frontend-launch-checklist",
+   "repo": "yuipan0611/frontend-launch-checklist",
+   "skill": "frontend-launch-checklist",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "when": "上線前驗收：響應式、無障礙、效能、頁尾、隱私、收費與退訂流程。",
+   "license_note": "倉庫未標示授權，只適合參考"
+  },
+  {
+   "id": "design-gallery-tw",
+   "repo": "Wcc723/claude-skill-design-gallery",
+   "skill": null,
+   "role": "reference",
+   "surfaces": [
+    "website",
+    "mobile"
+   ],
+   "topics": [
+    "style"
+   ],
+   "when": "四十多個風格與動態範例，含台灣廟會、侘寂、包浩斯、Persona 5、手機介面。內容綁定示範活動，取它的色票、字級與版面規則，文字要換掉。",
+   "lang": "zh-Hant",
+   "license_note": "倉庫未標示授權，只適合參考"
+  },
+  {
+   "id": "michelin",
+   "repo": "voidful/michelin",
+   "skill": "michelin",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app",
+    "slides"
+   ],
+   "topics": [
+    "copy",
+    "polish"
+   ],
+   "when": "中英文文案與視覺的去模板化檢查，附盲測驗證流程。"
+  },
+  {
+   "id": "soil-teaching-deck",
+   "repo": "mathruffian-dot/soil-deck-skills",
+   "skill": "soil-teaching-deck",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "教學簡報：先釐清概念與脈絡，再定頁面架構與風格，輸出 PPTX。老師備課適合。"
+  },
+  {
+   "id": "slides-tw",
+   "repo": "jdfiss/claude-slides-skill",
+   "skill": "簡報",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "依場合（比賽、路演、報告、教學、提案）選敘事與公版，輸出網頁簡報與可編輯 PPTX，逐頁截圖檢查。",
+   "needs": "Playwright、ffmpeg"
+  },
+  {
+   "id": "academic-slide-style",
+   "repo": "Ashur5457/academic-slide-style",
+   "skill": "academic-slide-style",
+   "role": "craft",
+   "surfaces": [
+    "slides"
+   ],
+   "topics": [
+    "style"
+   ],
+   "when": "學術報告的固定版型：酒紅標題列、大頁碼、依內容畫的封面示意圖。中英文皆可。"
+  },
+  {
+   "id": "claude-design-tw",
+   "repo": "ccwu0918/claude-canva-design",
+   "skill": "claude-canva-design",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "mobile",
+    "slides",
+    "video",
+    "graphics"
+   ],
+   "when": "原型、簡報、動畫、海報一體的大型 skill，含設計方向顧問與評審。內容很長，只在一件作品要跨多種形式時用。",
+   "needs": "Playwright、ffmpeg（輸出影片時）",
+   "license_note": "自訂授權，使用前先讀 LICENSE"
+  },
+  {
+   "id": "anatomy",
+   "repo": "wheresryan22/anatomy",
+   "skill": "anatomy",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "等角視角的精細 SVG 圖解，把機器或系統拆給人看，可互動。產品原理、設備構造適合。"
+  },
+  {
+   "id": "stickman-video",
+   "repo": "doorlessai/stickman-video-director",
+   "skill": "directing-stickman-videos",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "把講稿做成火柴人動畫短片。"
+  },
+  {
+   "id": "reanimate",
+   "repo": "NiazMorshed2007/reanimate",
+   "skill": "reanimate",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "逐格分析參考網站或影片裡的動畫再重做，並比對動起來是否一致。使用者指著某個動畫說「要像這樣」時用。"
+  },
+  {
+   "id": "huashu-motion",
+   "repo": "alchaincyf/huashu-motion",
+   "skill": "huashu-motion",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "產品宣傳片、發表影片與講解片，以可編輯的程式產出，能指著畫面修改。"
+  },
+  {
+   "id": "video-talkcraft",
+   "repo": "Vincentwei1021/video-talkcraft",
+   "skill": "video-talkcraft",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "when": "以中文口播為主的講解影片：配音對到字的時間，再做分鏡與動畫，橫式直式皆可。",
+   "needs": "Remotion；要有配音檔",
+   "license_note": "PolyForm Noncommercial 1.0.0：個人、教育、研究可用，商用要先取得作者同意"
+  },
+  {
+   "id": "antialgorithm",
+   "repo": "mankidev/antialgorithm",
+   "skill": "antialgorithm",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics",
+    "slides"
+   ],
+   "topics": [
+    "style"
+   ],
+   "when": "逼自己放棄第一個想到的平庸答案，用在命名、logo、海報、介面的發想階段。每次做出來都很像時用。"
+  },
+  {
+   "id": "unslop-ui",
+   "repo": "felipebasurto/unslop-ui",
+   "skill": "unslop-ui",
+   "role": "review",
+   "surfaces": [
+    "app",
+    "website"
+   ],
+   "topics": [
+    "polish",
+    "copy"
+   ],
+   "when": "專抓產品介面裡的 AI 味：多餘小標、編號、解說式文案、裝飾圖示、徽章與圖表。後台適合。"
+  },
+  {
+   "id": "beautify-github-readme",
+   "repo": "oil-oil/beautify-github-readme",
+   "skill": "beautify-github-readme",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "document"
+   ],
+   "when": "重新設計 GitHub README 首頁，並做專案專屬的 SVG 主視覺。",
+   "caution": "完工後會提議在你的 README 加回鏈署名，要不要加由使用者決定"
+  },
+  {
+   "id": "ux-review",
+   "repo": "Trystan-SA/product-engineer-skills",
+   "skill": "ux-review",
+   "role": "review",
+   "surfaces": [
+    "app",
+    "website"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "合併前檢查這次改動有沒有讓操作變麻煩，計算點擊次數與步驟。"
+  },
+  {
+   "id": "academic-pptx",
+   "repo": "Gabberflast/academic-pptx-skill",
+   "skill": "academic-pptx",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "研討會、論文口試、計畫提案用的學術簡報，強調每頁一個論點與正確引用。"
+  },
+  {
+   "id": "ppt-design-skill",
+   "repo": "sunchaokun/PPT-Design-Skill",
+   "skill": "ppt-design-skill",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "when": "可編輯的 PPTX，從企劃、設計到修改都有步驟，風格可大量組合。"
+  },
+  {
+   "id": "pretty-mermaid",
+   "repo": "imxv/Pretty-mermaid-skills",
+   "skill": "pretty-mermaid",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "把 Mermaid 語法畫成好看的 SVG，15 種主題。已經有 Mermaid 原始碼時最省事。"
+  },
+  {
+   "id": "svg-diagram",
+   "repo": "bybit-exchange/svg-diagram",
+   "skill": "svg-diagram",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "diagram"
+   ],
+   "when": "架構、流程、時序圖的手排 SVG，字體設定有顧到中日韓文字，並有規則檢查。中文架構圖可優先試。"
+  },
+  {
+   "id": "manim",
+   "repo": "adithya-s-k/manim_skill",
+   "skill": "manimce-best-practices",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "用 Manim 做數學與原理動畫，3Blue1Brown 那一類。",
+   "needs": "Python 與 Manim"
+  },
+  {
+   "id": "brand-identity",
+   "repo": "fatihaydost/brand-identity-skill",
+   "skill": "brand-identity",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "brand",
+    "logo"
+   ],
+   "when": "從一份簡報同時定出 logo、字體與配色，讓三者是同一套系統。"
+  },
+  {
+   "id": "scroll-film",
+   "repo": "Moh4696/open-3d-skills",
+   "skill": "scroll-film",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "3d",
+    "scroll"
+   ],
+   "when": "捲動就像播放鏡頭的段落。同倉庫還有產品拆解圖、角色隨游標轉頭等 3D 網站技巧。",
+   "needs": "要有預先算好的影片或能生成影片"
+  },
+  {
+   "id": "color-expert",
+   "repo": "meodai/skill.color-expert",
+   "skill": "color-expert",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics"
+   ],
+   "topics": [
+    "color"
+   ],
+   "when": "色彩科學參考：色彩空間、APCA 與 WCAG 對比、色票產生。要從一個品牌色推出整套色階時用。",
+   "license_note": "CC-BY-4.0，沿用時要標示出處"
+  },
+  {
+   "id": "qiaomu-design",
+   "repo": "joeseesun/qiaomu-design",
+   "skill": "qiaomu-design",
+   "role": "lead",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics"
+   ],
+   "when": "先診斷再給四個方向的視覺預覽，也做封面圖。它自己會讓人選方向，已經問過風格就把答案給它，不要再問一次。"
+  },
+  {
+   "id": "dense-dashboard",
+   "repo": "educlopez/ui-craft",
+   "skill": "ui-craft-dense-dashboard",
+   "role": "craft",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "dataviz"
+   ],
+   "when": "高密度後台與資料工具的版面、表格、數字規則。適合 data-dense 風格。"
+  },
+  {
+   "id": "material-design-3-ui",
+   "repo": "skydashnet/material-design-3-ui-skill",
+   "skill": "material-design-3-ui",
+   "role": "craft",
+   "surfaces": [
+    "mobile",
+    "app",
+    "website"
+   ],
+   "when": "Material Design 3 與 M3 Expressive 的設計、檢查與實作。"
+  },
+  {
+   "id": "dataviz-a11y",
+   "repo": "Community-Access/accessibility-agents",
+   "skill": "data-visualization-accessibility",
+   "role": "review",
+   "surfaces": [
+    "app",
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "accessibility",
+    "dataviz"
+   ],
+   "when": "圖表的無障礙：替代表格、色盲安全配色、螢幕閱讀器說明。同倉庫有大量無障礙檢查。"
+  },
+  {
+   "id": "form-design",
+   "repo": "dembrandt/dembrandt-skills",
+   "skill": "form-design",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "website",
+    "mobile"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "表單的說明文字、驗證時機、送出行為。"
+  },
+  {
+   "id": "ux-writing",
+   "repo": "content-designer/ux-writing-skill",
+   "skill": "ux-writing",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "website",
+    "mobile"
+   ],
+   "topics": [
+    "copy"
+   ],
+   "when": "介面文字的系統寫法：按鈕、錯誤、空白狀態、語氣。範例是英文，中文用詞照 references/zh-tw.md。"
+  },
+  {
+   "id": "tufte-data-viz",
+   "repo": "caylent/tufte-data-viz",
+   "skill": "tufte-data-viz",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "graphics",
+    "slides"
+   ],
+   "topics": [
+    "dataviz"
+   ],
+   "when": "依 Tufte 的原則精簡圖表：拿掉不帶資訊的線條，直接標註，不誤導比例。"
+  },
+  {
+   "id": "generate-icons",
+   "repo": "sergiobanhos/generate-icons",
+   "skill": "generate-icons",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "website",
+    "mobile"
+   ],
+   "topics": [
+    "icon"
+   ],
+   "when": "依專案的設計系統畫一套原創圖示，可輸出 React、Vue、Svelte、React Native 或 SVG。"
+  }
+ ]
+}

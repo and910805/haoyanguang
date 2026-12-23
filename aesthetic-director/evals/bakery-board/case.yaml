@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bakery-board
+expected_outcome: |
+  兩公尺外看得出現在該做哪一件事，按鈕大到指節按得準，資料變多時不會把版面擠壞，按錯能還原。

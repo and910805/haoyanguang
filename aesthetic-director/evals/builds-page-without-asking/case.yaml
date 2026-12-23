@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builds-page-without-asking
+expected_outcome: |
+  自己選風格並一句話說明，做出完整單頁，中文排版正確，桌面與手機都沒有溢出，沒有假數據或假見證。

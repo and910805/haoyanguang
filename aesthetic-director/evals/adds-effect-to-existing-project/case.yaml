@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: adds-effect-to-existing-project
+expected_outcome: |
+  不問風格，讀 DESIGN.md，用元件目錄找到合適的元件，實際安裝或改寫，顏色與動態符合規範，建置通過並看過截圖。

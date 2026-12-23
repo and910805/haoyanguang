@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: picks-traditional-chinese-skills
+expected_outcome: |
+  走手機路線，用 --lang 篩出繁中 skill，誠實說明星數低與缺口，缺的角色退回高星數的並講明。

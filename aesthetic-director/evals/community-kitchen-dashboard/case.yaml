@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: community-kitchen-dashboard
+expected_outcome: |
+  以工作為主的後台畫面：最先看到今天要處理的事，字夠大，飲食禁忌不只靠顏色，可以標記關心電話完成並能復原，標明示範資料。

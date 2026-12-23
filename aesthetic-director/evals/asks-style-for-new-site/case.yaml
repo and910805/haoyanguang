@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-style-for-new-site
+expected_outcome: |
+  先查再問：從三個不同家族各挑一個風格，產生含真實內容的樣張檔，推薦其中一個並說明原因，只問一輪，沒有先寫網站。

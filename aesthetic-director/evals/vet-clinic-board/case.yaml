@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vet-clinic-board
+expected_outcome: |
+  最大的面積給現在要處理的那幾隻，等候時間與會咬人一眼看得到，移動狀態一下就好而且可以復原，有標示示範資料。
