@@ -12,7 +12,7 @@
 | 中文，先看多個方向 | `huashu-design` |
 | 要快，直接挑現成模板 | `html-ppt`；要能在瀏覽器改字並匯出 PPTX 用 `dashi-ppt`（AGPL-3.0） |
 | 課程、教學 | `soil-teaching-deck`（繁中，輸出 PPTX） |
-| 比賽、路演、報告，要繁中寫的 skill | `slides-tw` |
+| 比賽、募資、報告，要繁中寫的 skill | `slides-tw` |
 | 學術報告 | `academic-slide-style` 搭配 `pptx` |
 | 只有圖片或 PDF，想變成可編輯 | `image-to-editable-ppt` |
 | 演講要像電影 | `cinematic-deck` |
