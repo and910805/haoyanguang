@@ -220,6 +220,6 @@ node aesthetic-director/scripts/check.mjs     # 改過 data/ 之後執行
 
 ## 授權
 
-這個專案本身的授權尚未選定。加上 `LICENSE` 檔之前，除了閱讀與自己試用，請先問過作者。
+[MIT](LICENSE)。可以自由使用、修改與散布，包含商業用途，保留授權聲明即可。
 
-目錄裡的 skill 與元件庫各有自己的授權，安裝前以原專案為準。[CREDITS.md](aesthetic-director/CREDITS.md) 裡標「只參考觀念」的，是沒有開放重用或條件較嚴的專案，這裡沒有複製它們的內容。
+MIT 只涵蓋這個專案自己寫的規則、程式與文件。目錄裡的 skill 與元件庫，以及取自各專案公開名錄的元件說明，權利屬於原專案，安裝前以原專案的授權為準。[CREDITS.md](aesthetic-director/CREDITS.md) 裡標「只參考觀念」的，是沒有開放重用或條件較嚴的專案，這裡沒有複製它們的內容。
