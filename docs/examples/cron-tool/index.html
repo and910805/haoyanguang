@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑了沒 paolemei：cron 沒跑，會傳訊息告訴你</title>
+<meta name="description" content="免費開源的小工具。定時工作（cron）沒跑、跑太久、跑完但失敗，它會傳訊息告訴你。單一執行檔，約 6 MB，Linux 與 macOS，不用帳號，MIT 授權。">
+
+<script>
+/* ───────── 設定區：上線前只要改這裡 ─────────
+   空著的項目不會出現在頁面上。網址後面加 #check，會列出還沒填的。 */
+const 設定 = {
+  // 安裝腳本的網址。公開發佈後換成真的，頁面上的安裝指令會一起變
+  安裝網址: 'https://example.com/paolemei/install.sh',
+  // 原始碼倉庫，例如 'https://…/paolemei'。填了，頁首與頁尾會出現「原始碼」
+  原始碼網址: '',
+  // 說明文件。填了，頁尾會出現「說明文件」
+  文件網址: '',
+};
+</script>
+
+<meta name="theme-color" content="#FFD93B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="跑了沒 paolemei">
+<meta property="og:description" content="備份沒跑，不要三個月後才知道。免費開源，Linux 與 macOS。">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/cron-tool/og.jpg"><!-- 上線後改成完整網址，例如 https://and910805.github.io/haoyanguang/examples/cron-tool/og.jpg -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 32 32'%3E%3Cpath fill='%23FFD93B' d='M-2-2h32v32h-32z'/%3E%3Cpath d='M1 9h3l4 4v2h-2l-5 -5zM1 25l5 -5v-3h3v3l-5 5v2h-3zM2 1h3l4 4v2h-2l-5 -5zM9 8l5 -5v-2h3v3h9v7l-2 2h-6v-2h4l1 -1v-3h-9l-2 2v2h-3zM9 25h5l1 -1v-1l-4 -4v-4h14v4l-4 4v1l1 1h5v2h-8l-1 -1l-1 1h-8zM15 18l3 3l3 -3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&display=swap"></noscript>
+
+<style>
+:root {
+  /* 終端機的底與字 */
+  --night: #101516; --lift: #1A2122; --line: #3B4748; --edge: #7C8B8A;
+  --text: #E1E9E6; --muted: #9AA8A6;
+  /* 三種壞消息各一個 ANSI 色，好消息只有綠 */
+  --mei: #FFD93B; --long: #56D3E4; --fail: #FF7361; --ok: #8ADB8C;
+  --ink: #111415;
+  --font: "LXGW WenKai Mono TC", "Sarasa Mono TC", "Noto Sans Mono CJK TC", "PingFang TC", "Microsoft JhengHei", monospace;
+  --s1: 14px; --s2: 17px; --s3: 22px; --s4: 33px; --s5: 52px;
+  --pad: clamp(16px, 2.5vw, 32px); --gap: clamp(72px, 10vw, 128px);
+  --snap: steps(28, end);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--night); color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 var(--s2)/1.75 var(--font); color: var(--text); background: var(--night); line-break: strict; font-synthesis: none; overflow-wrap: anywhere; }
+h1, h2, h3 { font-weight: 700; line-height: 1.3; }
+h2 { font-size: var(--s5); line-height: 1.25; }
+b { font-weight: 700; }
+.ph { display: inline-block; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+button, input { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: var(--pad); container-type: inline-size; } /* 大字的寬度用 cqw 算，捲軸才不會把它擠到下一行 */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--pad); top: -60px; z-index: 9; padding: 8px 16px; background: var(--ink); color: var(--text); }
+.skip:focus { top: 8px; }
+
+/* ── 方塊大字。暗的是點，亮的是實心格，亮的時候一列一列印出來 ── */
+.band { display: flex; flex-wrap: wrap; }
+.g { position: relative; flex: none; width: var(--g); aspect-ratio: 1; }
+.g svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; display: block; }
+.g .off { opacity: var(--dot, .5); }
+.g .on { clip-path: inset(0 0 100% 0); }
+.g.lit .on { clip-path: inset(0); }
+
+.play .g.lit .on { transition: clip-path .28s var(--snap); }
+.cur { flex: 1 1 calc(var(--g) - 2px); min-width: 0; height: calc(var(--g) * 26 / 28); margin-top: calc(var(--g) / 28); background: var(--lit); color: var(--bg);
+  padding: clamp(12px, 1.7vw, 24px); display: flex; flex-direction: column; justify-content: space-between; }
+.cur .from { font-size: var(--s1); line-height: 1.4; }
+.cur strong { display: block; font-size: var(--s4); line-height: 1.3; margin-bottom: 8px; }
+.cur p { line-height: 1.6; }
+.cur .clock { font-size: var(--s5); line-height: 1.1; font-weight: 700; }
+
+/* ── 第一個畫面：整面反白，就是訊息到了 ── */
+.scr { --bg: var(--mei); --lit: var(--ink); --fg: var(--ink); --dot: .42; background: var(--bg); color: var(--fg); }
+.scr[data-s="long"] { --bg: var(--long); }
+.scr[data-s="fail"] { --bg: var(--fail); }
+.scr[data-s="ok"] { --bg: var(--night); --lit: var(--ok); --fg: var(--text); }
+.scr[data-s="night"] { --bg: var(--night); --lit: var(--text); --fg: var(--text); }
+.scr[data-s="ok"], .scr[data-s="night"] { --dot: .34; }
+.scr .g { color: var(--lit); }
+.scr[data-s="ok"] .g:not(.lit), .scr[data-s="night"] .g:not(.lit) { color: var(--text); }
+.hero { min-height: 100svh; display: flex; flex-direction: column; padding-bottom: 40px; }
+.hero > .wrap { width: 100%; }
+.top { display: flex; align-items: center; gap: 28px; height: 60px; }
+.top .name { margin-right: auto; font-size: var(--s3); font-weight: 700; text-decoration: none; }
+.top .name span { font-weight: 400; font-size: var(--s2); margin-left: 6px; }
+.top a:not(.name) { display: inline-flex; align-items: center; min-height: 44px; }
+.hero .band { --g: min(24.95cqw, 324px, 42svh); margin-top: 4px; }
+
+.keys { display: flex; margin-top: 12px; border: 2px solid var(--lit); }
+.keys p { padding: 8px 16px; line-height: 1.6; background: var(--lit); color: var(--bg); white-space: nowrap; }
+.keys button { flex: 1; min-height: 44px; padding: 8px 12px; border: 0; background: none; text-align: center; line-height: 1.6; white-space: nowrap; }
+.keys button + button { border-left: 2px solid var(--lit); }
+.keys button i { font-style: normal; opacity: .8; margin-right: 6px; }
+.keys button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.keys button[aria-pressed="true"] i { opacity: 1; }
+.keys button:active { background: var(--lit); color: var(--bg); }
+.keys button:focus-visible { outline-offset: -6px; }
+
+.hero .say { margin-block: auto; }
+.say { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; padding-top: 40px; align-items: start; }
+h1 { font-size: var(--s5); line-height: 1.25; }
+.say .sub { margin-top: 12px; max-width: 32em; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--ink); color: #F3F6F4; border: 2px solid var(--ink); }
+.cmd code { padding: 14px 18px; font: inherit; line-height: 1.6; align-self: center; }
+.cmd code::before { content: "$ "; color: #A9B6B3; }
+.scr[data-s="ok"] .cmd, .scr[data-s="night"] .cmd { border-color: var(--edge); background: var(--lift); }
+.btn { min-height: 52px; padding: 10px 22px; border: 0; font-weight: 700; line-height: 1.5; background: #F3F6F4; color: var(--ink); }
+.btn:active { background: var(--mei); }
+.btn:focus-visible { outline-color: currentColor; outline-offset: -7px; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #fff; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .keys button:hover { background: color-mix(in srgb, var(--lit) 14%, transparent); } }
+.facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 32px; margin-top: 14px; }
+
+/* ── 捲過第一個畫面後，貼在上方的狀態列 ── */
+.bar { position: fixed; inset: 0 0 auto; z-index: 5; background: var(--ink); color: var(--text); border-bottom: 2px solid var(--line); transform: translateY(-102%); visibility: hidden; transition: transform .2s cubic-bezier(.23,1,.32,1), visibility 0s .2s; }
+.bar.show { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.23,1,.32,1); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; }
+.bar b { margin-right: auto; }
+.bar .btn { min-height: 44px; margin-block: 6px; padding: 6px 18px; background: var(--mei); }
+
+section { scroll-margin-top: 72px; }
+
+/* ── 九十八個晚上 ── */
+.why { padding-top: var(--gap); }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 48px; align-items: end; }
+.lead p { max-width: 34em; }
+.nights { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); grid-auto-rows: 66px; }
+.nights li { padding: 6px 8px; line-height: 1.4; font-size: var(--s1); color: #7F8D8B; }
+.nights b { display: block; font-size: var(--s3); line-height: 1.2; color: var(--text); }
+.nights .mei, .nights .today { color: var(--ink); background: var(--mei); }
+.nights .today { background: var(--text); }
+.nights .mei b, .nights .today b { color: var(--ink); }
+.note { font-size: var(--s3); line-height: 1.45; font-weight: 700; }
+.n1 { margin: 40px 0 0 calc(100% * 3 / 14); padding: 0 0 14px 12px; border-left: 3px solid var(--mei); color: var(--mei); }
+.n2 { margin-right: 0; padding: 14px 12px 0 0; border-right: 3px solid var(--text); text-align: right; }
+
+/* ── 三種答案：三條整面的色帶 ── */
+.ans { padding-top: var(--gap); }
+.ans .lead { margin-bottom: 40px; }
+.slab { background: var(--bg); color: var(--ink); --lit: var(--ink); --dot: .38; padding-block: 28px; }
+.slab .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: center; }
+.slab .band { --g: clamp(112px, 16vw, 220px); flex-wrap: nowrap; width: calc(3 * clamp(112px, 16vw, 220px)); }
+.slab.calm { --bg: var(--night); --lit: var(--ok); --dot: .3; color: var(--text); }
+.slab.calm .band { --g: clamp(80px, 10vw, 136px); } .slab.calm .lit { color: var(--ok); }
+.slab h3 { font-size: var(--s4); }
+.slab p { margin-top: 4px; font-size: var(--s3); line-height: 1.6; }
+.slab small { display: block; margin-top: 10px; font-size: var(--s2); }
+
+/* ── 怎麼用：那一行指令就是表單 ── */
+.use { padding-top: var(--gap); }
+.line { margin-top: 40px; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 10px 20px; align-items: end; font-size: var(--s3); line-height: 1.5; }
+.line > * { min-height: 48px; display: flex; align-items: center; }
+.line .t { color: var(--muted); white-space: pre; }
+.line .t:first-child, .line .orig { align-self: baseline; }
+.line .was { align-self: end; background: radial-gradient(circle, var(--line) 2px, transparent 2.4px) 0 50% / 12px 12px; }
+.line .orig { color: var(--muted); min-width: 0; } .line .orig i { visibility: hidden; margin-right: 14px; font-style: normal; white-space: nowrap; }
+.line .ins { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; min-height: 0; }
+.line .ins > span, .line .ins > label { display: flex; align-items: flex-end; gap: 10px; min-height: 48px; }
+.line .ins > span, .line .flag { line-height: 48px; }
+.line .hot, .line .flag { color: var(--mei); }
+.f { display: flex; flex-direction: column; }
+.f em { font-style: normal; font-size: var(--s1); line-height: 1.6; color: var(--muted); }
+.f input { height: 48px; padding: 0 10px; border: 2px solid var(--edge); background: var(--lift); color: #fff; max-width: 11em; field-sizing: content; min-width: 4em; }
+.f input:focus-visible { outline: 3px solid var(--mei); outline-offset: 0; border-color: var(--mei); }
+.f .num { width: 3.4em; min-width: 0; text-align: right; field-sizing: fixed; }
+.line .cm { align-items: flex-end; min-width: 0; gap: 14px; }
+.line .cm .hot { line-height: 48px; }
+.line .cm .f { min-width: 0; flex: 1; }
+.line .cm input { width: 100%; max-width: none; field-sizing: fixed; }
+.line .f { min-width: 0; }
+.out { margin-top: 28px; }
+.out .cmd { background: var(--lift); border-color: var(--edge); }
+.out .btn { background: var(--mei); }
+.out p { margin-top: 12px; color: var(--muted); }
+
+/* ── 你的機器：一個框，只有一句話出得去 ── */
+.stay { padding-block: var(--gap); }
+.map { isolation: isolate; margin-top: 48px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
+.box { position: relative; border: 3px solid var(--text); padding: 26px 32px 36px; display: grid; gap: 18px; align-content: center; min-height: 340px; }
+.box h3 { position: absolute; top: -.72em; left: 24px; padding-inline: 10px; background: var(--night); font-size: var(--s3); }
+.box dl { display: grid; gap: 18px; max-width: 24em; }
+.box dt { font-weight: 700; font-size: var(--s3); line-height: 1.4; }
+.box dd { margin: 0; color: var(--muted); }
+.msg { position: absolute; right: 0; top: 50%; transform: translate(44%, -50%); background: var(--mei); color: var(--ink); font-weight: 700; font-size: var(--s3); line-height: 1.3; padding: 14px 20px; white-space: nowrap; }
+.to { list-style: none; padding: 0; display: grid; grid-template-rows: repeat(4, 1fr); margin-left: 34%; position: relative; }
+.to::before { content: ""; position: absolute; right: 100%; top: 50%; width: 52%; border-top: 3px solid var(--mei); z-index: -1; }
+.to li { position: relative; display: flex; align-items: center; padding-left: 52px; font-size: var(--s4); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.to li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 3px solid var(--mei); }
+.to li:first-child::before { top: 50%; } .to li:last-child::before { bottom: 50%; }
+.to li::after { content: ""; position: absolute; left: 0; top: calc(50% - 1.5px); width: 36px; border-top: 3px solid var(--mei); }
+.map + p { margin-top: 32px; }
+
+/* ── 裝了沒 ── */
+.get { padding-block: 72px 0; }
+.get .band { --g: min(24.95cqw, 324px); }
+.get .cur { --btn: var(--mei); }
+.get .m { display: none; font: inherit; }
+.get .rest { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; margin-top: 36px; align-items: start; }
+.get .how { margin-top: 8px; }
+.alt { margin-top: 0; }
+.alt button { background: none; border: 0; padding: 8px 0; min-height: 44px; text-decoration: underline; text-underline-offset: .3em; text-align: left; }
+.alt code { font: inherit; display: block; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: 56px; padding-block: 18px 88px; border-top: 2px solid var(--lit); }
+footer a { display: inline-flex; min-height: 44px; align-items: center; }
+footer b { margin-right: auto; }
+
+#缺 { position: fixed; right: 16px; bottom: 16px; z-index: 20; background: #fff; color: #111; padding: 16px 20px; max-width: 320px; border: 3px solid #111; }
+
+@media (max-width: 1100px) {
+  .say { grid-template-columns: 1fr; padding-top: 28px; }
+  .line { grid-template-columns: auto minmax(0, 1fr); }
+  .line .was { display: none; }
+  .line .cm { grid-column: 2; }
+}
+@media (max-width: 1000px) {
+  .lead { grid-template-columns: 1fr; }
+  .cur strong { font-size: var(--s3); }
+  .get .cur { padding: 0; } .get .cur .from, .get .cur p { display: none; } .get .cur .btn { flex: 1; font-size: var(--s3); background: var(--ink); color: var(--mei); padding: 12px; } .get[data-s="ok"] .cur .btn { background: var(--ok); color: var(--ink); } .get .m { display: block; margin-top: 8px; }
+  .nights li { padding: 6px 0 0 5px; white-space: nowrap; } .nights b { font-size: 17px; line-height: 1.5; }
+  .map { grid-template-columns: 1fr; margin-top: 36px; }
+  .box { padding: 28px 18px 56px; min-height: 0; } .box h3 { left: 12px; }
+  .msg { right: auto; left: 18px; top: 100%; transform: translate(0, -50%); padding: 10px 16px; }
+  .to { margin: 24px 0 0 44px; grid-template-rows: repeat(4, 56px); }
+  .to::before { right: auto; left: 0; top: -24px; width: 0; height: 52px; border-top: 0; border-left: 3px solid var(--mei); }
+  .to li { padding-left: 44px; } .to li:first-child::before { top: 0; } .to li::after { width: 30px; }
+}
+@media (max-width: 760px) {
+  :root { --s2: 16px; --s3: 19px; --s4: 25px; --s5: 29px; }
+  .hero { padding-bottom: 24px; min-height: 0; }
+  .top { height: 48px; gap: 18px; } .top a.opt { display: none; }
+  .hero .band, .get .band { --g: 49.9cqw; margin-top: 0; }
+  .cur { padding: 12px; } .cur p { line-height: 1.5; font-size: 15px; } .cur strong { margin-bottom: 2px; font-size: 20px; }
+  .keys { margin-top: 8px; flex-wrap: wrap; } .keys p { display: none; }
+  .keys button { padding: 6px 2px; } .keys button i { display: none; }
+  .say { gap: 16px; padding-top: 18px; } .say .sub { margin-top: 6px; line-height: 1.6; }
+  .cmd { grid-template-columns: 1fr; } .cmd code { padding: 10px 14px; line-height: 1.5; }
+  .facts { gap: 0 20px; margin-top: 8px; line-height: 1.6; }
+  .nights { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 46px; }
+  .nights li { padding: 4px 0 0 6px; font-size: 13px; line-height: 1.35; } .nights b { font-size: 17px; } .nights .today b { font-size: 16px; }
+  .n1 { margin: 28px 0 0 calc(100% * 3 / 7); padding: 0 0 10px 10px; } .n2 { padding: 10px 10px 0 0; }
+  .slab { padding-block: 20px 28px; } .slab .wrap { grid-template-columns: 1fr; gap: 12px; } .slab .band, .slab.calm .band { --g: calc(100cqw / 3); width: auto; } .slab.calm .band { --g: 25cqw; }
+  .line { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin-top: 24px; } .line .orig i { display: none; } .line .ins, .line .cm { grid-column: 1 / -1; } .line > * { min-height: 0; } .line .t { padding-block: 6px; }
+  .line .ins { flex-direction: column; align-items: stretch; gap: 8px; } .line .ins > label:first-of-type .f { flex: 1; } .line .ins > label input:not(.num) { width: 100%; max-width: none; field-sizing: fixed; } .line .ins { min-width: 0; } .line label > .flag:first-child, .line .cm .hot { flex: none; width: 3.7em; } .line .cm { gap: 10px; }
+  .line .ins > span:first-child { min-height: 32px; line-height: 32px; }
+  .get { padding-top: 40px; } .get .rest { grid-template-columns: 1fr; margin-top: 24px; }
+  footer { margin-top: 36px; }
+}
+@media (max-width: 359px) { :root { --s2: 15px; --s5: 26px; } .cur p { font-size: 14px; } .cur { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .bar.show, .play .g.lit .on { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#why">跳到內容</a>
+<!-- 方塊字。g- 開頭是實心，d- 開頭是點狀，lex 是斷掉的「了」。每個字畫在 28×28 格裡 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="g-pao" viewBox="0 0 28 28"><path d="M1 2h9v8h-3v5h3v2h-3v7h1l2 -2h2v1l-3 3h-8v-12h2v10h2v-14h-4zM3 4v4h5v-4zM12 7l5 -5v-1h2v2l-1 1h9v13l-2 2h-5v-2h4l1 -1v-10h-8v-1l-3 3v2h-2zM15 9h8v7h-6v7l1 1h7v-3h2v5h-10l-2 -2zM17 11v3h4v-3z"/></symbol>
+<symbol id="d-pao" viewBox="0 0 28 28"><path d="M17.3 1.3h.4v.4h-.4zM18.3 1.3h.4v.4h-.4zM1.3 2.3h.4v.4h-.4zM2.3 2.3h.4v.4h-.4zM3.3 2.3h.4v.4h-.4zM4.3 2.3h.4v.4h-.4zM5.3 2.3h.4v.4h-.4zM6.3 2.3h.4v.4h-.4zM7.3 2.3h.4v.4h-.4zM8.3 2.3h.4v.4h-.4zM9.3 2.3h.4v.4h-.4zM16.3 2.3h.4v.4h-.4zM17.3 2.3h.4v.4h-.4zM18.3 2.3h.4v.4h-.4zM1.3 3.3h.4v.4h-.4zM2.3 3.3h.4v.4h-.4zM3.3 3.3h.4v.4h-.4zM4.3 3.3h.4v.4h-.4zM5.3 3.3h.4v.4h-.4zM6.3 3.3h.4v.4h-.4zM7.3 3.3h.4v.4h-.4zM8.3 3.3h.4v.4h-.4zM9.3 3.3h.4v.4h-.4zM15.3 3.3h.4v.4h-.4zM16.3 3.3h.4v.4h-.4zM17.3 3.3h.4v.4h-.4zM18.3 3.3h.4v.4h-.4zM1.3 4.3h.4v.4h-.4zM2.3 4.3h.4v.4h-.4zM8.3 4.3h.4v.4h-.4zM9.3 4.3h.4v.4h-.4zM14.3 4.3h.4v.4h-.4zM15.3 4.3h.4v.4h-.4zM16.3 4.3h.4v.4h-.4zM17.3 4.3h.4v.4h-.4zM18.3 4.3h.4v.4h-.4zM19.3 4.3h.4v.4h-.4zM20.3 4.3h.4v.4h-.4zM21.3 4.3h.4v.4h-.4zM22.3 4.3h.4v.4h-.4zM23.3 4.3h.4v.4h-.4zM24.3 4.3h.4v.4h-.4zM25.3 4.3h.4v.4h-.4zM26.3 4.3h.4v.4h-.4zM1.3 5.3h.4v.4h-.4zM2.3 5.3h.4v.4h-.4zM8.3 5.3h.4v.4h-.4zM9.3 5.3h.4v.4h-.4zM13.3 5.3h.4v.4h-.4zM14.3 5.3h.4v.4h-.4zM15.3 5.3h.4v.4h-.4zM16.3 5.3h.4v.4h-.4zM17.3 5.3h.4v.4h-.4zM18.3 5.3h.4v.4h-.4zM19.3 5.3h.4v.4h-.4zM20.3 5.3h.4v.4h-.4zM21.3 5.3h.4v.4h-.4zM22.3 5.3h.4v.4h-.4zM23.3 5.3h.4v.4h-.4zM24.3 5.3h.4v.4h-.4zM25.3 5.3h.4v.4h-.4zM26.3 5.3h.4v.4h-.4zM1.3 6.3h.4v.4h-.4zM2.3 6.3h.4v.4h-.4zM8.3 6.3h.4v.4h-.4zM9.3 6.3h.4v.4h-.4zM12.3 6.3h.4v.4h-.4zM13.3 6.3h.4v.4h-.4zM14.3 6.3h.4v.4h-.4zM15.3 6.3h.4v.4h-.4zM25.3 6.3h.4v.4h-.4zM26.3 6.3h.4v.4h-.4zM1.3 7.3h.4v.4h-.4zM2.3 7.3h.4v.4h-.4zM8.3 7.3h.4v.4h-.4zM9.3 7.3h.4v.4h-.4zM12.3 7.3h.4v.4h-.4zM13.3 7.3h.4v.4h-.4zM14.3 7.3h.4v.4h-.4zM25.3 7.3h.4v.4h-.4zM26.3 7.3h.4v.4h-.4zM1.3 8.3h.4v.4h-.4zM2.3 8.3h.4v.4h-.4zM3.3 8.3h.4v.4h-.4zM4.3 8.3h.4v.4h-.4zM5.3 8.3h.4v.4h-.4zM6.3 8.3h.4v.4h-.4zM7.3 8.3h.4v.4h-.4zM8.3 8.3h.4v.4h-.4zM9.3 8.3h.4v.4h-.4zM12.3 8.3h.4v.4h-.4zM13.3 8.3h.4v.4h-.4zM25.3 8.3h.4v.4h-.4zM26.3 8.3h.4v.4h-.4zM1.3 9.3h.4v.4h-.4zM2.3 9.3h.4v.4h-.4zM3.3 9.3h.4v.4h-.4zM4.3 9.3h.4v.4h-.4zM5.3 9.3h.4v.4h-.4zM6.3 9.3h.4v.4h-.4zM7.3 9.3h.4v.4h-.4zM8.3 9.3h.4v.4h-.4zM9.3 9.3h.4v.4h-.4zM12.3 9.3h.4v.4h-.4zM13.3 9.3h.4v.4h-.4zM15.3 9.3h.4v.4h-.4zM16.3 9.3h.4v.4h-.4zM17.3 9.3h.4v.4h-.4zM18.3 9.3h.4v.4h-.4zM19.3 9.3h.4v.4h-.4zM20.3 9.3h.4v.4h-.4zM21.3 9.3h.4v.4h-.4zM22.3 9.3h.4v.4h-.4zM25.3 9.3h.4v.4h-.4zM26.3 9.3h.4v.4h-.4zM5.3 10.3h.4v.4h-.4zM6.3 10.3h.4v.4h-.4zM15.3 10.3h.4v.4h-.4zM16.3 10.3h.4v.4h-.4zM17.3 10.3h.4v.4h-.4zM18.3 10.3h.4v.4h-.4zM19.3 10.3h.4v.4h-.4zM20.3 10.3h.4v.4h-.4zM21.3 10.3h.4v.4h-.4zM22.3 10.3h.4v.4h-.4zM25.3 10.3h.4v.4h-.4zM26.3 10.3h.4v.4h-.4zM5.3 11.3h.4v.4h-.4zM6.3 11.3h.4v.4h-.4zM15.3 11.3h.4v.4h-.4zM16.3 11.3h.4v.4h-.4zM21.3 11.3h.4v.4h-.4zM22.3 11.3h.4v.4h-.4zM25.3 11.3h.4v.4h-.4zM26.3 11.3h.4v.4h-.4zM5.3 12.3h.4v.4h-.4zM6.3 12.3h.4v.4h-.4zM15.3 12.3h.4v.4h-.4zM16.3 12.3h.4v.4h-.4zM21.3 12.3h.4v.4h-.4zM22.3 12.3h.4v.4h-.4zM25.3 12.3h.4v.4h-.4zM26.3 12.3h.4v.4h-.4zM5.3 13.3h.4v.4h-.4zM6.3 13.3h.4v.4h-.4zM15.3 13.3h.4v.4h-.4zM16.3 13.3h.4v.4h-.4zM21.3 13.3h.4v.4h-.4zM22.3 13.3h.4v.4h-.4zM25.3 13.3h.4v.4h-.4zM26.3 13.3h.4v.4h-.4zM1.3 14.3h.4v.4h-.4zM2.3 14.3h.4v.4h-.4zM5.3 14.3h.4v.4h-.4zM6.3 14.3h.4v.4h-.4zM15.3 14.3h.4v.4h-.4zM16.3 14.3h.4v.4h-.4zM17.3 14.3h.4v.4h-.4zM18.3 14.3h.4v.4h-.4zM19.3 14.3h.4v.4h-.4zM20.3 14.3h.4v.4h-.4zM21.3 14.3h.4v.4h-.4zM22.3 14.3h.4v.4h-.4zM25.3 14.3h.4v.4h-.4zM26.3 14.3h.4v.4h-.4zM1.3 15.3h.4v.4h-.4zM2.3 15.3h.4v.4h-.4zM5.3 15.3h.4v.4h-.4zM6.3 15.3h.4v.4h-.4zM7.3 15.3h.4v.4h-.4zM8.3 15.3h.4v.4h-.4zM9.3 15.3h.4v.4h-.4zM15.3 15.3h.4v.4h-.4zM16.3 15.3h.4v.4h-.4zM17.3 15.3h.4v.4h-.4zM18.3 15.3h.4v.4h-.4zM19.3 15.3h.4v.4h-.4zM20.3 15.3h.4v.4h-.4zM21.3 15.3h.4v.4h-.4zM22.3 15.3h.4v.4h-.4zM25.3 15.3h.4v.4h-.4zM26.3 15.3h.4v.4h-.4zM1.3 16.3h.4v.4h-.4zM2.3 16.3h.4v.4h-.4zM5.3 16.3h.4v.4h-.4zM6.3 16.3h.4v.4h-.4zM7.3 16.3h.4v.4h-.4zM8.3 16.3h.4v.4h-.4zM9.3 16.3h.4v.4h-.4zM15.3 16.3h.4v.4h-.4zM16.3 16.3h.4v.4h-.4zM24.3 16.3h.4v.4h-.4zM25.3 16.3h.4v.4h-.4zM26.3 16.3h.4v.4h-.4zM1.3 17.3h.4v.4h-.4zM2.3 17.3h.4v.4h-.4zM5.3 17.3h.4v.4h-.4zM6.3 17.3h.4v.4h-.4zM15.3 17.3h.4v.4h-.4zM16.3 17.3h.4v.4h-.4zM20.3 17.3h.4v.4h-.4zM21.3 17.3h.4v.4h-.4zM22.3 17.3h.4v.4h-.4zM23.3 17.3h.4v.4h-.4zM24.3 17.3h.4v.4h-.4zM25.3 17.3h.4v.4h-.4zM26.3 17.3h.4v.4h-.4zM1.3 18.3h.4v.4h-.4zM2.3 18.3h.4v.4h-.4zM5.3 18.3h.4v.4h-.4zM6.3 18.3h.4v.4h-.4zM15.3 18.3h.4v.4h-.4zM16.3 18.3h.4v.4h-.4zM20.3 18.3h.4v.4h-.4zM21.3 18.3h.4v.4h-.4zM22.3 18.3h.4v.4h-.4zM23.3 18.3h.4v.4h-.4zM24.3 18.3h.4v.4h-.4zM25.3 18.3h.4v.4h-.4zM1.3 19.3h.4v.4h-.4zM2.3 19.3h.4v.4h-.4zM5.3 19.3h.4v.4h-.4zM6.3 19.3h.4v.4h-.4zM15.3 19.3h.4v.4h-.4zM16.3 19.3h.4v.4h-.4zM1.3 20.3h.4v.4h-.4zM2.3 20.3h.4v.4h-.4zM5.3 20.3h.4v.4h-.4zM6.3 20.3h.4v.4h-.4zM15.3 20.3h.4v.4h-.4zM16.3 20.3h.4v.4h-.4zM1.3 21.3h.4v.4h-.4zM2.3 21.3h.4v.4h-.4zM5.3 21.3h.4v.4h-.4zM6.3 21.3h.4v.4h-.4zM15.3 21.3h.4v.4h-.4zM16.3 21.3h.4v.4h-.4zM25.3 21.3h.4v.4h-.4zM26.3 21.3h.4v.4h-.4zM1.3 22.3h.4v.4h-.4zM2.3 22.3h.4v.4h-.4zM5.3 22.3h.4v.4h-.4zM6.3 22.3h.4v.4h-.4zM9.3 22.3h.4v.4h-.4zM10.3 22.3h.4v.4h-.4zM11.3 22.3h.4v.4h-.4zM15.3 22.3h.4v.4h-.4zM16.3 22.3h.4v.4h-.4zM25.3 22.3h.4v.4h-.4zM26.3 22.3h.4v.4h-.4zM1.3 23.3h.4v.4h-.4zM2.3 23.3h.4v.4h-.4zM5.3 23.3h.4v.4h-.4zM6.3 23.3h.4v.4h-.4zM8.3 23.3h.4v.4h-.4zM9.3 23.3h.4v.4h-.4zM10.3 23.3h.4v.4h-.4zM11.3 23.3h.4v.4h-.4zM15.3 23.3h.4v.4h-.4zM16.3 23.3h.4v.4h-.4zM17.3 23.3h.4v.4h-.4zM25.3 23.3h.4v.4h-.4zM26.3 23.3h.4v.4h-.4zM1.3 24.3h.4v.4h-.4zM2.3 24.3h.4v.4h-.4zM3.3 24.3h.4v.4h-.4zM4.3 24.3h.4v.4h-.4zM5.3 24.3h.4v.4h-.4zM6.3 24.3h.4v.4h-.4zM7.3 24.3h.4v.4h-.4zM8.3 24.3h.4v.4h-.4zM9.3 24.3h.4v.4h-.4zM10.3 24.3h.4v.4h-.4zM15.3 24.3h.4v.4h-.4zM16.3 24.3h.4v.4h-.4zM17.3 24.3h.4v.4h-.4zM18.3 24.3h.4v.4h-.4zM19.3 24.3h.4v.4h-.4zM20.3 24.3h.4v.4h-.4zM21.3 24.3h.4v.4h-.4zM22.3 24.3h.4v.4h-.4zM23.3 24.3h.4v.4h-.4zM24.3 24.3h.4v.4h-.4zM25.3 24.3h.4v.4h-.4zM26.3 24.3h.4v.4h-.4zM1.3 25.3h.4v.4h-.4zM2.3 25.3h.4v.4h-.4zM3.3 25.3h.4v.4h-.4zM4.3 25.3h.4v.4h-.4zM5.3 25.3h.4v.4h-.4zM6.3 25.3h.4v.4h-.4zM7.3 25.3h.4v.4h-.4zM8.3 25.3h.4v.4h-.4zM9.3 25.3h.4v.4h-.4zM16.3 25.3h.4v.4h-.4zM17.3 25.3h.4v.4h-.4zM18.3 25.3h.4v.4h-.4zM19.3 25.3h.4v.4h-.4zM20.3 25.3h.4v.4h-.4zM21.3 25.3h.4v.4h-.4zM22.3 25.3h.4v.4h-.4zM23.3 25.3h.4v.4h-.4zM24.3 25.3h.4v.4h-.4zM25.3 25.3h.4v.4h-.4zM26.3 25.3h.4v.4h-.4z"/></symbol>
+<symbol id="g-le" viewBox="0 0 28 28"><path d="M4 3h20v3l-8 8v10l-3 3h-6v-3h5l1 -1v-10l7 -7h-16z"/></symbol>
+<symbol id="d-le" viewBox="0 0 28 28"><path d="M4.3 3.3h.4v.4h-.4zM5.3 3.3h.4v.4h-.4zM6.3 3.3h.4v.4h-.4zM7.3 3.3h.4v.4h-.4zM8.3 3.3h.4v.4h-.4zM9.3 3.3h.4v.4h-.4zM10.3 3.3h.4v.4h-.4zM11.3 3.3h.4v.4h-.4zM12.3 3.3h.4v.4h-.4zM13.3 3.3h.4v.4h-.4zM14.3 3.3h.4v.4h-.4zM15.3 3.3h.4v.4h-.4zM16.3 3.3h.4v.4h-.4zM17.3 3.3h.4v.4h-.4zM18.3 3.3h.4v.4h-.4zM19.3 3.3h.4v.4h-.4zM20.3 3.3h.4v.4h-.4zM21.3 3.3h.4v.4h-.4zM22.3 3.3h.4v.4h-.4zM23.3 3.3h.4v.4h-.4zM4.3 4.3h.4v.4h-.4zM5.3 4.3h.4v.4h-.4zM6.3 4.3h.4v.4h-.4zM7.3 4.3h.4v.4h-.4zM8.3 4.3h.4v.4h-.4zM9.3 4.3h.4v.4h-.4zM10.3 4.3h.4v.4h-.4zM11.3 4.3h.4v.4h-.4zM12.3 4.3h.4v.4h-.4zM13.3 4.3h.4v.4h-.4zM14.3 4.3h.4v.4h-.4zM15.3 4.3h.4v.4h-.4zM16.3 4.3h.4v.4h-.4zM17.3 4.3h.4v.4h-.4zM18.3 4.3h.4v.4h-.4zM19.3 4.3h.4v.4h-.4zM20.3 4.3h.4v.4h-.4zM21.3 4.3h.4v.4h-.4zM22.3 4.3h.4v.4h-.4zM23.3 4.3h.4v.4h-.4zM4.3 5.3h.4v.4h-.4zM5.3 5.3h.4v.4h-.4zM6.3 5.3h.4v.4h-.4zM7.3 5.3h.4v.4h-.4zM8.3 5.3h.4v.4h-.4zM9.3 5.3h.4v.4h-.4zM10.3 5.3h.4v.4h-.4zM11.3 5.3h.4v.4h-.4zM12.3 5.3h.4v.4h-.4zM13.3 5.3h.4v.4h-.4zM14.3 5.3h.4v.4h-.4zM15.3 5.3h.4v.4h-.4zM16.3 5.3h.4v.4h-.4zM17.3 5.3h.4v.4h-.4zM18.3 5.3h.4v.4h-.4zM19.3 5.3h.4v.4h-.4zM20.3 5.3h.4v.4h-.4zM21.3 5.3h.4v.4h-.4zM22.3 5.3h.4v.4h-.4zM23.3 5.3h.4v.4h-.4zM19.3 6.3h.4v.4h-.4zM20.3 6.3h.4v.4h-.4zM21.3 6.3h.4v.4h-.4zM22.3 6.3h.4v.4h-.4zM23.3 6.3h.4v.4h-.4zM18.3 7.3h.4v.4h-.4zM19.3 7.3h.4v.4h-.4zM20.3 7.3h.4v.4h-.4zM21.3 7.3h.4v.4h-.4zM22.3 7.3h.4v.4h-.4zM17.3 8.3h.4v.4h-.4zM18.3 8.3h.4v.4h-.4zM19.3 8.3h.4v.4h-.4zM20.3 8.3h.4v.4h-.4zM21.3 8.3h.4v.4h-.4zM16.3 9.3h.4v.4h-.4zM17.3 9.3h.4v.4h-.4zM18.3 9.3h.4v.4h-.4zM19.3 9.3h.4v.4h-.4zM20.3 9.3h.4v.4h-.4zM15.3 10.3h.4v.4h-.4zM16.3 10.3h.4v.4h-.4zM17.3 10.3h.4v.4h-.4zM18.3 10.3h.4v.4h-.4zM19.3 10.3h.4v.4h-.4zM14.3 11.3h.4v.4h-.4zM15.3 11.3h.4v.4h-.4zM16.3 11.3h.4v.4h-.4zM17.3 11.3h.4v.4h-.4zM18.3 11.3h.4v.4h-.4zM13.3 12.3h.4v.4h-.4zM14.3 12.3h.4v.4h-.4zM15.3 12.3h.4v.4h-.4zM16.3 12.3h.4v.4h-.4zM17.3 12.3h.4v.4h-.4zM13.3 13.3h.4v.4h-.4zM14.3 13.3h.4v.4h-.4zM15.3 13.3h.4v.4h-.4zM16.3 13.3h.4v.4h-.4zM13.3 14.3h.4v.4h-.4zM14.3 14.3h.4v.4h-.4zM15.3 14.3h.4v.4h-.4zM13.3 15.3h.4v.4h-.4zM14.3 15.3h.4v.4h-.4zM15.3 15.3h.4v.4h-.4zM13.3 16.3h.4v.4h-.4zM14.3 16.3h.4v.4h-.4zM15.3 16.3h.4v.4h-.4zM13.3 17.3h.4v.4h-.4zM14.3 17.3h.4v.4h-.4zM15.3 17.3h.4v.4h-.4zM13.3 18.3h.4v.4h-.4zM14.3 18.3h.4v.4h-.4zM15.3 18.3h.4v.4h-.4zM13.3 19.3h.4v.4h-.4zM14.3 19.3h.4v.4h-.4zM15.3 19.3h.4v.4h-.4zM13.3 20.3h.4v.4h-.4zM14.3 20.3h.4v.4h-.4zM15.3 20.3h.4v.4h-.4zM13.3 21.3h.4v.4h-.4zM14.3 21.3h.4v.4h-.4zM15.3 21.3h.4v.4h-.4zM13.3 22.3h.4v.4h-.4zM14.3 22.3h.4v.4h-.4zM15.3 22.3h.4v.4h-.4zM12.3 23.3h.4v.4h-.4zM13.3 23.3h.4v.4h-.4zM14.3 23.3h.4v.4h-.4zM15.3 23.3h.4v.4h-.4zM7.3 24.3h.4v.4h-.4zM8.3 24.3h.4v.4h-.4zM9.3 24.3h.4v.4h-.4zM10.3 24.3h.4v.4h-.4zM11.3 24.3h.4v.4h-.4zM12.3 24.3h.4v.4h-.4zM13.3 24.3h.4v.4h-.4zM14.3 24.3h.4v.4h-.4zM15.3 24.3h.4v.4h-.4zM7.3 25.3h.4v.4h-.4zM8.3 25.3h.4v.4h-.4zM9.3 25.3h.4v.4h-.4zM10.3 25.3h.4v.4h-.4zM11.3 25.3h.4v.4h-.4zM12.3 25.3h.4v.4h-.4zM13.3 25.3h.4v.4h-.4zM14.3 25.3h.4v.4h-.4zM7.3 26.3h.4v.4h-.4zM8.3 26.3h.4v.4h-.4zM9.3 26.3h.4v.4h-.4zM10.3 26.3h.4v.4h-.4zM11.3 26.3h.4v.4h-.4zM12.3 26.3h.4v.4h-.4zM13.3 26.3h.4v.4h-.4z"/></symbol>
+<symbol id="g-mei" viewBox="0 0 28 28"><path d="M1 9h3l4 4v2h-2l-5 -5zM1 25l5 -5v-3h3v3l-5 5v2h-3zM2 1h3l4 4v2h-2l-5 -5zM9 8l5 -5v-2h3v3h9v7l-2 2h-6v-2h4l1 -1v-3h-9l-2 2v2h-3zM9 25h5l1 -1v-1l-4 -4v-4h14v4l-4 4v1l1 1h5v2h-8l-1 -1l-1 1h-8zM15 18l3 3l3 -3z"/></symbol>
+<symbol id="d-mei" viewBox="0 0 28 28"><path d="M2.3 1.3h.4v.4h-.4zM3.3 1.3h.4v.4h-.4zM4.3 1.3h.4v.4h-.4zM5.3 1.3h.4v.4h-.4zM14.3 1.3h.4v.4h-.4zM15.3 1.3h.4v.4h-.4zM16.3 1.3h.4v.4h-.4zM2.3 2.3h.4v.4h-.4zM3.3 2.3h.4v.4h-.4zM4.3 2.3h.4v.4h-.4zM5.3 2.3h.4v.4h-.4zM6.3 2.3h.4v.4h-.4zM14.3 2.3h.4v.4h-.4zM15.3 2.3h.4v.4h-.4zM16.3 2.3h.4v.4h-.4zM3.3 3.3h.4v.4h-.4zM4.3 3.3h.4v.4h-.4zM5.3 3.3h.4v.4h-.4zM6.3 3.3h.4v.4h-.4zM7.3 3.3h.4v.4h-.4zM13.3 3.3h.4v.4h-.4zM14.3 3.3h.4v.4h-.4zM15.3 3.3h.4v.4h-.4zM16.3 3.3h.4v.4h-.4zM4.3 4.3h.4v.4h-.4zM5.3 4.3h.4v.4h-.4zM6.3 4.3h.4v.4h-.4zM7.3 4.3h.4v.4h-.4zM8.3 4.3h.4v.4h-.4zM12.3 4.3h.4v.4h-.4zM13.3 4.3h.4v.4h-.4zM14.3 4.3h.4v.4h-.4zM15.3 4.3h.4v.4h-.4zM16.3 4.3h.4v.4h-.4zM17.3 4.3h.4v.4h-.4zM18.3 4.3h.4v.4h-.4zM19.3 4.3h.4v.4h-.4zM20.3 4.3h.4v.4h-.4zM21.3 4.3h.4v.4h-.4zM22.3 4.3h.4v.4h-.4zM23.3 4.3h.4v.4h-.4zM24.3 4.3h.4v.4h-.4zM25.3 4.3h.4v.4h-.4zM5.3 5.3h.4v.4h-.4zM6.3 5.3h.4v.4h-.4zM7.3 5.3h.4v.4h-.4zM8.3 5.3h.4v.4h-.4zM11.3 5.3h.4v.4h-.4zM12.3 5.3h.4v.4h-.4zM13.3 5.3h.4v.4h-.4zM14.3 5.3h.4v.4h-.4zM15.3 5.3h.4v.4h-.4zM16.3 5.3h.4v.4h-.4zM17.3 5.3h.4v.4h-.4zM18.3 5.3h.4v.4h-.4zM19.3 5.3h.4v.4h-.4zM20.3 5.3h.4v.4h-.4zM21.3 5.3h.4v.4h-.4zM22.3 5.3h.4v.4h-.4zM23.3 5.3h.4v.4h-.4zM24.3 5.3h.4v.4h-.4zM25.3 5.3h.4v.4h-.4zM6.3 6.3h.4v.4h-.4zM7.3 6.3h.4v.4h-.4zM8.3 6.3h.4v.4h-.4zM10.3 6.3h.4v.4h-.4zM11.3 6.3h.4v.4h-.4zM12.3 6.3h.4v.4h-.4zM13.3 6.3h.4v.4h-.4zM14.3 6.3h.4v.4h-.4zM15.3 6.3h.4v.4h-.4zM16.3 6.3h.4v.4h-.4zM17.3 6.3h.4v.4h-.4zM18.3 6.3h.4v.4h-.4zM19.3 6.3h.4v.4h-.4zM20.3 6.3h.4v.4h-.4zM21.3 6.3h.4v.4h-.4zM22.3 6.3h.4v.4h-.4zM23.3 6.3h.4v.4h-.4zM24.3 6.3h.4v.4h-.4zM25.3 6.3h.4v.4h-.4zM9.3 7.3h.4v.4h-.4zM10.3 7.3h.4v.4h-.4zM11.3 7.3h.4v.4h-.4zM12.3 7.3h.4v.4h-.4zM13.3 7.3h.4v.4h-.4zM23.3 7.3h.4v.4h-.4zM24.3 7.3h.4v.4h-.4zM25.3 7.3h.4v.4h-.4zM9.3 8.3h.4v.4h-.4zM10.3 8.3h.4v.4h-.4zM11.3 8.3h.4v.4h-.4zM12.3 8.3h.4v.4h-.4zM23.3 8.3h.4v.4h-.4zM24.3 8.3h.4v.4h-.4zM25.3 8.3h.4v.4h-.4zM1.3 9.3h.4v.4h-.4zM2.3 9.3h.4v.4h-.4zM3.3 9.3h.4v.4h-.4zM4.3 9.3h.4v.4h-.4zM9.3 9.3h.4v.4h-.4zM10.3 9.3h.4v.4h-.4zM11.3 9.3h.4v.4h-.4zM23.3 9.3h.4v.4h-.4zM24.3 9.3h.4v.4h-.4zM25.3 9.3h.4v.4h-.4zM1.3 10.3h.4v.4h-.4zM2.3 10.3h.4v.4h-.4zM3.3 10.3h.4v.4h-.4zM4.3 10.3h.4v.4h-.4zM5.3 10.3h.4v.4h-.4zM9.3 10.3h.4v.4h-.4zM10.3 10.3h.4v.4h-.4zM11.3 10.3h.4v.4h-.4zM22.3 10.3h.4v.4h-.4zM23.3 10.3h.4v.4h-.4zM24.3 10.3h.4v.4h-.4zM25.3 10.3h.4v.4h-.4zM2.3 11.3h.4v.4h-.4zM3.3 11.3h.4v.4h-.4zM4.3 11.3h.4v.4h-.4zM5.3 11.3h.4v.4h-.4zM6.3 11.3h.4v.4h-.4zM18.3 11.3h.4v.4h-.4zM19.3 11.3h.4v.4h-.4zM20.3 11.3h.4v.4h-.4zM21.3 11.3h.4v.4h-.4zM22.3 11.3h.4v.4h-.4zM23.3 11.3h.4v.4h-.4zM24.3 11.3h.4v.4h-.4zM25.3 11.3h.4v.4h-.4zM3.3 12.3h.4v.4h-.4zM4.3 12.3h.4v.4h-.4zM5.3 12.3h.4v.4h-.4zM6.3 12.3h.4v.4h-.4zM7.3 12.3h.4v.4h-.4zM18.3 12.3h.4v.4h-.4zM19.3 12.3h.4v.4h-.4zM20.3 12.3h.4v.4h-.4zM21.3 12.3h.4v.4h-.4zM22.3 12.3h.4v.4h-.4zM23.3 12.3h.4v.4h-.4zM24.3 12.3h.4v.4h-.4zM4.3 13.3h.4v.4h-.4zM5.3 13.3h.4v.4h-.4zM6.3 13.3h.4v.4h-.4zM7.3 13.3h.4v.4h-.4zM5.3 14.3h.4v.4h-.4zM6.3 14.3h.4v.4h-.4zM7.3 14.3h.4v.4h-.4zM11.3 15.3h.4v.4h-.4zM12.3 15.3h.4v.4h-.4zM13.3 15.3h.4v.4h-.4zM14.3 15.3h.4v.4h-.4zM15.3 15.3h.4v.4h-.4zM16.3 15.3h.4v.4h-.4zM17.3 15.3h.4v.4h-.4zM18.3 15.3h.4v.4h-.4zM19.3 15.3h.4v.4h-.4zM20.3 15.3h.4v.4h-.4zM21.3 15.3h.4v.4h-.4zM22.3 15.3h.4v.4h-.4zM23.3 15.3h.4v.4h-.4zM24.3 15.3h.4v.4h-.4zM11.3 16.3h.4v.4h-.4zM12.3 16.3h.4v.4h-.4zM13.3 16.3h.4v.4h-.4zM14.3 16.3h.4v.4h-.4zM15.3 16.3h.4v.4h-.4zM16.3 16.3h.4v.4h-.4zM17.3 16.3h.4v.4h-.4zM18.3 16.3h.4v.4h-.4zM19.3 16.3h.4v.4h-.4zM20.3 16.3h.4v.4h-.4zM21.3 16.3h.4v.4h-.4zM22.3 16.3h.4v.4h-.4zM23.3 16.3h.4v.4h-.4zM24.3 16.3h.4v.4h-.4zM6.3 17.3h.4v.4h-.4zM7.3 17.3h.4v.4h-.4zM8.3 17.3h.4v.4h-.4zM11.3 17.3h.4v.4h-.4zM12.3 17.3h.4v.4h-.4zM13.3 17.3h.4v.4h-.4zM14.3 17.3h.4v.4h-.4zM15.3 17.3h.4v.4h-.4zM16.3 17.3h.4v.4h-.4zM17.3 17.3h.4v.4h-.4zM18.3 17.3h.4v.4h-.4zM19.3 17.3h.4v.4h-.4zM20.3 17.3h.4v.4h-.4zM21.3 17.3h.4v.4h-.4zM22.3 17.3h.4v.4h-.4zM23.3 17.3h.4v.4h-.4zM24.3 17.3h.4v.4h-.4zM6.3 18.3h.4v.4h-.4zM7.3 18.3h.4v.4h-.4zM8.3 18.3h.4v.4h-.4zM11.3 18.3h.4v.4h-.4zM12.3 18.3h.4v.4h-.4zM13.3 18.3h.4v.4h-.4zM14.3 18.3h.4v.4h-.4zM15.3 18.3h.4v.4h-.4zM20.3 18.3h.4v.4h-.4zM21.3 18.3h.4v.4h-.4zM22.3 18.3h.4v.4h-.4zM23.3 18.3h.4v.4h-.4zM24.3 18.3h.4v.4h-.4zM6.3 19.3h.4v.4h-.4zM7.3 19.3h.4v.4h-.4zM8.3 19.3h.4v.4h-.4zM11.3 19.3h.4v.4h-.4zM12.3 19.3h.4v.4h-.4zM13.3 19.3h.4v.4h-.4zM14.3 19.3h.4v.4h-.4zM15.3 19.3h.4v.4h-.4zM16.3 19.3h.4v.4h-.4zM19.3 19.3h.4v.4h-.4zM20.3 19.3h.4v.4h-.4zM21.3 19.3h.4v.4h-.4zM22.3 19.3h.4v.4h-.4zM23.3 19.3h.4v.4h-.4zM24.3 19.3h.4v.4h-.4zM5.3 20.3h.4v.4h-.4zM6.3 20.3h.4v.4h-.4zM7.3 20.3h.4v.4h-.4zM8.3 20.3h.4v.4h-.4zM12.3 20.3h.4v.4h-.4zM13.3 20.3h.4v.4h-.4zM14.3 20.3h.4v.4h-.4zM15.3 20.3h.4v.4h-.4zM16.3 20.3h.4v.4h-.4zM17.3 20.3h.4v.4h-.4zM18.3 20.3h.4v.4h-.4zM19.3 20.3h.4v.4h-.4zM20.3 20.3h.4v.4h-.4zM21.3 20.3h.4v.4h-.4zM22.3 20.3h.4v.4h-.4zM23.3 20.3h.4v.4h-.4zM4.3 21.3h.4v.4h-.4zM5.3 21.3h.4v.4h-.4zM6.3 21.3h.4v.4h-.4zM7.3 21.3h.4v.4h-.4zM13.3 21.3h.4v.4h-.4zM14.3 21.3h.4v.4h-.4zM15.3 21.3h.4v.4h-.4zM16.3 21.3h.4v.4h-.4zM17.3 21.3h.4v.4h-.4zM18.3 21.3h.4v.4h-.4zM19.3 21.3h.4v.4h-.4zM20.3 21.3h.4v.4h-.4zM21.3 21.3h.4v.4h-.4zM22.3 21.3h.4v.4h-.4zM3.3 22.3h.4v.4h-.4zM4.3 22.3h.4v.4h-.4zM5.3 22.3h.4v.4h-.4zM6.3 22.3h.4v.4h-.4zM14.3 22.3h.4v.4h-.4zM15.3 22.3h.4v.4h-.4zM16.3 22.3h.4v.4h-.4zM17.3 22.3h.4v.4h-.4zM18.3 22.3h.4v.4h-.4zM19.3 22.3h.4v.4h-.4zM20.3 22.3h.4v.4h-.4zM21.3 22.3h.4v.4h-.4zM2.3 23.3h.4v.4h-.4zM3.3 23.3h.4v.4h-.4zM4.3 23.3h.4v.4h-.4zM5.3 23.3h.4v.4h-.4zM15.3 23.3h.4v.4h-.4zM16.3 23.3h.4v.4h-.4zM17.3 23.3h.4v.4h-.4zM18.3 23.3h.4v.4h-.4zM19.3 23.3h.4v.4h-.4zM20.3 23.3h.4v.4h-.4zM1.3 24.3h.4v.4h-.4zM2.3 24.3h.4v.4h-.4zM3.3 24.3h.4v.4h-.4zM4.3 24.3h.4v.4h-.4zM14.3 24.3h.4v.4h-.4zM15.3 24.3h.4v.4h-.4zM16.3 24.3h.4v.4h-.4zM17.3 24.3h.4v.4h-.4zM18.3 24.3h.4v.4h-.4zM19.3 24.3h.4v.4h-.4zM20.3 24.3h.4v.4h-.4zM21.3 24.3h.4v.4h-.4zM1.3 25.3h.4v.4h-.4zM2.3 25.3h.4v.4h-.4zM3.3 25.3h.4v.4h-.4zM9.3 25.3h.4v.4h-.4zM10.3 25.3h.4v.4h-.4zM11.3 25.3h.4v.4h-.4zM12.3 25.3h.4v.4h-.4zM13.3 25.3h.4v.4h-.4zM14.3 25.3h.4v.4h-.4zM15.3 25.3h.4v.4h-.4zM16.3 25.3h.4v.4h-.4zM17.3 25.3h.4v.4h-.4zM18.3 25.3h.4v.4h-.4zM19.3 25.3h.4v.4h-.4zM20.3 25.3h.4v.4h-.4zM21.3 25.3h.4v.4h-.4zM22.3 25.3h.4v.4h-.4zM23.3 25.3h.4v.4h-.4zM24.3 25.3h.4v.4h-.4zM25.3 25.3h.4v.4h-.4zM26.3 25.3h.4v.4h-.4zM1.3 26.3h.4v.4h-.4zM2.3 26.3h.4v.4h-.4zM3.3 26.3h.4v.4h-.4zM9.3 26.3h.4v.4h-.4zM10.3 26.3h.4v.4h-.4zM11.3 26.3h.4v.4h-.4zM12.3 26.3h.4v.4h-.4zM13.3 26.3h.4v.4h-.4zM14.3 26.3h.4v.4h-.4zM15.3 26.3h.4v.4h-.4zM16.3 26.3h.4v.4h-.4zM17.3 26.3h.4v.4h-.4zM18.3 26.3h.4v.4h-.4zM19.3 26.3h.4v.4h-.4zM20.3 26.3h.4v.4h-.4zM21.3 26.3h.4v.4h-.4zM22.3 26.3h.4v.4h-.4zM23.3 26.3h.4v.4h-.4zM24.3 26.3h.4v.4h-.4zM25.3 26.3h.4v.4h-.4zM26.3 26.3h.4v.4h-.4z"/></symbol>
+<symbol id="g-zhuang" viewBox="0 0 28 28"><path d="M0 12h1l1 -1v-1h7v-2h-7v-7h2v5h5v-5h2v13h-2v-2h-5l-2 2h-2zM0 24h4l6 -6v-1h-9v-2h12v-2h2v2h12v2h-11l4 4v-1l2 -2h3v2l-2 2h-2l3 3h3v2h-4l-10 -10v1l-2 2v6l3 -3h2v1l-4 4h-3v-6l-4 4h-5zM13 4h6v-3h2v3h6v2h-6v4h5v2h-12v-2h5v-4h-6z"/></symbol>
+<symbol id="d-zhuang" viewBox="0 0 28 28"><path d="M2.3 1.3h.4v.4h-.4zM3.3 1.3h.4v.4h-.4zM9.3 1.3h.4v.4h-.4zM10.3 1.3h.4v.4h-.4zM19.3 1.3h.4v.4h-.4zM20.3 1.3h.4v.4h-.4zM2.3 2.3h.4v.4h-.4zM3.3 2.3h.4v.4h-.4zM9.3 2.3h.4v.4h-.4zM10.3 2.3h.4v.4h-.4zM19.3 2.3h.4v.4h-.4zM20.3 2.3h.4v.4h-.4zM2.3 3.3h.4v.4h-.4zM3.3 3.3h.4v.4h-.4zM9.3 3.3h.4v.4h-.4zM10.3 3.3h.4v.4h-.4zM19.3 3.3h.4v.4h-.4zM20.3 3.3h.4v.4h-.4zM2.3 4.3h.4v.4h-.4zM3.3 4.3h.4v.4h-.4zM9.3 4.3h.4v.4h-.4zM10.3 4.3h.4v.4h-.4zM13.3 4.3h.4v.4h-.4zM14.3 4.3h.4v.4h-.4zM15.3 4.3h.4v.4h-.4zM16.3 4.3h.4v.4h-.4zM17.3 4.3h.4v.4h-.4zM18.3 4.3h.4v.4h-.4zM19.3 4.3h.4v.4h-.4zM20.3 4.3h.4v.4h-.4zM21.3 4.3h.4v.4h-.4zM22.3 4.3h.4v.4h-.4zM23.3 4.3h.4v.4h-.4zM24.3 4.3h.4v.4h-.4zM25.3 4.3h.4v.4h-.4zM26.3 4.3h.4v.4h-.4zM2.3 5.3h.4v.4h-.4zM3.3 5.3h.4v.4h-.4zM9.3 5.3h.4v.4h-.4zM10.3 5.3h.4v.4h-.4zM13.3 5.3h.4v.4h-.4zM14.3 5.3h.4v.4h-.4zM15.3 5.3h.4v.4h-.4zM16.3 5.3h.4v.4h-.4zM17.3 5.3h.4v.4h-.4zM18.3 5.3h.4v.4h-.4zM19.3 5.3h.4v.4h-.4zM20.3 5.3h.4v.4h-.4zM21.3 5.3h.4v.4h-.4zM22.3 5.3h.4v.4h-.4zM23.3 5.3h.4v.4h-.4zM24.3 5.3h.4v.4h-.4zM25.3 5.3h.4v.4h-.4zM26.3 5.3h.4v.4h-.4zM2.3 6.3h.4v.4h-.4zM3.3 6.3h.4v.4h-.4zM4.3 6.3h.4v.4h-.4zM5.3 6.3h.4v.4h-.4zM6.3 6.3h.4v.4h-.4zM7.3 6.3h.4v.4h-.4zM8.3 6.3h.4v.4h-.4zM9.3 6.3h.4v.4h-.4zM10.3 6.3h.4v.4h-.4zM19.3 6.3h.4v.4h-.4zM20.3 6.3h.4v.4h-.4zM2.3 7.3h.4v.4h-.4zM3.3 7.3h.4v.4h-.4zM4.3 7.3h.4v.4h-.4zM5.3 7.3h.4v.4h-.4zM6.3 7.3h.4v.4h-.4zM7.3 7.3h.4v.4h-.4zM8.3 7.3h.4v.4h-.4zM9.3 7.3h.4v.4h-.4zM10.3 7.3h.4v.4h-.4zM19.3 7.3h.4v.4h-.4zM20.3 7.3h.4v.4h-.4zM9.3 8.3h.4v.4h-.4zM10.3 8.3h.4v.4h-.4zM19.3 8.3h.4v.4h-.4zM20.3 8.3h.4v.4h-.4zM9.3 9.3h.4v.4h-.4zM10.3 9.3h.4v.4h-.4zM19.3 9.3h.4v.4h-.4zM20.3 9.3h.4v.4h-.4zM2.3 10.3h.4v.4h-.4zM3.3 10.3h.4v.4h-.4zM4.3 10.3h.4v.4h-.4zM5.3 10.3h.4v.4h-.4zM6.3 10.3h.4v.4h-.4zM7.3 10.3h.4v.4h-.4zM8.3 10.3h.4v.4h-.4zM9.3 10.3h.4v.4h-.4zM10.3 10.3h.4v.4h-.4zM14.3 10.3h.4v.4h-.4zM15.3 10.3h.4v.4h-.4zM16.3 10.3h.4v.4h-.4zM17.3 10.3h.4v.4h-.4zM18.3 10.3h.4v.4h-.4zM19.3 10.3h.4v.4h-.4zM20.3 10.3h.4v.4h-.4zM21.3 10.3h.4v.4h-.4zM22.3 10.3h.4v.4h-.4zM23.3 10.3h.4v.4h-.4zM24.3 10.3h.4v.4h-.4zM25.3 10.3h.4v.4h-.4zM1.3 11.3h.4v.4h-.4zM2.3 11.3h.4v.4h-.4zM3.3 11.3h.4v.4h-.4zM4.3 11.3h.4v.4h-.4zM5.3 11.3h.4v.4h-.4zM6.3 11.3h.4v.4h-.4zM7.3 11.3h.4v.4h-.4zM8.3 11.3h.4v.4h-.4zM9.3 11.3h.4v.4h-.4zM10.3 11.3h.4v.4h-.4zM14.3 11.3h.4v.4h-.4zM15.3 11.3h.4v.4h-.4zM16.3 11.3h.4v.4h-.4zM17.3 11.3h.4v.4h-.4zM18.3 11.3h.4v.4h-.4zM19.3 11.3h.4v.4h-.4zM20.3 11.3h.4v.4h-.4zM21.3 11.3h.4v.4h-.4zM22.3 11.3h.4v.4h-.4zM23.3 11.3h.4v.4h-.4zM24.3 11.3h.4v.4h-.4zM25.3 11.3h.4v.4h-.4zM0.3 12.3h.4v.4h-.4zM1.3 12.3h.4v.4h-.4zM2.3 12.3h.4v.4h-.4zM3.3 12.3h.4v.4h-.4zM9.3 12.3h.4v.4h-.4zM10.3 12.3h.4v.4h-.4zM0.3 13.3h.4v.4h-.4zM1.3 13.3h.4v.4h-.4zM2.3 13.3h.4v.4h-.4zM9.3 13.3h.4v.4h-.4zM10.3 13.3h.4v.4h-.4zM13.3 13.3h.4v.4h-.4zM14.3 13.3h.4v.4h-.4zM13.3 14.3h.4v.4h-.4zM14.3 14.3h.4v.4h-.4zM1.3 15.3h.4v.4h-.4zM2.3 15.3h.4v.4h-.4zM3.3 15.3h.4v.4h-.4zM4.3 15.3h.4v.4h-.4zM5.3 15.3h.4v.4h-.4zM6.3 15.3h.4v.4h-.4zM7.3 15.3h.4v.4h-.4zM8.3 15.3h.4v.4h-.4zM9.3 15.3h.4v.4h-.4zM10.3 15.3h.4v.4h-.4zM11.3 15.3h.4v.4h-.4zM12.3 15.3h.4v.4h-.4zM13.3 15.3h.4v.4h-.4zM14.3 15.3h.4v.4h-.4zM15.3 15.3h.4v.4h-.4zM16.3 15.3h.4v.4h-.4zM17.3 15.3h.4v.4h-.4zM18.3 15.3h.4v.4h-.4zM19.3 15.3h.4v.4h-.4zM20.3 15.3h.4v.4h-.4zM21.3 15.3h.4v.4h-.4zM22.3 15.3h.4v.4h-.4zM23.3 15.3h.4v.4h-.4zM24.3 15.3h.4v.4h-.4zM25.3 15.3h.4v.4h-.4zM26.3 15.3h.4v.4h-.4zM1.3 16.3h.4v.4h-.4zM2.3 16.3h.4v.4h-.4zM3.3 16.3h.4v.4h-.4zM4.3 16.3h.4v.4h-.4zM5.3 16.3h.4v.4h-.4zM6.3 16.3h.4v.4h-.4zM7.3 16.3h.4v.4h-.4zM8.3 16.3h.4v.4h-.4zM9.3 16.3h.4v.4h-.4zM10.3 16.3h.4v.4h-.4zM11.3 16.3h.4v.4h-.4zM12.3 16.3h.4v.4h-.4zM13.3 16.3h.4v.4h-.4zM14.3 16.3h.4v.4h-.4zM15.3 16.3h.4v.4h-.4zM16.3 16.3h.4v.4h-.4zM17.3 16.3h.4v.4h-.4zM18.3 16.3h.4v.4h-.4zM19.3 16.3h.4v.4h-.4zM20.3 16.3h.4v.4h-.4zM21.3 16.3h.4v.4h-.4zM22.3 16.3h.4v.4h-.4zM23.3 16.3h.4v.4h-.4zM24.3 16.3h.4v.4h-.4zM25.3 16.3h.4v.4h-.4zM26.3 16.3h.4v.4h-.4zM10.3 17.3h.4v.4h-.4zM11.3 17.3h.4v.4h-.4zM12.3 17.3h.4v.4h-.4zM13.3 17.3h.4v.4h-.4zM14.3 17.3h.4v.4h-.4zM15.3 17.3h.4v.4h-.4zM16.3 17.3h.4v.4h-.4zM9.3 18.3h.4v.4h-.4zM10.3 18.3h.4v.4h-.4zM11.3 18.3h.4v.4h-.4zM12.3 18.3h.4v.4h-.4zM14.3 18.3h.4v.4h-.4zM15.3 18.3h.4v.4h-.4zM16.3 18.3h.4v.4h-.4zM17.3 18.3h.4v.4h-.4zM21.3 18.3h.4v.4h-.4zM22.3 18.3h.4v.4h-.4zM23.3 18.3h.4v.4h-.4zM24.3 18.3h.4v.4h-.4zM8.3 19.3h.4v.4h-.4zM9.3 19.3h.4v.4h-.4zM10.3 19.3h.4v.4h-.4zM11.3 19.3h.4v.4h-.4zM15.3 19.3h.4v.4h-.4zM16.3 19.3h.4v.4h-.4zM17.3 19.3h.4v.4h-.4zM18.3 19.3h.4v.4h-.4zM20.3 19.3h.4v.4h-.4zM21.3 19.3h.4v.4h-.4zM22.3 19.3h.4v.4h-.4zM23.3 19.3h.4v.4h-.4zM24.3 19.3h.4v.4h-.4zM7.3 20.3h.4v.4h-.4zM8.3 20.3h.4v.4h-.4zM9.3 20.3h.4v.4h-.4zM10.3 20.3h.4v.4h-.4zM16.3 20.3h.4v.4h-.4zM17.3 20.3h.4v.4h-.4zM18.3 20.3h.4v.4h-.4zM19.3 20.3h.4v.4h-.4zM20.3 20.3h.4v.4h-.4zM21.3 20.3h.4v.4h-.4zM22.3 20.3h.4v.4h-.4zM23.3 20.3h.4v.4h-.4zM24.3 20.3h.4v.4h-.4zM6.3 21.3h.4v.4h-.4zM7.3 21.3h.4v.4h-.4zM8.3 21.3h.4v.4h-.4zM9.3 21.3h.4v.4h-.4zM10.3 21.3h.4v.4h-.4zM17.3 21.3h.4v.4h-.4zM18.3 21.3h.4v.4h-.4zM19.3 21.3h.4v.4h-.4zM20.3 21.3h.4v.4h-.4zM21.3 21.3h.4v.4h-.4zM22.3 21.3h.4v.4h-.4zM23.3 21.3h.4v.4h-.4zM5.3 22.3h.4v.4h-.4zM6.3 22.3h.4v.4h-.4zM7.3 22.3h.4v.4h-.4zM8.3 22.3h.4v.4h-.4zM9.3 22.3h.4v.4h-.4zM10.3 22.3h.4v.4h-.4zM18.3 22.3h.4v.4h-.4zM19.3 22.3h.4v.4h-.4zM20.3 22.3h.4v.4h-.4zM21.3 22.3h.4v.4h-.4zM4.3 23.3h.4v.4h-.4zM5.3 23.3h.4v.4h-.4zM6.3 23.3h.4v.4h-.4zM7.3 23.3h.4v.4h-.4zM9.3 23.3h.4v.4h-.4zM10.3 23.3h.4v.4h-.4zM13.3 23.3h.4v.4h-.4zM14.3 23.3h.4v.4h-.4zM15.3 23.3h.4v.4h-.4zM19.3 23.3h.4v.4h-.4zM20.3 23.3h.4v.4h-.4zM21.3 23.3h.4v.4h-.4zM22.3 23.3h.4v.4h-.4zM0.3 24.3h.4v.4h-.4zM1.3 24.3h.4v.4h-.4zM2.3 24.3h.4v.4h-.4zM3.3 24.3h.4v.4h-.4zM4.3 24.3h.4v.4h-.4zM5.3 24.3h.4v.4h-.4zM6.3 24.3h.4v.4h-.4zM9.3 24.3h.4v.4h-.4zM10.3 24.3h.4v.4h-.4zM12.3 24.3h.4v.4h-.4zM13.3 24.3h.4v.4h-.4zM14.3 24.3h.4v.4h-.4zM15.3 24.3h.4v.4h-.4zM20.3 24.3h.4v.4h-.4zM21.3 24.3h.4v.4h-.4zM22.3 24.3h.4v.4h-.4zM23.3 24.3h.4v.4h-.4zM0.3 25.3h.4v.4h-.4zM1.3 25.3h.4v.4h-.4zM2.3 25.3h.4v.4h-.4zM3.3 25.3h.4v.4h-.4zM4.3 25.3h.4v.4h-.4zM5.3 25.3h.4v.4h-.4zM9.3 25.3h.4v.4h-.4zM10.3 25.3h.4v.4h-.4zM11.3 25.3h.4v.4h-.4zM12.3 25.3h.4v.4h-.4zM13.3 25.3h.4v.4h-.4zM14.3 25.3h.4v.4h-.4zM21.3 25.3h.4v.4h-.4zM22.3 25.3h.4v.4h-.4zM23.3 25.3h.4v.4h-.4zM24.3 25.3h.4v.4h-.4zM25.3 25.3h.4v.4h-.4zM26.3 25.3h.4v.4h-.4zM9.3 26.3h.4v.4h-.4zM10.3 26.3h.4v.4h-.4zM11.3 26.3h.4v.4h-.4zM12.3 26.3h.4v.4h-.4zM13.3 26.3h.4v.4h-.4zM22.3 26.3h.4v.4h-.4zM23.3 26.3h.4v.4h-.4zM24.3 26.3h.4v.4h-.4zM25.3 26.3h.4v.4h-.4zM26.3 26.3h.4v.4h-.4zM9.3 27.3h.4v.4h-.4zM10.3 27.3h.4v.4h-.4zM11.3 27.3h.4v.4h-.4zM12.3 27.3h.4v.4h-.4z"/></symbol>
+<symbol id="g-lex" viewBox="0 0 28 28"><path d="M4 3h20v3l-8 8v3h-3v-4l7 -7h-16zM11 24h5l1 -1v-6h3v7l-3 3h-6z"/></symbol>
+</svg>
+
+<div class="bar" inert><div class="wrap"><b>跑了沒</b><button class="btn" data-copy="install">複製安裝指令</button></div></div>
+
+<header class="hero scr" data-s="mei" id="top">
+  <div class="wrap top">
+    <a class="name" href="#top">跑了沒<span>paolemei</span></a>
+    <a class="opt" href="#answers">三種答案</a>
+    <a href="#use">怎麼用</a>
+    <a class="opt" href="#stay">資料在哪</a>
+    <a href="#install">安裝</a>
+    <a class="opt" data-url="原始碼網址" hidden>原始碼</a>
+  </div>
+  <div class="wrap">
+    <div class="band" id="word">
+      <span class="vh" id="wordsay">跑了沒，亮著的是「沒」</span>
+      <div class="g" data-c="pao" aria-hidden="true"><svg class="off" viewBox="0 0 28 28"><use href="#d-pao"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-pao"/></svg></div>
+      <div class="g" data-c="le" aria-hidden="true"><svg class="off" viewBox="0 0 28 28"><use href="#d-le"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-le"/></svg></div>
+      <div class="g lit" data-c="mei" aria-hidden="true"><svg class="off" viewBox="0 0 28 28"><use href="#d-mei"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-mei"/></svg></div>
+      <div class="cur" id="cur" aria-live="polite">
+        <span class="from">你會收到</span>
+        <div><strong>每日備份沒跑</strong><p>說好每天跑一次，<span class="ph">上次是昨天 03:00。</span></p></div>
+      </div>
+    </div>
+    <div class="keys" role="group" aria-label="換一個結果看看">
+      <p>凌晨三點的備份</p>
+      <button data-go="mei" aria-pressed="true"><i>1</i>沒跑</button>
+      <button data-go="long" aria-pressed="false"><i>2</i>跑太久</button>
+      <button data-go="fail" aria-pressed="false"><i>3</i>失敗</button>
+      <button data-go="ok" aria-pressed="false"><i>4</i>順利</button>
+    </div>
+  </div>
+  <div class="wrap say">
+    <div>
+      <h1><span class="ph">備份沒跑，</span><span class="ph">不要三個月後才知道</span></h1>
+      <p class="sub">排好的 cron 沒跑、跑太久、跑完但失敗，它會傳訊息告訴你。</p>
+    </div>
+    <div>
+      <div class="cmd"><code data-install>curl -fsSL https://example.com/paolemei/install.sh | sh</code><button class="btn" data-copy="install" id="herocopy">複製安裝指令</button></div>
+      <ul class="facts"><li>免費，MIT 授權</li><li>Linux 與 macOS</li><li>一個執行檔，約 6 MB</li><li>不用帳號</li></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="why" id="why"><div class="wrap">
+  <div class="lead">
+    <h2><span class="ph">沒跑的時候，</span><span class="ph">cron 一個字也不會說</span></h2>
+    <p>腳本搬了家、權限改了、crontab 被蓋掉，那個工作就不再跑。沒有錯誤訊息，也沒有人會去看。</p>
+  </div>
+  <p class="note n1" aria-hidden="true">有裝，<span class="ph">當天就收到訊息</span></p>
+  <ol class="nights" id="nights" aria-hidden="true"></ol>
+  <p class="note n2" aria-hidden="true">沒裝，<span class="ph">今天要還原檔案才發現</span></p>
+  <p class="vh" id="nightsay"></p>
+</div></section>
+
+<section class="ans" id="answers">
+  <div class="wrap lead">
+    <h2><span class="ph">「跑了沒？」</span><span class="ph">名字裡就有答案</span></h2>
+    <p>三個字亮哪幾個，就是發生了什麼事。</p>
+  </div>
+  <div class="slab" style="--bg:var(--mei)"><div class="wrap">
+    <div class="band" aria-hidden="true"><div class="g" data-c="pao"><svg class="off" viewBox="0 0 28 28"><use href="#d-pao"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-pao"/></svg></div><div class="g" data-c="le"><svg class="off" viewBox="0 0 28 28"><use href="#d-le"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-le"/></svg></div><div class="g lit" data-c="mei"><svg class="off" viewBox="0 0 28 28"><use href="#d-mei"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-mei"/></svg></div></div>
+    <div><h3>沒跑</h3><p>說好的時間過了，它沒有動。</p><small>多久該跑一次，寫在 --every 後面。</small></div>
+  </div></div>
+  <div class="slab" style="--bg:var(--long)"><div class="wrap">
+    <div class="band" aria-hidden="true"><div class="g lit" data-c="pao"><svg class="off" viewBox="0 0 28 28"><use href="#d-pao"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-pao"/></svg></div><div class="g" data-c="le"><svg class="off" viewBox="0 0 28 28"><use href="#d-le"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-le"/></svg></div><div class="g" data-c="mei"><svg class="off" viewBox="0 0 28 28"><use href="#d-mei"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-mei"/></svg></div></div>
+    <div><h3>跑太久</h3><p>有「跑」，一直等不到「了」。</p><small>卡住的工作，要登入機器才看得到。</small></div>
+  </div></div>
+  <div class="slab" style="--bg:var(--fail)"><div class="wrap">
+    <div class="band" aria-hidden="true"><div class="g lit" data-c="pao"><svg class="off" viewBox="0 0 28 28"><use href="#d-pao"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-pao"/></svg></div><div class="g lit" data-c="le"><svg class="off" viewBox="0 0 28 28"><use href="#d-le"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-lex"/></svg></div><div class="g" data-c="mei"><svg class="off" viewBox="0 0 28 28"><use href="#d-mei"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-mei"/></svg></div></div>
+    <div><h3>跑完但失敗</h3><p>跑是跑了，東西是壞的。</p><small>指令結束時回報錯誤，就算失敗。</small></div>
+  </div></div>
+  <div class="slab calm"><div class="wrap">
+    <div class="band" aria-hidden="true"><div class="g lit" data-c="pao"><svg class="off" viewBox="0 0 28 28"><use href="#d-pao"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-pao"/></svg></div><div class="g lit" data-c="le"><svg class="off" viewBox="0 0 28 28"><use href="#d-le"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-le"/></svg></div><div class="g" data-c="mei"><svg class="off" viewBox="0 0 28 28"><use href="#d-mei"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-mei"/></svg></div></div>
+    <div><h3>順利跑完</h3><p>不傳訊息，不吵你。</p></div>
+  </div></div>
+</section>
+
+<section class="use" id="use"><div class="wrap">
+  <h2><span class="ph">在原本的指令前面，</span><span class="ph">加上 paolemei</span></h2>
+  <form class="line" id="line" autocomplete="off">
+    <span class="t">0 3 * * *</span><span class="was" aria-hidden="true"></span><span class="orig"><i aria-hidden="true">--</i><span id="orig">./backup.sh</span></span>
+    <span class="t" aria-hidden="true">0 3 * * *</span>
+    <div class="ins">
+      <span class="hot">paolemei</span>
+      <label><span class="flag" aria-hidden="true">--name</span><span class="f"><em>給它一個名字</em><input id="f-name" value="每日備份" maxlength="40" spellcheck="false"></span></label>
+      <label><span class="flag" aria-hidden="true">--every</span><span class="f"><em>幾天跑一次</em><input id="f-day" class="num" type="number" min="1" max="365" value="1" inputmode="numeric"></span><span class="flag" aria-hidden="true">d</span></label>
+    </div>
+    <div class="cm"><span class="hot">--</span><label class="f"><em>原本的指令</em><input id="f-cmd" value="./backup.sh" maxlength="400" spellcheck="false" autocapitalize="off"></label></div>
+  </form>
+  <div class="out">
+    <div class="cmd"><code id="made"></code><button class="btn" data-copy="line">複製這一行</button></div>
+    <p>前面那五欄時間不用動。把後半段換成這一行，貼回 crontab 就好。<span id="shc" hidden>指令裡有 | 或 && 這類符號，所以整段包進 sh -c 一起跑。</span></p>
+  </div>
+</div></section>
+
+<section class="stay" id="stay"><div class="wrap">
+  <h2><span class="ph">離開你機器的，</span><span class="ph">只有這一句</span></h2>
+  <div class="map">
+    <div class="box">
+      <h3>你的機器</h3>
+      <dl>
+        <div><dt>./backup.sh</dt><dd>你原本的指令，一個字都不用改</dd></div>
+        <div><dt>paolemei</dt><dd>一個執行檔，約 6 MB</dd></div>
+        <div><dt>紀錄</dt><dd>什麼時候跑、跑了多久、有沒有成功</dd></div>
+      </dl>
+      <span class="msg">每日備份沒跑</span>
+    </div>
+    <ul class="to" aria-label="可以通知到"><li>Email</li><li>Slack</li><li>Discord</li><li>任何 webhook</li></ul>
+  </div>
+</div></section>
+</main>
+
+<section class="get scr" data-s="mei" id="install"><div class="wrap">
+  <div class="band">
+    <div class="g" data-c="zhuang" aria-hidden="true"><svg class="off" viewBox="0 0 28 28"><use href="#d-zhuang"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-zhuang"/></svg></div>
+    <div class="g" data-c="le" aria-hidden="true"><svg class="off" viewBox="0 0 28 28"><use href="#d-le"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-le"/></svg></div>
+    <div class="g lit" data-c="mei" aria-hidden="true"><svg class="off" viewBox="0 0 28 28"><use href="#d-mei"/></svg><svg class="on" viewBox="0 0 28 28"><use href="#g-mei"/></svg></div>
+    <div class="cur" id="getcur"><span class="from">貼到終端機</span><p data-install></p><button class="btn" data-copy="install">複製安裝指令</button></div>
+  </div>
+  <div class="rest">
+    <div><h2 id="getsay">裝了沒？</h2><code class="m" data-install></code><p class="how" id="gethow">免費，MIT 授權。Linux 與 macOS 都是這一行，<span class="ph">不用註冊帳號。</span></p></div>
+    <div class="alt"><p>習慣先看過腳本再裝，就用這一行：</p><code data-look></code><button data-copy="look">複製這一行，先看再裝</button></div>
+  </div>
+  <footer><b>跑了沒 paolemei</b><a href="#answers">三種答案</a><a href="#use">怎麼用</a><a href="#stay">資料在哪</a><a data-url="原始碼網址" hidden>原始碼</a><a data-url="文件網址" hidden>說明文件</a><a href="#top">回到最上面</a></footer>
+</div></section>
+<p class="vh" id="said" role="status"></p>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = id => `<use href="#${id}"/>`;
+
+  // 安裝指令
+  const url = 設定.安裝網址, file = url.split('/').pop() || 'install.sh';
+  const cmd = { install: `curl -fsSL ${url} | sh`, look: `curl -fsSLO ${url} && less ${file}`, line: '' };
+  const show = (e, t) => { e.textContent = ''; t.split(/(?<=[^/]\/)(?!\/)/).forEach(x => e.append(x, document.createElement('wbr'))); }; // 折行只折在斜線後面
+  $$('[data-install]').forEach(e => show(e, cmd.install)); show($('[data-look]'), cmd.look);
+  $$('[data-url]').forEach(a => { const u = 設定[a.dataset.url]; if (u) { a.href = u; a.hidden = false; } });
+
+  // ── 第一個畫面：按一種結果，從半夜演到訊息來 ──
+  const hero = $('.hero'), cur = $('#cur'), [pao, le, mei] = $$('#word .g'), keys = $$('.keys button');
+  const S = {
+    mei: { lit: [mei], after: mei, say: '跑了沒，亮著的是「沒」', msg: ['你會收到', '每日備份沒跑', '說好每天跑一次，<span class="ph">上次是昨天 03:00。</span>'] },
+    long: { lit: [pao], after: pao, say: '跑了沒，只亮「跑」', msg: ['你會收到', '<span class="ph">每日備份</span><span class="ph">還沒跑完</span>', '03:00 開始，<span class="ph">到現在 6 小時了。</span>'] },
+    fail: { lit: [pao, le], after: le, torn: 1, say: '跑了沒，亮著「跑了」，但「了」是壞的', msg: ['你會收到', '每日備份失敗', '03:04 跑完，結束代碼 1。'] },
+    ok: { lit: [pao, le], after: le, say: '跑了沒，亮著「跑了」', msg: ['你會收到', '什麼都沒有', '03:04 順利跑完，<span class="ph">不吵你。</span>'] },
+  };
+  const color = { mei: '#FFD93B', long: '#56D3E4', fail: '#FF7361', ok: '#101516' };
+  const torn = on => $('.on', le).innerHTML = svg(on ? 'g-lex' : 'g-le');
+  const place = el => { const i = el ? [pao, le, mei].indexOf(el) + 1 : 0; [pao, le, mei].forEach((g, k) => g.style.order = k < i ? 0 : 2); cur.style.order = 1; };
+  const clock = (a, b) => cur.innerHTML = `<span class="from">${a}</span><span class="clock">${b}</span>`;
+  const land = k => {
+    const s = S[k]; [pao, le, mei].forEach(g => g.classList.toggle('lit', s.lit.includes(g))); torn(s.torn); place(s.after);
+    cur.innerHTML = `<span class="from">${s.msg[0]}</span><div><strong>${s.msg[1]}</strong><p>${s.msg[2]}</p></div>`;
+    hero.dataset.s = k; $('#wordsay').textContent = s.say; $('meta[name=theme-color]').content = color[k];
+  };
+  let run = 0;
+  const go = async k => {
+    const me = ++run, wait = ms => new Promise(r => setTimeout(() => me === run && r(), ms)); // 播到一半又按別的，舊的就停在這裡
+    keys.forEach(b => b.setAttribute('aria-pressed', b.dataset.go === k));
+    if (calm.matches) return land(k);
+    hero.classList.remove('play'); [pao, le, mei].forEach(g => g.classList.remove('lit')); torn(0); place(null); hero.dataset.s = 'night'; cur.setAttribute('aria-live', 'off');
+    clock('凌晨', '02:59'); void hero.offsetWidth; hero.classList.add('play');
+    await wait(260); clock('凌晨', '03:00');
+    const print = async g => { place(g); g.classList.add('lit'); await wait(300); };
+    if (k === 'mei') { await wait(620); await print(mei); }
+    else {
+      await print(pao);
+      if (k === 'long') for (let h = 1; h <= 6; h++) { clock('還在跑', `${h} 小時`); await wait(110); }
+      else { await print(le); clock('凌晨', '03:04'); await wait(160); if (k === 'fail') { torn(1); await wait(180); } }
+    }
+    hero.classList.remove('play'); cur.setAttribute('aria-live', 'polite'); land(k);
+  };
+  keys.forEach(b => b.onclick = () => go(b.dataset.go));
+  addEventListener('keydown', e => { // 看得到大字時，按 1 到 4 也可以
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    const b = keys[+e.key - 1]; if (b && b.getBoundingClientRect().bottom > 0) go(b.dataset.go);
+  });
+
+  // ── 九十八個晚上：第四天起沒再跑，今天才發現 ──
+  { const N = 98, bad = 3, now = new Date(new URLSearchParams(location.search).get('now') || Date.now()), day = i => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (N - 1 - i)); return `${d.getMonth() + 1}/${d.getDate()}`; };
+    let h = '';
+    for (let i = 0; i < N; i++) {
+      if (i === N - 1) h += `<li class="today">${day(i)}<b>今天</b></li>`;
+      else if (i === bad) h += `<li class="mei">${day(i)}<b>沒</b></li>`;
+      else h += `<li>${day(i)}${i < bad ? '<b>跑了</b>' : ''}</li>`;
+    }
+    $('#nights').innerHTML = h;
+    $('#nightsay').textContent = `假設備份從 ${day(bad)} 起沒再跑。裝了跑了沒，當天就收到訊息；沒有裝，要到 ${day(N - 1)} 需要還原檔案時才發現，中間隔了 ${N - 1 - bad} 天。`;
+  }
+
+  // ── 那一行指令就是表單 ──
+  const nm = $('#f-name'), dy = $('#f-day'), cm = $('#f-cmd');
+  const q = s => /^[\w\u0080-\uffff@%+=:,.\/-]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`;
+  const make = () => {
+    const c = cm.value.trim() || './backup.sh', many = /[|&;<>]/.test(c), d = Math.min(365, Math.max(1, Math.round(+dy.value) || 1));
+    $('#orig').textContent = c; cmd.line = `paolemei --name ${q(nm.value.trim() || '每日備份')} --every ${d}d -- ${many ? 'sh -c ' + `'${c.replace(/'/g, `'\\''`)}'` : c}`; $('#shc').hidden = !many; $('#made').textContent = cmd.line;
+    if (!CSS.supports('field-sizing', 'content')) nm.style.width = [...nm.value].reduce((n, x) => n + (x > '\u00ff' ? 1 : .5), 1.6) + 'em';
+  };
+  $('#line').addEventListener('input', make); $('#line').addEventListener('submit', e => e.preventDefault()); dy.addEventListener('blur', () => { dy.value = Math.min(365, Math.max(1, Math.round(+dy.value) || 1)); make(); });
+  make();
+
+  // ── 複製 ──
+  const put = async t => {
+    try { await navigator.clipboard.writeText(t); return true; } catch {}
+    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok;
+  };
+  const get = $('.get'), installed = () => {
+    const [z, l, m] = $$('.g', get); z.classList.add('lit'); l.classList.add('lit'); m.classList.remove('lit'); get.dataset.s = 'ok';
+    z.style.order = l.style.order = 0; $('#getcur').style.order = 1; m.style.order = 2;
+    $('#getsay').textContent = '貼上，按 Enter'; $('#gethow').innerHTML = '指令已經複製好了。跑完那一行，<span class="ph">就可以回答「裝了」。</span>';
+  };
+  $$('[data-copy]').forEach(b => { const label = b.textContent; b.onclick = async () => {
+    const k = b.dataset.copy, back = document.activeElement, ok = await put(cmd[k]); back?.focus?.({ preventScroll: true });
+    b.textContent = ok ? '已複製' : '請手動選取指令'; $('#said').textContent = ok ? '已複製到剪貼簿' : '沒辦法自動複製，請手動選取指令';
+    clearTimeout(b.t); b.t = setTimeout(() => b.textContent = label, 2400);
+    if (ok && k !== 'line') installed();
+  }; });
+
+  // ── 上方狀態列：第一個畫面的按鈕離開後出現，到安裝那段就收起來 ──
+  const bar = $('.bar'), on = new Map(), look = (el, rootMargin) => new IntersectionObserver(es => { on.set(el, es.at(-1).isIntersecting);
+    const show = on.get($('#herocopy')) === false && on.get(get) === false; bar.classList.toggle('show', show); bar.inert = !show; }, { rootMargin }).observe(el);
+  look($('#herocopy'), '0px 0px 99999px 0px'); look(get, '99999px 0px 0px 0px'); // 還在下面的按鈕也算看得到；已經捲過的安裝段也算
+
+  if (location.hash === '#check') { const no = Object.entries(設定).filter(([, v]) => !v || /example\.com/.test(v)).map(([k]) => k); const d = document.createElement('div'); d.id = '缺'; d.textContent = no.length ? '還沒填：' + no.join('、') : '都填好了'; document.body.append(d); }
+})();
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

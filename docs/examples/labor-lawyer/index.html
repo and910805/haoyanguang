@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>準時下班勞動法律事務所｜台中，只接勞工這一方</title>
+<meta name="description" content="加班費、資遣、職災、違法調動。先看期限還來不來得及，再看今晚該留什麼證據。第一次諮詢 30 分鐘 1,500 元，之後委任全額折抵。平日 10:00–19:00，週二、週四到 21:00。">
+<meta name="theme-color" content="#A9B5E6">
+<!-- 上線後把 og:image 換成完整網址 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="還亮著的，都還來得及。">
+<meta property="og:description" content="準時下班勞動法律事務所。台中，只接勞工這一方的案子。">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/labor-lawyer/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230F2429'/%3E%3Cg fill='%233F6A70'%3E%3Cpath d='M5 6h9v8H5zM5 18h9v8H5zM18 18h9v8h-9z'/%3E%3C/g%3E%3Cpath fill='%23F7DF97' d='M18 6h9v8h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 標題字只向 Google 要用到的這幾個字。改了大標題，text= 後面也要一起補上新的字 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&amp;display=swap&amp;text=%2C.0123456789%E3%80%82%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%8B%E4%B8%8D%E4%B9%9F%E4%BA%86%E4%BA%9B%E4%BA%AE%E4%BB%80%E4%BB%8A%E4%BB%BB%E4%BD%A0%E4%BE%86%E5%80%99%E5%82%99%E5%85%83%E5%85%88%E5%85%AC%E5%86%8D%E5%87%BA%E5%88%86%E5%88%B6%E5%8A%A0%E5%8B%A4%E5%8E%BB%E5%8F%88%E5%8F%8A%E5%8F%B8%E5%93%81%E5%93%AA%E5%96%AE%E5%A4%A9%E5%B0%B1%E5%BE%97%E6%89%8D%E6%97%A9%E6%98%AF%E6%99%82%E6%99%9A%E6%9C%83%E6%9C%89%E6%A0%BC%E6%A8%A3%E6%B2%92%E6%B8%85%E6%BA%96%E7%8F%AD%E7%94%A8%E7%94%B3%E7%95%99%E7%9A%84%E7%9F%A5%E7%A9%BA%E7%B4%80%E7%B4%84%E8%91%97%E8%A3%A1%E8%A8%B4%E8%AA%AA%E8%AA%BF%E8%AB%8B%E8%B2%AC%E8%B2%BB%E9%80%99%E9%81%93%E9%82%84%E9%83%BD%E9%8C%84%E9%90%98%E9%BA%BC%EF%BC%8C%EF%BC%9F" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="bld-off.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="bld-on.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="bld-m-off.webp" media="(max-width:699px)">
+<link rel="preload" as="image" href="bld-m-on.webp" media="(max-width:699px)">
+<script>
+/* ─────────── 店家要改的東西都在這裡 ───────────
+   留空的項目，頁面上整列不會出現。
+   網址後面加上 #check，會列出還缺哪幾項。            */
+const SET = {
+  line: '',      // LINE 官方帳號的加好友連結，填了之後預約區會多一顆「用 LINE 傳給我們」
+  form: '',      // 線上預約表單的網址，填了會多一顆「到表單預約」
+  phone: '',     // 事務所電話，填了會變成可以直接撥的連結
+  address: '',   // 地址，會出現在頁尾
+  map: '',       // 地圖連結
+  transit: '',   // 怎麼來，例如從哪一站走幾分鐘
+  lawyers: [],   // 兩位律師，例如 [{ name: '姓名', note: '平常處理哪一類案子' }, …]
+  notice: '',    // 臨時公休或延後營業的公告，會出現在「幾點來」
+  hours: { 一: '19:00', 二: '21:00', 三: '19:00', 四: '21:00', 五: '19:00' }, // 每天幾點關門（10:00 開門）
+};
+</script>
+<style>
+:root{
+  --sky:#A9B5E6; --sky2:#F3D9DD; --ink:#0F2429; --ink2:#3C4C58; --tile:#17434A;
+  --go:#00D692; --go2:#0BE7A2; --lit:#F7DF97; --paper:#F2F3FA; --road:#14162A;
+  --desk:#112F35; --on-desk:#EAF2EF; --on-desk2:#A9C4C0;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif; --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pad:clamp(20px,3.75vw,48px); --max:1320px;
+  --t1:clamp(52px,8.1vw,112px); --t2:clamp(38px,4.7vw,60px); --t3:clamp(22px,2.1vw,27px); --t4:17px; --t5:14.5px;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;background:var(--road)}
+body{font:400 var(--t4)/1.78 var(--sans);color:var(--ink);background:var(--paper);line-break:strict;font-synthesis:none;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.q,.num,.end{font-family:var(--serif);font-weight:900;line-height:1.24;letter-spacing:-.005em}
+h1 span,h2 span,.q span,.end span{display:inline-block}
+h2{font-size:var(--t2)}
+h3{font-size:var(--t3);font-weight:700;line-height:1.4}
+em{font-style:normal}
+p{max-width:34em}
+img{display:block;max-width:100%;height:auto}
+p,h3,.list span{text-wrap:pretty}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+ul,ol,dl,dd{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.dark :focus-visible{outline-color:var(--lit)}
+.wrap{width:min(100% - 2*var(--pad),var(--max));margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.src{font-size:var(--t5);line-height:1.6;color:var(--ink2)}
+.dark .src{color:var(--on-desk2)}
+
+/* 要人動手的都是逃生指示燈的綠 */
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:8px 24px 8px 14px;background:var(--go);color:var(--ink);font-weight:700;text-decoration:none;border-radius:3px;transition:background .15s,transform .12s;box-shadow:inset 0 0 0 1px rgba(15,36,41,.16)}
+.go svg{width:44px;height:34px;flex:none}
+.go:active{transform:scale(.98)}
+.key{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:var(--t5);font-weight:700;white-space:nowrap}
+.key i{position:relative;width:20px;height:30px;border-radius:3px;background:#F4F4EF;box-shadow:0 0 0 1px rgba(15,36,41,.35),0 1px 2px rgba(15,36,41,.35)}
+.key i::before{content:"";position:absolute;inset:3px;border-radius:2px;background:linear-gradient(#fff,#D9DCD8);box-shadow:0 1px 1px rgba(15,36,41,.4)}
+.key i::after{content:"";position:absolute;left:7px;right:7px;bottom:7px;height:2px;background:#00A874}
+@media(hover:hover){.go:hover{background:var(--go2)}.key:hover{text-decoration:underline;text-underline-offset:5px}}
+
+/* ── 首屏：大樓 ── */
+.hero{position:relative;container-type:inline-size;background:linear-gradient(var(--sky),#D3C8E3 58%,var(--sky2) 92%);overflow:clip}
+.mast{display:flex;align-items:center;gap:28px;height:64px}
+.brand{padding:8px 0;display:flex;align-items:baseline;gap:9px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand b{font:900 23px/1 var(--serif)}
+.brand span{font-size:15px}
+.mast nav{display:flex;gap:26px;font-size:15px}
+.mast nav a{text-decoration:none;padding:10px 0}
+@media(hover:hover){.mast nav a:hover{text-decoration:underline;text-underline-offset:6px}}
+h1{font-size:var(--fs,var(--t1));line-height:1.16;white-space:nowrap}
+.deck{font-size:clamp(17px,1.55vw,20px);line-height:1.6}
+.stage{position:relative}
+.road{position:absolute;inset:auto 0 0;height:calc(27.69*var(--k));background:url(road.webp) 0 0/8px 100% repeat-x}
+.bld{position:relative;aspect-ratio:var(--ar)}
+.bld>picture img,.bld canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.sign{position:absolute;display:grid;place-items:center;font-weight:700;line-height:1;color:#F3F1F8;white-space:nowrap;letter-spacing:.02em}
+.sign::after{content:"";position:absolute;inset:-9px -3px}
+.sign[aria-pressed=true]{color:var(--ink)}
+@media(hover:hover){.sign:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
+.grid{position:absolute;cursor:pointer;touch-action:pan-y;outline-offset:6px}
+.mark,.ghost{position:absolute;pointer-events:none;border:3px solid var(--go);box-shadow:0 0 0 1px rgba(15,36,41,.6);display:none}
+.ghost{border:2px solid #fff}
+.flag{position:absolute;display:none;pointer-events:none;transform:translate(-50%,-100%);padding:5px 11px 6px;background:var(--ink);color:#fff;font-size:15px;line-height:1.45;white-space:nowrap;border-radius:3px;z-index:3}
+.flag b{color:var(--lit)}
+.flag.out b{color:#C9C4DA}
+.yr{position:absolute;transform:translateY(-50%);font-size:14px;line-height:1;color:var(--ink);text-align:right;white-space:nowrap}
+.read h2{font:700 var(--t3)/1.35 var(--sans);letter-spacing:0}
+.facts{display:grid;gap:12px}
+.facts dt{font-size:var(--t5);line-height:1.5}
+.facts dd{line-height:1.55}
+.facts b{font-weight:700}
+.nb{display:inline-block}
+
+@media(min-width:1000px){
+  .hero{min-height:min(100svh,1000px);display:flex;flex-direction:column}
+  .stage{--fs:min(8.1vw,15svh,112px);
+    --k:max(13px,min((100svh - 150px - 1.4*min(8.1vw,15svh,112px))/26.2,(min(100cqw,1416px) - 2*var(--pad) - 346px)/44.4,24px));
+    --x:max(var(--pad),(100cqw - var(--max))/2);
+    margin-top:auto;display:flex;height:calc(27.69*var(--k))}
+  h1{--fs:min(8.1vw,15svh,112px);margin-top:min(22px,2.4svh)}
+  .deck{margin-top:8px}
+  .bld{position:absolute;left:calc(var(--x) + 62px - 9*var(--k));bottom:0;width:calc(62.4*var(--k));--ar:2400/1065;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 5%,#000 95%,transparent 99%);mask:linear-gradient(90deg,transparent 1%,#000 5%,#000 95%,transparent 99%)}
+  .over{position:absolute;left:calc(var(--x) + 62px - 9*var(--k));bottom:0;width:calc(62.4*var(--k));aspect-ratio:2400/1065}
+  .side{position:absolute;left:calc(var(--x) + 62px + 44.4*var(--k) + 34px);right:var(--x);top:calc(1.2*var(--k));bottom:calc(3.9*var(--k));display:flex;flex-direction:column;gap:16px}
+  .read p{margin-top:6px;font-size:16px;line-height:1.7}
+  .read .src{margin-top:6px}
+  .side{max-width:none}.side>*{max-width:400px}
+  .facts{margin-top:auto;gap:4px}
+  .facts>div{display:grid;grid-template-columns:73px 1fr;gap:10px}
+  .facts dt{line-height:1.7}.facts dd{font-size:16px}
+  .side .go{align-self:stretch}
+  .yr{right:calc(100% - 14.42% + 12px)}
+}
+@media(max-width:999px){
+  .stage{--k:calc((100cqw - 2*var(--pad) - 52px)/44.4);margin-top:18px}
+  .bld,.over{width:calc(62.4*var(--k));margin-left:calc(var(--pad) + 52px - 9*var(--k));--ar:2400/1065;aspect-ratio:2400/1065}
+  .over{position:absolute;inset:0 auto auto 0}
+  .road{bottom:auto;top:0}
+  .yr{right:calc(100% - 14.42% + 9px)}
+  .side{position:relative;padding:22px var(--pad) 44px;background:var(--road);color:#EDEEF6;display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
+  .side .src{color:#B4B8D0}
+  .side .go{grid-column:1/-1;justify-self:start}
+  .side :focus-visible{outline-color:var(--lit)}
+  .mast nav{display:none}
+}
+@media(max-width:699px){
+  .mast{height:52px}
+  .brand b{font-size:21px}.brand span{font-size:14px}
+  h1{font-size:min(14.2vw,68px);line-height:1.13;margin-top:6px;white-space:normal}
+  .deck{font-size:16px;margin-top:4px}
+  .stage{--k:calc(100cqw/30.45);margin-top:-4px}
+  .bld,.over{width:100%;margin-left:0;--ar:1170/1093;aspect-ratio:1170/1093}
+  .road{display:none}
+  .yr{right:auto;left:5px;font-size:12px}
+  .yr em{display:none}
+  .side{grid-template-columns:1fr;gap:12px;padding-top:8px;padding-bottom:30px}
+  .side .go{order:1;justify-self:stretch}
+  .facts{order:0;gap:3px}
+  .facts>div{display:grid;grid-template-columns:4.6em 1fr;gap:8px}
+  .facts dt{font-size:15px;line-height:1.7}.facts dd{font-size:16px;line-height:1.6}
+  .read{order:2;padding-top:10px}
+  .read p{margin-top:4px}
+  .flag{font-size:14px}
+}
+
+/* ── 桌面：先留什麼 ── */
+.desk{background:var(--desk);color:var(--on-desk);position:relative}
+.pic{position:relative;overflow:hidden}
+.pic img{width:100%;height:auto}
+.it{position:absolute;cursor:pointer;border-radius:3px}
+.it::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#0B2327;opacity:.83;transition:opacity .4s}
+.it.need::before{opacity:0}
+.it:not(.need){pointer-events:none}
+.it.hot{box-shadow:0 0 0 3px var(--lit)}
+.it::after{content:"";position:absolute;right:-9px;top:-9px;width:30px;height:30px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%230F2429' stroke-width='3.4'%3E%3Cpath d='M8 15.5l5 5L22.5 10'/%3E%3C/svg%3E") center/100%;transform:scale(.4);opacity:0;transition:transform .22s var(--ease),opacity .15s;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.it.got::after{transform:none;opacity:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:4px 16px;border-radius:3px;box-shadow:inset 0 0 0 1px currentColor;line-height:1.4}
+.tabs [aria-pressed=true]{background:var(--lit);color:var(--ink);box-shadow:none;font-weight:700}
+.list label{display:grid;grid-template-columns:26px 1fr;gap:0 14px;padding:11px 0;cursor:pointer}
+.list input,.pick input{appearance:none;width:26px;height:26px;margin:2px 0 0;border:2px solid currentColor;border-radius:3px;display:grid;place-content:center}
+.list input:checked,.pick input:checked{background:var(--go);border-color:var(--go)}
+.list input:checked::after{content:"";width:13px;height:7px;border:solid var(--ink);border-width:0 0 3.4px 3.4px;transform:translateY(-2px) rotate(-45deg)}
+.list b{line-height:1.7}
+.list span{grid-column:2;font-size:15.5px;line-height:1.65;color:#C9DAD6}
+.desk-txt h2+p{margin-top:12px}
+.desk-txt .tabs{margin:18px 0 8px}
+.tally{margin-top:10px;font-size:15.5px;color:var(--lit)}
+@media(min-width:1120px){
+  .desk-txt{position:absolute;top:0;right:max(var(--pad),(100% - var(--max))/2);width:min(33%,440px);padding-top:clamp(36px,4vw,64px)}
+  .top{min-height:min(800px,66vw)}
+  .pic{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+}
+@media(max-width:1119px){
+  .pic{aspect-ratio:1420/1010}
+  .pic picture,.pic .items{position:absolute;left:0;top:0;width:155%}
+  .top{display:flex;flex-direction:column;padding-top:clamp(44px,8vw,64px)}
+  .desk-txt{display:contents}.desk-txt>*{margin-inline:var(--pad)}
+  .pic{order:1;margin-top:22px}.list{order:2;margin-top:12px}.tally{order:3}
+  .desk-txt .tabs{margin:18px var(--pad) 0}
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+}
+@media(max-width:699px){
+  .pic{aspect-ratio:1170/1330}.pic picture,.pic .items{width:100%}
+  .list{display:block}
+  .it::after{width:24px;height:24px;right:-6px;top:-6px}
+  .tabs{gap:6px}.tabs button{padding:4px 12px;flex:1 0 auto;font-size:16px}
+}
+.pic .items{position:absolute;inset:0}
+.nosign{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4.5vw,64px);align-items:center;padding-block:clamp(48px,7vw,104px)}
+.nosign img{width:100%;height:auto}
+.nosign p{margin-top:16px}
+.nosign ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px clamp(28px,4vw,56px)}
+.nosign li p{margin-top:4px;color:#C9DAD6;font-size:16px}
+.nosign li .src{font-size:var(--t5);color:var(--on-desk2)}
+@media(max-width:859px){.nosign,.nosign ul{grid-template-columns:1fr}.nosign figure{margin-inline:calc(-1*var(--pad))}}
+
+/* ── 公司會說 ── */
+.says{padding-block:clamp(64px,8vw,120px)}
+.says .wrap{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:clamp(28px,3.6vw,48px) clamp(32px,6vw,88px)}
+.says h2{grid-column:1/-1}
+.says figure{position:sticky;top:96px;align-self:start}
+.says figcaption{margin-top:14px;font-size:16px;line-height:1.7}
+.q{font-size:clamp(28px,3.5vw,46px);line-height:1.36}
+.q span:first-child{margin-left:-1em}
+.qa{display:grid;grid-template-columns:1fr 172px;gap:10px 32px;padding-bottom:clamp(38px,4.6vw,60px)}
+.qa:last-child{padding-bottom:0}
+.qa .q{grid-column:1/-1}
+.qa .src{padding-top:3px}
+@media(max-width:859px){
+  .says .wrap{grid-template-columns:1fr}.says figure{position:static;display:grid;grid-template-columns:46% 1fr;gap:18px;align-items:end}
+  .says figcaption{margin:0}
+  .qa{grid-template-columns:1fr;gap:6px}
+}
+
+/* ── 牆上的開關 ── */
+.wall{background:linear-gradient(100deg,#DFE1DE,#D3D6D4 60%,#C5C9C7);padding-block:clamp(56px,7vw,104px)}
+.wall .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px);align-items:center}
+.rocker{position:relative;display:block;width:100%;max-width:430px;margin-inline:auto;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 74%,transparent);mask:radial-gradient(closest-side,#000 74%,transparent)}
+.rocker img{position:absolute;inset:0;width:100%;height:100%}
+.rocker img+img{opacity:0}.rocker.off img+img{opacity:1}
+.rocker:focus-visible{outline:none}
+.rocker:focus-visible+.hint b{outline:3px solid var(--ink);outline-offset:4px}
+.hint{text-align:center;font-size:16px;line-height:1.7;margin-top:-26px;margin-inline:auto;max-width:24em}
+.steps{margin-top:26px;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:58px 1fr;gap:0 18px}
+.steps i{width:58px;height:46px;margin-top:4px;background:#24363F;box-shadow:inset 0 0 0 3px #8B8798,inset 0 0 0 4px rgba(0,0,0,.35);background-image:linear-gradient(90deg,transparent 27px,#8B8798 27px 31px,transparent 31px)}
+.steps .on i{background-color:var(--lit)}
+.steps b{line-height:1.6}.steps p{font-size:16px;line-height:1.7}
+@media(max-width:859px){.wall .wrap{grid-template-columns:1fr}.sw{order:2}.rocker{max-width:300px}}
+
+/* ── 五扇窗 ── */
+.week{background:#0B171C;color:var(--on-desk);padding-top:clamp(56px,7vw,104px)}
+.wkhead{display:grid;grid-template-columns:1fr auto;gap:20px 60px;align-items:end}
+.num{font-size:clamp(76px,10vw,136px);line-height:.95;letter-spacing:-.02em;color:var(--lit)}
+.num small{font-size:.32em;letter-spacing:0;margin-left:.12em}
+.price p{margin-top:12px}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:30px}
+.when label{font-weight:700}
+.when input{flex:1 1 300px;max-width:520px;height:44px;appearance:none;background:none;cursor:pointer}
+.when input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--lit) var(--v),#3D5057 var(--v))}
+.when input::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--lit) var(--v),#3D5057 var(--v))}
+.when input::-webkit-slider-thumb{appearance:none;width:30px;height:38px;margin-top:-16px;background:var(--go);border:0;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.when input::-moz-range-thumb{width:30px;height:38px;background:var(--go);border:0;border-radius:3px}
+.when output{font:700 var(--t3)/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.five{position:relative;aspect-ratio:2400/631;margin-top:26px;background:url(five-off.webp) center/100% 100%;-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.day{position:absolute;top:0;bottom:0;color:inherit}
+.day i{position:absolute;inset:0;background:url(five-on.webp);background-size:514.2% 100%;opacity:0;transition:opacity .35s}
+.day.on i{opacity:1}
+.day::after{content:"";position:absolute;inset:11.5% 7% 15.5%;border:4px solid var(--go);opacity:0}
+.day[aria-pressed=true]::after{opacity:1}
+.day:focus-visible{outline:none}.day:focus-visible::after{opacity:1;border-color:#fff}
+.names{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding-inline:1.38%;text-align:center;line-height:1.5}
+.names b{display:block;font-size:clamp(17px,2vw,24px)}
+.names span{font-variant-numeric:tabular-nums;color:var(--on-desk2);font-size:clamp(14px,1.4vw,17px)}
+.names .late b,.names .late span{color:var(--lit)}
+.said{min-height:3.6em;margin-top:18px;max-width:none}
+.talk{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 32px;padding-block:clamp(30px,4vw,56px) clamp(60px,8vw,112px)}
+.talk>div{grid-column:span 4}
+.talk p{margin-top:8px;color:#C9DAD6}
+@media(max-width:859px){
+  .wkhead{grid-template-columns:1fr}
+  .five{width:100%;aspect-ratio:2400/900;background-size:100% 100%}
+  .talk{grid-template-columns:1fr}.talk>div{grid-column:auto}
+}
+
+/* ── 預約 ── */
+.book{background:linear-gradient(#EFEDF6,#DDDDF1);padding-block:clamp(64px,8vw,120px)}
+.book .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);align-items:start}
+.book h2+p{margin-top:12px}
+.f{margin-top:26px}
+.f>b,.f legend,.f>label{display:block;font-weight:700;margin-bottom:8px;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:4px 18px;border-radius:3px;box-shadow:inset 0 0 0 1px #6C7488;background:#fff;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:3px;background:none!important;cursor:pointer}
+.pick label:has(:checked){background:var(--ink);color:#fff;box-shadow:none;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
+.in{width:100%;min-height:50px;padding:9px 14px;background:#fff;border:1px solid #6C7488;border-radius:3px;line-height:1.6}
+textarea.in{min-height:92px;resize:vertical}
+.mini{font-size:var(--t5);line-height:1.65;color:var(--ink2);margin-top:6px}
+.bubble{position:sticky;top:96px;background:#C3D5E2;padding:26px 22px 24px;border-radius:3px}
+.bubble h3{font-size:17px}
+.msg{position:relative;margin:14px 0 18px auto;padding:16px 18px;background:#9BE596;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:16px;user-select:all}
+.acts{display:grid;gap:10px}
+.acts .go{width:100%}
+.acts .ghostbtn{min-height:50px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;text-decoration:none;font-weight:700}
+.after{margin-top:14px;font-size:16px;line-height:1.7}
+@media(max-width:959px){.book .wrap{grid-template-columns:1fr}.bubble{position:static;margin-inline:calc(-1*var(--pad));border-radius:0;padding-inline:var(--pad)}}
+@media(max-width:479px){.two{grid-template-columns:1fr}}
+
+/* ── 頁尾：同一棟樓，熄燈以後 ── */
+footer{background:linear-gradient(#171B38,#2B2F57 46%,#5A5480 82%,#6B5F86);color:#ECECF6;overflow:hidden;position:relative}
+.ft{display:grid;grid-template-columns:7fr 5fr;gap:24px 64px;padding-block:clamp(64px,7vw,104px) clamp(20px,3vw,40px);align-items:start}
+.end{font-size:var(--t1);max-width:none}
+.ft dl{display:grid;gap:14px}.ft dt{font-size:var(--t5);color:#C5C6E0}.ft dd a{display:inline-block;padding:6px 0}
+.law{grid-column:1/-1;font-size:var(--t5);line-height:1.75;color:#C5C6E0;max-width:62em}
+.nite{position:relative;width:min(100%,1560px);margin-inline:auto;aspect-ratio:2000/888}
+.nite picture img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 6%,#000 94%,transparent 99%);mask:linear-gradient(90deg,transparent 1%,#000 6%,#000 94%,transparent 99%)}
+.nite::before{content:"";position:absolute;inset:0 -100vw;background:url(road-night.webp) 0 0/8px 100% repeat-x}
+.nite .sign{text-decoration:none;color:#F3F1F8;font-size:clamp(15px,1.75vw,27px)}
+.nite .flag{display:block;left:65.2%;top:39.6%;border:1px solid #5B6A80}
+.pad{height:84px;background:#07080F;position:relative}
+@media(max-width:859px){.ft{grid-template-columns:1fr}.pad{height:112px}}
+@media(max-width:699px){
+  .nite{aspect-ratio:1000/934;margin-top:8px}.nite picture img{-webkit-mask:none;mask:none}
+  .nite .sign{font-size:15px;font-weight:700}
+  .nite .flag{left:58%;top:42.5%}
+}
+
+/* ── 跟著走的那一列 ── */
+.bar{position:fixed;inset:0 0 auto;z-index:40;background:var(--ink);color:#fff;transform:translateY(-102%);visibility:hidden;transition:transform .28s var(--ease),visibility 0s .28s}
+.bar.show{transform:none;visibility:visible;transition:transform .32s var(--ease)}
+.bar .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.bar .go{min-height:46px;padding:4px 18px 4px 10px;font-size:16px}
+.bar .go svg{width:36px;height:28px}
+.bar nav{display:flex;gap:24px;font-size:15px}.bar nav a{text-decoration:none;padding:10px 0}
+.bar .key i{box-shadow:none}
+@media(min-width:860px) and (max-width:1059px){.bar nav{display:none}}
+@media(max-width:859px){
+  .bar{inset:auto 0 0;transform:translateY(102%)}
+  .bar .brand,.bar nav{display:none}
+  .bar .wrap{gap:18px;height:68px;padding-bottom:env(safe-area-inset-bottom)}
+  .bar .go{flex:1;font-size:17px;min-height:50px;padding-inline:8px 12px;white-space:nowrap}
+  html{scroll-padding-top:16px}
+}
+@media(max-width:359px){.bar .go svg{display:none}.mast{gap:8px}.mast .brand{gap:6px}.mast .brand b{font-size:19px}.mast .brand span{font-size:12px}}
+
+/* ── 有人走過來的時候 ── */
+.cover{position:fixed;inset:0;z-index:90;background:#fff;color:#222;overflow:auto;padding:26px clamp(16px,5vw,60px) 40px;font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+.cover[hidden]{display:none}.cover:focus{outline:none}
+.cover h2{font:700 20px/1.5 system-ui,"Microsoft JhengHei",sans-serif;margin:18px 0 12px}
+.cover table{border-collapse:collapse;width:100%;max-width:820px}
+.cover td,.cover th{border:1px solid #C9CDD2;padding:7px 10px;text-align:left;font-weight:400}
+.cover th{background:#F0F2F4}
+.cover td:nth-child(n+2):nth-child(-n+3){text-align:right;font-variant-numeric:tabular-nums}
+.cover button{color:#2A5DA8;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.cover :focus-visible{outline:2px solid #2A5DA8}
+
+.check{position:fixed;right:12px;bottom:12px;z-index:80;max-width:320px;background:#fff;color:#111;padding:14px 18px;border:2px solid #111;font-size:15px;line-height:1.6}
+.check li{list-style:disc;margin-left:1.2em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.bar.show,.it::after,.go{transition:none}}
+@media print{.bar,.cover{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="run" viewBox="0 0 44 34"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="5" d="M19.5 12.4 16.8 19"/><path stroke-width="3.1" d="M20 11.8l6 4 4.6-2M18 12l-6 1.8L9.400 18.200M17 19.700l6.300 2.700-.6 6.700M16 19.700l-3.300 5.400-7.300 1.300"/><path stroke-width="2.600" d="M31 30V5.500h9.500V30"/></g><circle cx="23.400" cy="6.700" r="3.100" fill="#fff"/></symbol></svg>
+
+<div id="page">
+<header class="hero" id="top">
+  <div class="wrap mast">
+    <a class="brand" href="#top"><b>準時下班</b><span>勞動法律事務所</span></a>
+    <nav aria-label="頁面段落"><a href="#keep">先留什麼</a><a href="#says">公司會這樣說</a><a href="#quiet">怕公司知道</a><a href="#hours">幾點來</a></nav>
+    <button class="key" type="button" data-cover><i></i>有人來了</button>
+  </div>
+  <div class="wrap">
+    <h1 id="h"><span>還亮著的，</span><span>都還來得及。</span></h1>
+    <p class="deck">台中，兩位律師，只接勞工這一方的案子。</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="road"></div>
+    <div class="bld">
+      <picture><source media="(max-width:699px)" srcset="bld-m-off.webp" width="1170" height="1093"><img src="bld-off.webp" width="2400" height="1065" alt="傍晚的一棟六層辦公大樓，每層十二扇窗，一扇窗代表一個月。亮著燈的月份還在期限內。" fetchpriority="high"></picture>
+      <canvas id="lights" aria-hidden="true"></canvas>
+    </div>
+    <div class="over" id="over">
+      <div id="signs" role="group" aria-label="選一種案子"></div>
+      <div id="years" aria-hidden="true"></div>
+      <div class="grid" id="grid" tabindex="0" role="slider" aria-label="事情發生在哪個月" aria-valuemin="0" aria-valuemax="71" aria-valuenow="0" aria-orientation="horizontal"></div>
+      <div class="ghost" id="ghost"></div><div class="mark" id="mark"></div><div class="flag" id="flag"></div>
+    </div>
+    <div class="side">
+      <div class="read" aria-live="polite"><h2 id="rt"></h2><p id="rp"></p><p class="src" id="rs"></p></div>
+      <dl class="facts">
+        <div><dt>第一次諮詢</dt><dd><b>30 分鐘 1,500 元</b>，<span class="nb">之後委任全額折抵</span></dd></div>
+        <div><dt>什麼時候</dt><dd><b>平日 10:00–19:00</b>，<span class="nb">週二、週四到 21:00</span></dd></div>
+        <div><dt>在哪裡</dt><dd id="where">台中</dd></div>
+      </dl>
+      <a class="go" href="#book" id="cta"><svg aria-hidden="true"><use href="#run"/></svg>約 30 分鐘諮詢</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="desk dark" id="keep">
+  <div class="top">
+    <div class="pic" id="pic">
+      <picture><source media="(max-width:699px)" srcset="desk-m.webp" width="1170" height="1351"><img src="desk.webp" width="2200" height="1128" loading="lazy" alt="從上往下看的書桌，放著勞動契約書、人事異動通知、離職申請書、診斷證明書、出勤紀錄、手機、薪資明細、寫了下班時間的月曆、收據和一串機車鑰匙。"></picture>
+      <div class="items" id="items" aria-hidden="true"></div>
+    </div>
+    <div class="desk-txt">
+      <h2>今晚先留這些</h2>
+      <p id="deskp"></p>
+      <div class="tabs" id="tabs" role="group" aria-label="換一種案子"></div>
+      <ul class="list" id="list"></ul>
+      <p class="tally" id="tally" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="wrap nosign">
+    <figure><img src="sign.webp" width="1300" height="867" loading="lazy" alt="離職申請書的簽名欄還空著，紅色的筆放在旁邊。"></figure>
+    <div>
+      <h2><span>這一格，</span><span>先空著。</span></h2>
+      <p>離職申請書、和解書、調動同意書，公司可能會請你當場簽。你可以說：「我想帶回去看。」不用當天決定，也不用解釋。</p>
+    </div>
+      <ul>
+        <li><h3>公司的檔案不要整包帶走</h3><p>留跟你自己有關的就好：你的班表、你的薪水、你的對話。客戶名單和設計圖別碰，那會變成公司反過來告你的理由。</p></li>
+        <li><h3>你在場的對話，可以錄音</h3><p>你自己也在講的對話，錄下來不罰，只要不是拿去做違法的事。把手機留在會議室錄別人講話就不行。</p><p class="src">通訊保障及監察法第 29 條</p></li>
+        <li><h3>拍在自己的手機裡</h3><p>存自己的帳號，別寄到公司信箱。離職那天，公司的帳號通常就進不去了。</p></li>
+      </ul>
+  </div>
+</section>
+
+<section class="says" id="says">
+  <div class="wrap">
+    <h2>公司會這樣說</h2>
+    <figure><img src="phone.webp" width="800" height="1253" loading="lazy" alt="手機上的工作群組。主管 22:48 傳來「今天做完再回家」，23:58 又問「改好了嗎？」"><figcaption>22:48 的「今天做完再回家」，就是在叫你加班。截圖的時候，時間要一起留下來。</figcaption></figure>
+    <div>
+      <article class="qa"><h3 class="q"><span>「你是責任制，</span><span>沒有加班費。」</span></h3><p>責任制不是公司說了算。要是主管機關公告過的工作，雙方寫成書面，再送地方政府核備。少一樣，就照一般的算。</p><p class="src">勞動基準法第 84-1 條</p></article>
+      <article class="qa"><h3 class="q"><span>「你又沒有</span><span>申請加班。」</span></h3><p>打卡紀錄上有的時間，法律先當作公司同意你在工作。公司覺得不是，得由公司拿出證據。</p><p class="src">勞動事件法第 38 條</p></article>
+      <article class="qa"><h3 class="q"><span>「出勤紀錄？</span><span>早就沒了。」</span></h3><p>公司要保存五年，你要影本，公司不能拒絕。真的走到法院，該拿的拿不出來，法官可以直接相信你說的。</p><p class="src">勞動基準法第 30 條<br>勞動事件法第 35、36 條</p></article>
+      <article class="qa"><h3 class="q"><span>「調你去哪裡，</span><span>你就去哪裡。」</span></h3><p>調動要真的有必要，薪水和條件不能變差，工作你要做得來，太遠公司得幫忙，也要顧到你家裡。有一項做不到，就有得談。</p><p class="src">勞動基準法第 10-1 條</p></article>
+      <article class="qa"><h3 class="q"><span>「去申訴，</span><span>你就不用來了。」</span></h3><p>勞資爭議調解的期間，公司不能因為這件事把你開除，也不能用別的方式對付你。</p><p class="src">勞資爭議處理法第 8 條</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="quiet">
+  <div class="wrap">
+    <div class="sw">
+      <button class="rocker" id="rocker" type="button" data-cover aria-label="有人來了，把畫面換成備品清單"><img src="switch-on.webp" width="700" height="700" alt="" loading="lazy"><img src="switch-off.webp" width="700" height="700" alt="" loading="lazy"></button>
+      <p class="hint"><b>有人走過來？按這顆開關。</b><br>畫面會馬上變成一張備品清單，按 Esc 也可以。要回來，點左上角的「上一份文件」。</p>
+    </div>
+    <div>
+      <h2><span>公司什麼時候</span><span>才會知道</span></h2>
+      <ol class="steps">
+        <li><i></i><div><b>看這一頁：不會</b><p>用自己的手機和網路看。公司的電腦和 Wi‑Fi 會留紀錄。這一頁的分頁名稱只寫「準時下班」，也不會記住你按過什麼。</p></div></li>
+        <li><i></i><div><b>來諮詢：不會</b><p>律師依法要保密，你來過這件事也一樣。我們只接勞工這一方，不會有你今天來、明天換你老闆坐在這裡的事。</p><p class="src">律師法第 36 條</p></div></li>
+        <li><i></i><div><b>整理證據、算金額：不會</b><p>這段時間可以很長。你照常上班，資料慢慢補。</p></div></li>
+        <li class="on"><i></i><div><b>申請調解、寄存證信函、提告：會</b><p>到這一步燈才會亮。要不要開，由你決定。</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="week dark" id="hours">
+  <div class="wrap wkhead">
+    <div><h2><span>下班再來，</span><span>也來得及。</span></h2></div>
+    <div class="price"><p class="num">1,500<small>元</small></p><p>第一次諮詢 30 分鐘。<br>之後委任我們，這 1,500 元全額折抵。</p></div>
+  </div>
+  <div class="wrap when"><label for="time">你幾點到得了？</label><input id="time" type="range" min="0" max="7" step="1" value="5"><output id="timeout" for="time"></output></div>
+  <div class="five" id="five" role="group" aria-label="選一天"></div>
+  <div class="names" id="names"></div>
+  <div class="wrap">
+    <p class="said" id="said" aria-live="polite"></p>
+    <div class="talk">
+      <div><h3>來之前</h3><p>桌上那些東西，拍在手機裡帶來就好。不齊也可以來，本來就是要看還缺什麼。</p></div>
+      <div><h3>這 30 分鐘</h3><p>先看期限，再看你手上有什麼，最後講有哪幾條路、各要花多少時間。不樂觀的地方也會直接說，我們不保證會贏。</p></div>
+      <div><h3>談完以後</h3><p>可以回家想，可以自己先去申請調解，也可以委任我們。當天不用決定。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <form id="form" autocomplete="off">
+      <h2>約 30 分鐘</h2>
+      <p>前面選過的已經帶進來了。只有案子和時間一定要選，其他想寫再寫。</p>
+      <fieldset class="f"><legend>哪一種案子</legend><div class="pick" id="fcase"></div></fieldset>
+      <div class="f two">
+        <div><label for="fday" class="f-l"><b>想哪一天來</b></label><select class="in" id="fday"></select></div>
+        <div><label for="ftime" class="f-l"><b>幾點</b></label><select class="in" id="ftime"></select></div>
+      </div>
+      <div class="f"><label for="fmon">事情發生在哪個月</label><select class="in" id="fmon"></select><p class="mini" id="fmonhint"></p></div>
+      <fieldset class="f"><legend>怎麼聯絡你</legend><div class="pick" id="fway">
+        <label><input type="radio" name="way" value="只傳訊息，不要打電話" checked>只傳訊息，不要打電話</label>
+        <label><input type="radio" name="way" value="19:00 以後可以打電話">19:00 以後可以打電話</label>
+        <label><input type="radio" name="way" value="什麼時候都可以">什麼時候都可以</label></div></fieldset>
+      <div class="f two">
+        <div><label for="fname"><b>怎麼稱呼你</b></label><input class="in" id="fname" maxlength="40" placeholder="綽號也可以"></div>
+        <div><label for="freach"><b>回覆到哪裡</b></label><input class="in" id="freach" maxlength="80" placeholder="手機或 LINE ID，不要用公司信箱"></div>
+      </div>
+      <div class="f"><label for="fnote">想先說的</label><textarea class="in" id="fnote" maxlength="400" placeholder="例如：主管說下週一要調我去外縣市"></textarea></div>
+    </form>
+    <div class="bubble">
+      <h3>這是要傳出去的訊息</h3>
+      <div class="msg" id="msg" tabindex="0" aria-label="預約訊息"></div>
+      <div class="acts" id="acts"><button class="go" type="button" id="copy"><svg aria-hidden="true"><use href="#run"/></svg><span>複製這段訊息</span></button></div>
+      <p class="after" id="after" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap ft">
+    <p class="end"><span>今天，</span><span>準時下班。</span></p>
+    <dl id="ftdl">
+      <div><dt>準時下班勞動法律事務所</dt><dd>台中。只接勞工這一方的加班費、資遣、職災、違法調動。</dd></div>
+      <div><dt>時間</dt><dd><span class="nb">平日 10:00–19:00，</span><span class="nb">週二、週四到 21:00。</span><span class="nb">週六、週日休息。</span></dd></div>
+      <div><dt>第一次諮詢</dt><dd>30 分鐘 1,500 元，之後委任全額折抵。</dd></div>
+    </dl>
+    <p class="law">期限和規定整理自 <a href="https://law.moj.gov.tw/" rel="noopener noreferrer">全國法規資料庫</a>，2026 年 12 月 25 日查閱。寫的是一般原則，每個人的日期和情況不同，結果也會不同。只剩幾天的時候，先去做，別等看完這一頁。</p>
+  </div>
+  <div class="nite">
+    <picture><source media="(max-width:699px)" srcset="night-m.webp" width="1000" height="934"><img src="night.webp" width="2000" height="888" loading="lazy" alt="晚上的同一棟大樓，燈都關了，只剩一格還亮著。逃生指示燈旁邊，有人正走路回家。"></picture>
+    <nav id="nsigns" aria-label="回到各段"></nav>
+    <p class="flag">還亮著的這格是我們</p>
+  </div>
+  <div class="pad"></div>
+</footer>
+</div>
+
+<div class="bar dark" id="bar"><div class="wrap">
+  <a class="brand" href="#top"><b>準時下班</b></a>
+  <nav aria-label="頁面段落"><a href="#keep">先留什麼</a><a href="#says">公司會這樣說</a><a href="#quiet">怕公司知道</a><a href="#hours">幾點來</a></nav>
+  <button class="key" type="button" data-cover><i></i>有人來了</button>
+  <a class="go" href="#book"><svg aria-hidden="true"><use href="#run"/></svg><span id="barcta">約 30 分鐘諮詢</span></a>
+</div></div>
+
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="ct" tabindex="-1" hidden>
+  <button type="button" id="uncover">← 上一份文件</button>
+  <h2 id="ct">備品清單</h2>
+  <table><thead><tr><th>品項</th><th>現有</th><th>要補</th><th>備註</th></tr></thead><tbody id="ctb"></tbody></table>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), el = (t, p = {}, ...c) => { const e = document.createElement(t); for (const k in p) k in e && k !== 'style' ? e[k] = p[k] : e.setAttribute(k, p[k]); e.append(...c); return e; };
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:699px)');
+const q = new URLSearchParams(location.search).get('now');
+const now = q ? new Date(q + (q.length < 11 ? 'T12:00:00+08:00' : '')) : new Date();
+const tw = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' }).formatToParts(now).map(p => [p.type, p.value]));
+const Y = +tw.year, M = +tw.month - 1;
+const monthOf = i => { const d = Y * 12 + M - i; return `${Math.floor(d / 12)} 年 ${d % 12 + 1} 月`; };
+const span = n => { const y = Math.floor(n / 12), m = n % 12; return (y ? `${y} 年` : '') + (y && m ? ' ' : '') + (m ? `${m} 個月` : ''); };
+
+/* ── 四種案子：期限（幾格窗）、說明、桌上要留的東西 ── */
+const CASE = {
+  overtime: { n: '加班費', L: 60, t: '加班費，往回算五年', p: '一格窗是一個月，從那個月該發薪水的日子起算。每過一個月，最舊的那一格就熄掉。', s: '民法第 126 條',
+    ok: (i, r) => `${monthOf(i)}的加班費還在期限內，大約還有 ${r}。`, edge: i => `${monthOf(i)}的這幾天就到期了，要看那個月哪一天發薪水。先把日期查出來。`, no: i => `${monthOf(i)}的已經超過五年，公司可以拒絕付。但中間公司如果承認過欠你，期限會重新算。`,
+    keep: [['punch', '出勤紀錄', '拍下打卡畫面或卡片。也可以跟公司要影本，公司不能拒絕。'], ['pay', '薪資明細', '每個月都留。加班費那一欄寫 0，也是證據。'], ['phone', '下班後的工作訊息', '整串截圖，日期、時間、誰傳的都要看得到。'], ['cal', '自己記的下班時間', '沒打卡的公司，從今天開始記：幾點走、在做什麼、誰也在。'], ['taxi,card', '回家的車資和進出站紀錄', '對得上你幾點離開公司。能查的時間有限，早點去查。']] },
+  severance: { n: '資遣', L: 60, t: '資遣費，先當作五年', p: '離職後 30 天內就該給。沒給，能要多久法律沒有單獨寫：民法短的五年，長的十五年。先照短的算。', s: '勞工退休金條例第 12 條、民法第 125、126 條',
+    ok: (i, r) => `${monthOf(i)}離職的，還在期限內。照五年算，大約還有 ${r}。`, edge: i => `${monthOf(i)}離職的，照五年算就是這幾天。先把離職日查出來。`, no: i => `${monthOf(i)}離職的已經超過五年，會比較難談，但不是一定不行。帶著資料問一次。`,
+    keep: [['resign', '離職申請書，先不要簽', '寫了「自願離職」，資遣費會變得很難談。已經簽了，也留一份影本。'], ['phone', '叫你走的訊息', '只有口頭講，就傳訊息回問：「那我做到哪一天？」'], ['pay', '最近六個月的薪資明細', '資遣費用平均工資算，每一個月都用得到。'], ['contract', '勞動契約', '拍下每一頁。到職日和薪水寫在哪裡，先找出來。']] },
+  injury: { n: '職災', L: 24, t: '職災，兩年', p: '醫藥費、養傷期間的薪水，從你可以請領那天起算，兩年。離職了也一樣能要。', s: '勞動基準法第 59、61 條',
+    ok: (i, r) => `${monthOf(i)}受的傷還在期限內，大約還有 ${r}。`, edge: i => `${monthOf(i)}受的傷，兩年就是這幾天。先看診斷證明上的日期。`, no: i => `${monthOf(i)}受的傷已經超過兩年。後來才開始的費用可能另外算，先不要自己放棄。`,
+    keep: [['diag', '診斷證明書', '跟醫師說清楚是工作時受的傷、怎麼傷的，請醫師寫進病歷。'], ['med', '醫療費用收據', '正本自己收好，公司要就給影本。'], ['phone', '現場照片和通報的訊息', '機器、地面、你站的位置都拍。跟主管講過的，用文字再傳一次。'], ['punch', '那天的出勤紀錄', '看得出受傷的時候你在上班。上下班路上受傷的，記下路線和時間。'], ['pay', '受傷前的薪資明細', '養傷期間公司要補的，是你原本的薪水。']] },
+  transfer: { n: '違法調動', L: 1, t: '違法調動，30 天', p: '不想接受調動，想離開又要拿資遣費，得在知道之後 30 天內表示。整棟樓只剩這一格還全亮。', s: '勞動基準法第 14 條',
+    ok: () => '這個月才知道的，還在 30 天內。找出你知道的那一天，往後數。', edge: () => '上個月的事要看是哪一天。從知道那天往後數 30 天，還沒到就還來得及。', no: () => '超過 30 天，這條路就關了。調動合不合法還是可以爭，只是不能用這個理由離職、要資遣費。',
+    keep: [['notice', '調職通知', '上面的日期最重要。只有口頭講，就傳訊息回問一次，留下文字。'], ['contract', '勞動契約', '翻到工作地點那一條，拍下來。'], ['phone', '談調動的對話', '為什麼調、誰決定的。理由講不清楚，也值得留下來。'], ['pay', '調動前後的薪資明細', '錢變少的話，要看得出少在哪裡。'], ['card', '通勤的時間和車資', '新地點單程多久、多少錢，記下來。太遠，公司得幫忙。']] },
+};
+const KEYS = Object.keys(CASE);
+const S = { k: 'overtime', m: null, got: new Set(), day: null, slot: 5 };
+
+/* ── 大樓 ── */
+const GEO = {
+  d: { x: .14423, y: .1868, cw: .05929, ch: .10469, wx: .00326, wy: .0125, ww: .05277, wh: .07798, b: [[.15545, .05235, .10096, .07942], [.26603, .05235, .10096, .07942], [.3766, .05235, .10096, .07942], [.48718, .05235, .10096, .07942]], src: 'bld-on.webp' },
+  m: { x: .08867, y: .2242, cw: .07389, ch: .10193, wx: .00554, wy: .012, ww: .06281, wh: .07592, b: [[.10837, .07381, .19869, .09666], [.32184, .07381, .19869, .09666], [.5353, .07381, .19869, .09666], [.74877, .07381, .19869, .09666]], src: 'bld-m-on.webp' },
+};
+let g, img; const cv = $('#lights'), cx = cv.getContext('2d');
+const B = new Float32Array(76).fill(1), F = new Float32Array(76), T = new Float32Array(76), D = new Float32Array(76); let t0 = 0, raf = 0, end = 0;
+const cell = i => [11 - i % 12, Math.floor(i / 12)]; // 右上角是這個月，往左、往下越來越舊
+const pct = v => (v * 100).toFixed(3) + '%';
+const place = (e, x, y, w, h) => Object.assign(e.style, { left: pct(x), top: pct(y), width: pct(w), height: pct(h) });
+
+function paint() {
+  if (!img || !img.naturalWidth || !cv.width) return;
+  const W = cv.width, H = cv.height, w = img.naturalWidth, h = img.naturalHeight;
+  cx.clearRect(0, 0, W, H);
+  const put = (a, x, y, ww, hh) => { if (a < .01) return; const X = Math.round(x * W), Y0 = Math.round(y * H), X1 = Math.round((x + ww) * W), Y1 = Math.round((y + hh) * H); cx.globalAlpha = Math.min(1, a); cx.drawImage(img, X / W * w, Y0 / H * h, (X1 - X) / W * w, (Y1 - Y0) / H * h, X, Y0, X1 - X, Y1 - Y0); };
+  for (let i = 0; i < 72; i++) { const [c, r] = cell(i); put(B[i], g.x + c * g.cw, g.y + r * g.ch, g.cw, g.ch); }
+  g.b.forEach((b, i) => put(B[72 + i], b[0] - .002, b[1] - .004, b[2] + .004, b[3] + .008));
+}
+const target = i => { const L = CASE[S.k].L; return i >= 72 ? +(KEYS[i - 72] === S.k) : i < L ? 1 : i === L ? .38 : 0; };
+function relight(fast) {
+  const list = []; for (let i = 0; i < 76; i++) { F[i] = B[i]; T[i] = target(i); D[i] = 0; if (i < 72 && Math.abs(T[i] - F[i]) > .01) list.push(i); }
+  if (fast) { B.set(T); paint(); return; }
+  // 關燈從最舊的開始，開燈從最近的開始
+  const off = list.filter(i => T[i] < F[i]).reverse(), on = list.filter(i => T[i] > F[i]), step = calm.matches ? 0 : Math.min(48, 1050 / Math.max(off.length, on.length, 1));
+  off.forEach((i, n) => D[i] = n * step + (step ? (i * 37 % 5) * 9 : 0)); on.forEach((i, n) => D[i] = n * step * .7);
+  end = Math.max(0, ...D) + 260; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+}
+function tick(t) {
+  const e = t - t0;
+  for (let i = 0; i < 76; i++) { const p = Math.min(1, Math.max(0, (e - D[i]) / 200)); let v = F[i] + (T[i] - F[i]) * p; if (!calm.matches && i < 72 && T[i] > F[i] && p > .3 && p < .55) v = F[i] + (v - F[i]) * .25; B[i] = v; } // 日光燈亮起來會先閃一下
+  paint(); if (e < end) raf = requestAnimationFrame(tick); else { B.set(T); paint(); raf = 0; }
+}
+function fit() { const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * k), h = Math.round(r.height * k); if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; paint(); } }
+
+const signs = KEYS.map(k => { const b = el('button', { type: 'button', className: 'sign', onclick: () => setCase(k) }, CASE[k].n); $('#signs').append(b); return b; });
+const years = [...Array(6)].map((_, r) => { const s = el('span', { className: 'yr' }, `${r + 1} 年`, el('em', {}, '內')); $('#years').append(s); return s; });
+function layout() {
+  g = small.matches ? GEO.m : GEO.d;
+  signs.forEach((s, i) => { place(s, ...g.b[i]); });
+  roofs.forEach((s, i) => place(s, ...g.b[i]));
+  years.forEach((s, r) => s.style.top = pct(g.y + g.wy + r * g.ch + g.wh / 2));
+  place($('#grid'), g.x, g.y, g.cw * 12, g.ch * 6);
+  const im = new Image(); im.onload = () => { img = im; fit(); paint(); if (!started) start(); }; im.src = g.src;
+  sizeSigns(); drawItems(); showMonth();
+}
+const roofs = [['先留什麼', '#keep'], ['公司會說', '#says'], ['怕被知道', '#quiet'], ['幾點來', '#hours']].map(([n, h]) => { const a = el('a', { className: 'sign', href: h }, n); $('#nsigns').append(a); return a; });
+function sizeSigns() { const w = $('#over').clientWidth * g.b[0][2]; signs.forEach(s => s.style.fontSize = Math.min(28, w * (small.matches ? .215 : .185)) + 'px'); }
+let started = false;
+function start() { started = true; if (calm.matches) return relight(true); B.fill(1, 0, 72); for (let i = 72; i < 76; i++) B[i] = target(i); paint(); setTimeout(() => relight(), 550); }
+
+/* 選月份：滑鼠點、手指滑、方向鍵 */
+const grid = $('#grid'), at = e => { const r = grid.getBoundingClientRect(); const c = Math.min(11, Math.max(0, Math.floor((e.clientX - r.left) / r.width * 12))), w = Math.min(5, Math.max(0, Math.floor((e.clientY - r.top) / r.height * 6))); return w * 12 + 11 - c; };
+let down = false;
+grid.addEventListener('pointerdown', e => { down = e.pointerType !== 'touch'; if (down) { grid.setPointerCapture(e.pointerId); setMonth(at(e)); } });
+grid.addEventListener('click', e => { if (e.detail) setMonth(at(e)); });
+grid.addEventListener('pointermove', e => { if (down) return setMonth(at(e)); if (e.pointerType === 'mouse') { const [c, r] = cell(at(e)); place($('#ghost'), g.x + g.wx + c * g.cw, g.y + g.wy + r * g.ch, g.ww, g.wh); $('#ghost').style.display = 'block'; flag(at(e)); } });
+grid.addEventListener('pointerup', () => down = false); grid.addEventListener('pointercancel', () => down = false);
+grid.addEventListener('pointerleave', () => { $('#ghost').style.display = 'none'; flag(S.m); });
+grid.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 12, ArrowUp: -12 }[e.key]; let m = S.m ?? 0; if (d) m = S.m === null ? 0 : m + d; else if (e.key === 'Home') m = 0; else if (e.key === 'End') m = 71; else return; e.preventDefault(); if (m >= 0 && m < 72) setMonth(m); });
+const state = i => { const L = CASE[S.k].L; return i < L ? 'ok' : i === L ? 'edge' : 'no'; };
+function flag(i) {
+  const f = $('#flag'); if (i === null) { f.style.display = 'none'; return; }
+  const [c, r] = cell(i), st = state(i); f.innerHTML = ''; f.append(monthOf(i) + '　', el('b', {}, { ok: '還來得及', edge: '快到了', no: '熄了' }[st])); f.className = 'flag' + (st === 'no' ? ' out' : ''); f.style.display = 'block';
+  const W = $('#over').clientWidth, half = f.offsetWidth / 2, x = (g.x + (c + .5) * g.cw) * W; f.style.left = Math.min(W * (small.matches ? 1 : .985) - half - 6, Math.max((small.matches ? 0 : .1 * W) + half + 6, x)) + 'px'; f.style.top = `calc(${pct(g.y + g.wy + r * g.ch)} - 8px)`;
+}
+function showMonth() {
+  const mk = $('#mark'), c = CASE[S.k];
+  if (S.m === null) { mk.style.display = 'none'; $('#rt').textContent = c.t; $('#rp').textContent = c.p; }
+  else { const [x, y] = cell(S.m), st = state(S.m); place(mk, g.x + g.wx + x * g.cw, g.y + g.wy + y * g.ch, g.ww, g.wh); mk.style.display = 'block';
+    const left = c.L - S.m; $('#rt').textContent = { ok: '還來得及', edge: '就差幾天', no: '這一格熄了' }[st]; $('#rp').textContent = c[st](S.m, left < 2 ? '不到一個月' : span(left)); }
+  $('#rs').textContent = c.s; flag(S.m);
+  grid.setAttribute('aria-valuenow', S.m ?? 0); grid.setAttribute('aria-valuetext', S.m === null ? `還沒選。左右鍵換月份，上下鍵換年` : `${monthOf(S.m)}，${$('#rt').textContent}`);
+  $('#fmon').value = S.m === null ? '' : S.m; const h = $('#fmonhint'); h.textContent = S.m === null ? '' : $('#rp').textContent; h.hidden = S.m === null; message();
+}
+function setMonth(m) { S.m = m; showMonth(); }
+function setCase(k) {
+  if (!CASE[k]) return; S.k = k; signs.forEach((s, i) => s.setAttribute('aria-pressed', KEYS[i] === k)); tabs.forEach((s, i) => s.setAttribute('aria-pressed', KEYS[i] === k));
+  const r = document.querySelector(`#fcase [value=${k}]`); if (r) r.checked = true;
+  if (started) relight(); showMonth(); drawList();
+}
+
+/* ── 桌面 ── */
+const DESK = {
+  d: { contract: [.0969, .2439, .1312, .3628, .045], notice: [.2406, .2378, .1281, .3542, -.05], resign: [.3875, .25, .1281, .3542, .04], diag: [.5344, .2439, .125, .3455, -.045], punch: [.0594, .628, .0625, .2596, .055], phone: [.1344, .622, .0587, .2331, -.06], pay: [.2406, .5671, .1312, .179, .035], cal: [.4094, .6524, .1812, .2762, -.02], med: [.5394, .5793, .0531, .1884, .055], taxi: [.5987, .6159, .0481, .1793, -.07], card: [.2719, .7378, .0625, .0767, -.08] },
+  m: { contract: [.1845, .1907, .25, .3067, .05], notice: [.4702, .201, .244, .2994, -.05], resign: [.7917, .1959, .244, .2994, .045], punch: [.119, .5052, .119, .2195, .06], phone: [.2917, .5, .1143, .2014, -.07], pay: [.5476, .4639, .25, .1513, .04], diag: [.8393, .5206, .2381, .2921, -.05], cal: [.244, .799, .3571, .2416, .03], taxi: [.506, .6649, .0929, .1535, -.08], med: [.631, .6649, .1012, .1592, .05], card: [.5774, .8093, .125, .0681, .12] },
+};
+const items = {}; let need = {};
+for (const k in DESK.d) { items[k] = el('div', { className: 'it', onclick: () => need[k] && toggle(need[k]) }); if (k === 'phone') items[k].style.borderRadius = '9%/4.5%'; $('#items').append(items[k]); }
+function drawItems() { const d = small.matches ? DESK.m : DESK.d; for (const k in d) { const [x, y, w, h, r] = d[k]; place(items[k], x - w / 2, y - h / 2, w, h); items[k].style.transform = `rotate(${-r}rad)`; } }
+const tabs = KEYS.map(k => { const b = el('button', { type: 'button', onclick: () => setCase(k) }, CASE[k].n); $('#tabs').append(b); return b; });
+function toggle(id, on = !S.got.has(id)) { on ? S.got.add(id) : S.got.delete(id); marks(); message(); }
+const short = n => n.replace('，先不要簽', '');
+function drawList() {
+  const c = CASE[S.k], ul = $('#list'); ul.innerHTML = ''; need = {};
+  $('#deskp').textContent = `亮著的，是「${c.n}」用得到的。手上已經有的，點一下。`;
+  c.keep.forEach(([ids, n, how]) => { const id = short(n), box = el('input', { type: 'checkbox', onchange: () => toggle(id, box.checked) }); box.dataset.id = id; ids.split(',').forEach(i => need[i] = id);
+    const li = el('li', {}, el('label', {}, box, el('b', {}, n), el('span', {}, how))); const hot = v => ids.split(',').forEach(i => items[i].classList.toggle('hot', v)); li.onpointerenter = () => hot(true); li.onpointerleave = () => hot(false); ul.append(li); });
+  marks();
+}
+const mine = () => CASE[S.k].keep.map(k => short(k[1])).filter(n => S.got.has(n));
+function marks() {
+  for (const k in items) { items[k].classList.toggle('need', !!need[k]); items[k].classList.toggle('got', !!need[k] && S.got.has(need[k])); items[k].classList.remove('hot'); }
+  document.querySelectorAll('#list input').forEach(b => b.checked = S.got.has(b.dataset.id));
+  const n = mine().length; $('#tally').textContent = n ? `手上有 ${n} 樣，會一起寫進預約訊息裡。` : '一樣都還沒有也可以約，先從最上面那一樣開始。';
+}
+
+/* ── 五扇窗 ── */
+const DAYS = Object.keys(SET.hours), SLOT = ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30'], mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const open = (d, s) => mins(SLOT[s]) + 30 <= mins(SET.hours[d]), last = d => { let r = -1; SLOT.forEach((_, i) => { if (open(d, i)) r = i; }); return r; };
+const wd = { Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五' }[tw.weekday];
+const days = DAYS.map((d, i) => {
+  const b = el('button', { type: 'button', className: 'day', onclick: () => pickDay(d) }, el('i')), l = (.16 + i * 2.25) / 11.57, w = 2.25 / 11.57;
+  Object.assign(b.style, { left: pct(l), width: pct(w) }); b.firstChild.style.backgroundPosition = `${pct(l / (1 - w))} 0`; $('#five').append(b);
+  $('#names').append(el('div', { className: mins(SET.hours[d]) > 1140 ? 'late' : '' }, el('b', {}, `週${d}`), el('span', {}, small.matches ? `到 ${SET.hours[d]}` : `10:00–${SET.hours[d]}`))); return b; });
+let bumped = '';
+function pickDay(d) { bumped = ''; if (d && !open(d, S.slot)) { S.slot = last(d); bumped = `週${d}最晚 ${SLOT[S.slot]} 開始，時間先幫你調過去了。`; } S.day = d; week(); }
+function week() {
+  const t = $('#time'); t.value = S.slot; t.style.setProperty('--v', S.slot / 7 * 100 + '%'); t.setAttribute('aria-valuetext', SLOT[S.slot]); $('#timeout').textContent = SLOT[S.slot];
+  const ok = DAYS.filter(d => open(d, S.slot));
+  days.forEach((b, i) => { const d = DAYS[i], o = open(d, S.slot); b.classList.toggle('on', o); b.setAttribute('aria-pressed', S.day === d); b.setAttribute('aria-label', `週${d}，${o ? `${SLOT[S.slot]} 有人` : `最晚 ${SLOT[last(d)]} 開始`}`); });
+  const who = ok.length === 5 ? '五天都亮著' : `${ok.map(d => `週${d}`).join('、')}還亮著`;
+  $('#said').textContent = S.day ? `${bumped}選了週${S.day} ${SLOT[S.slot]}，下面的預約訊息已經寫進去。` : `${SLOT[S.slot]} 到得了，${who}。點一扇亮著的窗，就是選那一天。`;
+  $('#fday').value = S.day || ''; $('#ftime').value = S.slot; $('#barcta').textContent = S.day ? `約週${S.day} ${SLOT[S.slot]}` : '約 30 分鐘諮詢'; message();
+}
+$('#time').addEventListener('input', e => { S.slot = +e.target.value; bumped = ''; if (S.day && !open(S.day, S.slot)) S.day = null; week(); });
+
+/* ── 預約訊息 ── */
+KEYS.forEach(k => $('#fcase').append(el('label', {}, el('input', { type: 'radio', name: 'case', value: k, onchange: () => setCase(k) }), CASE[k].n)));
+$('#fday').append(el('option', { value: '' }, '都可以'), ...DAYS.map(d => el('option', { value: d }, `週${d}（到 ${SET.hours[d]}）`)));
+$('#ftime').append(...SLOT.map((s, i) => el('option', { value: i }, s)));
+$('#fmon').append(el('option', { value: '' }, '先不說'), ...[...Array(72)].map((_, i) => el('option', { value: i }, monthOf(i))));
+$('#fday').onchange = e => pickDay(e.target.value || null);
+$('#ftime').onchange = e => { S.slot = +e.target.value; bumped = ''; if (S.day && !open(S.day, S.slot)) S.day = null; week(); };
+$('#fmon').onchange = e => setMonth(e.target.value === '' ? null : +e.target.value);
+$('#form').addEventListener('input', () => message()); $('#form').addEventListener('submit', e => e.preventDefault());
+let text = '';
+function message() {
+  const v = id => $(id).value.trim(), have = mine(), ok = DAYS.filter(d => open(d, S.slot));
+  text = ['你好，我想約 30 分鐘諮詢（1,500 元）。', `案子：${CASE[S.k].n}`, S.m !== null && `發生在：${monthOf(S.m)}`, have.length && `手上有：${have.join('、')}`,
+    `想約：${S.day ? `週${S.day} ${SLOT[S.slot]}` : `${ok.map(d => '週' + d).join('、')}都可以，${SLOT[S.slot]}`}`, `聯絡我：${document.querySelector('#fway :checked').value}`, v('#fname') && `稱呼：${v('#fname')}`, v('#freach') && `回覆到：${v('#freach')}`, v('#fnote') && `想先說的：${v('#fnote')}`].filter(Boolean).join('\n');
+  if ($('#msg').textContent !== text) { $('#msg').textContent = text; $('#copy span').textContent = '複製這段訊息'; note(false); }
+}
+const direct = SET.line || SET.form || SET.phone;
+function note(done) {
+  const reach = $('#freach').value.trim() ? '' : '記得填「回覆到哪裡」，我們才回得了你。';
+  $('#after').textContent = done ? (direct ? '複製好了。貼到對話裡傳給我們就可以。' : '複製好了。貼給傳這個網址給你的人，請對方轉給事務所就可以。') + reach
+    : direct ? '這一頁不會自己送出，也不會留下紀錄。先複製，再用下面的方式傳給我們。' : '這一頁不會自己送出，也不會留下紀錄。複製之後，貼給傳這個網址給你的人。';
+}
+$('#copy').onclick = async () => {
+  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch { const r = document.createRange(); r.selectNodeContents($('#msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch {} }
+  if (ok) { $('#copy span').textContent = '複製好了'; note(true); } else $('#after').textContent = '這個瀏覽器不讓網頁複製。訊息已經選起來了，長按或按 Ctrl+C 就可以。';
+};
+const link = (href, t) => el('a', { className: 'ghostbtn', href, rel: 'noopener noreferrer' }, t);
+if (SET.line) $('#acts').append(link(SET.line, '用 LINE 傳給我們'));
+if (SET.form) $('#acts').append(link(SET.form, '到表單預約'));
+if (SET.phone) $('#acts').append(link('tel:' + SET.phone.replace(/[^\d+]/g, ''), `打電話 ${SET.phone}`));
+
+/* ── 設定區填了才出現的 ── */
+const row = (t, ...c) => { const d = el('div', {}, el('dt', {}, t), el('dd', {}, ...c)); $('#ftdl').insertBefore(d, $('#ftdl').children[1]); };
+if (SET.phone) row('電話', el('a', { href: 'tel:' + SET.phone.replace(/[^\d+]/g, '') }, SET.phone));
+if (SET.address) { const a = SET.map ? el('a', { href: SET.map, rel: 'noopener noreferrer' }, SET.address) : SET.address; row('地址', a, SET.transit ? '。' + SET.transit : ''); $('#where').textContent = SET.address; }
+if (SET.lawyers.length) row('律師', ...SET.lawyers.map(l => el('span', { style: 'display:block' }, l.name + (l.note ? `，${l.note}` : ''))));
+if (SET.notice) $('.when').after(el('p', { className: 'wrap', style: 'color:var(--lit);margin-top:14px' }, SET.notice));
+const check = () => { document.querySelector('.check')?.remove(); if (location.hash !== '#check') return; const L = { line: 'LINE 連結', form: '預約表單網址', phone: '電話', address: '地址', map: '地圖連結', transit: '怎麼來', lawyers: '兩位律師的姓名與說明' }; const m = Object.keys(L).filter(k => !SET[k].length); document.body.append(el('div', { className: 'check' }, el('b', {}, m.length ? `還有 ${m.length} 項沒填` : '都填好了'), el('ul', {}, ...m.map(k => el('li', {}, L[k]))))); };
+addEventListener('hashchange', check); check();
+
+/* ── 有人來了 ── */
+const cover = $('#cover'), page = $('#page'), bar = $('#bar'), rock = $('#rocker'); let back = null, busy = 0;
+[['A4 影印紙', 6, 4, '一箱五包'], ['黑色原子筆', 23, 0, ''], ['紅色原子筆', 5, 12, ''], ['便條紙', 8, 6, '大的'], ['長尾夾 小', 40, 0, ''], ['長尾夾 大', 11, 24, ''], ['標籤貼紙', 3, 5, ''], ['電池 三號', 6, 16, '門禁用'], ['電池 四號', 14, 0, ''], ['碳粉匣 黑', 1, 2, '先問價錢'], ['垃圾袋', 2, 3, ''], ['擦手紙', 9, 12, ''], ['洗手乳', 1, 2, '補充包'], ['咖啡濾紙', 0, 2, '']].forEach(r => $('#ctb').append(el('tr', {}, ...r.map(c => el('td', {}, String(c))))));
+function hide() { if (!cover.hidden) return; back = document.activeElement; cover.hidden = false; page.inert = bar.inert = true; document.documentElement.style.overflow = 'hidden'; document.title = '備品清單'; cover.focus({ preventScroll: true }); }
+function reveal() { if (cover.hidden) return; cover.hidden = true; page.inert = bar.inert = false; document.documentElement.style.overflow = ''; document.title = '準時下班'; rock.classList.remove('off'); back?.focus?.({ preventScroll: true }); busy = performance.now(); }
+document.querySelectorAll('[data-cover]').forEach(b => b.onclick = () => { if (b === rock) { rock.classList.add('off'); setTimeout(hide, calm.matches ? 0 : 130); } else hide(); });
+$('#uncover').onclick = reveal;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); cover.hidden ? hide() : reveal(); } });
+document.title = '準時下班';
+
+/* 首屏的預約鈕離開畫面，才出現固定的那一列；到預約區就收起來 */
+const seen = { h: true, cta: true }; const upd = () => bar.classList.toggle('show', !seen.cta && !seen.h && !seen.book && !seen.foot);
+const io = new IntersectionObserver(es => { es.forEach(e => seen[e.target.id || 'foot'] = e.isIntersecting); upd(); }); io.observe($('#h')); io.observe($('#cta')); io.observe($('#book')); io.observe($('.ft'));
+
+setCase('overtime'); week(); layout(); note(false);
+new ResizeObserver(() => { fit(); sizeSigns(); flag(S.m); }).observe($('#over'));
+small.addEventListener('change', layout);
+document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; B.set(T); paint(); } });
+})();
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

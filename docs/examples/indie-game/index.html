@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<script>
+/* ============================================================
+   設定區：之後要改的東西都在這裡
+   網址後面加 #check，會列出還沒填的項目
+   ============================================================ */
+const 設定 = {
+  收信網址: '',            // 電子報或表單服務給你的送出網址（form action）。填了以後，按鈕會直接把信箱送過去
+  信箱欄位: 'email',       // 上面那個服務規定的信箱欄位名稱。Google 表單長得像 entry.123456789
+  工作室信箱: '',          // 沒有表單服務時，填自己的信箱，按鈕會幫客人開好一封信
+  上市時間: '明年秋天',    // 過了年就要改，例如改成「2027 年秋天」
+  售價: 290,
+  平台: 'PC、Mac',
+  語言: '繁體中文、英文、日文'
+};
+</script>
+<title>末班貓｜末班車開走以後，橘貓當站長</title>
+<meta name="description" content="末班車開走了，你是一隻橘貓站長，把雨傘、考卷、圍巾送回主人腳邊。14 個晚上，一晚大概 20 分鐘，沒有戰鬥。PC 與 Mac，預計明年秋天，290 元。網頁上就能先玩一小段。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="末班貓｜末班車開走以後，橘貓當站長">
+<meta property="og:description" content="把乘客掉的東西，一件一件送回去。網頁上就能先玩一小段。">
+<meta property="og:locale" content="zh_TW">
+<!-- 上線後把 og.jpg 改成完整網址，分享時才看得到縮圖 -->
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/indie-game/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23e06c1c' d='M1 2h2v2h10V2h2v11H1z'/%3E%3Cpath fill='%23fb9a37' d='M2 7h12v6H2z'/%3E%3Cpath fill='%2328456a' d='M4 1h8v3H4z'/%3E%3Cpath fill='%23bf2b45' d='M4 4h8v1H4z'/%3E%3Cpath fill='%230b0d17' d='M3 5h10v1H3zM4 8h2v3H4zM10 8h2v3h-2z'/%3E%3Cpath fill='%23fff1d6' d='M6 11h4v2H6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+/* --s 是一個像素的大小。圖、像素字、框線、間距都是它的整數倍，所以全頁只有一種像素 */
+:root {
+  --s: 2px;
+  --led: #07110f; --green: #7fe3a0; --amber: #fb9a37; --amber-lo: #a8401a; --cream: #fff1d6; --mist: #a9c6bd;
+  --mint: #cfe9d2; --ink: #0b0d17; --ink2: #2b4a52; --chalk: #e4f6d8; --tag: #fff1d6; --navy: #1a2e4c; --focus: #ffd257;
+  --px: "DotGothic16", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --pad: 16px;
+}
+@media (min-width: 640px) { :root { --pad: 32px; } }
+@media (min-width: 1000px) { :root { --s: 3px; --pad: 48px; } }
+@media (min-width: 1700px) and (min-height: 960px) { :root { --s: 4px; --pad: 80px; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--led); }
+body { font: 400 17px/1.75 var(--body); color: var(--cream); background: var(--led); line-break: strict; overflow-x: clip; font-synthesis: none; }
+@media (min-width: 1700px) and (min-height: 960px) { body { font-size: 20px; } }
+canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+a { color: inherit; }
+ul { list-style: none; }
+p { text-wrap: pretty; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.px { font: 400 calc(var(--s) * 16) / calc(var(--s) * 21) var(--px); letter-spacing: 0; }
+.seg { display: inline-block; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: calc(var(--s) * 2); }
+
+/* 按鈕：四個角各缺一格 */
+.btn { --bg: var(--amber); --lo: var(--amber-lo); position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 calc(var(--s) * 7); margin: var(--s); border: 0; border-radius: 0; background: var(--bg); color: var(--ink); font: 700 18px/1.3 var(--body); text-decoration: none; cursor: pointer; white-space: nowrap;
+  box-shadow: calc(var(--s) * -1) 0 var(--bg), var(--s) 0 var(--bg), 0 calc(var(--s) * -1) var(--bg), 0 var(--s) var(--lo), inset 0 calc(var(--s) * -1) var(--lo); }
+.btn:active { transform: translateY(var(--s)); box-shadow: calc(var(--s) * -1) 0 var(--bg), var(--s) 0 var(--bg), 0 calc(var(--s) * -1) var(--bg), 0 var(--s) var(--bg); }
+.btn.quiet { --bg: var(--navy); --lo: #0a1220; color: var(--cream); font-weight: 400; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { --bg: #ffc877; } .btn.quiet:hover { --bg: #28456a; } }
+@media (min-width: 1700px) and (min-height: 960px) { .btn { font-size: 22px; min-height: 60px; } }
+
+/* 第一個畫面：上面是字幕機，下面是貓看得到的高度 */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; position: relative; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--pad); font-size: 15px; line-height: 24px; color: var(--mist); }
+.top strong { color: var(--cream); font-weight: 700; font-size: 17px; }
+.top nav { display: flex; gap: 28px; }
+.top nav a { text-decoration: none; padding: 6px 0; }
+.top nav a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 5px; }
+.top .first { display: none; }
+.board { padding: 8px var(--pad) calc(var(--s) * 8); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--s) * 16); row-gap: calc(var(--s) * 7); align-items: center; }
+h1 { line-height: 0; }
+.facts { display: grid; gap: calc(var(--s) * 2); justify-content: end; }
+.facts div { display: grid; grid-template-columns: 5em auto; align-items: center; min-width: calc(var(--s) * 104); border-bottom: var(--s) solid #14302a; padding-bottom: calc(var(--s) * 2); }
+.facts div:last-child { border: 0; padding: 0; }
+.facts dt { color: var(--mist); font-size: 16px; line-height: 1.5; }
+.facts dd { color: var(--amber); }
+.facts div:first-child dd { color: var(--green); }
+.say .px { color: var(--cream); }
+.say p + p { margin-top: calc(var(--s) * 2); color: var(--mist); }
+.go { justify-self: end; text-align: right; }
+.stage { position: relative; flex: 1 1 0; min-height: calc(var(--s) * 88); max-height: calc(var(--s) * 200); overflow: hidden; background: #111e35; border-top: calc(var(--s) * 2) solid #343b50; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.stage > canvas { position: absolute; left: 0; bottom: 0; }
+.tube { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: calc(var(--s) * 2); background: repeating-linear-gradient(90deg, #e4f6d8 0 calc(var(--s) * 60), #565f76 0 calc(var(--s) * 64), transparent 0 calc(var(--s) * 142)); }
+.spot { position: absolute; background: none; border: 0; cursor: pointer; padding: 0; }
+.spot:focus-visible { outline-offset: calc(var(--s) * -1); }
+.bubble { position: absolute; z-index: 3; top: calc(var(--s) * 9); left: 0; max-width: calc(100% - 24px); padding: calc(var(--s) * 2) calc(var(--s) * 5) calc(var(--s) * 3); background: var(--cream); color: var(--ink); box-shadow: calc(var(--s) * -1) 0 var(--cream), var(--s) 0 var(--cream), 0 calc(var(--s) * -1) var(--cream), 0 var(--s) #dcb594; pointer-events: none; }
+.bubble::before { content: ""; position: absolute; left: calc(var(--tip, 50%) - var(--s) * 2); top: calc(var(--s) * -5); width: calc(var(--s) * 4); height: calc(var(--s) * 4); background: linear-gradient(var(--cream), var(--cream)) center bottom / 100% 50% no-repeat, linear-gradient(var(--cream), var(--cream)) center top / 50% 50% no-repeat; }
+.bubble.cat { top: auto; }
+.bubble.cat::before { top: auto; bottom: calc(var(--s) * -5); transform: scaleY(-1); }
+.pans { display: flex; gap: 4px; }
+.pan { width: 44px; height: 44px; border: 0; background: var(--navy); color: var(--focus); cursor: pointer; display: grid; place-items: center; }
+.pan i { width: 12px; height: 20px; background: currentColor; clip-path: polygon(0 0, 33% 0, 33% 20%, 66% 20%, 66% 40%, 100% 40%, 100% 60%, 66% 60%, 66% 80%, 33% 80%, 33% 100%, 0 100%); }
+.pan.l i { transform: scaleX(-1); } .pan:disabled { color: #41688c; cursor: default; }
+.cap { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 64px; padding: 8px var(--pad); background: var(--ink); }
+.cap p { flex: 1; min-width: 0; }
+.cap .n { flex: none; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cap .act { display: flex; gap: 12px; flex: none; } .cap .btn { min-height: 42px; }
+.lang { display: flex; flex: none; }
+.lang button { min-width: 48px; height: 44px; padding: 0 10px; border: 0; background: none; color: var(--mist); font: 400 15px/1 var(--body); cursor: pointer; }
+.lang button[aria-pressed=true] { color: var(--ink); background: var(--green); }
+
+/* 捲過第一個畫面後，上面留一條小字幕機 */
+.strip { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 20px; padding: 8px var(--pad); background: var(--led); border-bottom: calc(var(--s)) solid #343b50; visibility: hidden; transform: translateY(-110%); transition: transform .24s steps(6), visibility 0s .24s; }
+.strip.on { visibility: visible; transform: none; transition: transform .24s steps(6), visibility 0s; }
+.strip b { font: 400 32px/40px var(--px); color: var(--green); }
+.strip b i { font-style: normal; color: var(--amber); }
+.strip span { color: var(--mist); font-size: 16px; }
+.strip .btn { margin-left: auto; min-height: 44px; font-size: 17px; --s: 2px; padding: 0 14px; }
+
+.room { position: relative; isolation: isolate; overflow: hidden; }
+.room > canvas { position: absolute; z-index: -1; left: 0; top: 0; }
+h2 { font-weight: 400; }
+
+/* 14 格置物櫃 */
+.lockers { color: var(--ink); background: var(--mint); padding: calc(var(--s) * 14 + 56px) var(--pad) calc(var(--s) * 23); }
+.lockers .head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; max-width: calc(var(--s) * 400); }
+.lockers .head p { max-width: 30em; }
+.bank { display: grid; grid-template-columns: repeat(7, calc(var(--s) * 46)); width: max-content; margin: calc(var(--s) * 14) 0 0; }
+.bank canvas { width: calc(var(--s) * 46); height: calc(var(--s) * 54); }
+.bank button { display: block; border: 0; background: none; cursor: pointer; width: calc(var(--s) * 46); height: calc(var(--s) * 54); }
+.bank button:focus-visible { position: relative; z-index: 2; outline-offset: -3px; outline-color: var(--ink); }
+.bank .big { display: none; }
+.lockers .tell { margin-top: calc(var(--s) * 5); padding: 7px 14px; width: fit-content; max-width: calc(var(--s) * 322); background: var(--led); color: var(--green); }
+
+/* 站長室的黑板 */
+.office { color: var(--chalk); background: #1b4a4c; padding: calc(var(--s) * 14 + calc(var(--s) * 18)) var(--pad) calc(var(--s) * 134); }
+.office .in { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px calc(var(--s) * 20); padding: 0 calc(var(--s) * 4); align-items: start; }
+.office h2 { color: #fff; margin-bottom: calc(var(--s) * 5); }
+.office p { max-width: 32em; }
+.tally { display: grid; gap: calc(var(--s) * 4); justify-items: start; }
+.tally canvas { width: calc(var(--s) * 100); }
+@media (min-width: 1000px) { .tally p { max-width: 15.5em; } }
+
+/* 站前，天亮了 */
+.exit { color: var(--ink); background: #a9d2cb; padding: calc(var(--s) * 14 + 56px) var(--pad) calc(var(--s) * 78); }
+.exit .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px calc(var(--s) * 20); align-items: start; }
+.exit .lead { margin-top: calc(var(--s) * 5); max-width: 24em; }
+.ticket { margin-top: calc(var(--s) * 12); width: fit-content; min-width: min(100%, calc(var(--s) * 130)); padding: calc(var(--s) * 6) calc(var(--s) * 8) calc(var(--s) * 7); background: #ffe6b0; clip-path: polygon(0 var(--s), var(--s) var(--s), var(--s) 0, calc(100% - var(--s)) 0, calc(100% - var(--s)) var(--s), 100% var(--s), 100% calc(100% - var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s)) 100%, calc(72% + var(--s) * 8) 100%, calc(72% + var(--s) * 8) calc(100% - var(--s) * 6), calc(72% + var(--s) * 5) calc(100% - var(--s) * 6), calc(72% + var(--s) * 5) calc(100% - var(--s) * 3), calc(72% + var(--s) * 3) calc(100% - var(--s) * 3), calc(72% + var(--s) * 3) calc(100% - var(--s) * 6), 72% calc(100% - var(--s) * 6), 72% 100%, var(--s) 100%, var(--s) calc(100% - var(--s)), 0 calc(100% - var(--s))); }
+.ticket .px { color: #6b2418; }
+.ticket dl { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 20px; margin-top: calc(var(--s) * 2); }
+.ticket dt { color: #75483a; }
+.ticket dd { font-weight: 700; }
+.tag { position: relative; background: var(--tag); padding: calc(var(--s) * 9) calc(var(--s) * 10) calc(var(--s) * 10) calc(var(--s) * 24); clip-path: polygon(calc(var(--s) * 12) 0, 100% 0, 100% 100%, calc(var(--s) * 12) 100%, calc(var(--s) * 12) calc(100% - var(--s) * 3), calc(var(--s) * 9) calc(100% - var(--s) * 3), calc(var(--s) * 9) calc(100% - var(--s) * 6), calc(var(--s) * 6) calc(100% - var(--s) * 6), calc(var(--s) * 6) calc(100% - var(--s) * 9), calc(var(--s) * 3) calc(100% - var(--s) * 9), calc(var(--s) * 3) calc(100% - var(--s) * 12), 0 calc(100% - var(--s) * 12), 0 calc(var(--s) * 12), calc(var(--s) * 3) calc(var(--s) * 12), calc(var(--s) * 3) calc(var(--s) * 9), calc(var(--s) * 6) calc(var(--s) * 9), calc(var(--s) * 6) calc(var(--s) * 6), calc(var(--s) * 9) calc(var(--s) * 6), calc(var(--s) * 9) calc(var(--s) * 3), calc(var(--s) * 12) calc(var(--s) * 3)); }
+.hole::before { content: ""; position: absolute; right: 50%; top: calc(50% - var(--s) * 1.5); width: calc(var(--s) * 12); height: calc(var(--s) * 3); background: linear-gradient(#2a1118 33%, #f2565b 33% 66%, #2a1118 66%); }
+.hole { position: absolute; left: calc(var(--s) * 8); top: 50%; width: calc(var(--s) * 8); height: calc(var(--s) * 8); margin-top: calc(var(--s) * -4); background: #2a1118; box-shadow: calc(var(--s) * -2) 0 #bf2b45, calc(var(--s) * 2) 0 #bf2b45, 0 calc(var(--s) * -2) #bf2b45, 0 calc(var(--s) * 2) #bf2b45; }
+.tag .row { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: calc(var(--s) * 3) 0; border-bottom: var(--s) solid #dcb594; }
+.tag .row > span, .tag .row > label { color: #75483a; font-weight: 700; }
+.tag input { width: 100%; height: 52px; padding: 0 12px; border: var(--s) solid #75483a; border-radius: 0; background: #fff; color: var(--ink); font: 400 18px/1 var(--body); }
+.tag input::placeholder { color: #6f6a72; opacity: 1; }
+.tag .err { grid-column: 2; color: #9c1c36; font-size: 16px; font-weight: 700; }
+.tag .send { margin-top: calc(var(--s) * 7); }
+.tag .send .btn { width: calc(100% - var(--s) * 2); }
+.tag .note { margin-top: 12px; font-size: 16px; color: #4a2c2a; line-height: 1.65; }
+.tag textarea { width: 100%; height: 5.6em; margin-top: 12px; padding: 10px 12px; border: var(--s) solid #75483a; border-radius: 0; background: #fff; color: var(--ink); font: 400 16px/1.6 var(--body); resize: none; }
+.tag .done { font-weight: 700; margin-top: calc(var(--s) * 6); outline: 0; }
+
+footer { background: #1d2233; color: var(--mist); padding: 40px var(--pad) 104px; display: grid; grid-template-columns: 1fr auto; gap: 16px 48px; align-items: start; border-top: calc(var(--s) * 2) solid #565f76; }
+footer .px { color: var(--cream); }
+footer ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+footer a { display: inline-block; padding: 8px 0; text-underline-offset: 5px; }
+.check { position: fixed; z-index: 50; right: 12px; bottom: 12px; max-width: 340px; padding: 16px 20px; background: #fff; color: #111; font-size: 15px; box-shadow: 0 0 0 4px #111; }
+.check li { list-style: square inside; }
+
+@media (min-width: 1000px) and (max-height: 720px) { .top { padding-block: 6px; } .board { row-gap: 12px; padding-bottom: 14px; } .cap { min-height: 52px; padding-block: 2px; } .facts { gap: 3px; } .facts div { padding-bottom: 3px; } .stage { min-height: calc(var(--s) * 68); } }
+@media (min-width: 640px) and (max-width: 999px) { .hero { min-height: min(100svh, 770px); } }
+@media (max-width: 999px) { .bank { grid-template-columns: repeat(7, calc(var(--s) * 46)); } }
+@media (max-width: 719px) {
+  .bank { grid-template-columns: repeat(4, calc(var(--s) * 46)); margin-inline: auto; }
+  .bank .big { display: block; grid-column: span 2; }
+  .bank .big canvas { width: 100%; }
+  .lockers .head, .office .in, .exit .in { grid-template-columns: minmax(0, 1fr); }
+  .lockers .head { gap: 12px; }
+  .lockers .tell { width: calc(var(--s) * 184); max-width: 100%; min-height: calc(3.5em + 14px); margin-inline: auto; }
+  .exit .in { gap: 24px; } .exit .in > div { display: contents; } .exit h2 { order: 1; } .exit .lead { order: 2; margin-top: -12px; } .exit .tag { order: 3; } .exit .ticket { order: 4; margin-top: 0; justify-self: end; }
+  .tag { padding: calc(var(--s) * 9) calc(var(--s) * 8) calc(var(--s) * 10) calc(var(--s) * 22); }
+  .tag .row { grid-template-columns: minmax(0, 1fr); }
+  .tag .err { grid-column: 1; }
+  footer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .top nav { display: none; } .top .first { display: block; }
+  .top { padding-block: 10px 6px; }
+  .board { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding-top: 4px; padding-bottom: 14px; }
+  h1 { margin-inline: -5px; }
+  .say { order: 1; } .facts { order: 2; } .go { order: 3; justify-self: stretch; }
+  .go .btn { width: calc(100% - var(--s) * 2); }
+  .facts { grid-template-columns: auto auto auto; justify-content: space-between; gap: 0; }
+  .facts div { display: block; min-width: max-content; border: 0; padding: 0; }
+  .facts dt { font-size: 15px; } .facts dd { white-space: nowrap; }
+  .facts.rows { grid-template-columns: minmax(0, 1fr); } .facts.rows div { display: grid; grid-template-columns: 5.4em auto; justify-content: start; } .facts.rows dd { line-height: 36px; }
+  .cap { flex-wrap: wrap; justify-content: flex-start; padding-block: 8px 12px; gap: 4px 8px; }
+  .cap p { order: 5; flex: 1 0 100%; min-height: 1.75em; }
+  .cap .lang { margin-left: auto; margin-right: -8px; } .lang button { min-width: 40px; padding: 0 6px; }
+  .cap .n { min-width: 74px; }
+  .cap .act { order: 6; flex-wrap: wrap; }
+  .strip span { display: none; }
+}
+@media (max-width: 383px) {
+  .bank { grid-template-columns: repeat(3, calc(var(--s) * 46)); }
+  .bank .big { grid-column: span 1; }
+  .lockers .tell { width: calc(var(--s) * 138); min-height: calc(5.25em + 14px); }
+
+  .strip b { display: none; } .strip .btn { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .strip, .strip.on { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+
+<main>
+<div class="hero" id="top">
+  <header class="top">
+    <strong>再試一次</strong>
+    <span class="first">工作室的第一款遊戲</span>
+    <nav aria-label="頁面內容"><a href="#nights">14 個晚上</a><a href="#retry">送錯了怎麼辦</a><a href="#name">試玩版</a></nav>
+  </header>
+  <div class="board">
+    <h1 aria-label="末班貓"><canvas id="led" aria-hidden="true"></canvas></h1>
+    <dl class="facts">
+      <div><dt>預計發車</dt><dd class="px" data-set="上市時間">明年秋天</dd></div>
+      <div><dt>票價</dt><dd class="px"><span data-set="售價">290</span> 元</dd></div>
+      <div><dt>月台</dt><dd class="px" id="os">PC/Mac</dd></div>
+    </dl>
+    <div class="say">
+      <p class="px"><span class="seg">車開走了，</span><span class="seg">東西還在月台上。</span></p>
+      <p><span class="seg">你是橘貓站長，</span><span class="seg">把乘客掉的東西送回去。</span></p>
+    </div>
+    <div class="go"><a class="btn" href="#name" id="cta">留信箱，等試玩版</a></div>
+  </div>
+  <section class="stage" id="stage" aria-label="先玩一小段：把三件東西送回主人腳邊">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="tube" aria-hidden="true"></div>
+    <div id="spots"></div>
+    <div class="bubble px" id="bubble" aria-hidden="true" hidden></div>
+  </section>
+  <div class="cap">
+    <span class="n" id="count">送回 0／3</span>
+    <span class="pans" id="pans" hidden><button class="pan l" id="panL" type="button" aria-label="往左走"><i></i></button><button class="pan r" id="panR" type="button" aria-label="往右走"><i></i></button></span>
+    <p id="cap" aria-live="polite">點一樣東西，再點一雙腳。用鍵盤的話，按左右鍵和空白鍵。</p>
+    <span class="act" id="act" hidden><a class="btn" href="#name" id="see">看那一件</a><button class="btn quiet" type="button" id="again">再玩一次</button></span>
+    <span class="lang" role="group" aria-label="試玩的語言"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button></span>
+  </div>
+</div>
+
+<div class="strip" id="strip"><b>末班<i>貓</i></b><span>預計<span data-set="上市時間">明年秋天</span>，<span data-set="售價">290</span> 元</span><a class="btn" href="#name">留信箱，等試玩版</a></div>
+
+<section class="room lockers" id="nights">
+  <canvas aria-hidden="true"></canvas>
+  <div class="head">
+    <h2 class="px"><span class="seg">14 個晚上，</span><span class="seg">一格一個</span></h2>
+    <p>一個晚上大概 20 分鐘，送完一格就可以去睡。<span class="seg">14 格全部送完，</span><span class="seg">大約 4 小時 40 分。</span></p>
+  </div>
+  <ul class="bank" id="bank"></ul>
+  <p class="tell" id="tell" aria-live="polite">雨傘、考卷、圍巾已經放進來了。其他的還鎖著，敲敲看。</p>
+</section>
+
+<section class="room office" id="retry">
+  <canvas aria-hidden="true"></canvas>
+  <div class="in">
+    <div>
+      <h2 class="px"><span class="seg">送錯了，</span><span class="seg">再試一次。</span></h2>
+      <p>沒有戰鬥，也不會死掉。把傘拿給沒掉傘的人，對方只會說「不是我的」，你再去問下一雙腳。</p>
+      <p style="margin-top:1em">「再試一次」也是我們工作室的名字。桌子底下就是全部的人：兩個，加一隻貓。《末班貓》是第一款遊戲。</p>
+    </div>
+    <div class="tally">
+      <canvas id="tally" aria-hidden="true"></canvas>
+      <p id="wrong">今晚還沒送錯過，黑板是空的。</p>
+      <button class="btn quiet" type="button" id="replay">回月台送東西</button>
+    </div>
+  </div>
+</section>
+
+<section class="room exit" id="name">
+  <canvas aria-hidden="true"></canvas>
+  <div class="in">
+    <div>
+      <h2 class="px"><span class="seg">這件沒寫名字，</span><span class="seg">是你的嗎？</span></h2>
+      <p class="lead">裡面是《末班貓》的試玩版。在名牌寫上信箱，做好了就送過去。</p>
+      <div class="ticket">
+        <p class="px">末班貓</p>
+        <dl>
+          <dt>推出</dt><dd>預計<span data-set="上市時間">明年秋天</span></dd>
+          <dt>價錢</dt><dd><span data-set="售價">290</span> 元</dd>
+          <dt>電腦</dt><dd data-set="平台">PC、Mac</dd>
+          <dt>語言</dt><dd data-set="語言">繁體中文、英文、日文</dd>
+        </dl>
+      </div>
+    </div>
+    <form class="tag" id="form" novalidate>
+      <i class="hole" id="hole" aria-hidden="true"></i>
+      <div class="row"><span>品名</span><strong>《末班貓》試玩版</strong></div>
+      <div class="row"><label for="mail">失主</label><input id="mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="你的信箱" required aria-describedby="err"><span class="err" id="err" role="alert" hidden></span></div>
+      <div class="send" id="send"><button class="btn" type="submit">留信箱，等試玩版</button><p class="note" id="note">目前還不能線上送出。按下去會寫成一段字，讓你複製。</p></div>
+      <div id="out" hidden>
+        <p class="done" id="outMsg" tabindex="-1"></p>
+        <textarea id="text" readonly aria-label="要傳出去的字"></textarea>
+        <div class="send"><button class="btn" type="button" id="copy">複製這段字</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><p class="px"><span class="seg">天亮了，</span><span class="seg">站長下班。</span></p><p>再試一次，兩個人的獨立遊戲工作室</p></div>
+  <ul><li><a href="#top">回月台</a></li><li><a href="#nights">14 個晚上</a></li><li><a href="#retry">送錯了怎麼辦</a></li><li><a href="#name">試玩版</a></li></ul>
+</footer>
+
+<script>
+/* ---- 畫圖工具：全部畫在低解析度的格子上，再整數倍放大，全頁只有一種像素大小 ---- */
+const 色 = {
+  n0:'#0a1220', n1:'#111e35', n2:'#1a2e4c', n3:'#28456a', n4:'#41688c', n5:'#6f97ad',
+  m0:'#0f2a31', m1:'#1b4a4c', m2:'#2d7168', m3:'#59a48c', m4:'#a5d8b6', m5:'#e4f6d8',
+  c0:'#6b2418', c1:'#a8401a', c2:'#e06c1c', c3:'#fb9a37', c4:'#ffc877', cw:'#fff1d6', cs:'#dcb594',
+  r0:'#6e1a30', r1:'#bf2b45', r2:'#f2565b', p1:'#e98a86',
+  y0:'#8f5f1a', y1:'#d99a26', y2:'#ffd257',
+  g0:'#1d2233', g1:'#343b50', g2:'#565f76', g3:'#868fa0', g4:'#b9c0c4', g5:'#e6e8e0',
+  k:'#2a1118', kk:'#0b0d17',
+  d0:'#3d3a6b', d1:'#6d5590', d2:'#b9709a', d3:'#f0958c', d4:'#ffc08c', d5:'#ffe6b0',
+  w0:'#4a2c2a', w1:'#75483a', w2:'#a56c4a', w3:'#d19a66'
+};
+const 新布 = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; };
+function 筆(c) {
+  const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false;
+  const G = {
+    c, x, w: c.width, h: c.height,
+    r(a, b, w, h, f) { x.fillStyle = 色[f] || f; x.fillRect(Math.round(a), Math.round(b), Math.round(w), Math.round(h)); return G; },
+    p(a, b, f) { return G.r(a, b, 1, 1, f); },
+    // 橢圓：一列一列填，不做反鋸齒
+    e(cx, cy, rx, ry, f) { x.fillStyle = 色[f] || f; for (let j = Math.ceil(cy - ry); j <= cy + ry; j++) { const t = 1 - ((j - cy) / ry) ** 2; if (t <= 0) continue; const d = rx * Math.sqrt(t), a = Math.round(cx - d), b = Math.round(cx + d); x.fillRect(a, j, Math.max(1, b - a), 1); } return G; },
+    // 多邊形
+    v(pts, f) { x.fillStyle = 色[f] || f; const ys = pts.map(p => p[1]), t = Math.floor(Math.min(...ys)), b = Math.ceil(Math.max(...ys)); for (let j = t; j < b; j++) { const y = j + .5, xs = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; if ((p[1] <= y) !== (q[1] <= y)) xs.push(p[0] + (y - p[1]) / (q[1] - p[1]) * (q[0] - p[0])); }); xs.sort((m, n) => m - n); for (let i = 0; i + 1 < xs.length; i += 2) { const a = Math.round(xs[i]), e = Math.round(xs[i + 1]); if (e > a) x.fillRect(a, j, e - a, 1); } } return G; },
+    l(a, b, c2, d, f, t = 1) { const n = Math.max(Math.abs(c2 - a), Math.abs(d - b), 1); for (let i = 0; i <= n; i++) G.r(Math.round(a + (c2 - a) * i / n), Math.round(b + (d - b) * i / n), t, t, f); return G; },
+    // 曲線，粗細可以從 t0 變到 t1
+    q(a, b, mx, my, c2, d, f, t0 = 1, t1 = t0) { const n = Math.max(40, Math.round((Math.abs(c2 - a) + Math.abs(d - b) + Math.abs(mx - a)) * 1.6)); for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u, t = Math.round(t0 + (t1 - t0) * u), X = v * v * a + 2 * u * v * mx + u * u * c2, Y = v * v * b + 2 * u * v * my + u * u * d; G.r(Math.round(X - t / 2), Math.round(Y - t / 2), t, t, f); } return G; },
+    // 網點：lv 0–16，照 4×4 的順序補點
+    d(a, b, w, h, f, lv) { x.fillStyle = 色[f] || f; const M = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; a |= 0; b |= 0; for (let j = b; j < b + h; j++) for (let i = a; i < a + w; i++) { const L = typeof lv === 'function' ? lv(i, j) : lv; if (M[(j & 3) * 4 + (i & 3)] < L) x.fillRect(i, j, 1, 1); } return G; },
+    // 一列字元一列像素
+    s(rows, a, b, map, flip) { rows.forEach((row, j) => { [...row].forEach((ch, i) => { const f = map[ch]; if (f) G.r(a + (flip ? row.length - 1 - i : i), b + j, 1, 1, f); }); }); return G; },
+    i(img, a, b, flip) { if (flip) { x.save(); x.translate(Math.round(a) + img.width, Math.round(b)); x.scale(-1, 1); x.drawImage(img, 0, 0); x.restore(); } else x.drawImage(img, Math.round(a), Math.round(b)); return G; },
+    // 外框：在有顏色的格子外面描一圈
+    o(f) { const w = c.width, h = c.height, D = x.getImageData(0, 0, w, h).data, on = (i, j) => i >= 0 && j >= 0 && i < w && j < h && D[(j * w + i) * 4 + 3] > 0; x.fillStyle = 色[f] || f; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (!on(i, j) && (on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1))) x.fillRect(i, j, 1, 1); return G; }
+  };
+  return G;
+}
+
+/* ---- 站長：橘貓，戴帽子 ---- */
+const 帽 = [
+  '....nnnnnnnn....',
+  '..nnNNNNNNNNnn..',
+  '.nNNNNNYYNNNNNn.',
+  '.NNNNNYyyYNNNNN.',
+  '..NNNNNYYNNNNN..',
+  '..RRRRRRRRRRRR..',
+  '..RrRRRRRRRRRR..',
+  '.KKKKKKKKKKKKKK.',
+  '..kkkkkkkkkkkk..'];
+const 帽色 = { n: 'n4', N: 'n3', Y: 'y2', y: 'y1', R: 'r1', r: 'r2', K: 'kk', k: 'g0' };
+function 貓頭(g, x, y, o = {}) { // 26×25，x,y 是左上角
+  const L = o.look || 0, cx = x + 13;
+  // 耳朵
+  g.v([[x + 2, y + 12], [x + 3, y + 1], [x + 5, y + 1], [x + 11, y + 8]], 'c2').v([[x + 24, y + 12], [x + 23, y + 1], [x + 21, y + 1], [x + 15, y + 8]], 'c2');
+  g.v([[x + 4, y + 10], [x + 4.4, y + 4], [x + 8, y + 8]], 'p1').v([[x + 22, y + 10], [x + 21.6, y + 4], [x + 18, y + 8]], 'p1');
+  // 臉
+  g.e(cx, y + 15.5, 12, 8.6, 'c2').e(cx, y + 14.5, 11, 7, 'c3');
+  g.r(x + 1, y + 16, 2, 2, 'c2').r(x + 23, y + 16, 2, 2, 'c2');
+  // 臉頰的條紋
+  g.r(x + 1, y + 14, 4, 1, 'c1').r(x + 2, y + 17, 3, 1, 'c1').r(x + 21, y + 14, 4, 1, 'c1').r(x + 21, y + 17, 3, 1, 'c1');
+  // 嘴
+  g.e(cx + L, y + 19.5, 6, 3.8, 'cw');
+  g.r(cx + L - 1, y + 17, 3, 1, 'r2').p(cx + L, y + 18, 'r1');
+  if (o.mouth === 'open') g.r(cx + L - 1, y + 20, 3, 2, 'r0').r(cx + L - 1, y + 19, 3, 1, 'c0'); else g.p(cx + L, y + 19, 'c0').r(cx + L - 2, y + 20, 2, 1, 'c0').r(cx + L + 1, y + 20, 2, 1, 'c0');
+  // 眼睛
+  const ex = [cx + L - 7, cx + L + (L > 0 ? 4 : 5)];
+  if (o.sleep) ex.forEach(e => g.r(e, y + 16, 3, 1, 'k').p(e - 1, y + 15, 'k').p(e + 3, y + 15, 'k'));
+  else if (o.happy) ex.forEach(e => g.r(e, y + 14, 3, 1, 'k').p(e - 1, y + 15, 'k').p(e + 3, y + 15, 'k'));
+  else if (o.blink) ex.forEach(e => g.r(e - 1, y + 16, 4, 1, 'k'));
+  else ex.forEach(e => { g.r(e, y + 13, 3, 5, 'k'); g.r(e, y + 14, 2, 1, 'cw').p(e, y + 15, 'cw').p(e + 2, y + 16, 'y1'); });
+  if (!o.nohat) g.s(帽, x + 5, y - 1, 帽色);
+}
+const 貓存 = {};
+function 貓(pose, f = 0, o = {}) { // 回傳 64×56 的布，腳底在 y=54，身體中心在 x=30，朝右
+  const key = pose + f + JSON.stringify(o); if (貓存[key]) return 貓存[key];
+  const g = 筆(新布(64, 56)), B = 54;
+  if (pose === 'walk' || pose === 'stand') {
+    const bob = pose === 'walk' ? [0, -1, 0, -1][f] : 0, y = B - 24 + bob;
+    const st = pose === 'walk' ? [[4, -3, -4, 3], [1, -1, -1, 1], [-3, 4, 3, -4], [-1, 1, 1, -1]][f] : [0, 0, 0, 0], up = pose === 'walk' ? [[0, 1, 0, 1], [2, 0, 2, 0], [1, 0, 1, 0], [0, 2, 0, 2]][f] : [0, 0, 0, 0];
+    // 尾巴：往上翹，尾端彎
+    const t = (o.tail || 0); g.q(12, y + 8, 2, y + 4, 5 + t, y - 9, 'c1', 5, 4); g.q(5 + t, y - 9, 6 + t, y - 13, 9 + t, y - 13, 'c1', 4, 4); g.q(12, y + 7, 2, y + 3, 5 + t, y - 9, 'c2', 4, 3); g.r(3 + t, y - 6, 4, 2, 'c1').r(4, y, 4, 2, 'c1');
+    // 遠側的腳
+    [[18 + st[1], up[1]], [38 + st[3], up[3]]].forEach(([a, u]) => g.r(a, y + 13, 5, B - y - 13 - u, 'c1').r(a, B - 2 - u, 6, 2, 'cs'));
+    // 身體
+    g.e(28, y + 10, 18, 8.4, 'c2').e(28, y + 8, 16, 6, 'c3').e(30, y + 16, 12, 2.6, 'cw');
+    [[15, 5], [21, 6], [27, 6]].forEach(([a, h]) => g.r(a, y + 2, 3, h, 'c1').r(a + 1, y + 2 + h, 1, 1, 'c1'));
+    // 近側的腳
+    [[14 + st[0], up[0]], [34 + st[2], up[2]]].forEach(([a, u]) => g.r(a, y + 12, 6, B - y - 12 - u, 'c2').r(a, y + 12, 2, B - y - 14 - u, 'c3').r(a, B - 3 - u, 7, 3, 'cw'));
+    貓頭(g, 34, y - 13, { look: 3, ...o });
+  } else if (pose === 'sit') {
+    const y = B - 28, t = o.tail || 0;
+    g.q(16, B - 4, 6, B - 3, 4, B - 9 - t, 'c1', 5, 4).q(16, B - 5, 6, B - 4, 4, B - 9 - t, 'c2', 4, 3);
+    g.e(24, B - 11, 13, 11, 'c2').e(26, B - 13, 10, 9, 'c3').v([[18, B - 14], [26, y + 2], [42, y + 2], [42, B - 4], [22, B - 2]], 'c3');
+    [[14, B - 16], [13, B - 12], [15, B - 8]].forEach(([a, b]) => g.r(a, b, 6, 2, 'c1'));
+    g.e(38, y + 14, 5, 9, 'cw'); g.r(33, B - 12, 5, 10, 'c2').r(39, B - 12, 5, 10, 'c3').r(32, B - 3, 7, 3, 'cw').r(39, B - 3, 7, 3, 'cw').r(16, B - 3, 12, 3, 'cw').r(16, B - 4, 11, 1, 'c1');
+    貓頭(g, 26, y - 13 + 3, { look: 3, ...o });
+  } else if (pose === 'front') {
+    const y = B - 28, t = o.tail || 0;
+    g.q(42, B - 4, 54, B - 2, 55, B - 10 - t, 'c1', 5, 4).q(42, B - 5, 54, B - 3, 55, B - 10 - t, 'c2', 4, 3);
+    g.e(31, B - 11, 14, 11, 'c2').e(31, B - 14, 11, 10, 'c3');
+    [[17, B - 13], [17, B - 9], [40, B - 13], [40, B - 9]].forEach(([a, b]) => g.r(a, b, 5, 2, 'c1'));
+    g.e(31, B - 13, 6, 8, 'cw'); g.r(24, B - 10, 6, 8, 'c3').r(32, B - 10, 6, 8, 'c3').r(30, B - 8, 2, 7, 'c1').r(23, B - 3, 7, 3, 'cw').r(32, B - 3, 7, 3, 'cw').r(15, B - 3, 7, 3, 'cw').r(41, B - 3, 7, 3, 'cw');
+    貓頭(g, 18, y - 10, { look: 0, ...o });
+  } else if (pose === 'curl') { // 睡成一團，帽子歪一邊
+    g.e(30, B - 9, 21, 9.4, 'c2').e(29, B - 11, 18, 7.2, 'c3');
+    [[17, 5], [23, 6], [29, 5]].forEach(([a, h]) => g.r(a, B - 18, 3, h, 'c1'));
+    g.q(10, B - 6, 14, B, 34, B - 3, 'c1', 6, 5).q(10, B - 7, 14, B - 1, 34, B - 4, 'c2', 5, 4).r(30, B - 6, 5, 4, 'cw').r(18, B - 4, 3, 4, 'c1').r(24, B - 4, 3, 4, 'c1');
+    貓頭(g, 32, B - 24, { look: -1, sleep: 1, ...o });
+  }
+  g.o('k'); return 貓存[key] = g.c;
+}
+
+/* ---- 掉的東西 ---- */
+const 物 = {
+  傘(g, x, y) { // 躺著的傘，42×11
+    g.q(x + 1, y + 4, x - 1, y + 10, x + 5, y + 9, 'y1', 2, 2).r(x + 1, y + 3, 9, 2, 'y1').r(x + 1, y + 3, 8, 1, 'y2');
+    g.v([[x + 9, y + 1], [x + 13, y - 1], [x + 33, y + 2], [x + 33, y + 6], [x + 13, y + 9], [x + 9, y + 7]], 'n4').v([[x + 10, y + 1], [x + 13, y], [x + 32, y + 2.4], [x + 32, y + 4], [x + 10, y + 4]], 'n5');
+    g.l(x + 11, y + 6, x + 31, y + 5, 'n3').r(x + 21, y, 2, 8, 'n3').r(x + 33, y + 3, 6, 2, 'g4');
+  },
+  卷(g, x, y) { // 考卷，20×13
+    g.v([[x, y + 3], [x + 15, y], [x + 20, y + 9], [x + 4, y + 13]], 'g5').v([[x + 15, y], [x + 20, y + 9], [x + 17, y + 7]], 'g4');
+    g.l(x + 4, y + 5, x + 11, y + 3, 'g3').l(x + 5, y + 7, x + 14, y + 5, 'g3').l(x + 6, y + 9, x + 12, y + 8, 'g3').l(x + 14, y + 8, x + 16, y + 6, 'r1').p(x + 13, y + 7, 'r1').l(x + 7, y + 11, x + 13, y + 10, 'g3');
+  },
+  巾(g, x, y) { // 圍巾，對折放在地上，36×15
+    g.r(x + 4, y, 26, 6, 'r2').e(x + 30, y + 6.5, 5, 6.5, 'r1').r(x + 9, y + 7, 21, 6, 'r1').r(x + 4, y + 5, 26, 1, 'r1').r(x + 9, y + 12, 21, 1, 'r0').r(x + 9, y + 6, 20, 1, 'k').e(x + 30, y + 6.5, 2, 1.2, 'k');
+    [8, 15, 22].forEach(i => g.r(x + i, y, 3, 6, 'cw').r(x + i, y + 5, 3, 1, 'cs')); [13, 20, 27].forEach(i => g.r(x + i, y + 7, 3, 6, 'cs'));
+    [0, 2, 4].forEach(i => g.r(x, y + i, 4, 1, 'cw').r(x + 5, y + 7 + i, 4, 1, 'cs'));
+  },
+  包裹(g, x, y) { // 沒寫名字的那一件，34×27
+    g.r(x, y + 4, 34, 23, 'w2').r(x, y + 4, 34, 7, 'w3').r(x, y + 11, 34, 1, 'w1').r(x + 30, y + 12, 4, 15, 'w1').r(x + 15, y + 4, 3, 23, 'cw').r(x + 17, y + 4, 1, 23, 'cs').r(x, y + 17, 34, 2, 'cw').r(x, y + 18, 34, 1, 'cs');
+    g.e(x + 12, y + 2, 4, 2.6, 'cw').e(x + 21, y + 2, 4, 2.6, 'cw').r(x + 11, y + 2, 3, 1, 'w2').r(x + 20, y + 2, 3, 1, 'w2').r(x + 15, y + 2, 3, 3, 'cs');
+  }
+};
+const 物圖 = {}; const 物尺 = { 傘: [42, 12], 卷: [21, 14], 巾: [37, 15], 包裹: [34, 28] };
+function 物件(n) { if (物圖[n]) return 物圖[n]; const [w, h] = 物尺[n], g = 筆(新布(w + 4, h + 5)); 物[n](g, 2, 3); g.o('k'); return 物圖[n] = g.c; }
+
+/* ---- 乘客：站長只看得到腳 ---- */
+const 鞋 = {
+  皮: { rows: [
+    '....aaaaaa..............',
+    '....aabbbba.............',
+    '...aabbbbbbaa...........',
+    '...aabbbbcbbbbaa........',
+    '..aabbbbbbcbbbbbbaaa....',
+    '..aabbbbbbbbbbbbccbbaa..',
+    '..aaabbbbbbbbbbbbbbcbba.',
+    '..aaaaaaaaaaaaaaaaaaaaa.',
+    '..kkkkkkkkkkkkkkkkkkkkk.',
+    '..kkkkk....kkkkkkkkkkk..'], map: { a: 'w0', b: 'w1', c: 'w3', k: 'kk' } },
+  球: { rows: [
+    '....aaaaaaa.............',
+    '....abbbbbba............',
+    '...aabbbbcbba...........',
+    '...abbdbbbcbbaa.........',
+    '..aabbddbbbcbbbaaa......',
+    '..abbbbddbbbbbbbbbaaa...',
+    '..abbbbbddbbbbbbaaaaaa..',
+    '..aaaaaaaaaaaaaaaaaaaaa.',
+    '..eeeeeeeeeeeeeeeeeeeee.',
+    '..eeeeeeeeeeeeeeeeeeeee.'], map: { a: 'g4', b: 'g5', c: 'g3', d: 'n4', e: 'm4' } },
+  布: { rows: [
+    '........................',
+    '........................',
+    '...aaa....cc............',
+    '...abba...cca...........',
+    '..aabbaa..ccaaa.........',
+    '..abbbbaaacc.bbaaa......',
+    '..abbbbbbbccbbbbbbaaa...',
+    '..aabbbbbbbbbbbbbbbbaa..',
+    '..kkkkkkkkkkkkkkkkkkkk..',
+    '..kkkkkkkkkkkkkkkkkkk...'], map: { a: 'd0', b: 'd1', c: 'd0', k: 'kk' } }
+};
+// 一條腿：從 top 到腳踝，lx 是腳跟，lift 是抬高幾格
+function 腿(g, k, hx, lx, fy, top, far) {
+  const ay = fy - 9, mid = (hx + lx) / 2 + (lx - hx) * .1, ky = Math.min(ay - 20, fy - 60);
+  if (k === '濕') {
+    const A = far ? 'g0' : 'g1', H = far ? 'g1' : 'g2';
+    g.v([[hx + 1, top], [hx + 22, top], [mid + 20, ky], [lx + 18, ay + 2], [lx + 1, ay + 2], [mid + 1, ky]], A).v([[hx + 3, top], [hx + 9, top], [mid + 8, ky], [lx + 7, ay + 1], [lx + 3, ay + 1], [mid + 3, ky]], H);
+    // 濕掉的褲管
+    g.x.globalCompositeOperation = 'source-atop'; g.d(lx - 14, ay - 34, 50, 36, 'kk', (i, j) => (j - (ay - 34)) / 2.4 - (far ? 0 : 1)); g.x.globalCompositeOperation = 'source-over';
+    g.l(lx + 4, ay - 14, lx + 4, ay - 9, far ? 'n2' : 'n4').l(lx + 12, ay - 20, lx + 12, ay - 17, 'n3');
+    g.s(鞋.皮.rows, lx - 1, fy - 9, 鞋.皮.map);
+  } else if (k === '生') {
+    const A = far ? 'n1' : 'n2', H = far ? 'n2' : 'n3';
+    g.v([[hx + 1, top], [hx + 21, top], [mid + 20, ky], [lx + 19, ay - 1], [lx + 16, ay + 3], [lx + 2, ay + 3], [lx, ay - 1], [mid, ky]], A).v([[hx + 2, top], [hx + 7, top], [mid + 6, ky], [lx + 5, ay], [lx + 2, ay], [mid + 2, ky]], H);
+    g.v([[hx + 11, top], [hx + 14, top], [mid + 13, ky], [lx + 12, ay], [lx + 9, ay], [mid + 10, ky]], far ? 'g3' : 'g5');
+    g.l(lx + 1, ay - 5, lx + 7, ay - 3, A).l(lx + 13, ay - 4, lx + 18, ay - 6, H).l(lx + 2, ay - 1, lx + 8, ay, 'n1').l(lx + 13, ay, lx + 17, ay - 1, 'n1');
+    g.s(鞋.球.rows, lx - 1, fy - 9, 鞋.球.map);
+  } else {
+    // 毛線襪
+    const u = far ? 40 : 46; g.r(lx + 4, fy - u, 11, u - 4, far ? 'cs' : 'cw').r(lx + 12, fy - u, 3, u - 4, far ? 'w3' : 'cs');
+    for (let j = fy - (far ? 34 : 42); j < fy - 6; j += 8) g.r(lx + 4, j, 11, 3, far ? 'r0' : 'r1');
+    g.r(lx + 3, fy - 8, 4, 4, far ? 'cs' : 'cw');
+    g.s(鞋.布.rows, lx - 1, fy - 9, 鞋.布.map);
+  }
+}
+/* 乘客：k 種類、x 左邊、fy 腳底、top 畫到哪裡、ph 走路的第幾格（null 是站著）、朝哪邊 */
+function 乘客(k, H, ph, flip) {
+  const w = 96, g = 筆(新布(w, H)), fy = H - 6, st = ph == null ? [0, 0, 0, 0] : [[-9, 9, 0, 3], [-4, 4, 3, 0], [9, -9, 3, 0], [4, -4, 0, 3]][ph & 3];
+  const hx = 30, a = hx + 16 + st[1], b = hx - 2 + st[0];
+  腿(g, k, hx + 12, a, fy - 3 - st[3], -4, 1); 腿(g, k, hx, b, fy - st[2], -4, 0);
+  if (k === '濕') { // 外套下襬與公事包
+    g.v([[hx - 5, -2], [hx + 40, -2], [hx + 42, H - 112], [hx - 7, H - 110]], 'w1').v([[hx - 5, -2], [hx + 4, -2], [hx + 3, H - 110], [hx - 7, H - 110]], 'w2').r(hx + 18, 0, 2, H - 111, 'w0');
+    g.r(hx + 34, H - 121, 9, 13, 'cs').r(hx + 34, H - 121, 3, 13, 'w3').r(hx + 34, H - 108, 8, 2, 'g0').r(hx + 25, H - 105, 34, 26, 'w0').r(hx + 25, H - 105, 34, 3, 'w1').r(hx + 25, H - 92, 34, 1, 'kk').r(hx + 40, H - 94, 5, 5, 'y1');
+  } else if (k === '生') { // 外套
+    g.v([[hx - 3, -2], [hx + 36, -2], [hx + 37, H - 114], [hx - 4, H - 114]], 'g5').r(hx - 4, H - 120, 41, 5, 'n3').v([[hx + 25, -2], [hx + 36, -2], [hx + 37, H - 120], [hx + 25, H - 120]], 'g4').r(hx + 28, H - 128, 9, 10, 'cs').r(hx + 28, H - 118, 9, 6, 'cs').r(hx + 28, H - 128, 3, 14, 'w3');
+  } else { // 長裙
+    const s = ph == null ? 0 : [-3, -1, 3, 1][ph & 3];
+    g.v([[hx + 1, -2], [hx + 34, -2], [hx + 43 + s, H - 43], [hx - 8 + s, H - 41]], 'd1').v([[hx + 1, -2], [hx + 8, -2], [hx + 2 + s, H - 42], [hx - 8 + s, H - 42]], 'd2').v([[hx + 26, -2], [hx + 34, -2], [hx + 43 + s, H - 43], [hx + 31 + s, H - 42]], 'd0');
+    g.v([[hx + 13, -2], [hx + 15, -2], [hx + 14 + s, H - 42], [hx + 11 + s, H - 42]], 'd0').r(hx - 8 + s, H - 45, 51, 2, 'd0').d(hx - 8 + s, H - 49, 51, 3, 'd3', (i) => (i % 6 < 2 ? 16 : 0));
+  }
+  g.o('kk'); if (!flip) return g.c; const f = 筆(新布(w, H)); f.i(g.c, 0, 0, true); return f.c;
+}
+/* 腳邊的東西 */
+const 腳邊 = {
+  濕() { const g = 筆(新布(84, 14)); g.e(42, 7, 40, 5, 'n3').e(40, 6, 34, 3.4, 'n4').e(24, 5, 10, 1.4, 'm4').e(56, 7, 12, 1.2, 'n5'); return g.c; },
+  生() { const g = 筆(新布(42, 46)); // 書包，拉鍊沒拉
+    g.v([[14, 12], [28, 6], [31, 14], [18, 18]], 'g5').v([[18, 8], [26, 10], [24, 18], [15, 16]], 'g4').l(19, 11, 24, 12, 'r1').l(18, 14, 23, 15, 'g3');
+    g.v([[5, 18], [9, 13], [33, 13], [37, 18], [39, 42], [3, 42]], 'm2').v([[5, 18], [9, 13], [15, 13], [12, 42], [3, 42]], 'm3').r(7, 14, 28, 2, 'kk').r(9, 26, 24, 13, 'm1').r(9, 26, 24, 2, 'm3').r(18, 28, 6, 2, 'y1').q(10, 14, 12, 4, 20, 12, 'm1', 2).r(34, 20, 4, 18, 'm1').r(28, 20, 4, 4, 'y2');
+    g.o('kk'); return g.c; },
+  冷() { const g = 筆(新布(52, 46)); // 布袋，裡面有毛線球
+    g.l(11, 2, 22, 18, 'g4', 2).l(33, 1, 24, 18, 'g4', 2).r(9, 1, 3, 3, 'y1').r(33, 0, 3, 3, 'y1');
+    g.e(22, 16, 10, 9, 'r1').e(21, 14, 7, 5, 'r2').l(15, 12, 28, 18, 'r0').l(17, 9, 29, 13, 'r0').l(14, 16, 25, 22, 'r0');
+    g.v([[4, 18], [38, 18], [41, 42], [2, 42]], 'w3').v([[31, 18], [38, 18], [41, 42], [32, 42]], 'w2').r(4, 18, 34, 2, 'cw').q(12, 19, 20, 32, 30, 19, 'w1', 2).r(12, 30, 5, 5, 'n4').r(20, 34, 5, 5, 'n4').r(27, 29, 4, 5, 'n4');
+    g.o('kk'); g.q(38, 20, 48, 26, 44, 42, 'r2', 1).q(44, 42, 46, 45, 51, 43, 'r2', 1); return g.c; }
+};
+
+/* ---- 月台：站長眼睛的高度 ---- */
+const 亂 = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+function 天空(g, w, F, 層) { const n = 層.length - 1, bh = F / n; 層.forEach((c, i) => { if (!i) return g.r(0, 0, w, F, c); g.d(0, (i - 1) * bh, w, bh + 1, c, (a, b) => (b - (i - 1) * bh) / bh * 17).r(0, i * bh, w, F - i * bh, c); }); }
+function 街景(g, w, base, 夜, seed = 7) { // 透天厝、鐵窗、水塔
+  const R = 亂(seed), P = 夜 ? ['n1', 'n2', 'n0', 'y2', 'm3'] : ['d0', 'd1', 'd0', 'y2', 'd3']; let x = -8;
+  while (x < w) {
+    const bw = 22 + R() * 26 | 0, hm = Math.max(16, Math.min(40, base * .62 - 14)), bh = 14 + R() * hm | 0, y = base - bh, c = R() < .5 ? P[0] : P[1]; g.r(x, y, bw, bh, c).r(x, y, bw, 1, P[2]).r(x + bw - 1, y, 1, bh, P[2]);
+    if (R() < .55) { const tx = x + 4 + R() * (bw - 16) | 0; g.r(tx, y - 9, 8, 7, 夜 ? 'g2' : 'd2').r(tx, y - 9, 2, 7, 夜 ? 'g3' : 'd3').r(tx + 1, y - 10, 6, 1, 夜 ? 'g3' : 'd3').r(tx, y - 2, 1, 2, P[2]).r(tx + 7, y - 2, 1, 2, P[2]); }
+    else if (R() < .5) g.l(x + 6, y, x + 6, y - 8, P[2]).r(x + 3, y - 8, 7, 1, P[2]).r(x + 4, y - 6, 5, 1, P[2]);
+    for (let j = y + 5; j < base - 8; j += 11) for (let i = x + 4; i < x + bw - 8; i += 10) { const on = R() < .22, wc = on ? (R() < .7 ? P[3] : P[4]) : P[2]; g.r(i, j, 6, 6, wc); if (on) g.r(i, j + 2, 6, 1, 'y1').r(i + 2, j, 1, 6, 'y1'); }
+    x += bw + (R() < .25 ? 5 : 0);
+  }
+}
+function 月台(w, h) {
+  const g = 筆(新布(w, h)), F = h - 40, R = 亂(11);
+  天空(g, w, F, ['n0', 'n1', 'n2', 'n3', 'm2']);
+  for (let i = 0; i < w / 14; i++) g.p(R() * w | 0, R() * F * .5 | 0, R() < .3 ? 'cw' : 'n5');
+  // 山
+  const m = (yy, a, c, s) => { for (let i = 0; i < w; i++) { const y = F - yy - Math.round(Math.sin(i / 53 + s) * a + Math.sin(i / 21 + s * 2) * a * .3); g.r(i, y, 1, F - y, c); } };
+  m(52, 12, 'n2', 1.2); m(38, 9, 'n1', 3.1);
+  街景(g, w, F - 14, true);
+  // 對面的水泥圍籬
+  for (let i = -3; i < w; i += 15) g.r(i, F - 23, 12, 2, 'g1').r(i + 1, F - 21, 2, 11, 'g1').r(i + 5, F - 21, 2, 11, 'g1').r(i + 9, F - 21, 2, 11, 'g1'); g.r(0, F - 19, w, 1, 'g1').r(0, F - 13, w, 1, 'g1');
+  // 道碴與鐵軌
+  g.r(0, F - 11, w, 11, 'g0').d(0, F - 11, w, 11, 'g1', 5).r(0, F - 9, w, 1, 'g3').r(0, F - 8, w, 1, 'kk').r(0, F - 4, w, 1, 'g4').r(0, F - 3, w, 1, 'kk');
+  // 電桿與電線
+  for (let i = 34; i < w + 60; i += 168) { g.r(i, 0, 4, F - 10, 'g0').r(i, 0, 1, F - 10, 'g2'); }
+  // 月台地面
+  g.r(0, F, w, 40, 'm2').r(0, F, w, 2, 'm5').r(0, F + 2, w, 2, 'g3').r(0, F + 4, w, 1, 'm1');
+  // 導盲磚
+  g.r(0, F + 7, w, 6, 'y1').r(0, F + 7, w, 1, 'y2'); for (let i = 2; i < w; i += 5) g.r(i, F + 9, 2, 1, 'y2').r(i + 1, F + 11, 2, 1, 'y2'); for (let i = 0; i < w; i += 20) g.r(i, F + 7, 1, 6, 'y0'); g.r(0, F + 13, w, 1, 'm1');
+  // 地磚
+  g.r(0, F + 22, w, 1, 'm1').r(0, F + 33, w, 1, 'm1'); for (let i = -w; i < w * 2; i += 34) { const c = w / 2, f = y => Math.round(c + (i - c) * (1 + (y - 14) / 60)); for (let y = 14; y < 40; y++) g.p(f(y), F + y, 'm1'); }
+  // 日光燈照下來的亮處
+  for (let i = w / 2 % 142 - 142 + 20; i < w + 80; i += 142) g.d(i - 62, F + 5, 124, 35, 'm4', (a, b) => { const q = ((a - i) / 60) ** 2 + ((b - F - 24) / 17) ** 2; return q > 1 ? 0 : (1 - q) * 11; });
+  return g.c;
+}
+function 遠車(g, x, y) { // 開走的末班車，在山腳下
+  for (let i = 0; i < 3; i++) { g.r(x + i * 23, y, 22, 7, 'g2').r(x + i * 23, y, 22, 1, 'g4').r(x + i * 23, y + 5, 22, 1, 'n4'); for (let j = 0; j < 4; j++) g.r(x + i * 23 + 2 + j * 5, y + 2, 3, 2, 'y2'); g.r(x + i * 23 + 22, y + 2, 1, 4, 'kk'); }
+  g.r(x, y + 3, 1, 2, 'r2');
+}
+
+/* ---- 字幕機的大字，每個字 28×28 點，自己排的 ---- */
+const 字 = (() => {
+  const mk = f => { const g = 筆(新布(28, 28)); f(g); const D = g.x.getImageData(0, 0, 28, 28).data, o = []; for (let j = 0; j < 28; j++) for (let i = 0; i < 28; i++) if (D[(j * 28 + i) * 4 + 3]) o.push([i, j]); return o; };
+  const c = '#fff', 斜 = (g, a, b, x, y, t) => { const n = Math.abs(y - b); for (let i = 0; i <= n; i++) g.r(Math.round(a + (x - a) * i / n), b + i * Math.sign(y - b), t, 1, c); };
+  return {
+    末: mk(g => { g.r(1, 5, 26, 3, c).r(4, 12, 20, 3, c).r(12, 0, 4, 28, c); 斜(g, 9, 14, 0, 24, 4); 斜(g, 15, 14, 24, 24, 4); }),
+    班: mk(g => { g.r(0, 2, 9, 3, c).r(1, 12, 7, 3, c).r(0, 23, 10, 3, c).r(3, 2, 3, 22, c).r(17, 2, 11, 3, c).r(18, 12, 9, 3, c).r(16, 23, 12, 3, c).r(21, 2, 3, 22, c).r(10, 7, 2, 7, c).r(13, 0, 3, 15, c); 斜(g, 13, 15, 9, 27, 3); }),
+    車: mk(g => { g.r(2, 2, 24, 3, c).r(0, 22, 28, 3, c).r(12, 0, 4, 28, c).r(4, 7, 20, 2, c).r(4, 12, 20, 2, c).r(4, 17, 20, 2, c).r(4, 7, 3, 12, c).r(21, 7, 3, 12, c); }),
+    貓: mk(g => { // 右上的兩豎削尖，是耳朵
+      [ '.......###', '....#####.', '.#####....', '###.....##', '#...##..##', '##..##.##.', '##..#..##.', '......##..', '....####..', '..######..', '####..##..', '##....###.', '......###.', '....#####.', '..####.##.', '####...###', '##....####', '....######', '..####.###', '####...###', '##.....###', '......###.', '.....####.', '....#####.', '..###.##..', '###..###..', '#..####...', '...##.....'].forEach((r, j) => [...r].forEach((q, i) => q === '#' && g.p(i, j, c)));
+      g.r(12, 5, 16, 3, c).r(15, 2, 3, 8, c).r(16, 0, 1, 2, c).r(22, 2, 3, 8, c).r(23, 0, 1, 2, c);
+      g.r(13, 12, 15, 2, c).r(13, 25, 15, 3, c).r(13, 12, 3, 16, c).r(25, 12, 3, 16, c).r(19, 12, 3, 16, c).r(13, 18, 15, 2, c); })
+  };
+})();
+
+/* ---- 七段數字，7×11 ---- */
+function 數(g, n, x, y, f) { const T = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abfgcd' }, B = { a: [0, 0, 7, 2], b: [5, 0, 2, 6], c: [5, 5, 2, 6], d: [0, 9, 7, 2], e: [0, 5, 2, 6], f: [0, 0, 2, 6], g: [0, 4.6, 7, 2] }; [...String(n)].forEach((ch, i) => [...T[ch]].forEach(k => { const [a, b, w, h] = B[k]; g.r(x + i * 9 + a, y + b, w, h, f); })); }
+
+/* ---- 置物櫃的一格，46×54 ---- */
+const 櫃 = { w: 46, h: 54 };
+function 櫃門(n, 開, 內) {
+  const g = 筆(新布(46, 54)); g.r(0, 0, 46, 54, 'm1');
+  if (!開) {
+    g.r(1, 1, 44, 52, 'g5').r(1, 1, 44, 2, '#ffffff').r(43, 1, 2, 52, 'g4').r(1, 51, 44, 2, 'g4').r(5, 5, String(n).length > 1 ? 22 : 13, 17, 'n3'); 數(g, n, 8, 8, 'm5');
+    for (let i = 0; i < 4; i++) g.r(12, 40 + i * 3, 22, 1, 'g4');
+    g.r(32, 22, 8, 12, 'g3').r(32, 22, 8, 1, 'g5').r(35, 25, 2, 5, 'kk').r(34, 25, 4, 2, 'kk');
+    if (n > 3) g.r(35, 30, 2, 3, 'y1').r(33, 33, 6, 5, 'y1').r(33, 33, 6, 1, 'y2');
+  } else {
+    g.r(1, 1, 44, 52, 'kk').r(3, 3, 40, 48, 'n1').r(3, 45, 40, 6, 'n2').r(3, 3, 40, 3, 'n0');
+    if (內 === '貓') { const e = [15, 27]; g.e(23, 31, 13, 11, 'n0').v([[11, 28], [12, 16], [20, 23]], 'n0').v([[35, 28], [34, 16], [26, 23]], 'n0'); e.forEach(a => g.r(a, 28, 5, 5, 'y2').r(a + 2, 28, 1, 5, 'kk').r(a, 28, 1, 1, 'n0').r(a + 4, 28, 1, 1, 'n0').r(a, 32, 1, 1, 'n0').r(a + 4, 32, 1, 1, 'n0')); g.r(12, 46, 7, 4, 'cw').r(27, 46, 7, 4, 'cw').r(12, 44, 7, 2, 'c2').r(27, 44, 7, 2, 'c2').r(14, 48, 1, 2, 'cs').r(16, 48, 1, 2, 'cs').r(29, 48, 1, 2, 'cs').r(31, 48, 1, 2, 'cs'); }
+    else if (內 === '傘') { const m = 物件('傘'); g.x.save(); g.x.translate(29, 4); g.x.rotate(Math.PI / 2); g.x.drawImage(m, 0, 0); g.x.restore(); }
+    else if (內) { const m = 物件(內); g.i(m, 23 - m.width / 2, 49 - m.height); }
+    // 門往左開，只剩側邊
+    g.v([[1, 1], [7, 5], [7, 49], [1, 53]], 'g4').r(1, 1, 1, 52, 'g5').r(4, 24, 2, 6, 'g2');
+  }
+  return g.c;
+}
+function 磚牆(g, w, h, a, b, c) { g.r(0, 0, w, h, a); for (let j = 0; j < h; j += 12) { g.r(0, j, w, 1, b); for (let i = (j / 12 & 1) * 8 - 8; i < w; i += 16) g.r(i, j, 1, 12, b); } for (let i = 0, R = 亂(5); i < w * h / 900; i++) { const y = (R() * h / 12 | 0) * 12, x = (R() * w / 16 | 0) * 16 + (y / 12 & 1) * 8 - 8; g.r(x + 1, y + 1, 15, 11, c); } }
+function 地(g, w, y, h, a, b, c) { g.r(0, y, w, h, a).r(0, y, w, 1, c); for (let i = -w; i < w * 2; i += 34) for (let j = 1; j < h; j++) g.p(Math.round(w / 2 + (i - w / 2) * (1 + j / 60)), y + j, b); g.r(0, y + 10, w, 1, b); if (h > 24) g.r(0, y + 24, w, 1, b); }
+function 樓板(g, w, y) { g.r(0, y, w, 14, 'g1').r(0, y, w, 1, 'g3').r(0, y + 12, w, 2, 'kk').d(0, y + 1, w, 11, 'g0', 3); for (let i = 20; i < w; i += 57) g.r(i, y + 4, 9, 2, 'g0').r(i + 23, y + 8, 5, 1, 'g2'); g.r(0, y + 6, w, 2, 'w2').r(0, y + 6, w, 1, 'w3'); for (let i = 40; i < w; i += 90) g.r(i, y + 5, 3, 4, 'w3'); }
+/* ---- 桌子底下：工作室的兩個人，也只看得到腳 ---- */
+const 腳 = {
+  拖: { rows: ['.....ssss...............','.....ssss...............','.....sssss..............','....ssssssbbb...........','....sssssbbBbbb.........','...ssssssbBBBbbbss......','...sssssbbBBBbbbsssss...','...ssssbbbBBBbbbsstst...','..wwwwwwwwwwwwwwwwwwwww.','..eeeeeeeeeeeeeeeeeeeee.'], map: { s: 'cs', t: 'w3', b: 'n3', B: 'n4', w: 'g5', e: 'n4' } },
+  襪: { rows: ['.....wwww...............','.....wwww...............','.....wwwww..............','....wwwwwwww............','....wwwwwwwwwwww........','...gwwwwwwwwwwwwwww.....','...ggwwwwwwwwwwwwwssw...','...gggwwwwwwwwwwwwssw...','....ggggggggggggggggg...','........................'], map: { w: 'cw', g: 'y1', s: 'cs' } },
+  空拖: { rows: ['........................','........................','........................','..........bbb...........','.........bbBbbb.........','.........bBBBbbb........','........bbkkkkbb........','........bkkkkkkb........','..wwwwwwwwwwwwwwwwwwwww.','..eeeeeeeeeeeeeeeeeeeee.'], map: { b: 'n3', B: 'n4', w: 'g5', e: 'n4', k: 'kk' } }
+};
+function 坐著(k) { // 朝右坐，110×84，地板在 y=80
+  const g = 筆(新布(110, 84)), F = 80, A = k ? 'g2' : 'n3', H = k ? 'g3' : 'n4', D = k ? 'g1' : 'n2';
+  // 椅子
+  g.r(10, F - 52, 44, 6, 'm2').r(10, F - 52, 44, 2, 'm3').r(6, F - 84, 5, 36, 'm1').r(29, F - 46, 5, 32, 'g3').r(29, F - 46, 2, 32, 'g4').v([[31, F - 16], [50, F - 7], [50, F - 4], [12, F - 4], [12, F - 7]], 'g1').r(11, F - 5, 6, 5, 'kk').r(28, F - 5, 6, 5, 'kk').r(46, F - 5, 6, 5, 'kk');
+  // 遠側的腿
+  g.v([[60, F - 62], [74, F - 62], [84, F - 14], [74, F - 14]], D).s(腳[k ? '襪' : '拖'].rows, 70, F - 13, 腳[k ? '襪' : '拖'].map);
+  // 近側的腿
+  g.v([[12, F - 68], [62, F - 68], [70, F - 62], [66, F - 50], [12, F - 51]], A).r(12, F - 68, 50, 3, H).v([[52, F - 64], [70, F - 62], [66, F - 16], [54, F - 16]], A).v([[53, F - 60], [58, F - 60], [58, F - 16], [55, F - 16]], H).r(53, F - 19, 14, 4, k ? 'g4' : 'n5');
+  g.s(腳[k ? '襪' : '拖'].rows, 50, F - 14 + 4, 腳[k ? '襪' : '拖'].map);
+  g.o('kk'); return g.c;
+}
+function 桌下(g, w, h, Y) { // Y 是桌面的位置
+  const F = h - 24, cx = w >> 1;
+  g.r(0, Y, w, h - Y, 'w0'); for (let i = cx % 26 - 26; i < w; i += 26) g.r(i, Y, 1, F - Y, 'k'); g.r(0, F - 9, w, 9, 'k').r(0, F - 9, w, 1, 'w1');
+  地(g, w, F, 24, 'w1', 'w0', 'w2');
+  // 桌下的小燈
+  g.d(cx - 120, Y, 240, h - Y, 'w2', (a, b) => { const q = ((a - cx) / 112) ** 2 + ((b - F + 8) / 70) ** 2; return q > 1 ? 0 : (1 - q) * 13; });
+  g.d(cx - 80, F, 160, 24, 'w3', (a, b) => { const q = ((a - cx) / 76) ** 2 + ((b - F - 9) / 14) ** 2; return q > 1 ? 0 : (1 - q) * 13; });
+  // 桌面
+  g.r(0, Y, w, 9, 'w2').r(0, Y, w, 2, 'w3').r(0, Y + 7, w, 2, 'k').d(0, Y + 9, w, 8, 'k', 8); for (let i = 17; i < w; i += 73) g.r(i, Y + 4, 21, 1, 'w1');
+  [cx - 150, cx + 142].forEach(a => g.r(a, Y + 9, 8, F - Y - 3, 'w1').r(a, Y + 9, 2, F - Y - 3, 'w2').r(a + 8, Y + 9, 1, F - Y - 3, 'kk'));
+  // 主機、延長線
+  const px = cx + 160; g.r(px, F - 46, 26, 50, 'g1').r(px, F - 46, 3, 50, 'g2').r(px + 5, F - 41, 16, 5, 'g0').r(px + 5, F - 33, 16, 3, 'g0').r(px + 6, F - 24, 3, 3, 'm4').r(px + 12, F - 24, 3, 3, 'y1').r(px - 1, F + 4, 28, 1, 'kk').q(px + 26, F - 30, px + 48, F - 10, px + 40, Y + 9, 'kk', 2).r(px + 34, F + 8, 34, 6, 'g5').r(px + 34, F + 12, 34, 2, 'g4').r(px + 38, F + 9, 4, 2, 'g1').r(px + 46, F + 9, 4, 2, 'g1').r(px + 54, F + 9, 4, 2, 'g1').r(px + 62, F + 9, 3, 2, 'r2').q(px + 34, F + 11, px + 20, F + 18, px + 14, F + 3, 'kk', 2);
+  // 垃圾桶與紙團
+  const bx = cx - 196; g.v([[bx, F - 26], [bx + 28, F - 26], [bx + 24, F + 5], [bx + 4, F + 5]], 'm2').v([[bx, F - 26], [bx + 7, F - 26], [bx + 9, F + 5], [bx + 4, F + 5]], 'm3').r(bx - 1, F - 28, 30, 3, 'm3').r(bx - 1, F - 26, 30, 1, 'kk').e(bx + 9, F - 30, 6, 5, 'g5').e(bx + 20, F - 31, 6, 5, 'g4').e(bx + 15, F - 35, 5, 4, 'g5').e(bx + 38, F + 6, 5, 4, 'g5').e(bx + 39, F + 8, 4, 2, 'g4').e(bx - 12, F + 12, 5, 4, 'g5').e(bx - 11, F + 14, 4, 2, 'g4');
+  // 兩個人和一隻貓
+  const d = w < 230 ? 100 : 126; g.i(坐著(0), cx - d, F + 6 - 80).i(坐著(1), cx + d - 110, F + 6 - 80, true);
+  g.s(腳.空拖.rows, cx + 14, F + 9, 腳.空拖.map);
+  g.r(cx - 30, F - 20, 60, 14, 'w1'); g.i(貓('curl'), cx - 33, F - 62); g.r(cx - 32, F - 13, 64, 21, 'w3').r(cx - 32, F - 13, 64, 1, 'd4').r(cx + 24, F - 12, 8, 20, 'w2').r(cx - 5, F - 13, 10, 8, 'cs').r(cx - 32, F + 8, 64, 1, 'kk').r(cx - 33, F - 14, 1, 22, 'kk').r(cx + 32, F - 14, 1, 22, 'kk').v([[cx - 32, F - 13], [cx - 40, F - 5], [cx - 38, F - 3], [cx - 32, F - 8]], 'w3').v([[cx + 32, F - 13], [cx + 40, F - 5], [cx + 38, F - 3], [cx + 32, F - 8]], 'w2');
+}
+function 黑板(g, w, y0, y1) {
+  g.r(0, y0, w, y1 - y0, 'm1');
+  if (w > 330) { // 有人用粉筆畫了站長
+    const x = w - 76, y = y1 - 62, c = 'm4', L = (...p) => { for (let i = 0; i + 3 < p.length; i += 2) g.l(x + p[i], y + p[i + 1], x + p[i + 2], y + p[i + 3], c); };
+    L(4, 40, 0, 26, 3, 14, 4, 2, 14, 10, 30, 10, 40, 1, 42, 14, 45, 26, 41, 40, 30, 46, 14, 46, 4, 40); L(13, 10, 14, 4, 31, 4, 32, 10); L(12, 23, 12, 28); L(33, 23, 33, 28); L(20, 32, 25, 32, 22, 34); L(17, 38, 22, 36, 27, 38); L(-9, 26, 6, 29); L(-9, 36, 6, 33); L(54, 26, 39, 29); L(54, 36, 39, 33);
+  }
+  g.r(0, y0, w, 5, 'w2').r(0, y0, w, 1, 'w3').r(0, y0 + 5, w, 1, 'kk').r(0, y0, 5, y1 - y0, 'w2').r(5, y0 + 5, 1, y1, 'kk').r(w - 5, y0, 5, y1 - y0, 'w1').r(w - 6, y0 + 5, 1, y1, 'kk');
+  // 粉筆槽
+  g.r(0, y1 - 7, w, 7, 'w2').r(0, y1 - 7, w, 1, 'w3').r(0, y1 - 1, w, 1, 'kk'); const c = w > 260 ? w * .62 : w * .5; g.r(c, y1 - 10, 11, 3, 'g5').r(c + 16, y1 - 10, 7, 3, 'd4').r(c + 32, y1 - 13, 20, 6, 'n3').r(c + 32, y1 - 9, 20, 2, 'g5');
+}
+function 正(g, x, y, n, f) { [[0, 1, 15, 2], [7, 2, 2, 14], [8, 7, 6, 2], [2, 8, 2, 8], [-1, 15, 17, 2]].slice(0, n).forEach(([a, b, w, h]) => g.r(x + a, y + b, w, h, f)); }
+
+/* ---- 站前：天亮了 ---- */
+function 站前(g, w, h, y0, 字區 = []) {
+  const F = h - 34; const s = 新布(w, F - y0), q = 筆(s); 天空(q, w, F - y0, ['#8dbcc6', '#a9d2cb', '#cbe6cf', 'm5', 'd5', 'd4', 'd3']); g.i(s, 0, y0);
+  // 雲
+  const R = 亂(21); for (let i = 0; i < w / 60; i++) { const x = R() * w, y = y0 + 18 + R() * (F - y0) * .4, l = 24 + R() * 40; if (字區.some(q => x + l > q.x - 8 && x - 5 < q.x + q.w + 8 && y + 6 > q.y - 4 && y - 4 < q.y + q.h + 4)) continue; g.r(x, y, l, 3, '#e4f6d8').r(x + 6, y - 3, l * .55, 3, '#e4f6d8').r(x - 5, y + 3, l * .8, 2, '#cbe6cf'); }
+  街景(g, w, F, false, 19);
+  // 站前的人行道
+  地(g, w, F, 34, 'g4', 'g3', 'g5'); g.d(0, F + 1, w, 33, 'd5', (a, b) => 3.4 - (b - F) / 9);
+}
+
+/* ---- 頁面 ---- */
+const $ = i => document.getElementById(i), 少動 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const 像素 = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 2;
+let S = 像素();
+document.querySelectorAll('[data-set]').forEach(e => { const v = 設定[e.dataset.set]; if (v !== undefined && v !== '') e.textContent = v; });
+$('os').textContent = 設定.平台.replace(/、/g, '/');
+
+/* 字幕機：末班車 → 末班貓 */
+const 燈 = { k: 15 }; // k 是車開走的進度，15 是走完
+function 畫燈() {
+  const cv = $('led'), room = Math.min(cv.closest('.board').clientWidth - 2 * parseFloat(getComputedStyle(cv.closest('.board')).paddingLeft) + 10, 2000), d = devicePixelRatio || 1;
+  const u = Math.min(S * 2, Math.floor(room / 88)), cols = innerWidth < 640 ? Math.floor(room / u) : 90, rows = 30, x = cv.getContext('2d');
+  cv.width = cols * u * d; cv.height = rows * u * d; cv.style.width = cols * u + 'px'; cv.style.height = rows * u + 'px'; x.scale(d, d);
+  const dot = (i, j, c, r) => { x.fillStyle = c; x.beginPath(); x.arc((i + .5) * u, (j + .5) * u, r, 0, 7); x.fill(); };
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) dot(i, j, '#12261f', u * .34);
+  const 印 = (ch, a, c, l, r) => 字[ch].forEach(([i, j]) => { const X = a + i; if (X >= l && X < r) dot(X, j + 1, c, u * .46); });
+  const o = cols > 89 ? 1 : 0; 印('末', o, '#7fe3a0', 0, 99); 印('班', o + 30, '#7fe3a0', 0, 99);
+  const m = o + 60; if (燈.k < 15) 印('車', m + 燈.k * 2, '#7fe3a0', m, m + 28); 印('貓', m - 30 + 燈.k * 2, '#fb9a37', m, m + 28);
+}
+
+/* 月台 */
+const 話 = {
+  zh: { 始: matchMedia('(pointer: coarse)').matches || innerWidth < 640 ? '點一樣掉在地上的東西，再點一雙腳。' : '點一樣東西，再點一雙腳。用鍵盤的話，按左右鍵和空白鍵。', 送: n => `送回 ${n}／3`, 撿: { 傘: '一把傘，還在滴水。', 卷: '一張考卷，沒寫名字。', 巾: '一條圍巾，手織的。' }, 問: { 濕: '褲子還沒乾。', 生: '書包裡沒有。', 冷: '脖子有點冷。' }, 錯: '不是我的。', 錯註: '送錯了，再試一次。', 對: { 濕: '啊，我的傘！', 生: '別看分數！', 冷: '脖子暖了。' }, 對註: n => `送到了，還有 ${n} 件。`, 完: '三件都送回去了。還有一件，名牌是空的。', 喵: '上班中，別摸。', 空: '這裡沒有人，也沒有東西。', 放: '先放在這裡。', 看: '看那一件', 再: '再玩一次', 誰: '這是誰的？' },
+  en: { 始: 'Tap something on the floor, then tap a pair of feet.', 送: n => `${n}/3 back`, 撿: { 傘: 'An umbrella, still dripping.', 卷: 'A test paper with no name on it.', 巾: 'A hand-knitted scarf.' }, 問: { 濕: 'I’m soaked.', 生: 'Not in my bag…', 冷: 'My neck is cold.' }, 錯: 'Not mine.', 錯註: 'Wrong feet. Try again.', 對: { 濕: 'My umbrella!', 生: 'Don’t look at it!', 冷: 'Warm again.' }, 對註: n => `Returned. ${n} to go.`, 完: 'All three are back. One more, with a blank tag.', 喵: 'On duty. No petting.', 空: 'Nobody here. Nothing, either.', 放: 'Leave it here for now.', 看: 'See the last one', 再: 'Play again', 誰: 'Whose is this?' },
+  ja: { 始: '落とし物をタップして、足もとへ届けよう。', 送: n => `${n}／3 件`, 撿: { 傘: '傘。まだぬれている。', 卷: 'テストの答案。名前がない。', 巾: '手編みのマフラー。' }, 問: { 濕: 'びしょぬれだ。', 生: 'かばんにない。', 冷: '首がさむい。' }, 錯: 'ちがいます。', 錯註: 'ちがった。もう一回。', 對: { 濕: 'わたしの傘！', 生: '点数は見ないで！', 冷: 'あったかい。' }, 對註: n => `届けた。あと ${n} つ。`, 完: '三つとも届けた。あと一つ、名札が空いている。', 喵: '勤務中です。', 空: 'ここには何もない。', 放: 'ここに置いておこう。', 看: '最後の一つを見る', 再: 'もう一回', 誰: 'だれの？' }
+};
+let 語 = 'zh', 錯 = 0;
+const 歸 = { 傘: '濕', 卷: '生', 巾: '冷' }, 名 = { 傘: '雨傘', 卷: '考卷', 巾: '圍巾', 濕: '褲管濕掉的人', 生: '穿運動褲的學生', 冷: '帶著毛線球的人' };
+const 台 = { el: $('stage'), cv: $('scene'), on: true };
+let 局;
+const 新局 = () => ({ cat: { x: 150, dir: 1, to: null, act: null, f: 0, pose: 'stand', blink: 0, happy: 0, tail: 0 }, 拿: null, 好: 0, 完: false, 句: ['始'], 遠: 292,
+  物: { 傘: { x: 207 }, 卷: { x: 330 }, 巾: { x: 414 } }, 人: { 冷: { x: 34 }, 生: { x: 200, flip: 1 }, 濕: { x: 322, flip: 1 } } });
+局 = 新局();
+let 車 = null; // 開走中的末班車
+
+function 近車() { // 從月台高度看出去的車廂下半截
+  const w = 台.vis + 60, h = 台.h, g = 筆(新布(w, h)), B = h - 47;
+  g.r(0, 0, w, B, 'g4').d(0, 0, w, B, 'g5', 5); for (let j = B - 8; j > 0; j -= 7) g.r(0, j, w, 1, 'g3');
+  g.r(0, B - 34, w, 9, 'n3').r(0, B - 34, w, 2, 'n4').r(0, B - 4, w, 4, 'g2');
+  for (let i = 40; i < w; i += 150) { g.r(i, 0, 40, B, 'g3').r(i + 19, 0, 2, B, 'g1').r(i, 0, 1, B, 'g1').r(i + 40, 0, 1, B, 'g1').r(i + 4, 0, 13, Math.max(0, B - 40), 'y2').r(i + 23, 0, 13, Math.max(0, B - 40), 'y2'); }
+  g.r(0, B, w, 8, 'kk'); for (let i = 16; i < w; i += 74) g.e(i, B + 4, 8, 7, 'g1').e(i, B + 4, 4, 3.5, 'g3');
+  g.r(0, 0, 4, B, 'g1').r(4, B - 24, 6, 6, 'r2').r(5, B - 23, 2, 2, 'cw'); return g.c;
+}
+function 排() {
+  S = 像素(); const r = 台.el.getBoundingClientRect(); 台.vis = Math.ceil(Math.max(r.width, innerWidth) / S); 台.h = Math.ceil(r.height / S); 台.W = Math.max(台.vis, 436); 台.ox = (台.W - 436) >> 1; 台.bg = 月台(台.W, 台.h);
+  台.cv.width = 台.vis; 台.cv.height = 台.h; 台.cv.style.width = 台.vis * S + 'px'; 台.cv.style.height = 台.h * S + 'px'; 台.g = 筆(台.cv); 台.人圖 = {}; 台.cam = null; 畫();
+}
+const 人圖 = (k, ph, f) => 台.人圖[k + ph + f] ||= 乘客(k, 台.h - 14, ph, f);
+function 畫() {
+  const { g, h, W, vis, ox } = 台, c = 局.cat, fy = h - 20; if (!g) return;
+  const want = Math.max(0, Math.min(W - vis, Math.round(c.x + ox - vis * .5))); 台.cam = want; const X = a => a + ox - want;
+  g.i(台.bg, -want, 0); if (!車) 遠車(g, X(局.遠), h - 71);
+  if (車) { g.i(台.近 ||= 近車(), 車.x, 0); g.x.drawImage(台.bg, want, h - 40, vis, 40, 0, h - 40, vis, 40); }
+  const P = 局.人; g.i(台.坑 ||= 腳邊.濕(), X(324), fy - 5);
+  for (const k of ['冷', '生', '濕']) { const p = P[k]; if (p.gone) continue; const j = p.shake ? (p.shake & 1 ? 1 : -1) : 0; g.i(人圖(k, p.go ? (p.ph >> 2) & 3 : null, p.dir ? p.dir < 0 : !!p.flip), X(p.x + j), 0); if (k !== '濕') g.i(腳邊圖(k), X((k === '冷' ? 0 : 272) + (p.go ? p.x - p.x0 : 0)), fy - 40 - (p.go ? 5 : 0)); }
+  const 動 = 迴圈 ? Math.floor(performance.now() / 260) & 1 : 0, 箭 = (x, y) => g.s(['kkkkkkkkkkk', 'kwwwwwwwwwk', '.kwwwwwwwk.', '..kwwwwwk..', '...kwwwk...', '....kwk....', '.....k.....'], X(x) - 5, y + 動, { k: 'kk', w: 'cw' });
+  for (const k in 局.物) { const o = 局.物[k]; if (o.done || 局.拿 === k) continue; const m = 物件(k); g.i(m, X(o.x) - (m.width >> 1), h - 4 - m.height); if (!局.拿 && !局.完) 箭(o.x, h - 13 - m.height); }
+  if (局.完) { const a = X(236), b = h - 41; g.i(物件('包裹'), a, b).q(a + 19, b + 5, a + 34, b + 2, a + 45, b + 13, 'r2', 1).v([[a + 42, b + 15], [a + 46, b + 11], [a + 66, b + 11], [a + 66, b + 24], [a + 46, b + 24], [a + 42, b + 20]], 'k').v([[a + 43, b + 15], [a + 46, b + 12], [a + 65, b + 12], [a + 65, b + 23], [a + 46, b + 23], [a + 43, b + 20]], 'cw').r(a + 45, b + 16, 2, 2, 'r1').r(a + 50, b + 19, 12, 1, 'cs'); }
+  const o = { blink: c.blink, happy: c.happy, tail: c.tail }, m = 貓(c.pose, c.pose === 'walk' ? c.f & 3 : 0, c.happy ? { happy: 1 } : c.blink ? { blink: 1 } : c.tail ? { tail: 1 } : {}), cy = h - 10 - 54; void o;
+  g.i(m, X(c.x) - (c.dir > 0 ? 30 : 34), cy, c.dir < 0);
+  if (局.拿) { const t = 物件(局.拿); g.i(t, X(c.x) + c.dir * 21 - (t.width >> 1), cy + 41 + (c.f & 1 && c.pose === 'walk' ? -1 : 0), c.dir < 0); }
+  擺();
+}
+const 腳邊圖 = k => 台['邊' + k] ||= 腳邊[k]();
+// 透明的按鈕蓋在圖上，讓滑鼠、手指、鍵盤、報讀軟體都按得到
+const 鈕 = {};
+['傘', '卷', '巾', '冷', '生', '濕', '貓'].forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'spot'; b.dataset.k = k; b.setAttribute('aria-label', k === '貓' ? '摸摸站長' : 歸[k] ? '撿起' + 名[k] : '走到' + 名[k] + '腳邊'); b.onclick = e => { 局.鍵 = e.detail === 0; 按(k); }; $('spots').append(b); 鈕[k] = b; });
+$('spots').prepend(鈕.冷, 鈕.生, 鈕.濕, 鈕.貓);
+function 擺() {
+  const { h, vis, ox, cam } = 台, 放 = (b, x, y, w, hh, show) => { b.hidden = !show; if (!show) return; const l = Math.max(0, x + ox - cam), r = Math.min(vis, x + w + ox - cam); b.style.cssText = `left:${l * S}px;top:${y * S}px;width:${Math.max(0, r - l) * S}px;height:${hh * S}px`; if ((r - l) * S < 26) b.hidden = true; };
+  放(鈕.冷, 52, 8, 62, h - 24, !局.人.冷.go && !局.人.冷.gone); 放(鈕.生, 220, 8, 60, h - 24, !局.人.生.go && !局.人.生.gone); 放(鈕.濕, 338, 8, 62, h - 24, !局.人.濕.go && !局.人.濕.gone);
+  for (const k in 局.物) { const o = 局.物[k], m = 物件(k); 放(鈕[k], o.x - 24, h - 26, 48, 26, !o.done && 局.拿 !== k); void m; }
+  放(鈕.貓, 局.cat.x - 20, h - 62, 40, 36, true);
+  $('pans').hidden = 台.W - vis < 24 || 局.完; $('panL').disabled = 局.cat.x <= 30; $('panR').disabled = 局.cat.x >= 406;
+  if (泡.k) { const b = $('bubble'), w = b.offsetWidth, a = (泡.k === '貓' ? 局.cat.x + 局.cat.dir * 16 : 局.人[泡.k].x + 48) + ox - cam, L = Math.round(Math.max(S * 3, Math.min(vis * S - w - S * 3, a * S - w / 2)) / S) * S; b.style.left = L + 'px'; b.style.setProperty('--tip', Math.max(S * 5, Math.min(w - S * 5, a * S - L)) + 'px'); if (泡.k === '貓') b.style.bottom = 64 * S + 'px'; }
+}
+const 泡 = { k: null, t: 0 };
+function 說(k, key, sub) { 泡.k = k; 泡.key = [key, sub]; const b = $('bubble'); b.className = 'bubble px' + (k === '貓' ? ' cat' : ''); b.style.bottom = ''; b.lang = { zh: 'zh-Hant', en: 'en', ja: 'ja' }[語]; b.textContent = sub ? 話[語][key][sub] : 話[語][key]; b.hidden = false; clearTimeout(泡.t); 泡.t = setTimeout(() => { b.hidden = true; 泡.k = null; }, 2600); 擺(); }
+const 寫 = (e, s) => e.replaceChildren(...s.split(/(?<=[，。、])/).map(t => { const q = document.createElement('span'); q.className = 'seg'; q.textContent = t; return q; })); // 只在標點後面換行
+function 註(...a) { 局.句 = a; const v = 話[語][a[0]]; let s = typeof v === 'function' ? v(a[1]) : a[1] ? v[a[1]] : v; if (a[0] === '對註') s = 話[語].對[a[2]] + (語 === 'en' ? ' ' : '') + s; if (a[0] === '錯註') s = 話[語].錯 + (語 === 'en' ? ' ' : '') + s; if (a[0] === '問') s = 話[語].問[a[1]]; 寫($('cap'), s); $('cap').lang = { zh: 'zh-Hant', en: 'en', ja: 'ja' }[語]; $('count').textContent = 話[語].送(局.好); $('see').textContent = 話[語].看; $('again').textContent = 話[語].再; }
+
+/* 動作 */
+function 走(x, act) { const c = 局.cat; c.to = Math.max(26, Math.min(410, Math.round(x))); c.act = act || null; c.happy = 0; 醒(); }
+function 按(k) {
+  if (局.完 && k !== '貓') return; 車 && 收車();
+  if (k === '貓') { const c = 局.cat; if (c.to != null) return; c.happy = 1; 說('貓', '喵'); 醒(); setTimeout(() => { c.happy = 0; 畫(); }, 1100); return; }
+  if (歸[k]) 走(局.物[k].x - (局.cat.x <= 局.物[k].x ? 1 : -1) * 20, () => 撿(k));
+  else { const p = 局.人[k].x + 48; 走(p + (局.cat.x <= p ? -1 : 1) * 40, () => { 局.cat.dir = 局.cat.x <= p ? 1 : -1; 給(k); }); }
+}
+// 用鍵盤玩的時候，按過的按鈕會消失，把焦點接到下一個
+const 接 = ks => { if (局.鍵) setTimeout(() => { const b = ks.map(k => 鈕[k] || $(k)).find(b => b && !b.hidden && b.offsetWidth); b && b.focus({ preventScroll: true }); }, 60); };
+function 撿(k) { 接(['冷', '生', '濕'].filter(p => !局.人[p].go && !局.人[p].gone && !局.人[p].wait)); if (局.拿) 放下(); 局.拿 = k; 註('撿', k); }
+function 放下() { if (!局.拿) return; 局.物[局.拿].x = Math.max(24, Math.min(412, 局.cat.x + 局.cat.dir * 20)); 局.拿 = null; }
+function 給(k) {
+  if (!局.拿) { 說(k, '問', k); 註('問', k); return; }
+  const p = 局.人[k];
+  if (歸[局.拿] !== k) { 錯++; p.shake = 8; 說(k, '錯'); 註('錯註'); 黑板計(); return; }
+  局.物[局.拿].done = 1; 局.拿 = null; 局.好++; 接(['傘', '卷', '巾'].filter(i => !局.物[i].done)); 說(k, '對', k); 註(局.好 < 3 ? '對註' : '送', 局.好 < 3 ? 3 - 局.好 : 局.好, k); if (局.好 === 3) 寫($('cap'), 話[語].對[k]);
+  局.cat.happy = 1; p.x0 = p.x; p.dir = k === '冷' ? -1 : 1; p.wait = 14; p.go = 0;
+}
+function 收工() { 局.完 = true; 接(['see']); 註('完'); $('act').hidden = false; document.querySelector('.cap .lang').hidden = true; const c = 局.cat; c.to = 188; c.act = () => { c.dir = 1; c.pose = 'sit'; }; }
+function 重來(捲) { 局 = 新局(); $('act').hidden = true; document.querySelector('.cap .lang').hidden = false; $('bubble').hidden = true; 泡.k = null; 註('始'); 畫(); 閒(); if (捲) { $('top').scrollIntoView(); 鈕.傘.focus({ preventScroll: true }); } }
+
+/* 每 45 毫秒走一格，沒事就停，不佔電腦 */
+let 迴圈 = 0, 上次 = 0, 按住 = 0;
+const 忙 = () => { const P = Object.values(局.人); return 按住 || 局.cat.to != null || 車 || P.some(p => p.shake || p.wait || (p.go && !p.gone)); };
+function 醒() { 閒(); if (!迴圈 && 台.on && !document.hidden) 迴圈 = requestAnimationFrame(跑); }
+function 跑(t) {
+  if (!台.on || document.hidden) { 迴圈 = 0; return; }
+  if (t - 上次 >= 44) { 上次 = t; 步(); 畫(); }
+  if (忙()) 迴圈 = requestAnimationFrame(跑); else { 迴圈 = 0; 畫(); }
+}
+function 步() {
+  const c = 局.cat;
+  if (車) { 車.n++; if (車.n > 5) 車.x += (車.v += 3.2); if (車.n > 5 && 燈.k < 15) { 燈.k++; 畫燈(); } if (車.x > 台.vis && 燈.k >= 15) 收車(); }
+  if (按住) { c.to = null; c.act = null; c.x = Math.max(26, Math.min(410, c.x + 按住 * 5)); c.dir = 按住; c.f++; c.pose = 'walk'; c.happy = 0; }
+  else if (c.to != null) { const d = c.to - c.x; if (Math.abs(d) <= 5) { c.x = c.to; c.to = null; c.pose = 'stand'; const a = c.act; c.act = null; a && a(); } else { c.dir = d > 0 ? 1 : -1; c.x += c.dir * 5; c.f++; c.pose = 'walk'; } }
+  else if (c.pose === 'walk') c.pose = 'stand';
+  for (const k in 局.人) { const p = 局.人[k]; if (p.shake) p.shake--; if (p.wait && !--p.wait) { p.go = 1; p.ph = 0; c.happy = 0; } if (p.go && !p.gone) { p.ph++; p.x += p.dir * 4; if (p.x < -130 - 台.ox || p.x > 台.W + 20) { p.gone = 1; if (Object.values(局.人).every(q => q.gone)) 收工(); } } }
+}
+function 收車() { 車 = null; 台.近 = null; 燈.k = 15; 畫燈(); }
+
+/* 沒人動的時候：眨幾次眼、甩一下尾巴，四十秒後就不再動 */
+let 閒鐘 = 0;
+function 閒() { clearTimeout(閒鐘); if (少動) return; let n = 0; const go = () => { if (n++ > 11 || !台.on || document.hidden) return; const c = 局.cat; if (!忙()) { if (n % 3) c.blink = 1; else if (c.pose !== 'curl') c.tail = 3; if (n % 2 && 局.遠 < 台.W) 局.遠++; 畫(); setTimeout(() => { c.blink = c.tail = 0; if (!迴圈) 畫(); }, n % 3 ? 130 : 320); } 閒鐘 = setTimeout(go, 3300); }; 閒鐘 = setTimeout(go, 2400); }
+
+/* 操作 */
+台.el.addEventListener('click', e => { if (e.target.closest('button') || 局.完) return; 車 && 收車(); const x = (e.clientX - 台.el.getBoundingClientRect().left) / S + 台.cam - 台.ox; 走(x); });
+[['panL', -1], ['panR', 1]].forEach(([i, d]) => { $(i).onclick = () => 走(局.cat.x + d * 110); });
+let 玩過鍵盤 = false;
+const 打字中 = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+addEventListener('keydown', e => {
+  if (!台.on || 台.比 < .4 || 打字中() || e.ctrlKey || e.metaKey || e.altKey || 局.完) return;
+  const d = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }[e.key];
+  if (d) { e.preventDefault(); 車 && 收車(); 玩過鍵盤 = true; 按住 = d; 醒(); return; }
+  if ((e.key === ' ' || e.key === 'Enter') && 玩過鍵盤 && !/^(BUTTON|A)$/.test(document.activeElement?.tagName)) {
+    e.preventDefault(); if (e.repeat) return; const c = 局.cat, 近 = (a, r) => Math.abs(a - c.x) <= r;
+    const p = Object.keys(局.人).filter(k => !局.人[k].wait && !局.人[k].go && !局.人[k].gone && 近(局.人[k].x + 48, 50)).sort((m, n) => Math.abs(局.人[m].x + 48 - c.x) - Math.abs(局.人[n].x + 48 - c.x))[0];
+    const o = Object.keys(局.物).filter(k => !局.物[k].done && 局.拿 !== k && 近(局.物[k].x, 38)).sort((m, n) => Math.abs(局.物[m].x - c.x) - Math.abs(局.物[n].x - c.x))[0];
+    if (局.拿 && p) 給(p); else if (o) 撿(o); else if (p) 給(p); else if (局.拿) { 放下(); 註('放'); } else 註('空');
+    醒(); 畫();
+  }
+});
+addEventListener('keyup', e => { if (/^(Arrow(Left|Right)|[aAdD])$/.test(e.key)) 按住 = 0; });
+addEventListener('blur', () => { 按住 = 0; });
+$('again').onclick = () => 重來(); $('replay').onclick = () => 重來(true);
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { 語 = b.dataset.lang; document.querySelectorAll('[data-lang]').forEach(q => q.setAttribute('aria-pressed', q === b)); 註(...局.句); if (泡.k) 說(泡.k, ...泡.key); });
+
+/* 黑板上的正字 */
+function 黑板計() {
+  const cv = $('tally'), w = 100, n = Math.min(錯, 30), rows = Math.max(1, Math.ceil(n / 25)); cv.width = w; cv.height = 22 * rows; cv.style.height = 22 * rows * S + 'px'; const g = 筆(cv);
+  cv.hidden = !n; for (let i = 0; i * 5 < n; i++) 正(g, 2 + (i % 5) * 20, 1 + 22 * (i / 5 | 0), Math.min(5, n - i * 5), i & 1 ? 'm5' : 'g5');
+  $('wrong').textContent = 錯 ? `今晚送錯 ${錯} 次。沒關係，記在黑板上就好。` : '今晚還沒送錯過，黑板是空的。';
+}
+
+/* 置物櫃 */
+let 開著 = 0;
+const 貼 = (cv, img) => { cv.width = img.width; cv.height = img.height; cv.getContext('2d').drawImage(img, 0, 0); };
+const 內 = { 1: '傘', 2: '卷', 3: '巾' };
+for (let n = 1; n <= 14; n++) { const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); b.type = 'button'; b.setAttribute('aria-label', 內[n] ? `第 ${n} 格，${名[內[n]]}` : `第 ${n} 格，鎖著`); b.append(c); li.append(b); $('bank').append(li); 貼(c, 櫃門(n, !!內[n], 內[n]));
+  b.onclick = () => { if (內[n]) { 寫($('tell'), `${名[內[n]]}。上面的月台就能先送一次。`); return; } const L = $('bank').querySelectorAll('button canvas'); if (開著) 貼(L[開著 - 1], 櫃門(開著, 0)); if (開著 === n) { 開著 = 0; $('tell').textContent = `第 ${n} 格又關上了。`; return; } 開著 = n; 貼(c, 櫃門(n, 1, '貓')); 寫($('tell'), `第 ${n} 晚還沒到，站長先在裡面佔位子。`); }; }
+{ const li = document.createElement('li'); li.className = 'big'; li.setAttribute('aria-hidden', 'true'); li.append(document.createElement('canvas')); $('bank').append(li); }
+
+/* 每個房間的底圖 */
+function 房間() {
+  S = 像素(); const 量 = el => { const r = el.getBoundingClientRect(), cv = el.querySelector('canvas'), w = Math.ceil(Math.max(r.width, innerWidth) / S), h = Math.ceil(r.height / S); cv.width = w; cv.height = h; cv.style.width = w * S + 'px'; cv.style.height = h * S + 'px'; const at = e => { const q = e.getBoundingClientRect(); return { x: Math.round((q.left - r.left) / S), y: Math.round((q.top - r.top) / S), w: Math.round(q.width / S), h: Math.round(q.height / S) }; }; return { g: 筆(cv), w, h, at }; };
+  { // 置物櫃
+    const { g, w, h, at } = 量($('nights')), F = h - 26, b = at($('bank'));
+    磚牆(g, w, h, '#d6eed8', '#c3e2cb', '#cbe8d1'); const 腰 = b.y + 30; g.r(0, 腰, w, h, 'm3'); for (let j = 腰; j < h; j += 12) { g.r(0, j, w, 1, '#4f967f'); for (let i = ((j - 腰) / 12 & 1) * 8; i < w; i += 16) g.r(i, j, 1, 12, '#4f967f'); } g.r(0, 腰 - 2, w, 3, 'm2').r(0, 腰 - 3, w, 1, 'm5');
+    樓板(g, w, 0); 地(g, w, F, 26, 'g4', 'g3', 'g5');
+    const by = b.y + b.h; g.r(b.x - 4, b.y - 5, b.w + 8, b.h + 5, 'm1').r(b.x - 4, b.y - 5, b.w + 8, 1, 'm3').r(b.x - 5, b.y - 5, 1, F + 13 - b.y, 'kk').r(b.x + b.w + 4, b.y - 5, 1, F + 13 - b.y, 'kk').r(b.x - 5, b.y - 6, b.w + 10, 1, 'kk').r(b.x - 4, by, b.w + 8, F + 8 - by, 'm1').r(b.x - 4, by, b.w + 8, 1, 'm2').r(b.x - 4, F + 5, b.w + 8, 3, 'kk').d(b.x - 8, F + 8, b.w + 16, 3, 'g2', 9);
+    const room = w - (b.x + b.w); if (room > 74) { g.d(b.x + b.w + 8, F + 9, 60, 5, 'g2', 9); g.i(貓('sit'), b.x + b.w + 8, F + 13 - 55, true); }
+    const bg = document.querySelector('.bank .big canvas'), bw = innerWidth < 384 ? 46 : 92, q = 筆(bg); bg.width = bw; bg.height = 54; bg.style.height = 54 * S + 'px'; q.r(0, 0, bw, 54, 'm1').r(1, 1, bw - 2, 52, 'kk').r(3, 3, bw - 6, 48, 'n1').r(3, 45, bw - 6, 6, 'n2').r(3, 3, bw - 6, 3, 'n0'); q.i(貓('front'), (bw >> 1) - 31, -5);
+    if (bw < 60) q.r(0, 0, 1, 54, 'm1').r(bw - 1, 0, 1, 54, 'm1');
+  }
+  { const { g, w, h } = 量($('retry')), Y = h - 122; 黑板(g, w, 14, Y); 樓板(g, w, 0); 桌下(g, w, h, Y); 黑板計(); }
+  { // 站前
+    const { g, w, h, at } = 量($('name')), F = h - 34, o = at($('hole')), tg = at($('form')); 站前(g, w, h, 14, [...$('name').querySelectorAll('h2, .lead')].map(at)); 樓板(g, w, 0);
+    const px = innerWidth < 720 ? Math.round(w * .2) : o.x + 26, py = F - 6; g.d(px - 4, py + 24, 48, 5, 'g2', 9); g.i(物件('包裹'), px, py - 5);
+    const cx = px + 44; g.d(cx + 8, py + 24, 50, 4, 'g2', 9); g.i(貓('front'), cx, py + 26 - 54);
+    const x0 = tg.x + 1, y0 = o.y + 4, x1 = px + 18, y1 = py, mx = Math.max(-3, x0 - 26); g.q(x0, y0, mx, (y0 + y1) / 2 + 30, x1, y1, 'k', 3).q(x0, y0, mx, (y0 + y1) / 2 + 30, x1, y1, 'r2', 1);
+  }
+}
+
+/* 名牌：留信箱 */
+const 有表單 = () => /^https?:\/\//.test(設定.收信網址), 有信箱 = () => /@/.test(設定.工作室信箱);
+if (有表單()) { $('form').action = 設定.收信網址; $('form').method = 'post'; $('mail').name = 設定.信箱欄位 || 'email'; }
+if (有表單() || 有信箱()) $('note').hidden = true;
+$('mail').addEventListener('input', () => { $('err').hidden = true; $('mail').removeAttribute('aria-invalid'); if (!$('out').hidden) { $('out').hidden = true; $('send').hidden = false; 房間(); } });
+$('form').addEventListener('submit', e => {
+  const m = $('mail').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { e.preventDefault(); $('err').textContent = m ? '信箱少了一部分，完整的像這樣：name@example.com' : '名牌還是空的，先寫上信箱。'; $('err').hidden = false; $('mail').setAttribute('aria-invalid', 'true'); $('mail').focus({ preventScroll: true }); $('mail').scrollIntoView({ block: 'center' }); 房間(); return; }
+  if (有表單()) return; // 交給表單服務
+  e.preventDefault(); const 字 = `我想等《末班貓》的試玩版。\n做好了請寄到：${m}`;
+  $('text').value = 字; $('send').hidden = true; $('out').hidden = false;
+  if (有信箱()) { $('outMsg').textContent = '信已經寫好，在郵件程式裡按寄出就行。沒有跳出來的話，複製這段字寄到 ' + 設定.工作室信箱 + '。'; location.href = `mailto:${設定.工作室信箱}?subject=${encodeURIComponent('等《末班貓》試玩版')}&body=${encodeURIComponent(字)}`; }
+  else $('outMsg').textContent = '名牌寫好了，但目前還不能線上送出。複製這段字，傳給分享這個網址給你的人。';
+  $('outMsg').focus({ preventScroll: true }); 房間();
+});
+$('copy').onclick = async () => { const t = $('text'); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch {} } $('copy').textContent = ok ? '複製好了' : '請長按上面那段字複製'; setTimeout(() => { $('copy').textContent = '複製這段字'; }, 2400); };
+
+/* 小字幕機：第一顆按鈕離開畫面才出現，到了名牌那一段就收起來 */
+{ const v = { cta: true, name: false }, up = () => { const on = !v.cta && !v.name; $('strip').classList.toggle('on', on); $('strip').inert = !on; }; new IntersectionObserver(e => { v.cta = e.at(-1).isIntersecting || e.at(-1).boundingClientRect.top > 0; up(); }).observe($('cta')); new IntersectionObserver(e => { v.name = e.at(-1).isIntersecting || e.at(-1).boundingClientRect.top < 0; up(); }, { rootMargin: '0px 0px -45% 0px' }).observe($('name')); $('strip').inert = true; }
+new IntersectionObserver(e => { 台.比 = e.at(-1).intersectionRatio; const on = e.at(-1).isIntersecting; if (on !== 台.on) { 台.on = on; if (on) { 閒(); if (忙()) 醒(); } } }, { threshold: [0, .2, .4, .6, .8, 1] }).observe(台.el); 台.比 = 1;
+document.addEventListener('visibilitychange', () => { 按住 = 0; if (!document.hidden && 台.on) { 閒(); if (忙()) 醒(); } });
+
+// 點招牌，末班車再開走一次
+$('led').onclick = () => { if (少動 || 車) return; 燈.k = 0; 車 = { x: -26, v: 0, n: 0 }; 畫燈(); 醒(); };
+
+let 寬 = 0, 排鐘 = 0;
+const 全排 = () => { const f = document.querySelector('.facts'); f.classList.remove('rows'); f.classList.toggle('rows', innerWidth < 640 && f.scrollWidth > f.clientWidth + 1); 畫燈(); 排(); 房間(); };
+new ResizeObserver(() => { clearTimeout(排鐘); 排鐘 = setTimeout(() => { if (Math.ceil(台.el.clientHeight / S) !== 台.h || innerWidth !== 寬) { 寬 = innerWidth; 全排(); } }, 60); }).observe(台.el);
+document.fonts?.addEventListener?.('loadingdone', () => { clearTimeout(排鐘); 排鐘 = setTimeout(全排, 60); });
+document.querySelectorAll('.room').forEach(r => { let h = 0; new ResizeObserver(() => { const n = r.offsetHeight; if (h && Math.abs(n - h) > 1) 房間(); h = n; }).observe(r); });
+if (!少動 && !location.hash) { 燈.k = 0; 車 = { x: -26, v: 0, n: 0 }; }
+寬 = innerWidth; 全排(); 註('始'); if (車) 醒(); else 閒();
+
+if (location.hash === '#check') { const 缺 = []; if (!有表單() && !有信箱()) 缺.push('收信網址，或工作室信箱：兩個填一個，按鈕才能真的把信箱送出去'); if (/^(明|今)年/.test(設定.上市時間)) 缺.push(`上市時間現在寫「${設定.上市時間}」，過了年要記得改`); if (!/^https?:/.test(document.querySelector('meta[property="og:image"]').content)) 缺.push('og:image 還是相對路徑，上線後改成完整網址'); const d = document.createElement('div'); d.className = 'check'; d.innerHTML = '<b>還沒填的項目</b><ul>' + 缺.map(t => `<li>${t}</li>`).join('') + '</ul>'; document.body.append(d); }
+
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

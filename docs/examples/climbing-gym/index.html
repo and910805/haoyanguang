@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沒關係抱石｜高雄鹽埕，掉下來有厚墊子</title>
+<meta name="description" content="高雄鹽埕舊倉庫改的抱石館。牆高 4.2 公尺，不用繩子，底下是厚墊子。新手體驗課 600 元，含岩鞋與 60 分鐘教練，週二至週日 19:30。">
+<meta property="og:title" content="沒關係抱石｜掉下來，沒關係">
+<meta property="og:description" content="高雄鹽埕的抱石館。新手體驗課 600 元，含岩鞋與 60 分鐘教練，週二至週日 19:30。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/climbing-gym/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#CDD1CE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-14%20-6%20116%20116%22%3E%3Cpath%20fill%3D%22%23CDD1CE%22%20d%3D%22M-14-6h116v116H-14z%22%2F%3E%3Cpath%20fill%3D%22%23FF9DC6%22%20d%3D%22M-14%2088h116v22H-14z%22%2F%3E%3Cg%20transform%3D%22translate(22%20-3)%20scale(.96)%22%20style%3D%22--ink%3A%23111%3B--yellow%3A%23FFD21F%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20class%3D%22mo%22%20d%3D%22M4.1%2055.5L12.4%2042.3L22%2030L32%2018.1L40.3%204.8M22%2030L21%2058L20.7%2077L20.3%2095.5M21%2058L21%2077L21%2095.5%22%20stroke%3D%22%23111%22%20stroke-width%3D%2220%22%2F%3E%3Cpath%20class%3D%22mf%22%20d%3D%22M4.1%2055.5L12.4%2042.3L22%2030L32%2018.1L40.3%204.8M22%2030L21%2058L20.7%2077L20.3%2095.5M21%2058L21%2077L21%2095.5%22%20stroke%3D%22%23FFD21F%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20class%3D%22ms%22%20d%3D%22M16.8%2091L14.1%2099.2L27.2%20103.2L24.6%2096L25.5%2093.4ZM17.4%2091.1L14.9%2099.3L27.9%20103.1L25.2%2096L26.1%2093.3Z%22%20fill%3D%22%23111%22%20stroke%3D%22%23111%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20class%3D%22ml%22%20d%3D%22M16.2%2096.9L24%2099.6M16.9%2096.9L24.7%2099.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20class%3D%22mH%22%20cx%3D%2212.4%22%20cy%3D%2217.8%22%20r%3D%2210.5%22%20fill%3D%22%23FFD21F%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Cg%20class%3D%22mx%22%20transform%3D%22translate(12.4%2017.8)%20rotate(-38)%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M-3.4%20-2.4V.6M3.4%20-2.4V.6M-3%204H3%22%2F%3E%3C%2Fg%3E%3Ccircle%20class%3D%22mw%22%20cx%3D%224.1%22%20cy%3D%2255.5%22%20r%3D%227%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20class%3D%22mw%22%20cx%3D%2240.3%22%20cy%3D%224.8%22%20r%3D%227%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+
+<script>
+/* ============ 店家設定區：要改的東西都在這裡 ============
+   空著的項目，網頁上就不會出現那一列。
+   網址後面加 #check，會列出還沒填的項目。             */
+var SHOP = {
+  // 收預約的方式，填一個就好。都空著時，網頁會請客人把整理好的內容複製給你
+  lineUrl: "",        // LINE 官方帳號的加好友網址
+  phone: "",          // 電話
+  formUrl: "",        // 線上表單網址
+  replyWithin: "",    // 多久內回覆，例如 "當天"
+
+  // 地點
+  address: "",        // 完整地址
+  mapUrl: "",         // Google 地圖分享網址
+
+  // 價格（元）
+  price: { entry: 350, shoes: 80, lesson: 600 },
+
+  // 新手體驗課
+  lesson: { time: "19:30", minutes: 60, seats: 8 },
+
+  // 營業時間。0 是週日、1 是週一，以此類推。改了之後，「一週」那排圖和 <head> 裡的介紹文字要另外改
+  open: "12:00", close: "23:00",
+  closedDays: [1],
+  resetDay: 3,        // 每週換一面牆路線的日子
+  extraClosed: []     // 臨時公休，例如 ["2027-02-05", "2027-02-06"]
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap">
+<style>
+:root{
+  --ink:#111; --wall:#CDD1CE; --dot:#A3AAA5; --white:#fff; --mat:#FF9DC6; --muted:#3C423E;
+  --yellow:#FFD21F; --green:#22B866; --blue:#3A78FF; --red:#F43E33; --black:#111;
+  --bw:4px; --pad:16px; --box:min(1180px,100vw - 2*var(--pad));
+  --side:max(var(--pad),(100% - 1180px)/2);
+  --t1:14px; --t2:16px; --t3:22px; --t4:33px; --t5:46px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --wallbg:radial-gradient(circle,var(--dot) 0 2px,transparent 2.6px) 0 0/44px 44px,var(--wall);
+}
+@media (min-width:900px){:root{--pad:48px;--t1:15px;--t2:17px;--t3:26px;--t4:50px;--t5:66px;--wallbg:radial-gradient(circle,var(--dot) 0 2.5px,transparent 3.1px) 0 0/52px 52px,var(--wall)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 var(--t2)/1.75 "Archivo","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-synthesis:none;line-break:strict;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0;list-style:none}
+h2,h3,b,strong{font-weight:900}
+h2{font-size:var(--t4);line-height:1.22}
+h3{font-size:var(--t3);line-height:1.35}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+svg{display:block;overflow:visible}
+.ph{display:inline-block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.n{font-variant-numeric:tabular-nums}
+
+/* 牆是直角，墊子是圓角。按鈕都站在一塊墊子上，按下去會陷進去 */
+.btn{position:relative;display:inline-block;padding:0 0 11px;border:0;background:none;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn::before{content:"";position:absolute;inset:auto -5px 0;height:24px;background:var(--mat);border:var(--bw) solid var(--ink);border-radius:9px;transform-origin:50% 100%;transition:transform .13s var(--ease)}
+.btn>span{position:relative;display:block;padding:10px 20px;background:var(--yellow);border:var(--bw) solid var(--ink);font-weight:900;font-size:18px;line-height:1.4;text-align:center;transition:transform .13s var(--ease)}
+.btn.w>span{background:var(--white)}
+@media (hover:hover) and (pointer:fine){.btn:hover>span{transform:translateY(3px)}}
+.btn:active>span{transform:translateY(9px)}
+.btn:active::before{transform:scaleX(1.035)}
+
+/* 頁首 */
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:28px;height:56px;padding:0 var(--side);background:var(--white);border-bottom:var(--bw) solid var(--ink)}
+.brand{font-weight:900;font-size:19px;text-decoration:none;margin-right:auto;letter-spacing:.01em}
+.top nav{display:none}
+.top nav a,.quiet{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:3px solid transparent}
+.quiet{border-color:var(--ink);line-height:1.3;padding:4px 0}
+@media (hover:hover){.top nav a:hover{border-color:var(--ink)}}
+@media (min-width:900px){.top{height:60px}.top nav{display:flex;gap:28px}}
+
+/* 首屏：掉下來，沒關係 */
+.hero{position:relative;background:var(--wallbg);overflow:hidden;
+  --gap:10px;--g:min((100vw - 2*var(--pad) - var(--gap))/2,max(150px,(100svh - 474px)/2),260px);--band:max(84px,270px - var(--g));--lead:62px}
+.wall{position:relative;width:var(--box);margin:0 auto;padding-top:var(--lead);padding-bottom:var(--band)}
+.lead{position:absolute;left:0;top:12px;font-size:var(--t5);font-weight:900;line-height:1;padding:3px 8px 3px 0;background:var(--wall)}
+.word{display:grid;grid-template-columns:repeat(2,var(--g));gap:var(--gap)}
+.word svg{width:var(--g);height:var(--g)}
+.word .k{fill:none;stroke:var(--ink);stroke-miterlimit:6}
+.word .g3{grid-column:2}
+.live .word .man0{visibility:hidden}
+.sub{position:absolute;left:0;top:calc(var(--lead) + var(--g) + var(--gap));width:var(--g);font-size:15px;line-height:1.6}
+.sub p{background:var(--white);border:3px solid var(--ink);padding:7px 9px}
+.let{margin-top:10px}
+.let>span{font-size:16px;padding:6px 14px}
+.deck{position:absolute;left:0;bottom:0;display:flex;align-items:flex-end;gap:16px}
+.cta{display:block;padding:12px 18px;background:var(--yellow);border:var(--bw) solid var(--ink);border-bottom-width:0;font-weight:900;font-size:19px;line-height:1.4;text-decoration:none;will-change:transform}
+@media (hover:hover) and (pointer:fine){.cta:hover{background:var(--ink);color:var(--yellow)}}
+.mat{position:relative;z-index:2;background:var(--mat);border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink)}
+.live .mat{background:none;border-top-color:transparent}
+.matsvg,.stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.matsvg{z-index:1}.stage{z-index:3}
+.wall{z-index:2}
+.stage .hit{pointer-events:all;touch-action:pan-y;cursor:grab}
+.stage.drag .hit{cursor:grabbing}
+.facts{width:var(--box);margin:0 auto;padding:22px 0 18px;display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:14px 12px}
+.facts>div{min-width:0}
+.facts dt{font-weight:900;font-size:15px;line-height:1.35}
+.facts dd{font-size:14px;line-height:1.45}
+.facts .p{display:block;font-weight:900;font-size:36px;line-height:1.05}
+.facts .p small{font-size:16px;font-weight:900;margin-left:2px}
+.facts .wide{grid-column:1/-1;display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;border-top:3px solid var(--ink);padding-top:9px;margin-bottom:-4px}
+.facts .wide dd{font-size:15px;line-height:1.5}
+.facts .big{font-weight:900;font-size:17px}.facts .wide:first-of-type .big,.facts .t .big{display:block}
+.facts .old{margin-left:.6em}
+@media (max-width:389px){.hero{--band:104px}.sub{font-size:14px}.let>span{font-size:14px;padding:6px 9px}.facts .p{font-size:30px}.facts dd{font-size:13px}}
+@media (max-width:340px){.hero{--band:118px}}
+@media (min-width:600px){
+  .hero{--g:clamp(170px,min((var(--box) - 28px)/3,100svh - 452px),260px);--gap:14px;--band:92px;--lead:88px}
+  .word{grid-template-columns:repeat(3,var(--g))}
+  .word .g3{grid-column:auto}
+  .lead{top:18px}
+  .sub{left:210px;top:12px;width:auto}
+  .sub p{padding:7px 12px;width:max-content;max-width:calc(var(--box) - 210px)}
+  .let{margin:0;position:absolute;left:calc(150px - 210px);top:calc(var(--lead) - 12px + var(--g) + var(--band) - 62px);white-space:nowrap}
+}
+@media (min-width:900px){
+  .hero{--g:clamp(200px,min((var(--box) - 46px)/3,100svh - 452px),378px);--gap:clamp(23px,(var(--box) - 3*var(--g))/2,52px);--band:100px;--lead:102px}
+  .lead{top:20px}
+  .sub{left:330px;top:22px;font-size:var(--t2)}
+  .sub p{padding:10px 16px;max-width:calc(var(--box) - 330px)}
+  .cta{font-size:24px;padding:14px 30px}
+  .let{left:calc(190px - 330px);top:calc(var(--lead) - 22px + var(--g) + var(--band) - 69px)}
+  .facts{grid-template-columns:1.35fr 1.05fr .85fr 1.5fr .95fr;gap:0 26px;padding:30px 0 24px}
+  .facts dt{font-size:var(--t2)}.facts dd,.facts .wide dd{font-size:var(--t1)}
+  .facts .p{font-size:50px}.facts .p small{font-size:19px;margin-left:4px}
+  .facts .wide{display:block;grid-column:auto;border:0;padding:0;margin:0}
+  .facts .big{display:block;font-weight:900;font-size:var(--t3);line-height:1.3;padding:8px 0 5px}
+  .facts .t .big .ph{display:block}
+  .facts .old{margin:0}
+}
+@media (min-width:900px) and (max-height:720px){.hero{--g:clamp(180px,min((var(--box) - 46px)/3,100svh - 384px),378px);--band:84px;--lead:86px}.lead{top:10px}.sub{top:12px}.let{top:calc(var(--lead) - 12px + var(--g) + var(--band) - 69px)}.facts{padding:20px 0 14px}}
+@media (min-width:900px) and (max-width:1100px){.sub p{font-size:15px}}
+
+/* 段落共用 */
+.sec{border-bottom:var(--bw) solid var(--ink);position:relative}
+.in{width:var(--box);margin:0 auto}
+.note{font-size:var(--t1);color:var(--muted);line-height:1.6}
+.floor{height:44px;background:var(--mat);border-top:var(--bw) solid var(--ink);position:relative}
+.floor::after{content:"";position:absolute;inset:8px 0 auto;border-top:2px dashed var(--ink)}
+
+/* 三件怕的事：同一面牆、照比例 */
+.fears{background:var(--wallbg)}
+.fears .head{padding:36px 0 22px}
+.fears h2,.routes h2{background:var(--wall);display:inline-block;padding-right:12px}
+.fear{position:relative;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:6px 0 26px}
+.fear:nth-child(odd){grid-template-columns:1fr 118px}.fear:nth-child(odd) .fig{order:2}
+.fear .txt{background:var(--white);border:var(--bw) solid var(--ink);padding:14px 16px 16px}
+.fear h3>span{display:block}
+.fear h3{font-size:20px}
+.fear .txt p{margin-top:6px}
+.fig svg{width:100%;height:auto}
+.ruler{display:none}
+.high{background:var(--wall);padding:4px 0}
+@media (min-width:1000px){
+  .tall{--k:2.86px;position:relative;height:calc(222*var(--k));border-top:var(--bw) solid var(--ink)}
+  .fears .head{padding:52px 0 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  .high{max-width:25em}
+  .ruler{display:block;position:absolute;left:0;top:0;height:100%;width:64px}
+  .fear,.fear:nth-child(odd){display:block;padding:0;position:absolute;width:300px;height:100%;top:0}
+  .f1{left:9%}.f2{left:38%}.f3{left:auto;right:0;width:324px!important}
+  .fear h3{font-size:var(--t3)}
+  .fear .fig,.fear .txt{position:absolute;left:0}
+  .fear .txt{width:100%;padding:18px 20px 20px}
+  .f1 .txt{top:44px}.f2 .txt{bottom:26px}.f3 .txt{top:44px}
+  .fig svg{width:calc(100*var(--k));height:calc(128*var(--k))}
+  .f1 .fig{bottom:calc(5*var(--k))}.f2 .fig{top:calc(13*var(--k))}.f3 .fig{bottom:calc(6*var(--k));left:20px}
+}
+
+/* 路線 */
+.routes{background:var(--wallbg)}
+.routes .head{padding:36px 0 18px}
+.routes .head p{background:var(--wall);padding:4px 0;margin-top:8px;max-width:34em}
+.rwall{overflow:hidden;border-top:var(--bw) solid var(--ink)}
+.rwall svg{width:100%;height:auto;overflow:hidden}
+.hold{stroke:transparent;stroke-width:0;transition:stroke .15s}
+.lane .hold{stroke-width:3.4}
+.lane.on .hold{stroke:var(--ink)}
+.lane .bolt{fill:var(--ink)}.lane.c-black .bolt{fill:#fff}
+.lane .tape{display:none}.lane.on .tape{display:inline}
+.pick{position:relative;background:var(--mat);border-top:var(--bw) solid var(--ink)}
+.pick fieldset{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.pick label{position:relative;display:block;padding:12px 4px 12px;text-align:center;cursor:pointer;border-right:var(--bw) solid var(--ink)}
+.pick label:last-of-type{border-right:0}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick .nm{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:var(--t3);line-height:1.2}
+.pick .nm svg{width:34px;height:30px;overflow:visible}
+.pick .nm svg path{stroke:var(--ink);stroke-width:3}
+.pick .ds{display:none;font-size:var(--t1);line-height:1.5}
+.pick label:has(:checked){background:var(--white)}
+.pick label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:-8px}
+.said{border-top:var(--bw) solid var(--ink);background:var(--white);padding:12px var(--side);font-weight:900}
+@media (min-width:900px){
+  .routes .head{padding:52px 0 30px}
+  .rwall{width:100%}
+  .pick label{padding:16px 14px 20px;text-align:left}
+  .pick .nm{flex-direction:row;gap:10px}
+  .pick .ds{display:block;margin-top:4px}
+  .said{display:none}
+}
+
+@media (min-width:600px) and (max-width:899px){.lane.on .tape{display:none}}
+@media (min-width:1400px){.rwall svg,.pick fieldset{width:1400px;margin:0 auto}.pick fieldset{border:solid var(--ink);border-width:0 var(--bw)}}
+
+/* 價錢：墊子多厚就是多少錢 */
+.price{background:var(--white);padding:36px 0 0}
+.stacks{--k:.44px;margin-top:22px;display:grid;gap:44px}
+.stack{display:flex;flex-direction:column;justify-content:flex-end}
+.stack .who{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}
+.stack .who>div{padding-bottom:14px}
+.stack .who svg{width:auto;height:112px;margin-bottom:-6px;position:relative;z-index:2}
+.stack .who svg.flat{height:62px;margin-bottom:-10px}
+.m{position:relative;height:calc(var(--p)*var(--k));background:var(--mat);border:var(--bw) solid var(--ink);border-radius:14px;padding:0 18px;display:flex;align-items:center;gap:4px 18px;margin-top:calc(var(--bw)*-1)}
+.m b{font-size:20px;line-height:1.3}
+.m .p{margin-left:auto;font-weight:900;font-size:52px;line-height:1;white-space:nowrap}
+.m .p small{font-size:18px;margin-left:4px}
+.m.thin{border-radius:10px}.m.thin b{font-size:16px}.m.thin .p{font-size:22px}.m.thin .p small{font-size:15px}
+.m:not(.thin)::before{content:"";position:absolute;inset:11px 0 auto;border-top:2px dashed var(--ink)}
+.m span.d{display:block;font-weight:500;font-size:var(--t1);line-height:1.55}
+.price .ground p{text-align:right}
+.price .ground{margin-top:0;border-top:var(--bw) solid var(--ink);padding:14px 0 34px}
+@media (min-width:900px){
+  .price{padding-top:52px}
+  .stacks{--k:.5px;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-top:6px}
+  .stack .who svg{height:176px;margin-bottom:-8px}.stack .who svg.flat{height:96px;margin-bottom:-15px}
+  .m{padding:0 28px}.m b{font-size:var(--t3)}.m .p{font-size:104px}.m .p small{font-size:26px;margin-left:8px}
+  .m.half .p{font-size:76px}.m.thin b{font-size:18px}.m.thin .p{font-size:26px}
+  .price .ground{padding:18px 0 48px}
+}
+
+/* 約課 */
+.book{background:var(--yellow);padding:36px 0 44px}
+.book .head p{margin-top:8px}
+.form{margin-top:20px;background:var(--white);border:var(--bw) solid var(--ink);display:grid}
+.form>div{padding:18px 16px}
+.form .b2{border-top:var(--bw) solid var(--ink)}
+.form legend,.lab{font-weight:900;font-size:19px;padding:0;line-height:1.4;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;border:3px solid var(--ink);border-width:3px 0 0 3px}
+.cal>*{border:3px solid var(--ink);border-width:0 3px 3px 0;min-height:46px;display:grid;place-content:center;text-align:center;line-height:1.15;position:relative}
+.cal .wd{min-height:30px;font-size:var(--t1);font-weight:900;background:var(--ink);color:var(--white)}
+.cal label{cursor:pointer;font-weight:900;font-size:18px}
+.cal label i{font-style:normal;font-size:12px;font-weight:500;display:block}
+.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.cal .off{color:#5A615C;background:#E9EBE9;font-weight:500;font-size:16px}
+.cal .off.rest{background:var(--mat);color:var(--ink);font-size:15px}
+.cal label:has(:checked){background:var(--ink);color:var(--yellow)}
+.cal label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:3px;z-index:2}
+@media (hover:hover) and (pointer:fine){.cal label:not(:has(:checked)):hover{background:var(--yellow)}}
+.crew{display:grid;grid-template-columns:repeat(8,1fr);margin-top:10px;border-bottom:var(--bw) solid var(--ink)}
+.crew label{position:relative;cursor:pointer;display:block;padding-top:6px}
+.crew svg{width:100%;height:auto;max-height:92px;margin-bottom:-5px;--yellow:#fff;transition:transform .16s var(--ease);transform-origin:50% 100%}
+.crew label.in- svg{--yellow:#FFD21F}
+.crew input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.crew label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:2px}
+.crewmat{height:20px;background:var(--mat);border:var(--bw) solid var(--ink);border-top:0;border-radius:0 0 12px 12px}
+.legendrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.legendrow output{font-weight:900;font-size:var(--t3);line-height:1.2}
+.field{margin-top:14px}
+.field:first-child{margin-top:0}
+.field input{width:100%;margin-top:6px;padding:10px 12px;border:3px solid var(--ink);border-radius:0;background:var(--white);font-size:17px;line-height:1.4}
+.field input::placeholder{color:#666D68;opacity:1}
+.field .err{font-weight:900;font-size:var(--t1);line-height:1.5;margin-top:5px;padding-left:10px;border-left:8px solid var(--red)}
+.field .err:empty{display:none}
+.go2{margin-top:20px;display:block;width:100%}
+.go2>span{font-size:18px;padding:13px 4px}
+.after{margin-top:12px}
+.slip{margin-top:18px;border:var(--bw) solid var(--ink);background:var(--wall);padding:14px}
+.slip textarea{width:100%;border:3px solid var(--ink);border-radius:0;background:var(--white);padding:10px 12px;font-size:16px;line-height:1.6;resize:none;display:block;margin:8px 0 14px}
+.slip .acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:12px}
+.bring{margin-top:18px}
+[hidden]{display:none!important}
+@media (min-width:900px){
+  .book{padding:52px 0 64px}
+  .form{grid-template-columns:1.12fr 1fr;margin-top:26px}
+  .form>div{padding:26px 28px 28px}
+  .form .b2{border-top:0;border-left:var(--bw) solid var(--ink)}
+  .cal>*{min-height:62px}.crew svg{max-height:128px}.go2>span{font-size:20px}
+}
+
+/* 一週 */
+.week{background:var(--wall);padding:36px 0 0}
+.week .rows{margin-top:10px;display:grid;gap:2px}
+.week .rows b{display:inline-block;min-width:5.8em}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);margin-top:20px;border-top:var(--bw) solid var(--ink);background:var(--white)}
+.strip li{position:relative;background:var(--mat);border-right:var(--bw) solid var(--ink)}
+.strip .d{display:block;background:var(--ink);color:var(--white);font-weight:900;font-size:18px;text-align:center;line-height:1.7}
+.strip svg{width:100%;height:auto;overflow:visible}
+.strip .now .d{background:var(--yellow);color:var(--ink);border-bottom:var(--bw) solid var(--ink);margin-bottom:calc(var(--bw)*-1);position:relative;z-index:1}
+@media (min-width:900px){
+  .week{padding-top:52px}
+  .week .head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+  .week .rows{margin:0}
+  .strip{margin-top:30px}.strip .d{font-size:22px}
+}
+
+/* 頁尾：最後一塊墊子 */
+.foot{background:var(--mat);padding:0 0 104px;border-top:var(--bw) solid var(--ink);position:relative}
+.foot::before{content:"";position:absolute;inset:10px 0 auto;border-top:2px dashed var(--ink)}
+.foot .in{padding-top:44px;display:grid;gap:26px}
+.foot h2{font-size:var(--t4)}
+.foot .where p{margin-top:6px}
+.foot .links{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:900}
+.foot .links a{padding:6px 0}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.mini svg{width:104px;height:104px}
+.mini .k{fill:none;stroke:var(--ink)}
+@media (min-width:900px){.foot .in{grid-template-columns:1.15fr 1fr;gap:30px 64px;padding-top:64px}.mini svg{width:150px;height:150px}.foot .links{grid-column:1/-1}}
+
+/* 捲過首屏才出現 */
+.go{position:fixed;z-index:9;right:14px;bottom:14px;visibility:hidden;transform:translateY(90px);transition:transform .22s var(--ease),visibility 0s .22s}
+.go.show{visibility:visible;transform:none;transition:transform .28s var(--ease)}
+@media (min-width:900px){
+  .go{right:32px;top:0;bottom:auto;transform:translateY(-110px)}
+  .go>span{border-top:0;padding-top:16px}
+}
+#check{position:relative;z-index:20;background:var(--white);border-bottom:var(--bw) solid var(--ink);padding:16px var(--side)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">沒關係抱石</a>
+  <nav aria-label="頁面段落"><a href="#fears">第一次來</a><a href="#routes">路線</a><a href="#price">價錢</a><a href="#week">時間</a></nav>
+  <a class="quiet" href="#book">約體驗課</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <svg class="matsvg" aria-hidden="true"></svg>
+  <div class="wall">
+    <h1><span class="vh">掉下來，沒關係。沒關係抱石，高雄鹽埕的抱石館</span>
+      <span class="lead" aria-hidden="true">掉下來，</span>
+      <span class="word" aria-hidden="true">
+        <svg class="k" viewBox="0 0 100 100"><path d="M3 9 L23 21" stroke-width="13"/><path d="M0 39 L20 50" stroke-width="13"/><path d="M4 97 L23 64" stroke-width="14"/><path d="M47 1 C46 20 42 30 30 41" stroke-width="13"/><path d="M43 13.5 H88 V43 H70" stroke-width="13"/><path d="M33 59.5 H86.5" stroke-width="13"/><path d="M79.5 60 C73 77 58 90 30 95" stroke-width="14"/><path d="M43 62 C54 80 72 91 98 94" stroke-width="14"/></svg>
+        <svg class="k" viewBox="0 0 100 100"><path d="M8.5 1 V100" stroke-width="11.5"/><path d="M8 5 H42 M8 21 H38 M8 37 H42" stroke-width="8"/><path d="M39 1 V41" stroke-width="8.5"/><path d="M91.5 1 V94.3 H76" stroke-width="11.5"/><path d="M92 5 H58 M92 21 H62 M92 37 H58" stroke-width="8"/><path d="M61 1 V41" stroke-width="8.5"/><path d="M36 44 L25 53.5 H37 L23 66.5 H43" stroke-width="7"/><path d="M67 44 L56 53.5 H68 L54 66.5 H75" stroke-width="7"/><path d="M24.5 72 V81.5 H46" stroke-width="7"/><path d="M43.5 69 V84 L31 99" stroke-width="7.5"/><path d="M75.5 72 V81.5 H54" stroke-width="7"/><path d="M57 69 V100" stroke-width="7.5"/></svg>
+        <svg class="g3" viewBox="0 0 100 100"><g class="k"><path d="M95 4 C80 10 64 12 45 12" stroke-width="12"/><path d="M70 9 L47 33.5 H72" stroke-width="11"/><path d="M88 22 L52 55.5 H92" stroke-width="11"/><path d="M78 43 L95 62" stroke-width="11"/><path d="M70.5 56 V94 H58" stroke-width="12.5"/><path d="M52 65 L40 87" stroke-width="12"/><path d="M86 65 L99 87" stroke-width="12"/></g><g class="man0"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M4.1 55.5L12.4 42.3L22 30L32 18.1L40.3 4.8M22 30L21 58L20.7 77L20.3 95.5M21 58L21 77L21 95.5" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M4.1 55.5L12.4 42.3L22 30L32 18.1L40.3 4.8M22 30L21 58L20.7 77L20.3 95.5M21 58L21 77L21 95.5" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M16.8 91L14.1 99.2L27.2 103.2L24.6 96L25.5 93.4ZM17.4 91.1L14.9 99.3L27.9 103.1L25.2 96L26.1 93.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M16.2 96.9L24 99.6M16.9 96.9L24.7 99.5" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="12.4" cy="17.8" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(12.4 17.8) rotate(-38)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="4.1" cy="55.5" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="40.3" cy="4.8" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></g></svg>
+      </span></h1>
+    <div class="sub">
+      <p>高雄鹽埕的抱石館，舊倉庫改的。牆高 4.2 公尺，不用繩子，底下是厚墊子。</p>
+      <button class="btn w let" type="button" id="let"><span>放手看看</span></button>
+    </div>
+    <div class="deck">
+      <a class="cta" href="#book">約體驗課</a>
+    </div>
+  </div>
+  <div class="mat">
+    <dl class="facts">
+      <div><dt>新手體驗課</dt><dd><span class="p n"><span data-v="lesson">600</span><small>元</small></span>含岩鞋、<span data-v="minutes">60</span> 分鐘教練</dd></div>
+      <div data-seam><dt>單次入場</dt><dd><span class="p n"><span data-v="entry">350</span><small>元</small></span>不限時</dd></div>
+      <div data-seam><dt>岩鞋租借</dt><dd><span class="p n"><span data-v="shoes">80</span><small>元</small></span></dd></div>
+      <div class="wide t" data-seam><dt>時間</dt><dd><span class="big"><span class="ph"><span data-v="days">週二至週日</span></span> <span class="ph n"><span data-v="hours">12:00–23:00</span></span></span><span data-v="closed">週一</span>公休。體驗課 <span class="n" data-v="time">19:30</span> 開始</dd></div>
+      <div class="wide" data-seam><dt>地點</dt><dd><span class="big">高雄鹽埕</span><span class="old">舊倉庫裡</span></dd></div>
+    </dl>
+  </div>
+  <svg class="stage" aria-hidden="true"></svg>
+  <p class="vh" aria-live="polite" id="said"></p>
+</section>
+
+<section class="sec fears" id="fears">
+  <div class="in">
+    <div class="head">
+      <h2><span class="ph">第一次來，</span><span class="ph">怕的都是這三件事</span></h2>
+      <p class="high">4.2 公尺聽起來很高。手摸到頂的時候，<span class="ph">腳離墊子大概 2 公尺出頭。</span></p>
+    </div>
+    <div class="tall">
+      <svg class="ruler" viewBox="0 0 22.4 222" role="img" aria-label="牆高 4.2 公尺的刻度"><path d="M0 0H19V222H0Z" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/><path d="M0 222H9M0 216.7H3.5M0 211.4H3.5M0 206.1H3.5M0 200.9H3.5M0 195.6H6M0 190.3H3.5M0 185H3.5M0 179.7H3.5M0 174.4H3.5M0 169.1H9M0 163.9H3.5M0 158.6H3.5M0 153.3H3.5M0 148H3.5M0 142.7H6M0 137.4H3.5M0 132.1H3.5M0 126.9H3.5M0 121.6H3.5M0 116.3H9M0 111H3.5M0 105.7H3.5M0 100.4H3.5M0 95.1H3.5M0 89.9H6M0 84.6H3.5M0 79.3H3.5M0 74H3.5M0 68.7H3.5M0 63.4H9M0 58.1H3.5M0 52.9H3.5M0 47.6H3.5M0 42.3H3.5M0 37H6M0 31.7H3.5M0 26.4H3.5M0 21.1H3.5M0 15.9H3.5M0 10.6H9M0 5.3H3.5M0 0H3.5" stroke="var(--ink)" stroke-width="1"/><text x="11.4" y="171.3" font-size="6.6" font-weight="900" text-anchor="start">1</text><text x="11.4" y="118.5" font-size="6.6" font-weight="900" text-anchor="start">2</text><text x="11.4" y="65.6" font-size="6.6" font-weight="900" text-anchor="start">3</text><text x="11.4" y="12.8" font-size="6.6" font-weight="900" text-anchor="start">4</text><g><path d="M19 0H42V13H19Z" fill="var(--ink)"/><text x="30.5" y="9.2" font-size="7.4" font-weight="900" fill="#fff" text-anchor="middle">4.2 m</text></g></svg>
+      <article class="fear f1"><div class="fig"><svg viewBox="-50 -78 100 128" aria-hidden="true"><g fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"><path d="M5.6 -48.9C3.9 -51.2 3.7 -54.6 5.6 -56.8C7.6 -59 11.9 -60.3 15.7 -60.5C19.6 -60.7 24.4 -59.7 25.8 -57.7C27.1 -55.6 25.1 -52.3 22.9 -49.8C20.6 -47.3 17.5 -44.8 14.2 -44.6C10.9 -44.4 7.2 -46.6 5.6 -48.9Z"/><path d="M-27.2 -62.4C-25.3 -64.1 -21.6 -64.6 -18 -64.1C-14.4 -63.5 -11.4 -61.9 -8.7 -59.5C-6 -57.2 -4.1 -54.5 -4.1 -51.8C-4 -49 -5.7 -46.6 -8.4 -45.2C-11.1 -43.9 -14.4 -43.9 -18 -44.5C-21.6 -45.2 -25.2 -46.5 -27.1 -48.6C-29 -50.7 -27.8 -52.9 -27.8 -55.6C-27.9 -58.2 -29.1 -60.8 -27.2 -62.4Z"/><path d="M28.8 21.1C31.7 22.4 33.7 25 33.9 27.2C34.1 29.3 32.3 31.2 29.9 32.3C27.5 33.4 23.8 33.9 21.2 32.9C18.7 31.8 17.3 29.3 16.8 26.9C16.4 24.4 16.4 21.3 18.7 20.2C21 19 25.9 19.7 28.8 21.1Z"/><path d="M-6.9 41.2C-3.1 39.7 1.3 37.9 4.4 39.1C7.5 40.3 9.4 44.2 9 47.2C8.6 50.3 6.2 53.6 2.4 55.1C-1.3 56.6 -7 56.6 -10.5 55C-14 53.4 -16.3 49.4 -15.6 46.8C-14.9 44.1 -10.8 42.6 -6.9 41.2Z"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-17 -54L-5.6 -43.4L-3 -28L8.7 -38.3L14 -53M-3 -28L0 0L-2.1 18.9L-6 37M0 0L19 -0.5L19 18" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M-17 -54L-5.6 -43.4L-3 -28L8.7 -38.3L14 -53M-3 -28L0 0L-2.1 18.9L-6 37M0 0L19 -0.5L19 18" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM15.4 13.6L12.9 21.8L25.9 25.6L23.2 18.5L24.1 15.8Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M14.9 19.4L22.7 22" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="-5.2" cy="-43.3" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(-5.2 -43.3) rotate(-8)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-17" cy="-54" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="14" cy="-53" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></svg></div><div class="txt"><h3><span>手沒力？</span><span><span class="ph">沒關係，</span><span class="ph">主要是用腳</span></span></h3><p>手臂打直掛著，用腿往上推，比一直拉省力。</p></div></article>
+      <article class="fear f2"><div class="fig"><svg viewBox="-50 -78 100 128" aria-hidden="true"><g fill="var(--green)" stroke="var(--ink)" stroke-width="2"><path d="M34.5 -43.3C34.3 -41.1 31.1 -38.7 28.2 -37.9C25.4 -37.2 22.2 -37.9 19.6 -39.2C16.9 -40.5 14.3 -42.7 14.5 -44.6C14.6 -46.5 17.6 -48.1 20.4 -49.1C23.3 -50.1 26.5 -50.8 29.2 -49.6C31.9 -48.5 34.7 -45.6 34.5 -43.3Z"/><path d="M-19.1 -39.8C-21.9 -39.2 -24.7 -40.5 -26.9 -41.9C-29.1 -43.3 -31.2 -45.2 -30.7 -47C-30.3 -48.8 -27.1 -50.3 -24.4 -51C-21.6 -51.7 -18.8 -51.8 -16.5 -50.6C-14.2 -49.4 -11.9 -47 -12.4 -44.9C-12.9 -42.8 -16.3 -40.4 -19.1 -39.8Z"/><path d="M20.6 35.7C19 34.3 18.2 32.6 19 30.8C19.8 28.9 22.2 26.6 24.6 26.1C27.1 25.5 30.2 26.6 31.8 27.9C33.5 29.3 34 31.3 33.1 33.2C32.3 35.2 29.8 37.6 27.4 38.1C25 38.5 22.3 37.1 20.6 35.7Z"/><path d="M-12.2 29.8C-9.9 30.1 -8.5 31.8 -8 33.7C-7.6 35.7 -8 38.4 -9.9 40C-11.8 41.5 -15.3 42.2 -17.7 41.9C-20 41.6 -21.7 40.2 -22.1 38.3C-22.5 36.4 -21.9 33.8 -20 32.1C-18.1 30.5 -14.5 29.5 -12.2 29.8Z"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-20 -46L-4.8 -42.5L1 -28L16.5 -29.4L22 -44M1 -28L0 0L-0.3 19L-17 27M0 0L18.2 5.6L20 24" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M-20 -46L-4.8 -42.5L1 -28L16.5 -29.4L22 -44M1 -28L0 0L-0.3 19L-17 27M0 0L18.2 5.6L20 24" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-14.6 21.8L-23.1 23.1L-20.8 36.5L-15.6 31L-12.8 30.7ZM16 19.9L14.3 28.4L27.7 30.8L24.2 24L24.9 21.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-20.1 23.9L-19 32.1M16.1 25.8L24.1 27.7" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="2.1" cy="-43.5" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(2.1 -43.5) rotate(4)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -3V-.6M3.4 -3V-.6"/><circle cx="0" cy="3.4" r="1.6"/></g><circle class="mw" cx="-20" cy="-46" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="22" cy="-44" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></svg></div><div class="txt"><h3><span>爬到一半不敢動？</span><span><span class="ph">沒關係，</span><span class="ph">往下爬就好</span></span></h3><p>不必每次都到頂。踩回剛才的岩點，往下幾步，再放手。</p></div></article>
+      <article class="fear f3"><div class="fig"><svg viewBox="-50 -78 100 128" aria-hidden="true"><path d="M-22 -64V-46M0 -66V-52M22 -64V-54" stroke="var(--ink)" stroke-width="3" fill="none"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-11.3 -37.7L-4 -24L10.7 -18.6L26 -21.3L34.3 -34.6M10.7 -18.6L2 8L19.4 15.7L26.9 32.6M2 8L20.4 3.4L35 14.8" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M-11.3 -37.7L-4 -24L10.7 -18.6L26 -21.3L34.3 -34.6M10.7 -18.6L2 8L19.4 15.7L26.9 32.6M2 8L20.4 3.4L35 14.8" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M21.8 30L22.8 38.6L36.3 36.7L30.9 31.3L30.7 28.5ZM29.3 14.9L34.2 22L45.2 14L38 11.8L36.4 9.4Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M23.7 35.6L31.9 34.8M33.6 18.9L40.5 14.4" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="13.3" cy="-33.9" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(13.3 -33.9) rotate(10)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-11.3" cy="-37.7" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="34.3" cy="-34.6" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></svg></div><div class="txt"><h3><span>掉下來很糗？</span><span><span class="ph">沒關係，</span><span class="ph">大家都在掉</span></span></h3><p>爬得好的人也一直掉，只是從比較難的路線掉。腳先著墊，膝蓋彎，順勢往後坐，手不要往後撐。</p></div></article>
+    </div>
+  </div>
+  <div class="floor"></div>
+</section>
+
+<section class="sec routes" id="routes">
+  <div class="in head">
+    <h2><span class="ph">五種顏色，</span><span class="ph">從黃色開始</span></h2>
+    <p>同一個顏色的岩點就是同一條路線，手和腳都只用那個顏色。越往右越難。</p>
+  </div>
+  <div class="rwall"><svg id="rsvg" viewBox="0 0 1200 444" role="img" aria-label="一面牆上由左到右五條路線：黃、綠、藍、紅、黑，越往右岩點越小、距離越遠"><g class="lane c-yellow on" fill="var(--yellow)"><path d="M0 0h240v444h-240z" fill="transparent"/><path class="hold" d="M81.4 376.1C87.8 374.7 96.3 377.5 103.2 381C110.1 384.4 114.2 388.2 117.4 393.8C120.5 399.4 122.3 405.4 119.5 410C116.6 414.7 110.1 416.5 102.4 418C94.8 419.5 85.7 421.2 79.7 418.1C73.7 414.9 73.2 407.3 71.3 401.5C69.3 395.7 67.6 392.7 69.6 387.9C71.5 383 74.9 377.4 81.4 376.1Z"/><circle class="bolt" cx="92.4" cy="398" r="3.7"/><path class="hold" d="M133.3 338.3C139.7 334.4 150 334.5 156.8 336.1C163.7 337.8 165.4 341.9 169 346.9C172.5 351.9 177.3 356 175.3 362C173.4 368.1 166.8 374.2 159 378.5C151.1 382.7 141.9 385.4 134.5 384.1C127.1 382.9 122.7 377.5 120.5 372.1C118.4 366.7 121 362.5 123.5 356C125.9 349.5 126.9 342.1 133.3 338.3Z"/><circle class="bolt" cx="146.3" cy="358.7" r="3.8"/><path class="hold" d="M97.2 304.6C103.4 304.6 109.9 304.8 114.1 308.1C118.4 311.4 120.5 316.5 119.3 321.7C118 326.8 113.6 332.3 107.7 334.7C101.8 337.2 94.5 335.9 88.6 334.5C82.6 333.2 79.8 331.1 77 327.8C74.2 324.6 72.9 321.5 73.9 317.6C74.9 313.8 77.6 310.5 82.1 308C86.6 305.5 91.1 304.6 97.2 304.6Z"/><circle class="bolt" cx="93" cy="319.3" r="3.1"/><path class="hold" d="M175.5 270C180.5 273.1 185.6 277.7 185.7 282.4C185.8 287.1 181.4 292.1 176 294.4C170.7 296.7 164.9 295.1 158.1 294.4C151.3 293.8 144.3 294.1 140.7 291C137.1 287.9 139 283 139.4 278.3C139.7 273.5 138.6 268.6 142.5 266.2C146.4 263.8 153.3 265.1 159.7 265.8C166.1 266.5 170.5 266.8 175.5 270Z"/><circle class="bolt" cx="158.9" cy="280" r="3.2"/><path class="hold" d="M116 243.1C115.6 249.1 110.3 251.3 105.3 255.1C100.4 258.8 96.8 262.8 90.2 262.5C83.6 262.1 76.3 257.9 71.1 253.3C65.9 248.7 63.9 243.9 63.3 238.7C62.7 233.5 64.1 229.4 68 226.1C72 222.9 76.2 222 83.8 221.7C91.3 221.3 101.2 220 107.4 224.1C113.6 228.3 116.4 237.2 116 243.1Z"/><circle class="bolt" cx="86.8" cy="240.7" r="4"/><path class="hold" d="M171.6 195.1C171.7 199.8 166.8 204 162.6 208.1C158.3 212.1 155 214.5 149.4 216C143.7 217.6 138.2 217.9 133.3 216.1C128.3 214.3 124.4 210.9 123.9 206.8C123.3 202.7 126.8 199.2 130.3 194.9C133.9 190.5 136.3 186.4 142.4 184.2C148.4 181.9 156.3 181.1 161.9 183.2C167.5 185.3 171.5 190.3 171.6 195.1Z"/><circle class="bolt" cx="146.1" cy="201.3" r="3.2"/><path class="hold" d="M113.1 170.9C109.5 175 102 175.2 94.7 177C87.4 178.7 80.9 181.7 75.3 179.9C69.6 178.1 67.4 172.6 65.2 167.5C63 162.5 60.7 157.4 63.8 153.7C66.9 150 74.8 149.2 81.2 148.3C87.5 147.3 90.7 147.2 96.9 148.6C103.1 150.1 110.3 151.4 113.4 155.7C116.5 159.9 116.7 166.8 113.1 170.9Z"/><circle class="bolt" cx="87.6" cy="162" r="3.2"/><path class="hold" d="M156 139.8C149 141.3 144 142.2 136.9 140.3C129.8 138.4 122.7 134.9 119 129.7C115.3 124.6 115 118.2 117.7 113.6C120.4 109 126.7 107 133.1 105.8C139.6 104.5 144.2 105.3 151.2 107.2C158.2 109.1 165.4 110.8 169.7 115.7C173.9 120.6 175.9 127.8 173.3 132.4C170.7 137.1 163 138.2 156 139.8Z"/><circle class="bolt" cx="144.5" cy="122.7" r="3.7"/><path class="hold" d="M110.5 98.7C103.6 103 96.9 105.9 89.8 105.8C82.7 105.8 77.7 102.8 73.5 98.4C69.4 94 66.3 89 68 83C69.8 77 75.9 70.7 82.6 67.1C89.3 63.5 96.2 63.9 103 64.4C109.8 64.9 113.5 66.1 118 69.8C122.4 73.5 127.5 78.1 126.1 83.7C124.7 89.2 117.5 94.4 110.5 98.7Z"/><circle class="bolt" cx="96.9" cy="83.3" r="3.9"/><path class="hold" d="M128.8 62.4C121.8 62.4 114.8 60.9 111.2 57.4C107.5 53.9 109.2 49.3 109.7 44.1C110.2 38.9 109.2 34.1 113.8 30.1C118.4 26.2 127.3 22.9 133.8 23.5C140.2 24.1 142.9 29.3 147.3 33.2C151.7 37.1 156.8 39.3 156.9 43.9C156.9 48.5 153 53.6 147.6 57.2C142.2 60.7 135.8 62.4 128.8 62.4Z"/><circle class="bolt" cx="131.1" cy="44" r="3.3"/><g class="tape"><path d="M10 385h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="34" y="403.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">起點</text></g><g class="tape"><path d="M168.1 31h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="192.1" y="49.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">終點</text></g></g><g class="lane c-green" fill="var(--green)"><path d="M240 0h240v444h-240z" fill="transparent"/><path class="hold" d="M340 391.7C342.5 396.2 346.2 400.8 343.6 405.4C341.1 410.1 334.3 413.6 326.9 416C319.5 418.4 312 419.8 305.3 418C298.5 416.1 292.5 411.3 291.6 406.4C290.7 401.4 296.8 397.7 300.5 392.3C304.2 386.9 305.1 380.2 310.9 378.3C316.6 376.3 324.8 379.4 330.4 382C336 384.6 337.4 387.2 340 391.7Z"/><circle class="bolt" cx="319.2" cy="398" r="3.5"/><path class="hold" d="M410.1 360.2C408.5 365.2 406.2 371.4 400.3 373.4C394.3 375.3 387 372.5 379.1 370.5C371.2 368.4 361.8 367 359.1 362.6C356.4 358.2 361.4 351.9 364.9 347.5C368.4 343 371.7 341.3 377.5 339.2C383.4 337.2 389.6 335.2 395.5 336.8C401.4 338.3 405.5 342.6 408.3 347.1C411.1 351.6 411.6 355.1 410.1 360.2Z"/><circle class="bolt" cx="387.2" cy="353.8" r="3.6"/><path class="hold" d="M346.8 327.2C341.7 330.1 333.6 332.9 327.4 330.8C321.2 328.7 317.8 321.5 314.6 316.2C311.3 311 310.1 308.2 310.6 303.4C311.1 298.5 312.2 292.8 317 291.1C321.9 289.3 328.3 292.4 335.8 294.2C343.3 296 352.6 296.3 356.1 300.4C359.6 304.6 355.7 310.5 353.9 315.6C352.1 320.8 351.9 324.2 346.8 327.2Z"/><circle class="bolt" cx="332.3" cy="309.5" r="3.5"/><path class="hold" d="M403.2 277.1C399.1 280.1 392.9 279.3 386.3 279.8C379.7 280.3 372.2 282.4 368.8 279.8C365.4 277.2 367.9 271.6 368.7 266.3C369.4 261 368.5 255.1 372.8 252.2C377.2 249.2 384.8 250.8 391.2 250.9C397.5 251 402.9 250.1 406 252.7C409.1 255.2 407.8 259.5 407.3 264.2C406.7 268.9 407.2 274.1 403.2 277.1Z"/><circle class="bolt" cx="388.7" cy="265.3" r="3.1"/><path class="hold" d="M335.8 239.8C329.2 239.5 325.4 235.8 320.6 232.4C315.8 229.1 311.3 226.5 310.9 222.4C310.6 218.2 314.3 214 318.7 210.8C323.2 207.5 328.4 205.5 334.1 205.4C339.7 205.3 342.9 207.6 348.2 210.3C353.6 213 360.5 215 361.8 219.5C363 224 359.8 229.8 354.8 233.7C349.8 237.6 342.4 240 335.8 239.8Z"/><circle class="bolt" cx="334.9" cy="221" r="3.1"/><path class="hold" d="M386.4 187.8C381.1 184.2 376.9 182.2 375.4 178C373.9 173.9 375.5 169.7 378.8 166.2C382.1 162.7 386.3 160.4 392.5 159.7C398.7 159 406.5 159.5 411.2 162.6C415.9 165.7 415.8 170.8 416.9 175.6C417.9 180.5 419.3 183.8 416.6 187.8C413.9 191.8 408.6 196.5 402.8 196.5C397 196.5 391.7 191.4 386.4 187.8Z"/><circle class="bolt" cx="397.3" cy="176.8" r="3.2"/><path class="hold" d="M301.8 134.2C300 129.1 298.4 124.7 300.7 121.6C303 118.4 308.2 118.4 313.7 117.8C319.2 117.2 324.7 115.9 329.2 118.5C333.8 121 335.8 126.4 337.3 130.9C338.8 135.5 338.5 137.7 336.9 141.9C335.4 146.1 334.2 151.6 329.1 152.8C324 153.9 315.6 151.3 310.4 147.7C305.1 144.2 303.7 139.2 301.8 134.2Z"/><circle class="bolt" cx="320.2" cy="132.5" r="3"/><path class="hold" d="M371.9 97.2C369.3 92.7 368.3 88.7 370.5 83.7C372.6 78.7 376.9 74 383.2 71.3C389.5 68.6 397.2 68.2 403.4 69.8C409.7 71.3 413.9 75 415.7 79.3C417.5 83.6 415.4 87.4 413 92C410.6 96.6 408.7 100.4 403.1 103.3C397.6 106.2 389.9 108.3 383.9 107.1C377.9 105.9 374.5 101.7 371.9 97.2Z"/><circle class="bolt" cx="393.8" cy="88.3" r="3.3"/><path class="hold" d="M324.7 39.9C326 35.4 329.2 31.6 334.4 29.4C339.7 27.2 345.5 27.5 352 28.6C358.4 29.7 364.1 31.3 367.8 35.1C371.5 38.9 373.3 44.4 371.3 48.4C369.3 52.3 363.2 53 357.5 55.6C351.8 58.2 347.6 62.3 341.9 61.8C336.1 61.2 330.9 56.7 327.6 52.5C324.3 48.3 323.4 44.3 324.7 39.9Z"/><circle class="bolt" cx="347.3" cy="44" r="2.9"/><g class="tape"><path d="M236.2 385h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="260.2" y="403.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">起點</text></g><g class="tape"><path d="M382.3 31h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="406.3" y="49.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">終點</text></g></g><g class="lane c-blue" fill="var(--blue)"><path d="M480 0h240v444h-240z" fill="transparent"/><path class="hold" d="M584.2 394.6C585 398.2 583.5 402.4 580.2 405.6C576.8 408.8 571.8 410.5 566.6 411.2C561.5 411.9 557.2 411.3 553.4 409.4C549.6 407.5 547.1 404.5 547 401.1C546.8 397.8 549.6 395.3 552.7 391.9C555.8 388.5 558.5 384.2 563 383.3C567.4 382.4 571.7 385 575.8 387.2C579.9 389.4 583.3 391.1 584.2 394.6Z"/><circle class="bolt" cx="564.9" cy="398" r="2.5"/><path class="hold" d="M666.7 346.5C664.7 349.7 659.4 352.5 654.5 353C649.6 353.4 645.6 351 641.2 348.9C636.8 346.8 633.4 345.4 631.6 342.1C629.8 338.8 629.3 334.2 632 331.6C634.6 328.9 640.3 328.8 645.3 328.2C650.2 327.7 653.8 327.3 657.6 328.8C661.4 330.3 663.2 332.9 664.9 336.3C666.7 339.7 668.7 343.3 666.7 346.5Z"/><circle class="bolt" cx="649.3" cy="339" r="2.4"/><path class="hold" d="M564.7 290.8C560.6 292.3 556.2 294.8 551.4 293.4C546.6 292.1 541.7 287.8 539.7 283.8C537.7 279.8 538.5 275.6 540.9 272.6C543.3 269.7 547.6 268.9 552 268.4C556.5 267.9 559.2 268.5 564 270C568.7 271.5 574.8 273.3 576.6 276.4C578.4 279.5 575.5 283.3 573.2 286.1C570.9 288.9 568.9 289.4 564.7 290.8Z"/><circle class="bolt" cx="558.6" cy="280" r="2.4"/><path class="hold" d="M649.2 230.6C645.6 232.6 642 232.6 637.4 232.6C632.8 232.5 627.8 232.8 625.2 230.3C622.5 227.8 621.9 223.4 623.6 219.5C625.3 215.6 629.5 212.2 634 210.2C638.5 208.2 642.5 208.6 646.9 209.1C651.3 209.7 655 210.4 656.8 212.9C658.6 215.4 657.8 218.8 656.3 222.2C654.8 225.6 652.8 228.6 649.2 230.6Z"/><circle class="bolt" cx="642.1" cy="221" r="2.4"/><path class="hold" d="M548.4 173.9C544.4 173.8 541.3 171.6 538.6 169.1C536 166.6 534.3 164.4 534.4 160.9C534.6 157.5 535.7 153.7 539.5 151.2C543.2 148.7 549.5 147.1 554 147.8C558.6 148.6 560 152.1 563 155.1C566.1 158.1 570.6 160.4 569.9 163.2C569.1 166 563.4 167.7 559.3 169.8C555.1 171.8 552.4 174 548.4 173.9Z"/><circle class="bolt" cx="551" cy="162" r="2.3"/><path class="hold" d="M626.5 111.7C623.2 108.6 622.4 105.3 622.7 101.9C623 98.5 624.9 96 628.1 94.1C631.3 92.3 634.9 92.1 639.3 92.3C643.8 92.5 648.1 93 651.2 95.2C654.3 97.5 655.2 100.7 655.3 104C655.4 107.3 654.6 109.7 651.7 112.4C648.7 115.1 644.7 118.2 639.8 118C635 117.9 629.8 114.8 626.5 111.7Z"/><circle class="bolt" cx="639.5" cy="103" r="2.4"/><path class="hold" d="M569.2 43C568.7 39.5 571 37.3 573.7 34.8C576.4 32.2 579.2 29.3 583.1 29.7C587 30.1 590.2 34 594 36.9C597.7 39.8 601.9 42 602.6 44.9C603.2 47.9 600 49.7 597.5 52.2C594.9 54.7 593.4 57.7 589.3 57.9C585.2 58.1 580 56.1 576.2 53.2C572.3 50.4 569.6 46.6 569.2 43Z"/><circle class="bolt" cx="586.2" cy="44" r="2.2"/><g class="tape"><path d="M486.9 385h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="510.9" y="403.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">起點</text></g><g class="tape"><path d="M616.2 31h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="640.2" y="49.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">終點</text></g></g><g class="lane c-red" fill="var(--red)"><path d="M720 0h240v444h-240z" fill="transparent"/><path class="hold" d="M803.9 393.6C805.7 396.2 806.2 399.4 804.2 402C802.2 404.5 797.3 406.7 793.5 406.8C789.8 406.8 786.3 404.4 784.8 402.1C783.3 399.8 783.7 397.3 785.6 394.7C787.5 392.1 791.1 388.9 794.6 388.6C798.1 388.4 802 391.1 803.9 393.6Z"/><circle class="bolt" cx="794" cy="398" r="2"/><path class="hold" d="M903.9 329.2C903.8 331.6 902 334.3 899.2 335.6C896.4 336.8 892.7 336.5 889.2 335.8C885.8 335.1 883.4 333.9 881.3 331.9C879.3 329.8 878.2 327.8 878.4 325.3C878.6 322.7 879.6 319.8 882.3 318.6C885.1 317.3 889.3 317.7 892.6 318.6C895.9 319.4 897.3 321 899.4 323C901.6 325.1 903.9 326.8 903.9 329.2Z"/><circle class="bolt" cx="890.9" cy="327.2" r="2"/><path class="hold" d="M787.9 264.8C784.9 266.8 779.1 267.3 775.4 265.7C771.7 264.2 769.7 260.1 768.7 256.9C767.7 253.6 767.6 250.7 770.1 248.8C772.6 246.9 777.6 245.8 781.6 247.1C785.7 248.4 790 252.3 791.2 255.8C792.4 259.2 790.9 262.9 787.9 264.8Z"/><circle class="bolt" cx="778.5" cy="256.4" r="2"/><path class="hold" d="M881.1 189.5C878.2 192 875.5 193 871.5 193.3C867.5 193.5 861.8 193 860.4 190.6C859 188.2 861.1 183.3 864.1 180.7C867 178.1 871.4 177.2 875.8 177.2C880.1 177.1 885.7 178.2 886.7 180.6C887.7 182.9 884 187.1 881.1 189.5Z"/><circle class="bolt" cx="873.5" cy="185.6" r="2"/><path class="hold" d="M797.5 123.3C793.8 123.6 791.6 123.3 788.4 122.1C785.2 121 782 119.7 780.9 117.3C779.7 114.8 780.3 111.8 782.3 109.4C784.3 107 787.5 105.7 791.5 104.9C795.5 104.1 800.3 103.7 802.9 105.3C805.6 106.8 804.5 110 805.4 112.9C806.4 115.8 809.2 118.4 807.7 120.4C806.2 122.4 801.2 122.9 797.5 123.3Z"/><circle class="bolt" cx="794.7" cy="114.8" r="2"/><path class="hold" d="M853.4 52.2C850.1 50.6 848.2 48.7 846.9 46.2C845.5 43.7 845.4 41.6 846.4 39.1C847.5 36.6 849.4 33.7 852.5 33.3C855.6 32.8 858.7 35.4 862.5 36.9C866.3 38.4 870.8 38.9 872.4 41.2C873.9 43.6 872.1 46.5 870.4 49C868.8 51.6 867.2 54 863.9 54.6C860.6 55.2 856.6 53.8 853.4 52.2Z"/><circle class="bolt" cx="858.3" cy="44" r="2"/><g class="tape"><path d="M720.5 385h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="744.5" y="403.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">起點</text></g><g class="tape"><path d="M883.8 31h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="907.8" y="49.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">終點</text></g></g><g class="lane c-black" fill="var(--black)"><path d="M960 0h240v444h-240z" fill="transparent"/><path class="hold" d="M1017.1 392.7C1019.1 393.9 1019.9 396.1 1019.3 398.3C1018.7 400.5 1016.8 403.2 1014.1 404.2C1011.5 405.2 1007.5 404.7 1005.5 403.4C1003.6 402.2 1003.3 399.9 1003.9 397.7C1004.5 395.5 1006.1 392.9 1008.6 391.9C1011.2 391 1015 391.5 1017.1 392.7Z"/><circle class="bolt" cx="1011.4" cy="398" r="2"/><path class="hold" d="M1151.9 307.9C1152.6 310.3 1150.9 313.1 1148.3 314.6C1145.8 316.2 1142.1 316.7 1138.9 316C1135.7 315.3 1132.6 313.3 1131.9 311C1131.2 308.8 1132.6 305.8 1135.2 304.2C1137.7 302.5 1141.8 301.7 1145.1 302.4C1148.3 303.2 1151.3 305.6 1151.9 307.9Z"/><circle class="bolt" cx="1141.9" cy="309.5" r="2"/><path class="hold" d="M1042.1 225.1C1040.8 227.1 1036.8 228.3 1033.8 228C1030.7 227.7 1028.2 225.8 1026.3 223.7C1024.3 221.6 1022.7 219 1023.7 217C1024.7 215 1028.3 213 1031.5 213.1C1034.8 213.3 1038.4 215.4 1040.5 217.7C1042.5 220 1043.4 223.2 1042.1 225.1Z"/><circle class="bolt" cx="1032.7" cy="221" r="2"/><path class="hold" d="M1143.6 133.7C1142.4 136.4 1138.2 139 1134.5 140.1C1130.7 141.2 1126.5 141.1 1124.3 139.4C1122 137.8 1121.5 133.9 1122.9 131.3C1124.3 128.7 1128.1 127 1131.6 126C1135.1 125 1138.6 124.6 1140.9 126.1C1143.2 127.6 1144.8 131 1143.6 133.7Z"/><circle class="bolt" cx="1132.9" cy="132.5" r="2"/><path class="hold" d="M1066.8 49.2C1063.8 50.9 1059.7 52.5 1056.6 51.7C1053.6 50.9 1051.3 47.9 1051.1 45.1C1050.9 42.3 1052.4 38.9 1055.4 37.2C1058.4 35.6 1063.5 35.6 1066.8 36.7C1070.1 37.8 1072.7 40.5 1072.7 42.9C1072.7 45.3 1069.9 47.5 1066.8 49.2Z"/><circle class="bolt" cx="1061.9" cy="44" r="2"/><g class="tape"><path d="M940.9 385h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="964.9" y="403.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">起點</text></g><g class="tape"><path d="M1084.4 31h48v26h-48z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><text x="1108.4" y="49.6" font-size="16" font-weight="900" fill="var(--ink)" text-anchor="middle">終點</text></g></g><g class="rman" transform="scale(2)" style="pointer-events:none"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M48.5 41.7L60.4 51.7L60.4 67.3L72.7 76.9L72.3 61.3M60.4 67.3L59.4 95.3L61.8 114.2L43.4 116.3M59.4 95.3L68.6 111.9L79.5 136" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M48.5 41.7L60.4 51.7L60.4 67.3L72.7 76.9L72.3 61.3M60.4 67.3L59.4 95.3L61.8 114.2L43.4 116.3M59.4 95.3L68.6 111.9L79.5 136" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M47.4 112.2L38.9 110.6L36.7 124.1L43.4 120.5L46.2 121.1ZM74.4 133.4L75.5 142L88.9 140L83.5 134.7L83.2 131.9Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M41.5 112.4L39.8 120.4M76.4 139L84.5 138.2" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="59.8" cy="51.8" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(59.8 51.8) rotate(-2.2)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="48.5" cy="41.7" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="72.3" cy="61.3" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></g></svg></div>
+  <div class="pick">
+    <fieldset><legend class="vh">選一條路線</legend>
+      <label><input type="radio" name="route" value="0" checked aria-label="黃：第一次來，從這裡爬"><span class="nm"><svg viewBox="-17 -15 34 30" aria-hidden="true"><path d="M-6 9.8C-9.3 9.2 -12.1 8.3 -13.4 5.8C-14.8 3.4 -14.7 0.3 -12.9 -2.8C-11.2 -5.9 -8.2 -8.5 -4.3 -10.3C-0.4 -12.1 3.8 -13 7.4 -12.2C11 -11.4 13.5 -9 14.3 -6.2C15 -3.4 13.2 -0.5 11.1 2.4C9.1 5.3 7 7.5 3.7 8.9C0.4 10.3 -2.7 10.4 -6 9.8Z" fill="var(--yellow)"/></svg>黃</span><span class="ds">第一次來，從這裡爬</span></label><label><input type="radio" name="route" value="1" aria-label="綠：黃色爬完了，換這個"><span class="nm"><svg viewBox="-17 -15 34 30" aria-hidden="true"><path d="M-2.7 -9.2C1.4 -9.5 3.9 -9.2 7 -7.8C10.2 -6.5 12.8 -4.8 13.6 -2.4C14.4 0.1 13.2 2.4 11.2 5C9.2 7.6 7 10.1 3.2 11C-0.7 11.9 -5.1 11.3 -8.8 9.8C-12.5 8.2 -14.9 5.9 -16 2.8C-17.1 -0.3 -16.9 -4.1 -14.3 -6.4C-11.7 -8.7 -6.8 -8.9 -2.7 -9.2Z" fill="var(--green)"/></svg>綠</span><span class="ds">黃色爬完了，換這個</span></label><label><input type="radio" name="route" value="2" aria-label="藍：開始要想腳踩哪裡"><span class="nm"><svg viewBox="-17 -15 34 30" aria-hidden="true"><path d="M10.2 7.6C7.7 9.8 5.3 12.6 1.9 12.2C-1.5 11.9 -4 8.5 -7.5 6C-11 3.4 -15.5 1.8 -16.3 -1.1C-17.1 -3.9 -14.5 -6.6 -11.7 -8.7C-8.9 -10.9 -5.8 -12.6 -1.9 -12.2C2 -11.8 5.3 -9.3 8.5 -6.8C11.7 -4.2 14.5 -1.8 14.9 1C15.2 3.7 12.7 5.5 10.2 7.6Z" fill="var(--blue)"/></svg>藍</span><span class="ds">開始要想腳踩哪裡</span></label><label><input type="radio" name="route" value="3" aria-label="紅：岩點變小，也變遠"><span class="nm"><svg viewBox="-17 -15 34 30" aria-hidden="true"><path d="M-10.3 7.2C-12.8 5.4 -14.4 3.4 -14.4 0.4C-14.4 -2.5 -13.3 -6 -10.3 -8.1C-7.2 -10.3 -2.7 -10.7 1.4 -10.7C5.6 -10.7 8.4 -9.9 11.3 -7.9C14.3 -6 16.7 -3.6 16.6 -0.5C16.4 2.7 14.2 6.5 10.8 8.5C7.3 10.5 2.7 10.1 -1.3 9.9C-5.4 9.6 -7.8 9 -10.3 7.2Z" fill="var(--red)"/></svg>紅</span><span class="ds">岩點變小，也變遠</span></label><label><input type="radio" name="route" value="4" aria-label="黑：先坐著看別人爬"><span class="nm"><svg viewBox="-17 -15 34 30" aria-hidden="true"><path d="M2.4 -9.5C6.3 -8.2 8.1 -6.8 10.4 -4.4C12.8 -2 15.2 0.7 14.6 3.1C14 5.5 10.4 6.7 7.1 8C3.8 9.3 1.5 10.3 -2.5 9.9C-6.6 9.5 -11.7 8.4 -14.1 5.9C-16.4 3.4 -15.4 0.2 -14.5 -3.1C-13.7 -6.3 -13 -9.8 -9.8 -11C-6.5 -12.2 -1.5 -10.7 2.4 -9.5Z" fill="var(--black)"/></svg>黑</span><span class="ds">先坐著看別人爬</span></label>
+    </fieldset>
+    <p class="said" id="rsaid" aria-live="polite">黃：第一次來，從這裡爬</p>
+  </div>
+</section>
+
+<section class="sec price" id="price">
+  <div class="in">
+    <h2><span class="ph">墊子多厚，</span><span class="ph">就是多少錢</span></h2>
+    <div class="stacks">
+      <div class="stack">
+        <div class="who"><div><h3>有教練</h3><p><span class="ph">不知道怎麼開始，</span><span class="ph">選這個。</span></p></div><svg viewBox="-20 -80 104 126" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-11 -3L-12.4 -18.5L0 -28L14.2 -34.5L22 -48M0 -28L0 0L-2.1 18.9L-6 37M0 0L4 18.6L6 37" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M-11 -3L-12.4 -18.5L0 -28L14.2 -34.5L22 -48M0 -28L0 0L-2.1 18.9L-6 37M0 0L4 18.6L6 37" stroke="#fff" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM1.9 33L0.3 41.4L13.7 43.8L10.2 37L10.8 34.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M2.1 38.9L10.1 40.6" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="1.6" cy="-43.4" r="9.8" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(1.6 -43.4) rotate(6)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-11" cy="-3" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="22" cy="-48" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g><g transform="translate(56 0)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-6 -4L-11.5 -18.6L1 -28L-0.1 -12.4L13 -4M1 -28L0 0L-2.1 18.9L-6 37M0 0L4.3 18.5L5 37" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M-6 -4L-11.5 -18.6L1 -28L-0.1 -12.4L13 -4M1 -28L0 0L-2.1 18.9L-6 37M0 0L4.3 18.5L5 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM1.2 32.7L-1 41L12.2 44.3L9.2 37.3L10 34.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M1 38.6L8.9 40.9" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="-0.6" cy="-43.4" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(-0.6 -43.4) rotate(-6)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-6" cy="-4" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="13" cy="-4" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></g></svg></div>
+        <div class="m" style="--p:600" data-p="lesson"><div><b>新手體驗課</b><span class="d">含岩鞋、<span data-v="minutes">60</span> 分鐘教練</span><span class="d">每班 <span data-v="seats">8</span> 人</span></div><span class="p n"><span data-v="lesson">600</span><small>元</small></span></div>
+      </div>
+      <div class="stack">
+        <div class="who"><div><h3>自己來</h3><p><span class="ph">爬過了，</span><span class="ph">或想先試試。</span></p></div><svg class="flat" viewBox="-66 -26 112 40" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M2.9 -2.1L-12.5 0.7L-28 -1L-39.9 -11L-54.6 -5.7M-28 -1L0 0L19 0.7L37.5 0.7M0 0L10.9 -15.6L19.6 0.8" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M2.9 -2.1L-12.5 0.7L-28 -1L-39.9 -11L-54.6 -5.7M-28 -1L0 0L19 0.7L37.5 0.7M0 0L10.9 -15.6L19.6 0.8" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M33.1 4.3L41.3 6.8L45 -6.3L37.9 -3.6L35.3 -4.4ZM14.3 -1.4L15.9 7L29.3 4.2L23.5 -0.8L23.1 -3.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M38.9 4.7L41.5 -3M16.7 4L24.8 2.6" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="-42.9" cy="-5.2" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(-42.9 -5.2) rotate(-74)" stroke="var(--ink)" stroke-width="1.7"><path d="M-5 -.6H-2M2 -.6H5M-2.5 4H2.5"/></g><circle class="mw" cx="2.9" cy="-2.1" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="-54.6" cy="-5.7" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></svg></div>
+        <div class="m thin" style="--p:80" data-p="shoes"><b>岩鞋租借</b><span class="p n"><span data-v="shoes">80</span><small>元</small></span></div>
+        <div class="m half" style="--p:350" data-p="entry"><div><b>單次入場</b><span class="d">不限時</span></div><span class="p n"><span data-v="entry">350</span><small>元</small></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ground"><p class="in">自己來，加上租鞋一共 <b class="n"><span data-v="self">430</span> 元</b>。</p></div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="in">
+    <div class="head"><h2>約新手體驗課</h2><p><span data-v="days">週二至週日</span> <span class="n" data-v="time">19:30</span>，一班 <span data-v="seats">8</span> 人，一位 <span data-v="lesson">600</span> 元。</p></div>
+    <form class="form" id="form" novalidate>
+      <div>
+        <fieldset><legend>哪一天</legend><div class="cal" id="cal"></div></fieldset>
+        <fieldset><legend class="vh">幾個人</legend>
+          <div class="legendrow"><span class="lab" aria-hidden="true">幾個人</span><output id="many" class="n">1 位</output></div>
+          <div class="crew" id="crew"><label class="in-"><input type="radio" name="crew" value="1" checked aria-label="1 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-10 -2L-11.6 -17.5L0 -28L-1.6 -12.5L10 -2M0 -28L0 0L-0.8 19L-5 37M0 0L4.3 18.5L5 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-10 -2L-11.6 -17.5L0 -28L-1.6 -12.5L10 -2M0 -28L0 0L-0.8 19L-5 37M0 0L4.3 18.5L5 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-7.5 31.9L-11.8 39.3L0 45.9L-1 38.4L0.5 36ZM1.2 32.7L-1 41L12.2 44.3L9.2 37.3L10 34.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-9.3 37.5L-2.3 41.8M1 38.6L8.9 40.9" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="0" cy="-43.5" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(0 -43.5) rotate(0)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-10" cy="-2" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="10" cy="-2" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="2" aria-label="2 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-11 -3L-12.4 -18.5L0 -28L-7.3 -14.2L6 -6M0 -28L0 0L-0.8 19L-5 37M0 0L4 18.6L6 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-11 -3L-12.4 -18.5L0 -28L-7.3 -14.2L6 -6M0 -28L0 0L-0.8 19L-5 37M0 0L4 18.6L6 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-7.5 31.9L-11.8 39.3L0 45.9L-1 38.4L0.5 36ZM1.9 33L0.3 41.4L13.7 43.8L10.2 37L10.8 34.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-9.3 37.5L-2.3 41.8M2.1 38.9L10.1 40.6" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="1.6" cy="-43.4" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(1.6 -43.4) rotate(6)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-11" cy="-3" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="6" cy="-6" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="3" aria-label="3 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-6 -4L-11.5 -18.6L1 -28L-0.1 -12.4L13 -4M1 -28L0 0L-2.1 18.9L-6 37M0 0L4.3 18.5L5 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-6 -4L-11.5 -18.6L1 -28L-0.1 -12.4L13 -4M1 -28L0 0L-2.1 18.9L-6 37M0 0L4.3 18.5L5 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM1.2 32.7L-1 41L12.2 44.3L9.2 37.3L10 34.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M1 38.6L8.9 40.9" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="-0.6" cy="-43.4" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(-0.6 -43.4) rotate(-6)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-6" cy="-4" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="13" cy="-4" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="4" aria-label="4 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-12 -5L-13.7 -20.5L0 -28L-3.1 -12.7L11 -6M0 -28L0 0L-2.1 18.9L-6 37M0 0L4.5 18.5L7 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-12 -5L-13.7 -20.5L0 -28L-3.1 -12.7L11 -6M0 -28L0 0L-2.1 18.9L-6 37M0 0L4.5 18.5L7 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM2.8 33.1L1.4 41.6L14.9 43.6L11.2 36.9L11.8 34.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M3.1 39L11.2 40.5" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="0" cy="-43.5" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(0 -43.5) rotate(0)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-12" cy="-5" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="11" cy="-6" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="5" aria-label="5 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-10 -2L-11.6 -17.5L0 -28L-1.6 -12.5L10 -2M0 -28L0 0L-0.8 19L-5 37M0 0L4.3 18.5L5 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-10 -2L-11.6 -17.5L0 -28L-1.6 -12.5L10 -2M0 -28L0 0L-0.8 19L-5 37M0 0L4.3 18.5L5 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-7.5 31.9L-11.8 39.3L0 45.9L-1 38.4L0.5 36ZM1.2 32.7L-1 41L12.2 44.3L9.2 37.3L10 34.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-9.3 37.5L-2.3 41.8M1 38.6L8.9 40.9" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="0" cy="-43.5" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(0 -43.5) rotate(0)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-10" cy="-2" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="10" cy="-2" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="6" aria-label="6 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-11 -3L-12.4 -18.5L0 -28L-7.3 -14.2L6 -6M0 -28L0 0L-0.8 19L-5 37M0 0L4 18.6L6 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-11 -3L-12.4 -18.5L0 -28L-7.3 -14.2L6 -6M0 -28L0 0L-0.8 19L-5 37M0 0L4 18.6L6 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-7.5 31.9L-11.8 39.3L0 45.9L-1 38.4L0.5 36ZM1.9 33L0.3 41.4L13.7 43.8L10.2 37L10.8 34.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-9.3 37.5L-2.3 41.8M2.1 38.9L10.1 40.6" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="1.6" cy="-43.4" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(1.6 -43.4) rotate(6)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-11" cy="-3" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="6" cy="-6" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="7" aria-label="7 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-6 -4L-11.5 -18.6L1 -28L-0.1 -12.4L13 -4M1 -28L0 0L-2.1 18.9L-6 37M0 0L4.3 18.5L5 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-6 -4L-11.5 -18.6L1 -28L-0.1 -12.4L13 -4M1 -28L0 0L-2.1 18.9L-6 37M0 0L4.3 18.5L5 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM1.2 32.7L-1 41L12.2 44.3L9.2 37.3L10 34.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M1 38.6L8.9 40.9" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="-0.6" cy="-43.4" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(-0.6 -43.4) rotate(-6)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-6" cy="-4" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="13" cy="-4" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label><label class=""><input type="radio" name="crew" value="8" aria-label="8 位"><svg viewBox="-20 -56 40 102" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-12 -5L-13.7 -20.5L0 -28L-3.1 -12.7L11 -6M0 -28L0 0L-2.1 18.9L-6 37M0 0L4.5 18.5L7 37" stroke="var(--ink)" stroke-width="14.5"/><path class="mf" d="M-12 -5L-13.7 -20.5L0 -28L-3.1 -12.7L11 -6M0 -28L0 0L-2.1 18.9L-6 37M0 0L4.5 18.5L7 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM2.8 33.1L1.4 41.6L14.9 43.6L11.2 36.9L11.8 34.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M3.1 39L11.2 40.5" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="0" cy="-43.5" r="10" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2"/><g class="mx" transform="translate(0 -43.5) rotate(0)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-12" cy="-5" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle class="mw" cx="11" cy="-6" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="2"/></g></svg></label></div><div class="crewmat"></div></fieldset>
+      </div>
+      <div class="b2">
+        <div class="field"><label class="lab" for="who">怎麼稱呼</label><input id="who" name="who" autocomplete="name" maxlength="40" aria-describedby="who-e"><p class="err" id="who-e"></p></div>
+        <div class="field"><label class="lab" for="tel">聯絡方式</label><input id="tel" name="tel" maxlength="60" placeholder="手機或 LINE ID，店家用這個回覆" aria-describedby="tel-e"><p class="err" id="tel-e"></p></div>
+        <div class="field"><label class="lab" for="shoe">鞋號（可以不填）</label><input id="shoe" name="shoe" maxlength="60" placeholder="例如 23.5、26"></div>
+        <button class="btn go2" type="submit"><span><span class="ph" id="sum1">預約 1 位，</span><span class="ph n" id="sum2">600 元</span></span></button>
+        <p class="note after" id="how"></p>
+        <div class="slip" id="slip" hidden>
+          <label class="lab" for="out">把這段傳給店家</label>
+          <textarea id="out" rows="6" readonly></textarea>
+          <button class="btn w" type="button" id="copy"><span>複製預約內容</span></button>
+          <p class="acts" id="acts"></p>
+          <p class="note after" id="next" aria-live="polite"></p>
+        </div>
+        <p class="bring" id="bring">穿動得開的衣服，指甲剪短，戒指拿下。</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="week" id="week">
+  <div class="in head">
+    <h2><span class="ph"><span data-v="closed">週一</span>休息，</span><span class="ph"><span data-v="reset">週三</span>換牆</span></h2>
+    <div class="rows">
+      <p id="today" hidden></p>
+      <p><b data-v="closed">週一</b>公休</p>
+      <p><b><span data-v="days">週二至週日</span></b><span class="n"><span data-v="hours">12:00–23:00</span></span></p>
+      <p><b>每<span data-v="reset">週三</span></b>換一面牆的路線<span id="nextwall"></span></p>
+    </div>
+  </div>
+  <ol class="strip" id="strip"><li><span class="d"><span class="vh">週</span>一</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M48.9 43.6C45.7 46.3 42.7 49.8 38.4 49.4C34.1 49 30.9 44.8 26.5 41.5C22.2 38.3 16.5 36.2 15.5 32.7C14.5 29.1 17.7 25.7 21.2 23C24.7 20.3 28.8 18.2 33.6 18.6C38.5 19.1 42.6 22.3 46.7 25.5C50.7 28.7 54.3 31.7 54.7 35.2C55.2 38.7 52 40.9 48.9 43.6Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M56.8 89.4C53.7 88.3 52.1 85.1 51.5 82.7C51 80.2 51.7 77.9 53.8 76.6C56 75.4 59.4 75.2 62.6 76.1C65.8 77 69.4 78.8 70.4 81.2C71.3 83.6 70.1 86.9 67.5 88.5C64.9 90.1 59.8 90.5 56.8 89.4Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/><path d="M10.6 122.5C9.8 118.8 11.1 114.9 14.6 112.1C18.1 109.2 23.1 107.8 28.6 107.7C34.1 107.5 38.8 108.6 43.4 111.3C48 113.9 51.8 117.2 52.5 121.4C53.2 125.6 51.1 130.2 47 133C42.9 135.7 36.8 136.2 31.4 135.9C25.9 135.5 22.4 133.8 18.4 131.2C14.4 128.7 11.3 126.2 10.6 122.5Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M60.3 158.9C64.1 160.1 65.8 161.5 68 163.8C70.3 166.1 72.7 168.7 72.1 171C71.4 173.3 68 174.5 64.9 175.7C61.7 177 59.5 178 55.6 177.6C51.6 177.2 46.7 176.1 44.5 173.7C42.2 171.3 43.2 168.2 44 165C44.8 161.9 45.5 158.6 48.6 157.4C51.7 156.2 56.6 157.7 60.3 158.9Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><g transform="translate(92 191) scale(1.24)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M2.9 -2.1L-12.5 0.7L-28 -1L-39.9 -11L-54.6 -5.7M-28 -1L0 0L19 0.7L37.5 0.7M0 0L10.9 -15.6L19.6 0.8" stroke="var(--ink)" stroke-width="14.3"/><path class="mf" d="M2.9 -2.1L-12.5 0.7L-28 -1L-39.9 -11L-54.6 -5.7M-28 -1L0 0L19 0.7L37.5 0.7M0 0L10.9 -15.6L19.6 0.8" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M33.1 4.3L41.3 6.8L45 -6.3L37.9 -3.6L35.3 -4.4ZM14.3 -1.4L15.9 7L29.3 4.2L23.5 -0.8L23.1 -3.6Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M38.9 4.7L41.5 -3M16.7 4L24.8 2.6" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="-42.9" cy="-5.2" r="9.95" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.9"/><g class="mx" transform="translate(-42.9 -5.2) rotate(-74)" stroke="var(--ink)" stroke-width="1.7"><path d="M-5 -.6H-2M2 -.6H5M-2.5 4H2.5"/></g><circle class="mw" cx="2.9" cy="-2.1" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.9"/><circle class="mw" cx="-54.6" cy="-5.7" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.9"/></g></g></svg></li><li><span class="d"><span class="vh">週</span>二</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M48.9 43.6C45.7 46.3 42.7 49.8 38.4 49.4C34.1 49 30.9 44.8 26.5 41.5C22.2 38.3 16.5 36.2 15.5 32.7C14.5 29.1 17.7 25.7 21.2 23C24.7 20.3 28.8 18.2 33.6 18.6C38.5 19.1 42.6 22.3 46.7 25.5C50.7 28.7 54.3 31.7 54.7 35.2C55.2 38.7 52 40.9 48.9 43.6Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M56.8 89.4C53.7 88.3 52.1 85.1 51.5 82.7C51 80.2 51.7 77.9 53.8 76.6C56 75.4 59.4 75.2 62.6 76.1C65.8 77 69.4 78.8 70.4 81.2C71.3 83.6 70.1 86.9 67.5 88.5C64.9 90.1 59.8 90.5 56.8 89.4Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/><path d="M10.6 122.5C9.8 118.8 11.1 114.9 14.6 112.1C18.1 109.2 23.1 107.8 28.6 107.7C34.1 107.5 38.8 108.6 43.4 111.3C48 113.9 51.8 117.2 52.5 121.4C53.2 125.6 51.1 130.2 47 133C42.9 135.7 36.8 136.2 31.4 135.9C25.9 135.5 22.4 133.8 18.4 131.2C14.4 128.7 11.3 126.2 10.6 122.5Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M60.3 158.9C64.1 160.1 65.8 161.5 68 163.8C70.3 166.1 72.7 168.7 72.1 171C71.4 173.3 68 174.5 64.9 175.7C61.7 177 59.5 178 55.6 177.6C51.6 177.2 46.7 176.1 44.5 173.7C42.2 171.3 43.2 168.2 44 165C44.8 161.9 45.5 158.6 48.6 157.4C51.7 156.2 56.6 157.7 60.3 158.9Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/></svg></li><li><span class="d"><span class="vh">週</span>三</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><g><path d="M6 192.4C5.4 189.7 6.4 186.9 8.9 184.8C11.4 182.8 15 181.8 19 181.7C23 181.6 26.4 182.3 29.7 184.2C33 186.2 35.7 188.6 36.2 191.6C36.7 194.6 35.2 197.9 32.3 199.9C29.3 201.9 24.9 202.2 21 202C17 201.8 14.5 200.5 11.7 198.7C8.8 196.8 6.5 195 6 192.4Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M131.1 199.8C128.9 201.7 126.7 204.2 123.7 203.9C120.6 203.6 118.4 200.6 115.3 198.3C112.2 196 108.2 194.6 107.5 192.1C106.8 189.5 109.1 187.1 111.6 185.2C114 183.3 116.9 181.8 120.3 182.1C123.8 182.5 126.7 184.7 129.5 187C132.4 189.2 134.9 191.4 135.2 193.9C135.5 196.3 133.3 197.9 131.1 199.8Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M143.1 201.6C140.4 200.6 139 197.8 138.5 195.6C138 193.4 138.6 191.3 140.5 190.2C142.4 189.1 145.5 189 148.3 189.8C151.1 190.5 154.4 192.2 155.2 194.3C156.1 196.4 155 199.4 152.7 200.8C150.3 202.2 145.8 202.6 143.1 201.6Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/></g><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><g transform="translate(88 154) scale(1.24)"><path d="M-34.4 -31.2C-36.8 -32.2 -38.8 -34.5 -38.5 -36.8C-38.2 -39 -35.5 -41.7 -32.6 -42.9C-29.7 -44.1 -26.4 -44 -23.5 -43C-20.6 -41.9 -17.1 -39.5 -17.5 -37.3C-17.9 -35.1 -22.4 -32.7 -25.6 -31.5C-28.9 -30.3 -31.9 -30.2 -34.4 -31.2Z" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M-23 -30L-9.8 -38.2L2 -28L-8.5 -39.6L-24 -41M2 -28L0 0L-2.1 18.9L-6 37M0 0L4.5 18.5L7 37" stroke="var(--ink)" stroke-width="14.3"/><path class="mf" d="M-23 -30L-9.8 -38.2L2 -28L-8.5 -39.6L-24 -41M2 -28L0 0L-2.1 18.9L-6 37M0 0L4.5 18.5L7 37" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M-8.6 31.9L-12.8 39.4L-0.8 45.9L-2 38.3L-0.5 35.9ZM2.8 33.1L1.4 41.6L14.9 43.6L11.2 36.9L11.8 34.1Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M-10.3 37.5L-3.2 41.7M3.1 39L11.2 40.5" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="6.8" cy="-42.7" r="9.95" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.9"/><g class="mx" transform="translate(6.8 -42.7) rotate(18)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="-23" cy="-30" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.9"/><circle class="mw" cx="-24" cy="-41" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.9"/></g></g></svg></li><li><span class="d"><span class="vh">週</span>四</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M45.8 34.7C43.4 33.6 41.5 32.4 41 30.4C40.5 28.4 41.6 26.1 43.4 24.2C45.3 22.3 47.4 21.5 50.6 20.5C53.8 19.5 57.9 18.2 60.1 19.2C62.3 20.2 62 23.4 62 25.8C62 28.2 61.9 29.7 60.3 31.6C58.6 33.6 56.3 35.4 53.5 36C50.8 36.6 48.2 35.8 45.8 34.7Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M9.3 67.1C10.5 63.6 14.1 61 18.9 59.6C23.8 58.3 29.5 58.1 34.5 60C39.5 62 42.4 65.8 44.9 69.8C47.3 73.9 49 78 47.3 81.1C45.5 84.2 40.3 85.1 35.6 86C30.8 86.8 27.2 86.9 22.7 85.4C18.3 83.8 15 81.4 12.4 77.8C9.9 74.3 8.1 70.6 9.3 67.1Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M70.1 103.8C73.4 106.6 74 108.7 75.3 112.2C76.5 115.6 78.2 119 76.5 121.7C74.7 124.5 70.2 126.9 66 126.5C61.8 126.1 58 122.4 54.6 119.6C51.2 116.8 49.3 114.8 48.4 111.8C47.5 108.8 48.1 106.6 49.9 103.8C51.7 101.1 54.1 97.3 58 97.3C61.8 97.3 66.7 100.9 70.1 103.8Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M39.4 159.6C39 161.7 37.7 164.5 35.2 165.8C32.6 167.1 28.4 167.5 26.3 166.5C24.1 165.5 23.4 162.9 23.9 160.5C24.4 158.1 26.3 155.3 28.8 154.1C31.3 153 34.8 153.5 36.8 154.6C38.9 155.6 39.7 157.4 39.4 159.6Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/></svg></li><li><span class="d"><span class="vh">週</span>五</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M45.8 34.7C43.4 33.6 41.5 32.4 41 30.4C40.5 28.4 41.6 26.1 43.4 24.2C45.3 22.3 47.4 21.5 50.6 20.5C53.8 19.5 57.9 18.2 60.1 19.2C62.3 20.2 62 23.4 62 25.8C62 28.2 61.9 29.7 60.3 31.6C58.6 33.6 56.3 35.4 53.5 36C50.8 36.6 48.2 35.8 45.8 34.7Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M9.3 67.1C10.5 63.6 14.1 61 18.9 59.6C23.8 58.3 29.5 58.1 34.5 60C39.5 62 42.4 65.8 44.9 69.8C47.3 73.9 49 78 47.3 81.1C45.5 84.2 40.3 85.1 35.6 86C30.8 86.8 27.2 86.9 22.7 85.4C18.3 83.8 15 81.4 12.4 77.8C9.9 74.3 8.1 70.6 9.3 67.1Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M70.1 103.8C73.4 106.6 74 108.7 75.3 112.2C76.5 115.6 78.2 119 76.5 121.7C74.7 124.5 70.2 126.9 66 126.5C61.8 126.1 58 122.4 54.6 119.6C51.2 116.8 49.3 114.8 48.4 111.8C47.5 108.8 48.1 106.6 49.9 103.8C51.7 101.1 54.1 97.3 58 97.3C61.8 97.3 66.7 100.9 70.1 103.8Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M39.4 159.6C39 161.7 37.7 164.5 35.2 165.8C32.6 167.1 28.4 167.5 26.3 166.5C24.1 165.5 23.4 162.9 23.9 160.5C24.4 158.1 26.3 155.3 28.8 154.1C31.3 153 34.8 153.5 36.8 154.6C38.9 155.6 39.7 157.4 39.4 159.6Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/></svg></li><li><span class="d"><span class="vh">週</span>六</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M45.8 34.7C43.4 33.6 41.5 32.4 41 30.4C40.5 28.4 41.6 26.1 43.4 24.2C45.3 22.3 47.4 21.5 50.6 20.5C53.8 19.5 57.9 18.2 60.1 19.2C62.3 20.2 62 23.4 62 25.8C62 28.2 61.9 29.7 60.3 31.6C58.6 33.6 56.3 35.4 53.5 36C50.8 36.6 48.2 35.8 45.8 34.7Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M9.3 67.1C10.5 63.6 14.1 61 18.9 59.6C23.8 58.3 29.5 58.1 34.5 60C39.5 62 42.4 65.8 44.9 69.8C47.3 73.9 49 78 47.3 81.1C45.5 84.2 40.3 85.1 35.6 86C30.8 86.8 27.2 86.9 22.7 85.4C18.3 83.8 15 81.4 12.4 77.8C9.9 74.3 8.1 70.6 9.3 67.1Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M70.1 103.8C73.4 106.6 74 108.7 75.3 112.2C76.5 115.6 78.2 119 76.5 121.7C74.7 124.5 70.2 126.9 66 126.5C61.8 126.1 58 122.4 54.6 119.6C51.2 116.8 49.3 114.8 48.4 111.8C47.5 108.8 48.1 106.6 49.9 103.8C51.7 101.1 54.1 97.3 58 97.3C61.8 97.3 66.7 100.9 70.1 103.8Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M39.4 159.6C39 161.7 37.7 164.5 35.2 165.8C32.6 167.1 28.4 167.5 26.3 166.5C24.1 165.5 23.4 162.9 23.9 160.5C24.4 158.1 26.3 155.3 28.8 154.1C31.3 153 34.8 153.5 36.8 154.6C38.9 155.6 39.7 157.4 39.4 159.6Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/></svg></li><li><span class="d"><span class="vh">週</span>日</span><svg viewBox="0 0 160 236" aria-hidden="true"><path d="M0 0H160V204H0Z" fill="var(--wall)"/><path d="M13 18h.01M46.5 18h.01M80 18h.01M113.5 18h.01M147 18h.01M13 52h.01M46.5 52h.01M80 52h.01M113.5 52h.01M147 52h.01M13 86h.01M46.5 86h.01M80 86h.01M113.5 86h.01M147 86h.01M13 120h.01M46.5 120h.01M80 120h.01M113.5 120h.01M147 120h.01M13 154h.01M46.5 154h.01M80 154h.01M113.5 154h.01M147 154h.01M13 188h.01M46.5 188h.01M80 188h.01M113.5 188h.01M147 188h.01" stroke="var(--dot)" stroke-width="5" stroke-linecap="round"/><path d="M112.3 49.5C109.1 48.9 106.4 48 105.1 45.6C103.8 43.3 103.9 40.3 105.6 37.3C107.3 34.3 110.1 31.8 113.9 30.1C117.6 28.4 121.7 27.5 125.1 28.3C128.6 29 131 31.3 131.7 34C132.4 36.7 130.7 39.6 128.7 42.3C126.8 45.1 124.7 47.2 121.6 48.6C118.4 49.9 115.4 50 112.3 49.5Z" fill="var(--blue)" stroke="var(--ink)" stroke-width="3"/><path d="M116.8 97.9C119.6 95.2 123.6 93.2 127.4 92.7C131.3 92.2 134.8 93.6 137 95.4C139.3 97.2 139.2 99.5 139.1 102C139.1 104.6 138.8 106.4 136.7 108.8C134.7 111.1 131.7 113.7 128.5 114.2C125.3 114.8 123 113.1 120 111.6C117 110.2 113.4 109.3 112.8 106.7C112.2 104 114 100.6 116.8 97.9Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M110.8 145C115.3 145.8 117.5 148.1 119.7 151.3C122 154.6 124.2 158 122.5 161.9C120.8 165.7 115.9 169 111.1 171.3C106.3 173.7 102.4 174.4 97.6 174.1C92.8 173.8 88.5 172.9 86.2 169.8C83.9 166.7 83.6 162.5 85.5 158.2C87.4 153.9 91.3 150 96.1 147.4C101 144.9 106.3 144.2 110.8 145Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M45.8 34.7C43.4 33.6 41.5 32.4 41 30.4C40.5 28.4 41.6 26.1 43.4 24.2C45.3 22.3 47.4 21.5 50.6 20.5C53.8 19.5 57.9 18.2 60.1 19.2C62.3 20.2 62 23.4 62 25.8C62 28.2 61.9 29.7 60.3 31.6C58.6 33.6 56.3 35.4 53.5 36C50.8 36.6 48.2 35.8 45.8 34.7Z" fill="var(--red)" stroke="var(--ink)" stroke-width="3"/><path d="M9.3 67.1C10.5 63.6 14.1 61 18.9 59.6C23.8 58.3 29.5 58.1 34.5 60C39.5 62 42.4 65.8 44.9 69.8C47.3 73.9 49 78 47.3 81.1C45.5 84.2 40.3 85.1 35.6 86C30.8 86.8 27.2 86.9 22.7 85.4C18.3 83.8 15 81.4 12.4 77.8C9.9 74.3 8.1 70.6 9.3 67.1Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/><path d="M70.1 103.8C73.4 106.6 74 108.7 75.3 112.2C76.5 115.6 78.2 119 76.5 121.7C74.7 124.5 70.2 126.9 66 126.5C61.8 126.1 58 122.4 54.6 119.6C51.2 116.8 49.3 114.8 48.4 111.8C47.5 108.8 48.1 106.6 49.9 103.8C51.7 101.1 54.1 97.3 58 97.3C61.8 97.3 66.7 100.9 70.1 103.8Z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><path d="M39.4 159.6C39 161.7 37.7 164.5 35.2 165.8C32.6 167.1 28.4 167.5 26.3 166.5C24.1 165.5 23.4 162.9 23.9 160.5C24.4 158.1 26.3 155.3 28.8 154.1C31.3 153 34.8 153.5 36.8 154.6C38.9 155.6 39.7 157.4 39.4 159.6Z" fill="var(--black)" stroke="var(--ink)" stroke-width="3"/><path d="M0 204H160V236H0Z" fill="var(--mat)"/><path d="M0 204H160" stroke="var(--ink)" stroke-width="4"/><path d="M0 214H160" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/></svg></li></ol>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <div class="where">
+      <h2><span class="ph">高雄鹽埕，</span><span class="ph">舊倉庫裡</span></h2>
+      <p id="addr" hidden></p>
+      <p><span data-v="days">週二至週日</span> <span class="n"><span data-v="hours">12:00–23:00</span></span>，<span data-v="closed">週一</span>公休</p>
+      <p id="contact" hidden></p>
+    </div>
+    <div class="mini"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="k"><path d="M95 4 C80 10 64 12 45 12" stroke-width="12"/><path d="M70 9 L47 33.5 H72" stroke-width="11"/><path d="M88 22 L52 55.5 H92" stroke-width="11"/><path d="M78 43 L95 62" stroke-width="11"/><path d="M70.5 56 V94 H58" stroke-width="12.5"/><path d="M52 65 L40 87" stroke-width="12"/><path d="M86 65 L99 87" stroke-width="12"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M4.1 55.5L12.4 42.3L22 30L32 18.1L40.3 4.8M22 30L21 58L20.7 77L20.3 95.5M21 58L21 77L21 95.5" stroke="var(--ink)" stroke-width="13.7"/><path class="mf" d="M4.1 55.5L12.4 42.3L22 30L32 18.1L40.3 4.8M22 30L21 58L20.7 77L20.3 95.5M21 58L21 77L21 95.5" stroke="var(--yellow)" stroke-width="10.5"/><path class="ms" d="M16.8 91L14.1 99.2L27.2 103.2L24.6 96L25.5 93.4ZM17.4 91.1L14.9 99.3L27.9 103.1L25.2 96L26.1 93.3Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.6"/><path class="ml" d="M16.2 96.9L24 99.6M16.9 96.9L24.7 99.5" stroke="#fff" stroke-width="1.5"/><circle class="mH" cx="12.4" cy="17.8" r="9.8" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.6"/><g class="mx" transform="translate(12.4 17.8) rotate(-38)" stroke="var(--ink)" stroke-width="1.7"><path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/></g><circle class="mw" cx="4.1" cy="55.5" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><circle class="mw" cx="40.3" cy="4.8" r="5.25" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/></g></svg>
+      <p>「係」的左邊是人，右邊是綁著的線。抱石不綁繩子，所以人會掉下來。</p></div>
+    <nav class="links" aria-label="頁尾連結"><a href="#fears">第一次來</a><a href="#routes">路線</a><a href="#price">價錢</a><a href="#book">約體驗課</a><a href="#week">時間</a></nav>
+  </div>
+</footer>
+<a class="btn go" id="go" href="#book"><span>約體驗課</span></a>
+
+<script>
+// 人的骨架與畫法：建置時與瀏覽器共用。單位：100 = 一個字高
+var SEG = { arm: 15.6, torso: 28, thigh: 19, shin: 18.5, neckHead: 15.5, head: 9 };
+var KEYS = ['hr','er','n','el','hl','h','kr','fr','kl','fl','hd'];
+var FACE = {
+  flat: '<path d="M-3.4 -2.4V.6M3.4 -2.4V.6M-3 4H3"/>',
+  shut: '<path d="M-5 -.6H-2M2 -.6H5M-2.5 4H2.5"/>',
+  eek: '<path d="M-3.4 -3V-.6M3.4 -3V-.6"/><circle cx="0" cy="3.4" r="1.6"/>'
+};
+function pol(p, len, deg) { var a = deg * Math.PI / 180; return [p[0] + Math.cos(a) * len, p[1] + Math.sin(a) * len]; }
+// 角度：0 向右、90 向下
+function pose(o) {
+  var h = o.h || [0, 0], n = pol(h, SEG.torso, o.t === undefined ? -90 : o.t), p = { h: h, n: n };
+  p.hd = pol(n, SEG.neckHead, o.hd === undefined ? -90 : o.hd);
+  p.er = pol(n, SEG.arm, o.ar[0]); p.hr = pol(p.er, SEG.arm, o.ar[1]);
+  p.el = pol(n, SEG.arm, o.al[0]); p.hl = pol(p.el, SEG.arm, o.al[1]);
+  p.kr = pol(h, SEG.thigh, o.lr[0]); p.fr = pol(p.kr, SEG.shin, o.lr[1]);
+  p.kl = pol(h, SEG.thigh, o.ll[0]); p.fl = pol(p.kl, SEG.shin, o.ll[1]);
+  return p;
+}
+function f1(v) { return Math.round(v * 10) / 10; }
+function pt(a) { return f1(a[0]) + ' ' + f1(a[1]); }
+function limbs(p) {
+  return {
+    b: 'M' + pt(p.hl) + 'L' + pt(p.el) + 'L' + pt(p.n) + 'L' + pt(p.er) + 'L' + pt(p.hr) +
+       'M' + pt(p.n) + 'L' + pt(p.h) + 'L' + pt(p.kl) + 'L' + pt(p.fl) + 'M' + pt(p.h) + 'L' + pt(p.kr) + 'L' + pt(p.fr),
+    s: shoe(p.kl, p.fl).b + shoe(p.kr, p.fr).b, l: shoe(p.kl, p.fl).l + shoe(p.kr, p.fr).l,
+    head: p.hd, hands: [p.hl, p.hr], ang: Math.atan2(p.hd[1] - p.n[1], p.hd[0] - p.n[0]) * 180 / Math.PI + 90
+  };
+}
+function shoe(k, f, face) { // 岩鞋：腳跟厚、鞋頭尖。回傳鞋身，lace 是鞋面上那條白線
+  var a = Math.atan2(f[1] - k[1], f[0] - k[0]) - 1.32, c = Math.cos(a), s = Math.sin(a);
+  var q = function (x, y) { return pt([f[0] + x * c - y * s, f[1] + x * s + y * c]); };
+  return { b: 'M' + q(-4.6, -3.4) + 'L' + q(-5, 5.2) + 'L' + q(8.6, 5.6) + 'L' + q(4.2, -.6) + 'L' + q(4.4, -3.4) + 'Z', l: 'M' + q(-3.6, 2.4) + 'L' + q(4.6, 3) };
+}
+function manMarkup(p, o) {
+  o = o || {}; var L = limbs(p), W = o.w || 10.5, b = o.b || 1.6, c = o.fill || 'var(--yellow)', k = 'var(--ink)', e = o.face || 'flat';
+  var F = FACE[e];
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path class="mo" d="' + L.b + '" stroke="' + k + '" stroke-width="' + (W + 2 * b) + '"/>' +
+    '<path class="mf" d="' + L.b + '" stroke="' + c + '" stroke-width="' + W + '"/>' +
+    '<path class="ms" d="' + L.s + '" fill="' + k + '" stroke="' + k + '" stroke-width="2.6"/><path class="ml" d="' + L.l + '" stroke="#fff" stroke-width="1.5"/>' +
+    '<circle class="mH" cx="' + f1(p.hd[0]) + '" cy="' + f1(p.hd[1]) + '" r="' + (SEG.head + b / 2) + '" fill="' + c + '" stroke="' + k + '" stroke-width="' + b + '"/>' +
+    '<g class="mx" transform="translate(' + pt(p.hd) + ') rotate(' + f1(L.ang) + ')" stroke="' + k + '" stroke-width="1.7">' + F + '</g>' +
+    L.hands.map(function (h) { return '<circle class="mw" cx="' + f1(h[0]) + '" cy="' + f1(h[1]) + '" r="' + (W * .5) + '" fill="#fff" stroke="' + k + '" stroke-width="' + b + '"/>'; }).join('') + '</g>';
+}
+// 掉下去、陷進墊子、再爬回去。單位跟字一樣（100 = 一個字高），所以手機和電腦是同一套物理
+function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+function ik(a, b, l1, l2, bend) { // 兩段肢體：a 到 b，中間的關節往 bend 那一側彎
+  var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy) || .01, l1 + l2 - .05);
+  var A = Math.atan2(dy, dx), c = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  return [a[0] + Math.cos(A + bend * c) * l1, a[1] + Math.sin(A + bend * c) * l1];
+}
+function body(h, n, hr, hl, fr, fl, hdAng) { // 給身體與四肢末端，算出整個姿勢
+  var S = SEG;
+  return { h: h, n: n, hr: hr, hl: hl, fr: fr, fl: fl, hd: pol(n, S.neckHead, hdAng),
+    er: ik(n, hr, S.arm, S.arm, 1), el: ik(n, hl, S.arm, S.arm, 1), kr: ik(h, fr, S.thigh, S.shin, -1), kl: ik(h, fl, S.thigh, S.shin, -1) };
+}
+var LINKS = [['hr','er',SEG.arm],['er','n',SEG.arm],['n','el',SEG.arm],['el','hl',SEG.arm],['n','h',SEG.torso],['h','kr',SEG.thigh],['kr','fr',SEG.shin],['h','kl',SEG.thigh],['kl','fl',SEG.shin],['n','hd',SEG.neckHead]];
+var MINS = [['hd','h',39],['n','kr',33],['n','kl',31],['h','fr',31],['h','fl',29],['hd','kr',44],['hd','kl',42],['hd','fr',52],['hd','fl',50],['hr','n',22],['hl','n',20],['hr','h',30],['hl','h',26],['fr','fl',12],['hd','er',13],['hd','el',13],['hd','hr',15],['hd','hl',15]];
+function bones(p, it, held) { // 把骨架拉回原本的長度；MINS 是關節不能折過頭的距離
+  function rel(l, both) {
+    var a = p[l[0]], b = p[l[1]], dx = b[0] - a[0], dy = b[1] - a[1], q = Math.hypot(dx, dy) || .01; if (!both && q >= l[2]) return;
+    var wa = held === l[0] ? 0 : 1, wb = held === l[1] ? 0 : 1, k = (q - l[2]) / q / (wa + wb || 1) * (both ? 1 : .6);
+    a[0] += dx * k * wa; a[1] += dy * k * wa; b[0] -= dx * k * wb; b[1] -= dy * k * wb;
+  }
+  for (var j = 0; j < it; j++) { LINKS.forEach(function (l) { rel(l, true); }); if (held !== 'pose') MINS.forEach(function (l) { rel(l, false); }); }
+}
+function Sim(o) { // o: rest 掛著的姿勢、floor 墊子表面、x0 x1 墊子範圍、holds 往上抓的點
+  var p = {}, v = {}, me = this, STEP = 1 / 240;
+  var R = { hd: SEG.head + 1.6 }, r0 = 6.8;
+  var n = Math.ceil((o.x1 - o.x0) / 4) + 1, d = new Float32Array(n), dv = new Float32Array(n);
+  me.d = d; me.p = p; me.state = 'hold'; me.t = 0; me.falls = 0; me.quiet = 0; me.face = 'flat';
+  KEYS.forEach(function (k) { p[k] = o.rest[k].slice(); v[k] = [0, 0]; });
+  function at(x) { var i = Math.max(0, Math.min(n - 1.001, (x - o.x0) / 4)), a = i | 0; return d[a] + (d[a + 1] - d[a]) * (i - a); }
+  me.at = at;
+  function push(x, f, w) { for (var i = Math.max(0, (x - o.x0 - w) / 4 | 0), e = Math.min(n - 1, (x - o.x0 + w) / 4 + 1 | 0); i <= e; i++) { var q = 1 - Math.abs(o.x0 + i * 4 - x) / w; if (q > 0) dv[i] += f * q * q * (3 - 2 * q); } }
+  me.push = push;
+  function fix(it) { bones(p, it, me.grab); }
+  function field() {
+    var i, a; for (i = 0; i < n; i++) { a = -300 * d[i] - 12 * dv[i] + 700 * ((i ? d[i - 1] : d[i]) + (i < n - 1 ? d[i + 1] : d[i]) - 2 * d[i]); dv[i] += a * STEP; }
+    for (i = 0; i < n; i++) { d[i] += dv[i] * STEP; if (d[i] > 24) { d[i] = 24; dv[i] *= .3; } }
+  }
+  function ragdoll() {
+    var old = {}; KEYS.forEach(function (k) {
+      var a = p[k], w = v[k]; old[k] = a.slice(); w[1] += 620 * STEP;
+      var rad = R[k] || r0, pen = a[1] + rad - (o.floor + at(a[0]));
+      if (pen > 0) { push(a[0], pen * 2300 * STEP, 17); w[1] -= pen * 2600 * STEP; w[1] *= .965; w[0] *= .95; me.touch = true; } else { w[0] *= .9995; }
+      if (me.grab === k) { a[0] += (me.goal[0] - a[0]) * .12; a[1] += (me.goal[1] - a[1]) * .12; } else { a[0] += w[0] * STEP; a[1] += w[1] * STEP; }
+      var lo = (o.wall === undefined ? o.x0 : o.wall) + (R[k] || r0); if (a[0] < lo) { a[0] = lo; } if (a[0] > o.x1 - 8) { a[0] = o.x1 - 8; }
+    });
+    fix(5);
+    KEYS.forEach(function (k) { v[k][0] = (p[k][0] - old[k][0]) / STEP; v[k][1] = (p[k][1] - old[k][1]) / STEP; });
+  }
+  function speed() { var m = 0; KEYS.forEach(function (k) { m += Math.abs(v[k][0]) + Math.abs(v[k][1]); }); return m / KEYS.length; }
+  // ---- 爬回去：一格一格的姿勢，中間補間，再用骨架長度修正
+  function stand(x) { var f = o.floor - r0 + 1; return body([x, f - 37], [x, f - 65], [x + 9, f - 40], [x - 9, f - 40], [x + 5, f], [x - 5, f], -90); }
+  function plan() {
+    var x = p.h[0], f = o.floor - r0 + 1, xs = o.holds[0][0] - 17, q = [];
+    q.push([340, body([x, f - 4], [x - 8, f - 31], [x + 15, f - 16], [x - 20, f - 4], [x + 31, f], [x + 26, f], -84)]);
+    q.push([300, stand(x)]);
+    var L = Math.abs(xs - x); if (L > 6) q.push([Math.max(240, Math.min(1500, L * 9)), 'walk', x, xs]);
+    var reach = f - 37 - 28 - 29, hs = o.holds.filter(function (h, i) { return h[1] >= reach || i === o.holds.length - 1; });
+    var start = 0; while (start < o.holds.length - 1 && o.holds[start + 1][1] > reach) start++;
+    for (var i = start, prev = null; i < o.holds.length - 1; i++) {
+      var hi = o.holds[i], lo = prev || [hi[0] - 16, hi[1] + 14], nk = [hi[0] - 16, hi[1] + 23], hp = [nk[0] - 1, nk[1] + 28], gy = Math.min(f, hp[1] + 33);
+      q.push([300, (i - start) % 2 ? body(hp, nk, lo, hi, [hp[0] + 13, gy - 8], [hp[0] - 2, Math.min(f, hp[1] + 35)], -110) : body(hp, nk, hi, lo, [hp[0] + 3, Math.min(f, hp[1] + 35)], [hp[0] + 12, gy - 10], -110)]); prev = hi;
+    }
+    q.push([460, o.rest]); return q;
+  }
+  function next() {
+    me.seg = me.queue.shift(); me.st = 0; me.from = {}; KEYS.forEach(function (k) { me.from[k] = p[k].slice(); });
+    if (!me.seg) { me.state = 'hold'; KEYS.forEach(function (k) { p[k] = o.rest[k].slice(); v[k] = [0, 0]; }); }
+  }
+  function climb() {
+    me.st += STEP * 1000; var s = me.seg, u = Math.min(1, me.st / s[0]), to = s[1], e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+    if (to === 'walk') {
+      var x = s[2] + (s[3] - s[2]) * u, dir = s[3] > s[2] ? 1 : -1, ph = (x - s[2]) / 7, f = o.floor - r0 + 1, a = Math.sin(ph), c = Math.cos(ph);
+      to = body([x, f - 36 - Math.abs(c) * 1.2], [x + dir * 2, f - 64], [x + a * 12, f - 42], [x - a * 12, f - 42], [x - a * 10, f - Math.max(0, c * dir) * 5], [x + a * 10, f - Math.max(0, -c * dir) * 5], -90);
+      e = Math.min(1, me.st / 120);
+    }
+    KEYS.forEach(function (k) { p[k][0] = me.from[k][0] + (to[k][0] - me.from[k][0]) * e; p[k][1] = me.from[k][1] + (to[k][1] - me.from[k][1]) * e; });
+    bones(p, 2, 'pose');
+    ['fr', 'fl', 'h'].forEach(function (k) { var pen = p[k][1] + r0 - (o.floor + at(p[k][0])); if (pen > 0) push(p[k][0], pen * 700 * STEP, 13); });
+    if (u >= 1) next();
+  }
+  me.drop = function (vx) {
+    if (me.state === 'fall') return; me.grab = null; me.state = 'fall'; me.t = 0; me.touch = me.hit = false;
+    KEYS.forEach(function (k) { if (vx !== undefined) v[k] = [vx * ({ hd: 1.35, hr: 1.3, hl: 1.2, n: 1.1, er: 1.2, el: 1.1, h: .7, kr: 0, kl: .2, fr: -.6, fl: -.2 })[k], -30]; });
+  };
+  me.take = function (k, x, y) { me.state = 'drag'; me.grab = k; me.goal = [x, y]; if (!me.live) KEYS.forEach(function (q) { v[q] = [0, 0]; }); };
+  me.step = function (dt) {
+    for (var i = Math.max(1, Math.round(Math.min(dt, 1 / 30) / STEP)); i--;) {
+      me.t += STEP; field();
+      if (me.state === 'fall' || me.state === 'drag') {
+        ragdoll();
+        if (me.state === 'fall') {
+          if (!me.hit && (p.h[1] + 12 > o.floor || p.hd[1] + 14 > o.floor)) { me.hit = true; me.falls++; me.ht = me.t; if (o.onland) o.onland(me.falls); }
+          if (me.hit && me.t - me.ht > 1.05 && (speed() < 26 || me.t - me.ht > 1.6)) { me.state = 'climb'; me.queue = plan(); next(); }
+        }
+      } else if (me.state === 'climb') climb();
+    }
+    me.face = me.state === 'fall' ? (me.hit ? 'shut' : 'eek') : me.state === 'drag' ? 'eek' : 'flat';
+    var e = 0; for (var j = 0; j < n; j++) e = Math.max(e, Math.abs(d[j]), Math.abs(dv[j]) * .04); me.energy = e;
+    return me.state !== 'hold' || e > .06; // false 就可以停了
+  };
+  me.still = function () { for (var i = 0; i < n; i++) d[i] = dv[i] = 0; };
+}
+var RESTPOSE = {"h":[21,58],"n":[22,30],"hd":[12.4,17.8],"er":[32,18.1],"hr":[40.3,4.8],"el":[12.4,42.3],"hl":[4.1,55.5],"kr":[21,77],"fr":[21,95.5],"kl":[20.7,77],"fl":[20.3,95.5]};
+var ROUTES = [{"name":"黃","text":"第一次來，從這裡爬","pose":{"h":[59.4,95.3],"n":[60.4,67.3],"hr":[72.3,61.3],"hl":[48.5,41.7],"fr":[79.5,136],"fl":[43.4,116.3],"hd":[59.8,51.8],"er":[72.7,76.9],"el":[60.4,51.7],"kr":[68.6,111.9],"kl":[61.8,114.2]}},{"name":"綠","text":"黃色爬完了，換這個","pose":{"h":[177.5,100.3],"n":[178.5,72.3],"hr":[196.9,44.1],"hl":[160.1,66.3],"fr":[194.4,128.6],"fl":[167.4,106.5],"hd":[177.9,56.8],"er":[187.7,59.7],"el":[173.1,57.6],"kr":[193.7,110.1],"kl":[181.2,118.9]}},{"name":"藍","text":"開始要想腳踩哪裡","pose":{"h":[297.3,140.5],"n":[298.3,112.5],"hr":[321,110.5],"hl":[275.5,81],"fr":[324.6,165.5],"fl":[311.3,165.5],"hd":[297.7,97],"er":[310.6,122.1],"el":[289.9,99.4],"kr":[313,151.1],"kl":[315,147.4]}},{"name":"紅","text":"岩點變小，也變遠","pose":{"h":[412,154.2],"n":[413,126.2],"hr":[436.8,92.8],"hl":[389.3,128.2],"fr":[427,178.2],"fl":[404,189.2],"hd":[412.5,110.7],"er":[422.8,114],"el":[400.3,117.2],"kr":[430.1,160],"kl":[413.2,173.2]}},{"name":"黑","text":"先坐著看別人爬","pose":{"h":[532,214],"n":[525,187],"hr":[540,208],"hl":[511,216],"fr":[562,216],"fl":[557,216],"hd":[519.2,172.6],"er":[525.4,202.6],"el":[517.4,200.6],"kr":[548.1,203.8],"kl":[546,201.1]}}];
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion:reduce)');
+  var money = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }, WD = '日一二三四五六';
+
+  /* ---------- 設定區的數字填進頁面 ---------- */
+  var vals = { entry: money(SHOP.price.entry), shoes: money(SHOP.price.shoes), lesson: money(SHOP.price.lesson), self: money(SHOP.price.entry + SHOP.price.shoes), minutes: SHOP.lesson.minutes, seats: SHOP.lesson.seats, time: SHOP.lesson.time };
+  var cl = SHOP.closedDays, wk = function (d) { return '週' + WD[(d + 7) % 7]; };
+  vals.hours = SHOP.open + '–' + SHOP.close; vals.reset = wk(SHOP.resetDay); vals.closed = cl.map(wk).join('、') || '沒有固定';
+  vals.days = cl.length === 1 ? wk(cl[0] + 1) + '至' + wk(cl[0] - 1) : cl.length ? '其他天' : '每天';
+  $$('[data-v]').forEach(function (e) { e.textContent = vals[e.dataset.v]; });
+  $$('[data-p]').forEach(function (e) { e.style.setProperty('--p', SHOP.price[e.dataset.p]); });
+
+  /* ---------- 日期：一律用台灣時間 ---------- */
+  var fake = new URLSearchParams(location.search).get('now'); // 測試用：?now=2027-01-04T20:00
+  function tpe() {
+    if (fake) { var m = fake.split('T'), a = m[0].split('-').map(Number), h = (m[1] || '12:00').split(':').map(Number); return { day: Date.UTC(a[0], a[1] - 1, a[2]), min: h[0] * 60 + (h[1] || 0) }; }
+    var t = new Date(Date.now() + 288e5); return { day: Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()), min: t.getUTCHours() * 60 + t.getUTCMinutes() };
+  }
+  var DAY = 864e5, mins = function (s) { var a = s.split(':'); return a[0] * 60 + +a[1]; };
+  var iso = function (d) { return new Date(d).toISOString().slice(0, 10); }, dow = function (d) { return new Date(d).getUTCDay(); };
+  var md = function (d) { var t = new Date(d); return t.getUTCMonth() + 1 + '/' + t.getUTCDate(); };
+  var shut = function (d) { return SHOP.closedDays.indexOf(dow(d)) > -1 || SHOP.extraClosed.indexOf(iso(d)) > -1; };
+  var now = tpe();
+
+  /* ---------- 首屏：放手，掉進墊子，再爬回去 ---------- */
+  (function () {
+    var key = '', hero = $('.hero'), stage = $('.stage'), bg = $('.matsvg'), slot = $('.g3'), mat = $('.mat'), cta = $('.cta'), let_ = $('#let'), said = $('#said');
+    var rest = RESTPOSE, u, ox, oy, floor, W, H, sim, raf = 0, last = 0, seen = true, riders, seams, el = {};
+    stage.innerHTML = '<g class="man">' + manMarkup(rest) + '<path class="hit" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    bg.innerHTML = '<path class="m" fill="var(--mat)" stroke="var(--ink)" stroke-width="4"/><path class="s" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="9 7"/><path class="v" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+    var man = rig($('.man', stage));
+
+    function size() {
+      if (!slot.getBoundingClientRect().width) { key = ''; return; }
+      if (riders) riders.forEach(function (r) { r.e.style.transform = ''; });
+      var r = hero.getBoundingClientRect(), s = slot.getBoundingClientRect(), m = mat.getBoundingClientRect();
+      W = r.width; H = r.height; u = s.width / 100; ox = s.left - r.left; oy = s.top - r.top; floor = m.top - r.top + 2;
+      var L = cta.getBoundingClientRect(), T = let_.getBoundingClientRect(), left = (Math.max(L.right, T.bottom > m.top - 60 ? T.right : 0) - r.left - ox) / u + 9;
+      riders = [cta].concat($$('.facts>div')).map(function (e) { var b = e.getBoundingClientRect(); return { e: e, x: (b.left + b.width / 2 - r.left - ox) / u, w: b.width / u / 2, k: e === cta ? 1 : .55, y: 0 }; });
+      seams = W < 900 ? [] : $$('[data-seam]').map(function (e) { return e.getBoundingClientRect().left - r.left - 15; });
+      var falls = sim ? sim.falls : 0;
+      sim = new Sim({ rest: rest, floor: (floor - oy) / u, x0: -ox / u - 2, x1: (W - ox) / u + 2, wall: left, holds: [[46, 88], [50, 57], [47, 33], [44, 9]], onland: landed });
+      sim.falls = falls; sim.left = left; $('.man', stage).setAttribute('transform', 'translate(' + ox.toFixed(1) + ' ' + oy.toFixed(1) + ') scale(' + u.toFixed(4) + ')');
+      hero.classList.add('live'); draw();
+    }
+    function draw() {
+      man.draw(sim.p, sim.face); el.hit.setAttribute('d', limbs(sim.p).b + 'M' + pt(sim.p.n) + 'L' + pt(sim.p.hd));
+      var top = '', st = '', n = sim.d.length, x0 = -ox / u - 2;
+      for (var i = 0; i < n; i++) { var x = (ox + (x0 + i * 4) * u).toFixed(1); top += (i ? 'L' : 'M') + x + ' ' + (floor + sim.d[i] * u).toFixed(1); st += (i ? 'L' : 'M') + x + ' ' + (floor + 12 + sim.d[i] * u * .82).toFixed(1); }
+      el.m.setAttribute('d', top + 'V' + (H + 8) + 'H-8Z'); el.s.setAttribute('d', st);
+      el.v.setAttribute('d', seams.map(function (x) { var q = sim.at((x - ox) / u) * u; return 'M' + x.toFixed(1) + ' ' + (floor + q).toFixed(1) + 'Q' + (x + q * .15).toFixed(1) + ' ' + ((floor + H) / 2).toFixed(1) + ' ' + x.toFixed(1) + ' ' + H; }).join(''));
+      riders.forEach(function (r) { var y = r.k === 1 ? Math.max(sim.at(r.x - r.w), sim.at(r.x), sim.at(r.x + r.w)) : (sim.at(r.x - r.w * .5) + sim.at(r.x + r.w * .3)) / 2; y = Math.round(y * u * r.k * 2) / 2; if (y !== r.y) { r.y = y; r.e.style.transform = y ? 'translateY(' + y + 'px)' : ''; } });
+    }
+    el.hit = $('.hit', stage); el.m = $('.m', bg); el.s = $('.s', bg); el.v = $('.v', bg);
+    function tick(t) {
+      raf = 0; var dt = last ? (t - last) / 1000 : 1 / 60; last = t;
+      var go = sim.step(dt); draw();
+      if (go && seen && !document.hidden) raf = requestAnimationFrame(tick); else { last = 0; if (!go) { sim.still(); draw(); } }
+    }
+    function wake() { if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
+    function landed(k) {
+      $('span', let_).textContent = '掉了 ' + k + ' 次，再來'; said.textContent = '掉下來 ' + k + ' 次，沒關係';
+      if (!calm.matches) $$('.word svg').forEach(function (e, i) { e.animate([{ transform: 'none' }, { transform: 'translateY(-' + (5 + u * 1.6).toFixed(1) + 'px)', easing: 'cubic-bezier(.55,0,.9,.5)' }, { transform: 'none' }], { duration: 210, delay: 60 + i * 55, easing: 'cubic-bezier(.2,.6,.3,1)' }); });
+    }
+    var back;
+    function drop() {
+      if (calm.matches) { // 減少動態：直接換成躺在墊子上的樣子，過一下再換回來
+        clearTimeout(back); sim.drop(-45); for (var i = 0; i < 78; i++) sim.step(1 / 60); draw(); back = setTimeout(size, 1800); return;
+      }
+      if (sim.state !== 'fall') { sim.drop(sim.state === 'hold' ? -45 : undefined); wake(); }
+    }
+    let_.addEventListener('click', drop);
+    cta.addEventListener('pointerdown', function () { if (!calm.matches) { sim.push(riders[0].x, 95, 34); wake(); } });
+
+    // 直接抓著人拖，放開就掉
+    function local(e) { var r = hero.getBoundingClientRect(); return [Math.max(sim.left + 8, Math.min((W - ox) / u - 8, (e.clientX - r.left - ox) / u)), Math.max(-oy / u + 10, Math.min(sim.o + 4, (e.clientY - r.top - oy) / u))]; }
+    var pid = null, vx = 0, lp;
+    el.hit.addEventListener('pointerdown', function (e) {
+      if (pid !== null || e.button) return; if (calm.matches) { drop(); return; }
+      e.preventDefault(); pid = e.pointerId; try { el.hit.setPointerCapture(pid); } catch (x) {} sim.o = (floor - oy) / u; lp = local(e);
+      var best = 'n', q = 1e9; ['hr', 'hl', 'fr', 'fl', 'hd', 'n', 'h'].forEach(function (k) { var d = dist(sim.p[k], lp); if (d < q) { q = d; best = k; } });
+      sim.take(best, lp[0], lp[1]); stage.classList.add('drag'); wake();
+    });
+    el.hit.addEventListener('pointermove', function (e) { if (e.pointerId === pid) { lp = local(e); sim.goal = lp; wake(); } });
+    function up(e) { if (e.pointerId !== pid) return; pid = null; stage.classList.remove('drag'); sim.drop(); wake(); }
+    el.hit.addEventListener('pointerup', up); el.hit.addEventListener('pointercancel', up);
+
+    function fit() { var r = hero.getBoundingClientRect(), k = [r.width, r.height, slot.offsetWidth || slot.getBoundingClientRect().width, mat.offsetTop].join(); if (k !== key) { key = k; size(); } } // 尺寸真的變了才重來，不打斷正在掉的人
+    new ResizeObserver(fit).observe(hero); fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) wake(); }).observe(hero);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
+    if (!calm.matches) setTimeout(function () { if (seen && !document.hidden && sim.state === 'hold' && !sim.falls && scrollY < 80) drop(); }, 1500); // 進站先掉一次
+  })();
+
+  /* 一個人的零件，改座標就好，不重畫整棵 */
+  function rig(g) {
+    var o = $('.mo', g), f = $('.mf', g), s = $('.ms', g), lc = $('.ml', g), H = $('.mH', g), x = $('.mx', g), w = $$('.mw', g), old = '';
+    var set = function (e, a) { e.setAttribute('cx', f1(a[0])); e.setAttribute('cy', f1(a[1])); };
+    return { draw: function (p, face) {
+      var L = limbs(p); o.setAttribute('d', L.b); f.setAttribute('d', L.b); s.setAttribute('d', L.s); lc.setAttribute('d', L.l); set(H, p.hd);
+      x.setAttribute('transform', 'translate(' + pt(p.hd) + ') rotate(' + f1(L.ang) + ')'); set(w[0], p.hl); set(w[1], p.hr);
+      if (face && face !== old) { x.innerHTML = FACE[face]; old = face; }
+    } };
+  }
+
+  /* ---------- 路線：選一個顏色，人就換到那條路線上 ---------- */
+  (function () {
+    var svg = $('#rsvg'), lanes = $$('.lane', svg), man = rig($('.rman', svg)), cur = 0, p = {}, raf = 0, vb = [0, 0];
+    var narrow = matchMedia('(max-width:599px)');
+    KEYS.forEach(function (k) { p[k] = ROUTES[0].pose[k].slice(); });
+    function view(x) { vb[0] = x; svg.setAttribute('viewBox', narrow.matches ? x.toFixed(1) + ' 0 360 444' : '0 0 1200 444'); }
+    function goal() { return Math.max(0, Math.min(840, cur * 240 - 60)); }
+    function to(i, now) {
+      cur = i; lanes.forEach(function (l, j) { l.classList.toggle('on', j === i); }); $('#rsaid').textContent = ROUTES[i].name + '：' + ROUTES[i].text;
+      var from = {}, x0 = vb[0], x1 = goal(), t0 = 0, T = 560; KEYS.forEach(function (k) { from[k] = p[k].slice(); });
+      cancelAnimationFrame(raf);
+      function frame(t) {
+        t0 = t0 || t; var q = now ? 1 : Math.min(1, (t - t0) / T), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2, b = ROUTES[i].pose, hop = Math.sin(Math.PI * e) * -16;
+        KEYS.forEach(function (k) { p[k] = [from[k][0] + (b[k][0] - from[k][0]) * e, from[k][1] + (b[k][1] - from[k][1]) * e + hop]; });
+        if (q < 1) { bones(p, 3, 'pose'); raf = requestAnimationFrame(frame); }
+        man.draw(p, q < 1 ? 'eek' : 'flat'); view(x0 + (x1 - x0) * e);
+      }
+      if (now) frame(1); else raf = requestAnimationFrame(frame);
+    }
+    $$('[name=route]').forEach(function (r) { r.addEventListener('change', function () { to(+r.value, calm.matches); }); if (r.checked) cur = +r.value; });
+    lanes.forEach(function (l, i) { l.addEventListener('click', function () { var r = $$('[name=route]')[i]; r.checked = true; to(i, calm.matches); }); });
+    narrow.addEventListener('change', function () { to(cur, true); }); to(cur, true);
+  })();
+
+  /* ---------- 約課 ---------- */
+  (function () {
+    var form = $('#form'), cal = $('#cal'), crew = $('#crew'), slip = $('#slip'), out = $('#out'), acts = $('#acts'), next = $('#next');
+    var date = 0, n = 1, start = now.day - ((dow(now.day) + 6) % 7) * DAY, html = '';
+    '一二三四五六日'.split('').forEach(function (c) { html += '<span class="wd" aria-hidden="true">' + c + '</span>'; });
+    for (var i = 0; i < 21; i++) {
+      var d = start + i * DAY, past = d < now.day || (d === now.day && now.min >= mins(SHOP.lesson.time)), num = new Date(d).getUTCDate(), lab = (i === 0 || num === 1) ? md(d) : num;
+      if (shut(d)) html += '<span class="off rest">公休</span>';
+      else if (past) html += '<span class="off">' + lab + '</span>';
+      else { html += '<label><input type="radio" name="date" value="' + d + '"' + (date ? '' : ' checked') + ' aria-label="' + md(d) + ' 星期' + WD[dow(d)] + '">' + lab + (d === now.day ? '<i>今天</i>' : '') + '</label>'; date = date || d; }
+    }
+    cal.innerHTML = html;
+    var when = function () { return md(date) + '（' + WD[dow(date)] + '）'; };
+    function paint() {
+      $$('label', crew).forEach(function (l, i) {
+        var on = i < n, was = l.classList.contains('in-'); l.classList.toggle('in-', on); l.hidden = i >= SHOP.lesson.seats;
+        if (on && !was && !calm.matches) $('svg', l).animate([{ transform: 'translateY(-14px)' }, { transform: 'translateY(4px) scaleY(.95)', offset: .6 }, { transform: 'none' }], { duration: 260, delay: Math.max(0, i - 1) * 25, fill: 'backwards', easing: 'cubic-bezier(.4,0,.7,1)' }); // 跳上墊子
+      });
+      $('#many').textContent = n + ' 位'; $('#sum1').textContent = '預約 ' + when() + n + ' 位，'; $('#sum2').textContent = money(n * SHOP.price.lesson) + ' 元';
+    }
+    form.addEventListener('change', function (e) { if (e.target.name === 'date') date = +e.target.value; if (e.target.name === 'crew') n = +e.target.value; paint(); });
+    form.addEventListener('input', function (e) { if (e.target === out) return; if (!slip.hidden) { slip.hidden = true; $('#bring').hidden = false; } var er = $('#' + e.target.id + '-e'); if (er && er.textContent) { er.textContent = ''; e.target.removeAttribute('aria-invalid'); } }); // 改了內容，剛才整理好的就作廢
+    var line = SHOP.lineUrl, tel = SHOP.phone, url = SHOP.formUrl, can = line || tel || url;
+    $('#how').textContent = can ? '' : '目前還不能線上送出。按下去會整理成一段文字，複製後，傳給分享網址給你的人。'; $('#how').hidden = !!can;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); var bad = null;
+      [['who', '寫個稱呼，現場才知道是誰'], ['tel', '留手機或 LINE ID，店家才能回覆']].forEach(function (f) { var i = $('#' + f[0]), no = !i.value.trim(); $('#' + f[0] + '-e').textContent = no ? f[1] : ''; if (no) { i.setAttribute('aria-invalid', 'true'); bad = bad || i; } else i.removeAttribute('aria-invalid'); });
+      if (bad) { bad.focus({ preventScroll: true }); bad.closest('.field').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); return; }
+      var t = new Date(date), shoe = $('#shoe').value.trim();
+      out.value = ['沒關係抱石｜新手體驗課', '日期：' + t.getUTCFullYear() + '/' + when() + SHOP.lesson.time, '人數：' + n + ' 位，共 ' + money(n * SHOP.price.lesson) + ' 元', '稱呼：' + $('#who').value.trim(), '聯絡：' + $('#tel').value.trim()].concat(shoe ? ['鞋號：' + shoe] : []).join('\n');
+      acts.innerHTML = ''; var add = function (h, t) { var a = document.createElement('a'); a.href = h; a.textContent = t; if (/^http/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; } acts.appendChild(a); };
+      if (line) add(line, '打開 LINE 貼上'); if (url) add(url, '打開表單貼上'); if (tel) add('tel:' + tel.replace(/[^\d+]/g, ''), '打電話 ' + tel); acts.hidden = !can;
+      next.textContent = (can ? '傳給店家後，等回覆才算約好。' : '傳給分享網址給你的人，等回覆才算約好。') + (SHOP.replyWithin ? SHOP.replyWithin + '回覆。' : '');
+      slip.hidden = false; $('#bring').hidden = true; $('#copy span').textContent = '複製預約內容'; out.style.height = 'auto'; out.style.height = out.scrollHeight + 6 + 'px';
+      slip.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+    $('#copy').addEventListener('click', function () {
+      var ok = function () { $('#copy span').textContent = '已複製'; }, old = function () { out.focus(); out.select(); try { document.execCommand('copy') ? ok() : 0; } catch (e) { next.textContent = '選取上面的文字，手動複製。'; } };
+      if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(out.value).then(ok, old); else old();
+    });
+    var pre = $('[name=crew]:checked'); if (pre) n = +pre.value; var pd = $('[name=date]:checked'); if (pd) date = +pd.value; paint();
+  })();
+
+  /* ---------- 今天有沒有開、下一次換牆 ---------- */
+  (function () {
+    var w = '今天週' + WD[dow(now.day)], t = $('#today'), txt = shut(now.day) ? '公休' : now.min < mins(SHOP.open) ? SHOP.open + ' 開門' : now.min < mins(SHOP.close) ? '開到 ' + SHOP.close : '已經打烊';
+    t.innerHTML = '<b></b><span></span>'; t.firstChild.textContent = w; t.lastChild.textContent = txt; t.hidden = false;
+    var d = now.day; while (dow(d) !== SHOP.resetDay) d += DAY; $('#nextwall').textContent = d === now.day ? '，就是今天' : '，下一次 ' + md(d);
+    var li = $$('#strip li')[(dow(now.day) + 6) % 7]; li.classList.add('now'); li.setAttribute('aria-current', 'date');
+    if (SHOP.address || SHOP.mapUrl) { var a = $('#addr'); a.hidden = false; if (SHOP.mapUrl) { a.innerHTML = '<a target="_blank" rel="noopener"></a>'; a.firstChild.href = SHOP.mapUrl; a.firstChild.textContent = SHOP.address || '打開地圖'; } else a.textContent = SHOP.address; }
+    if (SHOP.phone) { var c = $('#contact'); c.hidden = false; c.innerHTML = '<a></a>'; c.firstChild.href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''); c.firstChild.textContent = SHOP.phone; }
+  })();
+
+  /* ---------- 捲過首屏、還沒到約課時，才出現固定的按鈕 ---------- */
+  (function () {
+    var go = $('#go'), a = true, b = false, set = function () { go.classList.toggle('show', !a && !b); };
+    new IntersectionObserver(function (e) { a = e[0].isIntersecting; set(); }).observe($('.deck'));
+    new IntersectionObserver(function (e) { b = e[0].isIntersecting; set(); }).observe($('#form'));
+  })();
+
+  /* ---------- 網址加 #check：列出還沒填的設定 ---------- */
+  if (location.hash === '#check') {
+    var miss = []; if (!SHOP.lineUrl && !SHOP.phone && !SHOP.formUrl) miss.push('收預約的方式（lineUrl、phone 或 formUrl）'); if (!SHOP.address) miss.push('地址（address）'); if (!SHOP.mapUrl) miss.push('地圖連結（mapUrl）'); if (!SHOP.replyWithin) miss.push('多久內回覆（replyWithin）');
+    var box = document.createElement('div'); box.id = 'check'; box.innerHTML = '<b></b><ul></ul>'; box.firstChild.textContent = miss.length ? '設定區還有 ' + miss.length + ' 項是空的' : '設定區都填好了'; miss.forEach(function (m) { var l = document.createElement('li'); l.textContent = m; box.lastChild.appendChild(l); }); document.body.insertBefore(box, document.body.firstChild); scrollTo(0, 0);
+  }
+})();
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

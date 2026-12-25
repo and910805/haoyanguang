@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你是哪一行？｜好眼光的 {{n}} 個示範網站</title>
+<meta name="description" content="修傘、牙醫、書店、民宿、律師……{{n}} 種行業，各給 AI 一段話，用好眼光做出來的網站。每一件都能點進去用。">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="{{url}}">
+<meta property="og:title" content="你是哪一行？"><meta property="og:description" content="{{n}} 種行業，各給 AI 一段話，用好眼光做出來的網站。每一件都能點進去用。">
+<meta property="og:image" content="{{url}}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6D7D3"><link rel="icon" type="image/svg+xml" href="../site/img/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="../">好眼光</a><nav aria-label="網站"><a href="../#blind">盲選</a><a href="./" aria-current="page">示範</a><a href="../#install">安裝</a><a href="https://github.com/and910805/haoyanguang">GitHub</a></nav></header>
+<main>
+<section class="hero">
+  <div class="card">
+    <h1>你是哪一行？</h1>
+    <p class="intro">{{n}} 種行業，各給 AI 一段話，用好眼光做出來的網站。<span class="fine-ptr">滑過一個字，<span class="nb">從鏡片看看</span>，點下去就打開。</span><span class="touch">點一個字，跳到那一件。</span></p>
+    <ul class="chart" id="chart">
+        {{chart}}
+    </ul>
+  </div>
+  <div class="case">
+    <a class="lens" id="lens" href="{{first}}/" aria-label="打開{{fname}}"><span class="glass"><img src="img/{{first}}.webp" width="1120" height="700" alt=""></span><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><g><rect x="186" y="1" width="28" height="30" rx="5"/><circle cx="200" cy="208" r="180"/><path d="M200 34v14M200 368v14M26 208h14M360 208h14"/></g></svg></a>
+    <div class="plate" aria-live="polite"><p><span id="kind">{{fkind}}</span><b id="name">{{fname}}</b></p><a class="btn" id="go" href="{{first}}/">打開網站</a><p class="made" id="made">{{fmade}}</p></div>
+  </div>
+</section>
+<div class="wrap">
+  <p class="note">好眼光是一份免費的說明書，裝進 Claude Code 這類 AI 工具，它做網站前就會先讀。</p>
+  <p class="note">店家都是虛構的，沒有真的電話和地址，預約、下單這些按鈕不會真的送出去。標著「盲測題目」的 {{tested}} 件是<a href="https://github.com/and910805/haoyanguang/blob/main/docs/benchmark.md">五輪測試</a>留下來的，評審看過也打過分；另外 {{fresh}} 件是為了這一頁新做的。</p>
+  {{groups}}
+</div>
+<section class="end"><div class="wrap">
+  <h2><span>沒看到你那一行？</span><span>跟 AI 說就好。</span></h2>
+  <div class="how"><p>上面每一件的「完整需求」都可以打開來抄。寫得出這四件事，就夠它開始做：</p>
+  <ol><li>你賣什麼、多少錢</li><li>什麼時候開、在哪裡</li><li>客人來之前最怕什麼</li><li>看完網站，你希望他做什麼</li></ol>
+  <p class="tip">想先看三種風格再選，就把開頭的「不要問我問題，直接做完」拿掉。</p>
+  <a class="btn" href="../#install">安裝好眼光</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="mark" href="../">好眼光</a><ul><li><a href="https://github.com/and910805/haoyanguang">GitHub</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/docs/benchmark.md">測試方法</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/LICENSE">MIT 授權</a></li></ul></div></footer>
+<script type="application/json" id="data">{{data}}</script>
+<script src="app.js"></script>
+</body>
+</html>

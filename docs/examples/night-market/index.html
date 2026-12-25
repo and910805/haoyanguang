@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>收攤帳：今天賺多少</title>
+<meta name="theme-color" content="#0B5A3B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap">
+
+<script>
+/* ───────── 設定區：示範資料都在這裡，改數字就會跟著變 ───────── */
+const DATA = {
+  demo: true,            // 接上真資料後改成 false，畫面上的「示範資料」就會消失
+  dayEndsAt: 6,          // 清晨幾點以前都算前一天。收攤常過半夜，凌晨記的錢要算在同一攤
+  sales: 12480,          // 今天賣了多少
+
+  // 今天花掉的（成本＝這些加起來）
+  spent: [
+    { name: '紙袋、竹籤',   amt: 240 },
+    { name: '九層塔 2 把',  amt: 160 },
+    { name: '瓦斯 1 桶',    amt: 820 },
+    { name: '沙拉油 1 桶',  amt: 1150 },
+    { name: '甜不辣、米血', amt: 860 },
+    { name: '魷魚 3 包',    amt: 1080 },
+    { name: '雞胸肉 8 包',  amt: 2560 },
+    { name: '攤租',         amt: 900 },
+  ],
+
+  // 黃牌：最常臨時去買的五樣，和上次的價錢。按一下就用這個價錢記一筆
+  quick: [
+    { name: '冰塊',   amt: 120 },
+    { name: '九層塔', amt: 80 },
+    { name: '塑膠袋', amt: 60 },
+    { name: '停車',   amt: 50 },
+    { name: '瓦斯',   amt: 820 },
+  ],
+
+  // 庫存。left 剩多少、full 平常備多少、min 低於等於這個數就要補、cost 上次進貨一單位多少錢
+  // look 決定盆裡畫什麼：chicken squid basil tempura blood bean mushroom tofu
+  stock: [
+    { name: '雞胸肉', unit: '包', left: 2, full: 10, min: 3, cost: 320, look: 'chicken' },
+    { name: '魷魚',   unit: '包', left: 1, full: 4,  min: 1, cost: 360, look: 'squid' },
+    { name: '九層塔', unit: '把', left: 0, full: 4,  min: 1, cost: 80,  look: 'basil' },
+    { name: '甜不辣', unit: '包', left: 6, full: 8,  min: 2, cost: 110, look: 'tempura' },
+    { name: '米血',   unit: '包', left: 5, full: 6,  min: 2, cost: 105, look: 'blood' },
+    { name: '四季豆', unit: '包', left: 4, full: 5,  min: 1, cost: 70,  look: 'bean' },
+    { name: '杏鮑菇', unit: '包', left: 4, full: 5,  min: 1, cost: 95,  look: 'mushroom' },
+    { name: '百頁',   unit: '包', left: 5, full: 6,  min: 2, cost: 60,  look: 'tofu' },
+  ],
+};
+</script>
+
+<style>
+:root {
+  color-scheme: light dark;
+  --sign: #0B5A3B;      --on-sign: #FFFFFF;  --on-sign-2: #CBE4D5;  --sign-line: #4E8D71;
+  --counter: #C9D1D2;   --surface: #E9EDEC;  --line: #A9B4B5;
+  --ink: #13231B;       --ink-2: #3F4F48;
+  --tag: #FFCC14;       --tag-down: #F2BC00; --tag-edge: #B98400;  --tag-ink: #1D1A08;
+  --go: #0B5A3B;        --go-edge: #063522;  --on-go: #FFFFFF;
+  --key: #FFFFFF;       --key-edge: #9AA6A7;
+  --short: #A8200F;     --ok: #0B5A3B;
+  --lip-1: #FBFCFC; --lip-2: #A3AEB0; --wall-1: #7E8A8D; --wall-2: #D3DADA; --floor-1: #AFB9BB; --floor-2: #C6CECF; --brush: #FFFFFF;
+  --stage: #B4BEC0;  --grain: 9%;
+
+  --ease-enter: cubic-bezier(.23, 1, .32, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --font: "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sign: #0A4A31;     --on-sign-2: #B9D8C7;  --sign-line: #3F7D61;
+    --counter: #23292B;  --surface: #2E3537;  --line: #4B5659;
+    --ink: #EEF3F0;      --ink-2: #B4C0BA;
+    --tag: #F0BC12;      --tag-down: #DDAA00; --tag-edge: #8A6400;
+    --go: #1B7450;       --go-edge: #0B3D29;
+    --key: #465154;      --key-edge: #171C1D;
+    --short: #FFA08C;    --ok: #8AD3AE;
+    --lip-1: #A9B4B6; --lip-2: #59656A; --wall-1: #1E2425; --wall-2: #5D696C; --floor-1: #3D474A; --floor-2: #4E595C; --brush: #C9D3D5;
+    --stage: #161A1B;  --grain: 4%;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--counter); color: var(--ink);
+  font: 500 1rem/1.5 var(--font); font-synthesis: none; line-break: strict;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+}
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, b, strong { font-weight: 900; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+svg { display: block; overflow: visible; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sign :focus-visible { outline-color: var(--tag); }
+
+/* ───────── 手機畫面 ───────── */
+.phone { height: 100dvh; }
+.screen { position: relative; height: 100%; overflow: hidden; background: var(--counter); container: screen / size; }
+.scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.scroll, .sheet { scrollbar-width: none; }
+.scroll > * { flex: none; }
+.bar { display: none; }
+
+/* ───────── 招牌：今天的算式 ───────── */
+.sign { background: var(--sign); color: var(--on-sign); padding: max(12px, env(safe-area-inset-top)) 16px 8px; container-type: inline-size; }
+.sign.loss { background: #3A4346; --on-sign-2: #D5DCDC; --sign-line: #7C888A; }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--on-sign-2); min-height: 28px; }
+.meta .demo { white-space: nowrap; border: 1.5px solid currentColor; border-radius: 6px; padding: 0 8px; line-height: 1.5; }
+.sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; text-align: left; border-radius: 6px; }
+.sum .what { white-space: nowrap; font-size: 1.25rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+.sum .num { font-size: 2rem; font-weight: 900; line-height: 1.2; white-space: nowrap; border-radius: 6px; padding: 0 8px; margin-right: -8px; }
+.sum .op { margin-right: .3em; }
+.sum .edit { font-size: 1rem; font-weight: 500; color: var(--on-sign-2); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.rule { height: 4px; border-radius: 2px; background: var(--on-sign); margin-top: 4px; }
+.net { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.net .what { font-size: 2rem; font-weight: 900; line-height: 1.2; }
+.net .num { font-weight: 900; line-height: 1.12; font-size: min(6.25rem, calc((100cqi - 3.2rem) / var(--ems, 3))); letter-spacing: -.02em; }
+.flash { animation: flash 900ms ease; }
+@keyframes flash { 0%, 45% { background: var(--tag); color: var(--tag-ink); } }
+
+/* ───────── 檯面：調理盆 ───────── */
+.counter {
+  padding: 12px 16px 12px;
+  background:
+    linear-gradient(color-mix(in oklab, var(--sign) 34%, transparent), transparent 46px),
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--brush) var(--grain), transparent) 0 1px, transparent 1px 5px),
+    var(--counter);
+}
+.sign.loss + .counter { --sign: #3A4346; }
+.counter h2 { font-size: 1.25rem; line-height: 1.4; margin-bottom: 8px; }
+.row { align-items: end; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; }
+.row + .row { margin-top: 26px; }
+.pan { position: relative; display: block; width: 100%; text-align: left; }
+.pan .name { display: block; font-size: 1.25rem; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
+.pan .left { display: block; color: var(--short); font-weight: 900; line-height: 1.4; margin-bottom: 5px; }
+.pan.done .left { color: var(--ok); }
+.pan .well { position: relative; display: block; }
+.pan .well svg { width: 100%; height: auto; }
+.pan .tag {
+  position: absolute; left: 6px; right: 6px; bottom: -13px; min-height: 36px; display: grid; place-items: center; text-align: center;
+  background: var(--tag); color: var(--tag-ink); border-radius: 6px; box-shadow: 0 4px 0 var(--tag-edge);
+  font-size: 1.25rem; font-weight: 900; line-height: 1.2; padding: 4px; transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.pan:active .tag { transform: translateY(4px); box-shadow: 0 0 0 var(--tag-edge); background: var(--tag-down); }
+.rows-low { margin-bottom: 30px; }
+.enough { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 6px; }
+.enough.all { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px; }
+.enough.all .lead { display: none; }
+.enough li { text-align: center; line-height: 1.3; }
+.enough svg { width: 100%; height: auto; margin-bottom: 4px; }
+.enough span { display: block; overflow-wrap: anywhere; }
+.enough .lead { text-align: left; font-weight: 900; color: var(--ink-2); padding-top: 9px; }
+.drop .p { animation: drop 220ms var(--ease-enter) backwards; animation-delay: calc(var(--i) * 5ms); }
+@keyframes drop { from { transform: translateY(-26px); opacity: 0; } }
+
+/* ───────── 今天花掉的 ───────── */
+.ledger { background: var(--surface); padding: 20px 16px 28px; flex: 1 0 auto; }
+.ledger h2 { font-size: 1.25rem; line-height: 1.4; outline: 0; }
+.ledger .hint { color: var(--ink-2); }
+.ledger ul { margin-top: 8px; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 8px 0; text-align: left; border-top: 1px solid var(--line); }
+.item:active { background: var(--counter); }
+.item span:first-child { overflow-wrap: anywhere; min-width: 0; }
+.item .num { font-size: 1.25rem; font-weight: 900; white-space: nowrap; }
+.item small { font-size: 1rem; color: var(--ink-2); margin-left: 8px; }
+
+/* ───────── 價目牌：按一下就記 ───────── */
+.dock { position: sticky; bottom: 0; z-index: 2; background: var(--surface); border-top: 1px solid var(--line); padding: 8px 16px max(14px, env(safe-area-inset-bottom)); }
+.flow .dock { position: static; }
+.say { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-bottom: 10px; }
+.say p { font-size: 1.25rem; font-weight: 900; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+.say .acts { display: flex; gap: 10px; flex: none; }
+.say .acts:empty { display: none; }
+.key { background: var(--key); box-shadow: 0 4px 0 var(--key-edge); border-radius: 8px; transition: transform 120ms ease, box-shadow 120ms ease; }
+.key:active { transform: translateY(4px); box-shadow: 0 0 0 var(--key-edge); }
+.say .key { min-height: 44px; padding: 0 14px; font-weight: 900; }
+.tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; padding-bottom: 4px; }
+.card {
+  min-height: 74px; padding: 8px 12px 6px; text-align: left; border-radius: 8px; display: flex; flex-direction: column; justify-content: center;
+  background: var(--tag); color: var(--tag-ink); box-shadow: 0 5px 0 var(--tag-edge); transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.card:active { transform: translateY(5px); box-shadow: 0 0 0 var(--tag-edge); background: var(--tag-down); }
+.card .name { font-size: 1.25rem; font-weight: 900; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .num { font-size: 2rem; font-weight: 900; line-height: 1.1; }
+.card .num.long { font-size: 1.25rem; line-height: 1.75; }
+.card.other { background: var(--go); color: var(--on-go); box-shadow: 0 5px 0 var(--go-edge); gap: 6px; }
+.card.other:active { box-shadow: 0 0 0 var(--go-edge); }
+
+/* ───────── 打金額的面板 ───────── */
+.veil { position: absolute; inset: 0; z-index: 3; background: rgb(8 20 14 / .55); opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; max-height: 100%; overflow-y: auto; background: var(--surface); border-radius: 18px 18px 0 0;
+  padding: 8px 16px max(16px, env(safe-area-inset-bottom)); transform: translateY(100%); visibility: hidden; outline: 0;
+  transition: transform 220ms var(--ease-drawer), visibility 0s 220ms;
+}
+.open .veil { opacity: 1; visibility: visible; transition: opacity 200ms ease; }
+.open .sheet { transform: none; visibility: visible; transition: transform 320ms var(--ease-drawer); }
+.grip { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto; }
+.sheet header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.sheet h2 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; min-width: 0; }
+.sheet header .key { min-height: 44px; padding: 0 16px; font-weight: 900; flex: none; margin-bottom: 4px; }
+.amount { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; border-bottom: 4px solid var(--ink); margin-bottom: 14px; }
+.amount .num { font-size: 4.5rem; font-weight: 900; line-height: 1.15; letter-spacing: -.02em; }
+.amount .num.zero { color: var(--ink-2); opacity: .75; }
+.amount span:last-child { font-size: 1.25rem; font-weight: 900; }
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.kinds button { min-height: 48px; border-radius: 8px; border: 2px solid var(--line); font-weight: 900; padding: 0 4px; line-height: 1.2; }
+.kinds button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; margin-bottom: 18px; }
+.pad .key { min-height: 60px; font-size: 2rem; font-weight: 900; line-height: 1; display: grid; place-items: center; }
+.save { width: 100%; min-height: 64px; border-radius: 8px; background: var(--go); color: var(--on-go); box-shadow: 0 5px 0 var(--go-edge); font-size: 1.25rem; font-weight: 900; line-height: 1.25; padding: 8px 12px; margin-bottom: 6px; transition: transform 120ms ease, box-shadow 120ms ease; }
+.save:active { transform: translateY(5px); box-shadow: 0 0 0 var(--go-edge); }
+.save[aria-disabled="true"] { background: var(--counter); color: var(--ink-2); box-shadow: none; transform: none; cursor: default; }
+.wipe { display: block; width: 100%; min-height: 48px; margin-top: 8px; color: var(--short); font-weight: 900; text-decoration: underline; text-underline-offset: 5px; }
+[hidden] { display: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover, .pan:hover .tag { background: var(--tag-down); }
+  .card.other:hover, .save:not([aria-disabled="true"]):hover { background: color-mix(in oklab, var(--go) 88%, #000); }
+  .key:hover, .item:hover { background: color-mix(in oklab, var(--key) 88%, var(--key-edge)); }
+  .sum:hover .edit { color: var(--on-sign); }
+}
+
+/* 矮螢幕：數字縮、鍵帽縮，但按得到的大小不低於 48 */
+@container screen (max-height: 830px) {
+  .net .num { font-size: min(5.25rem, calc((100cqi - 3.4rem) / var(--ems, 3))); }
+  .counter { padding-top: 10px; }
+  .card { min-height: 66px; padding: 4px 12px; }
+  .say { margin-bottom: 8px; }
+}
+@container screen (max-height: 700px) {
+  .net .num { font-size: min(4.5rem, calc((100cqi - 3.4rem) / var(--ems, 3))); }
+  .amount .num { font-size: 3.5rem; }
+  .pad .key { min-height: 50px; }
+  .kinds, .amount { margin-bottom: 10px; }
+}
+@container screen (max-width: 350px) {
+  .card { padding-inline: 8px; }
+  .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .enough { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 系統字級調很大時（一行放不到 17 個字）：並排的改成上下排，欄數減少 */
+@container screen (max-width: 17em) {
+  .meta { flex-wrap: wrap; }
+  .sum { flex-wrap: wrap; row-gap: 0; padding: 6px 0; }
+  .sum .num { margin-left: auto; }
+  .tags, .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .enough, .enough.all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .enough .lead { grid-column: 1 / -1; }
+  .say, .sheet header { flex-wrap: wrap; }
+}
+
+/* ───────── 桌面：手機擺在檯面上 ───────── */
+.side { display: none; }
+@media (min-width: 600px) and (min-height: 640px) {
+  body { background: var(--stage); overflow: hidden; }
+  .stage {
+    height: 100dvh; display: grid; place-items: center; position: relative; overflow: hidden;
+    background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--brush) 7%, transparent) 0 1px, transparent 1px 6px), var(--stage);
+  }
+  .phone { position: relative; z-index: 1; width: 426px; height: 898px; padding: 12px; border-radius: 58px; background: #0C100E; box-shadow: 0 2px 0 #59635E inset, 0 30px 50px -18px rgb(10 25 18 / .55); }
+  .screen { border-radius: 46px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 10px 14px 0 18px; margin: 0 -8px; font-weight: 900; }
+  .bar .isle { position: absolute; left: 50%; top: 11px; width: 112px; height: 32px; margin-left: -56px; border-radius: 16px; background: #0C100E; }
+  .bar .sys { display: flex; gap: 6px; align-items: center; }
+  .sign { padding-top: 4px; }
+  .dock { padding-bottom: 24px; }
+  .sheet { padding-bottom: 28px; }
+  .home { position: absolute; z-index: 5; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink); pointer-events: none; }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  .side { display: block; position: absolute; top: 50%; width: 620px; transform: translateY(-50%); }
+  .side svg { width: 100%; height: auto; }
+  .side.l { right: calc(50% + 266px); }
+  .side.r { left: calc(50% + 266px); }
+}
+@media (max-width: 599px), (max-height: 639px) { .home { display: none; } .screen { max-width: 560px; margin-inline: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .open .sheet { transform: none; transition: opacity 150ms ease, visibility 0s; opacity: 0; }
+  .open .sheet { opacity: 1; }
+  .drop .p { animation: none; }
+  .card, .key, .save, .pan .tag { transition: none; }
+  .card:active, .key:active, .save:active, .pan:active .tag { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="side l" id="sideL" aria-hidden="true"></div>
+  <div class="side r" id="sideR" aria-hidden="true"></div>
+
+  <div class="phone">
+    <div class="screen" id="screen">
+      <main class="scroll" id="scroll">
+
+        <section class="sign" id="sign" aria-label="今天的帳">
+          <div class="bar" aria-hidden="true">
+            <span id="clock" class="num"></span><i class="isle"></i>
+            <span class="sys">
+              <svg width="18" height="13" viewBox="0 0 18 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/></svg>
+              <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".75" y=".75" width="22.5" height="11.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="13" height="7" rx="1.6" fill="currentColor"/><rect x="24.5" y="4" width="2" height="5" rx="1" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="meta"><span id="date"></span><span class="demo" id="demo">示範資料</span></div>
+          <button class="sum" id="sales" type="button">
+            <span class="what">賣了 <span class="edit" id="salesEdit">改</span></span>
+            <span class="num" id="vSales"></span>
+          </button>
+          <button class="sum" id="toLedger" type="button">
+            <span class="what">花掉 <span class="edit">明細</span></span>
+            <span class="num" id="vSpent"></span>
+          </button>
+          <div class="rule"></div>
+          <h1 class="net"><span class="what" id="netWord">賺</span><span class="num" id="vNet"></span></h1>
+        </section>
+
+        <section class="counter" id="counter" aria-labelledby="hStock">
+          <h2 id="hStock"></h2>
+          <div class="rows-low" id="low"></div>
+          <div id="enoughWrap">
+            <ul class="enough" id="enough"></ul>
+          </div>
+        </section>
+
+        <section class="ledger" id="ledger" aria-labelledby="hLedger">
+          <h2 id="hLedger" tabindex="-1">今天花掉的</h2>
+          <p class="hint" id="ledgerHint"></p>
+          <ul id="items"></ul>
+        </section>
+
+        <section class="dock" id="dock" aria-label="記一筆花掉的錢">
+          <div class="say">
+            <p id="say" role="status">剛花的錢，按一下就記</p>
+            <div class="acts" id="acts"></div>
+          </div>
+          <div class="tags" id="tags"></div>
+        </section>
+      </main>
+
+      <div class="veil" id="veil"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="hSheet" tabindex="-1" inert>
+        <div class="grip" aria-hidden="true"></div>
+        <header><h2 id="hSheet"></h2><button class="key" id="close" type="button">關閉</button></header>
+        <div class="amount"><span class="num" id="amt" aria-live="polite"></span><span>元</span></div>
+        <div class="kinds" id="kinds" role="group" aria-label="買了什麼"></div>
+        <div class="pad" id="pad"></div>
+        <button class="save" id="save" type="button"></button>
+        <button class="wipe" id="wipe" type="button">刪掉這筆</button>
+      </div>
+      <div class="home" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const query = new URLSearchParams(location.search);
+
+/* ───────── 看其他狀態：網址後面加 ?case=loss、empty、full、long ───────── */
+const cases = {
+  loss() { DATA.sales = 5200; },
+  empty() { DATA.sales = 0; DATA.spent = []; },
+  full() { DATA.stock.forEach(s => s.left = s.full); },
+  long() {
+    DATA.sales = 1284600;
+    DATA.stock[0].name = '去骨雞腿排切塊辣味'; DATA.stock[3].left = 1; DATA.stock[4].left = 0;
+    DATA.quick[0].name = '衛生冰塊大包'; DATA.quick[0].amt = 12500;
+    for (let i = 0; i < 300; i++) DATA.spent.push({ name: `補貨第 ${i + 1} 筆，去骨雞腿排切塊辣味大包裝`, amt: 35 });
+  },
+};
+cases[query.get('case')]?.();
+
+let S = { sales: DATA.sales, spent: DATA.spent.map((x, i) => ({ ...x, id: i })), stock: DATA.stock.map(x => ({ ...x, need: x.left <= x.min, bought: 0 })) };
+let panH = 108, before = null, nextId = 100000, shown = null;
+const spentSum = () => S.spent.reduce((a, x) => a + x.amt, 0);
+
+/* ───────── 畫食材：每種料一個小圖，亂數固定，重新整理長得一樣 ───────── */
+const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const f1 = n => n.toFixed(1);
+function blob(r, s, n = 9, lo = .8, hi = 1.14) {
+  const p = [...Array(n)].map((_, i) => { const a = i / n * Math.PI * 2, d = s * (lo + r() * (hi - lo)); return [Math.cos(a) * d, Math.sin(a) * d * .86]; });
+  let d = `M${f1((p[0][0] + p[n - 1][0]) / 2)} ${f1((p[0][1] + p[n - 1][1]) / 2)}`;
+  p.forEach((q, i) => { const m = p[(i + 1) % n]; d += `Q${f1(q[0])} ${f1(q[1])} ${f1((q[0] + m[0]) / 2)} ${f1((q[1] + m[1]) / 2)}`; });
+  return d + 'Z';
+}
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+const LOOK = {
+  chicken: { s: 13.5, gap: 16, draw(r, s, z) {
+    const [c, l, d] = pick(r, [['#B8661B', '#E09A3C', '#86430F'], ['#C47822', '#EBAC4C', '#94501A'], ['#A95B15', '#D48A30', '#7A3B0C']]);
+    const rim = [...Array(11)].map((_, i) => { const a = i / 11 * 6.28 + r() * .4, k = s * (.8 + r() * .16); return `<path d="${blob(r, 2 + r() * 2.2, 6, .7, 1.2)}" fill="${pick(r, [c, l, c])}" transform="translate(${f1(Math.cos(a) * k)} ${f1(Math.sin(a) * k * .84)})"/>`; }).join('');
+    let o = `<path d="${blob(r, s, 13, .74, 1.1)}" fill="${c}"/>${rim}<path d="${blob(r, s * .7, 12, .68, 1.16)}" fill="${l}" transform="translate(-1.4 -2)"/>`;
+    for (let i = 0; i < 3; i++) { const a = r() * 6.3, k = s * (.3 + r() * .4), b = r() * 6.3; o += `<path d="M${f1(Math.cos(a) * k)} ${f1(Math.sin(a) * k * .8)}l${f1(Math.cos(b) * 3)} ${f1(Math.sin(b) * 2)}l${f1(Math.cos(b + 1) * 2)} ${f1(Math.sin(b + 1) * 2)}" stroke="${d}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`; }
+    for (let i = 0; i < 9; i++) { const a = r() * 6.3, k = Math.sqrt(r()) * s * .72; o += `<path d="${blob(r, .9 + r() * 1.5, 5, .6, 1.2)}" fill="${pick(r, ['#FAD992', '#F3C267', '#F3C267', c])}" transform="translate(${f1(Math.cos(a) * k - 1)} ${f1(Math.sin(a) * k * .8 - 1.6)})"/>`; }
+    if (z > 1) for (let i = 0; i < 4; i++) o += `<circle cx="${f1((r() - .5) * s * 1.3)}" cy="${f1((r() - .6) * s)}" r=".45" fill="#3B1C06"/>`;
+    return o; } },
+  squid: { s: 12, gap: 17, draw(r, s) {
+    if (r() < .42) return [`<path d="M${f1(-s)} 2q${f1(s * .5)} ${f1(-s * 1.1)} ${f1(s)} ${f1(-s * .2)}t${f1(s)} ${f1(-s * .3)}" fill="none" stroke="#1D1408" stroke-width="7" stroke-linecap="round"/>`, `<path d="M${f1(-s)} 2q${f1(s * .5)} ${f1(-s * 1.1)} ${f1(s)} ${f1(-s * .2)}t${f1(s)} ${f1(-s * .3)}" fill="none" stroke="#B9707F" stroke-width="7.5" stroke-linecap="round"/><path d="M${f1(-s)} 1.4q${f1(s * .5)} ${f1(-s * 1.1)} ${f1(s)} ${f1(-s * .2)}t${f1(s)} ${f1(-s * .3)}" fill="none" stroke="#EBC3C2" stroke-width="5" stroke-linecap="round"/><path d="M${f1(-s)} 1.4q${f1(s * .5)} ${f1(-s * 1.1)} ${f1(s)} ${f1(-s * .2)}t${f1(s)} ${f1(-s * .3)}" fill="none" stroke="#FBEFEA" stroke-width="2.2" stroke-dasharray=".1 4.2" stroke-linecap="round"/>`];
+    const rx = s * .74, ry = rx * (.58 + r() * .3);
+    return [`<ellipse rx="${f1(rx)}" ry="${f1(ry)}" fill="none" stroke="#1D1408" stroke-width="7"/>`, `<ellipse rx="${f1(rx)}" ry="${f1(ry)}" fill="none" stroke="#B57F8B" stroke-width="7"/><ellipse cy="-.6" rx="${f1(rx)}" ry="${f1(ry)}" fill="none" stroke="#F6E6DA" stroke-width="5"/><path d="M${f1(-rx)} -1a${f1(rx)} ${f1(ry)} 0 0 1 ${f1(rx * 1.3)} ${f1(-ry * .9)}" fill="none" stroke="#FFFBF5" stroke-width="2.2" stroke-linecap="round"/>`]; } },
+  basil: { sh: [.6, 1.02], s: 14, gap: 12.5, draw(r, s) {
+    const c = pick(r, ['#1F6B34', '#2C7F3D', '#17582A', '#3B8F45']), w = s * (.62 + r() * .14);
+    return `<path d="M0 ${f1(s * 1.35)}Q.8 ${f1(s)} 0 ${f1(s * .8)}" stroke="#6D3E5C" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M0 ${f1(-s)}C${f1(w)} ${f1(-s * .62)} ${f1(w * 1.1)} ${f1(s * .5)} 0 ${f1(s)}C${f1(-w * 1.1)} ${f1(s * .5)} ${f1(-w)} ${f1(-s * .62)} 0 ${f1(-s)}Z" fill="${c}"/><path d="M0 ${f1(-s)}C${f1(-w)} ${f1(-s * .62)} ${f1(-w * 1.1)} ${f1(s * .5)} 0 ${f1(s)}Z" fill="#fff" opacity=".13"/><path d="M0 ${f1(-s * .82)}V${f1(s * .9)}M0 ${f1(-s * .2)}l${f1(w * .55)} ${f1(-s * .24)}M0 ${f1(-s * .2)}l${f1(-w * .55)} ${f1(-s * .24)}M0 ${f1(s * .3)}l${f1(w * .6)} ${f1(-s * .26)}M0 ${f1(s * .3)}l${f1(-w * .6)} ${f1(-s * .26)}" stroke="#A9D39B" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"/>`; } },
+  tempura: { sh: [1.25, .5], s: 10, gap: 10, draw(r, s) {
+    return `<rect x="${f1(-s * 1.25)}" y="${f1(-s * .46)}" width="${f1(s * 2.5)}" height="${f1(s * .92)}" rx="${f1(s * .4)}" fill="#B65F22"/><rect x="${f1(-s * 1.1)}" y="${f1(-s * .4)}" width="${f1(s * 2.2)}" height="${f1(s * .5)}" rx="${f1(s * .25)}" fill="${pick(r, ['#E89B50', '#DE8C3F', '#F0AA62'])}"/>`; } },
+  blood: { s: 8, gap: 11.5, draw(r, s) {
+    let o = `<rect x="${f1(-s)}" y="${f1(-s * .85)}" width="${f1(s * 2)}" height="${f1(s * 1.7)}" rx="2" fill="#2B1719"/><rect x="${f1(-s)}" y="${f1(-s * .85)}" width="${f1(s * 2)}" height="${f1(s * 1.25)}" rx="2" fill="#54302F"/>`;
+    for (let i = 0; i < 6; i++) o += `<ellipse cx="${f1((r() - .5) * s * 1.5)}" cy="${f1((r() - .6) * s)}" rx="1.3" ry=".7" fill="#A98379"/>`;
+    return o; } },
+  bean: { sh: [1, .2], s: 13, gap: 8, tilt: .5, draw(r, s) {
+    const b = (r() - .5) * 7, d = `M${f1(-s)} 0Q0 ${f1(b)} ${f1(s)} 0`;
+    return `<path d="${d}" stroke="#2C6424" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${pick(r, ['#5FA03F', '#6FAF4B', '#4F9238'])}" stroke-width="3.2" fill="none" stroke-linecap="round" transform="translate(0 -.7)"/>`; } },
+  mushroom: { s: 9, gap: 11, draw(r, s) {
+    return `<path d="M${f1(-s)} ${f1(-s * .5)}Q${f1(-s * 1.1)} ${f1(-s * .95)} ${f1(-s * .4)} ${f1(-s * .9)}L${f1(s)} ${f1(-s * .45)}Q${f1(s * 1.25)} 0 ${f1(s)} ${f1(s * .45)}L${f1(-s * .4)} ${f1(s * .9)}Q${f1(-s * 1.1)} ${f1(s * .95)} ${f1(-s)} ${f1(s * .5)}Z" fill="#F5E9CE" stroke="#B9955C" stroke-width="1.5"/><path d="M${f1(-s * .5)} -2.4L${f1(s * .7)} -1.4M${f1(-s * .5)} 2L${f1(s * .7)} 1.4" stroke="#D9C194" stroke-width="1.1" stroke-linecap="round"/>`; } },
+  tofu: { s: 8, gap: 11.5, draw(r, s) {
+    let o = `<rect x="${f1(-s)}" y="${f1(-s * .85)}" width="${f1(s * 2)}" height="${f1(s * 1.75)}" rx="2.4" fill="#C08C2C"/><rect x="${f1(-s)}" y="${f1(-s * .85)}" width="${f1(s * 2)}" height="${f1(s * 1.35)}" rx="2.4" fill="#F4D98C"/>`;
+    for (let i = 0; i < 4; i++) o += `<ellipse cx="${f1((r() - .5) * s * 1.4)}" cy="${f1((r() - .65) * s * .9)}" rx="1.5" ry=".8" fill="#D3A951"/>`;
+    return o; } },
+};
+let uid = 0, lowRows = 1, lastW = 0;
+function pan({ look, ratio, w, h, seed, lip = 7, scale = 1, foot = 0, scraps = 0, spots = null }) {
+  const r = rng(seed), L = LOOK[look], id = 'p' + (++uid), s = L.s * scale, g = L.gap * scale, all = [];
+  const x0 = lip + s * .7, x1 = w - lip - s * .7, y0 = lip + s * .6, y1 = h - lip - s * .6;
+  for (let y = y0; y <= y1 + g * .4; y += g * .86) for (let x = x0; x <= x1 + g * .4; x += g) all.push([Math.min(x1, x + (r() - .5) * g * .7), Math.min(y1, y + (r() - .5) * g * .7)]);
+  const want = ratio <= 0 ? scraps : Math.max(1, Math.round(all.length * ratio));
+  let at = all;
+  if (ratio < .6) { // 快沒了：剩下的散在盆底，彼此留空
+    at = []; for (let t = 0; t < 900 && at.length < want; t++) { const c = [x0 + r() * (x1 - x0), y0 + r() * (y1 - foot - y0)]; if (at.every(p => Math.hypot(p[0] - c[0], p[1] - c[1]) > s * 1.55)) at.push(c); }
+    at.sort((a, b) => a[1] - b[1]);
+  }
+  if (spots && ratio <= 0) at = spots;
+  let food = '', oil = '';
+  at.forEach(([x, y], i) => {
+    const a = L.tilt ? (r() - .5) * 60 * L.tilt : r() * 360, turn = f1(look === 'chicken' ? a * .25 : a), out = L.draw(r, L.s, scale), [rx, ry] = L.sh || [.95, .76];
+    const [shade, body] = Array.isArray(out) ? out : [`<ellipse rx="${f1(L.s * rx)}" ry="${f1(L.s * ry)}" fill="#1D1408"/>`, out];
+    food += `<g class="p" style="--i:${i}"><g transform="translate(${f1(x)} ${f1(y)}) scale(${scale})"><g transform="translate(2 3) rotate(${turn})" opacity=".22">${shade}</g><g transform="rotate(${turn})">${body}</g></g></g>`;
+  });
+  if (ratio < .6) for (let i = 0; i < 7; i++) oil += `<ellipse cx="${f1(lip * 2 + r() * (w - lip * 4))}" cy="${f1(lip * 2 + r() * (h - lip * 4))}" rx="${f1((2 + r() * 7) * scale)}" ry="${f1((1.4 + r() * 4) * scale)}" fill="#B98A2A" opacity="${f1(.12 + r() * .16)}"/>`;
+  let brush = ''; for (let y = lip * 2; y < h - lip * 1.6; y += 3.4 * scale) brush += `<path d="M${f1(lip * 1.8 + r() * 8)} ${f1(y)}H${f1(w - lip * 1.8 - r() * 18)}"/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--lip-1)"/><stop offset="1" style="stop-color:var(--lip-2)"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--wall-1)"/><stop offset="1" style="stop-color:var(--wall-2)"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2=".4" y2="1"><stop style="stop-color:var(--floor-1)"/><stop offset="1" style="stop-color:var(--floor-2)"/></linearGradient><clipPath id="${id}d"><rect x="${lip * .6}" y="${lip * .6}" width="${w - lip * 1.2}" height="${h - lip * 1.2}" rx="${lip * 1.1}"/></clipPath></defs>
+  <rect width="${w}" height="${h}" rx="${lip * 1.6}" fill="url(#${id}a)"/><rect x="${lip * .6}" y="${lip * .6}" width="${w - lip * 1.2}" height="${h - lip * 1.2}" rx="${lip * 1.1}" fill="url(#${id}b)"/><rect x="${lip * 1.4}" y="${lip * 1.6}" width="${w - lip * 2.8}" height="${h - lip * 2.9}" rx="${lip * .8}" fill="url(#${id}c)"/>
+  <g stroke="var(--brush)" stroke-width=".6" opacity=".28">${brush}</g><g clip-path="url(#${id}d)">${oil}${food}<rect x="0" y="0" width="${w}" height="${lip * 1.7}" fill="#0B1512" opacity=".2"/></g></svg>`;
+}
+
+/* ───────── 畫面 ───────── */
+function setNum(el, to, from, sign = '') {
+  cancelAnimationFrame(el._t); clearTimeout(el._e);
+  const put = v => el.innerHTML = (sign ? `<span class="op">${sign}</span>` : '') + money(v);
+  if (from == null || from === to || calm.matches) return put(to);
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 380)), e = 1 - (1 - k) ** 3; put(Math.round(from + (to - from) * e)); if (k < 1) el._t = requestAnimationFrame(step); };
+  put(from); el._t = requestAnimationFrame(step); el._e = setTimeout(() => { cancelAnimationFrame(el._t); put(to); }, 460); // 畫面卡住時也一定停在正確的數字
+}
+function drawMoney() {
+  const cost = spentSum(), net = S.sales - cost, was = shown || {};
+  setNum($('vSales'), S.sales, was.sales); setNum($('vSpent'), cost, was.cost, cost ? '−' : ''); setNum($('vNet'), Math.abs(net), was.net == null ? null : Math.abs(was.net));
+  const str = money(Math.abs(net)); $('vNet').style.setProperty('--ems', [...str].reduce((a, c) => a + (c === ',' ? .32 : .66), 0).toFixed(2));
+  $('salesEdit').textContent = S.sales ? '改' : '填上'; $('netWord').textContent = net < 0 ? '賠' : '賺'; $('sign').classList.toggle('loss', net < 0);
+  $('sales').setAttribute('aria-label', `賣了 ${money(S.sales)} 元，按一下修改`); $('toLedger').setAttribute('aria-label', `花掉 ${money(cost)} 元，看明細`);
+  if (shown && cost !== was.cost) { const e = $('vSpent'); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); }
+  shown = { sales: S.sales, cost, net };
+}
+function drawStock(dropId) {
+  const need = S.stock.filter(s => s.need), todo = need.filter(s => !s.bought), ok = S.stock.filter(s => !s.need);
+  $('hStock').textContent = todo.length ? `明天要補 ${todo.length} 樣` : need.length ? '要補的都買齊了' : '明天不用補貨';
+  const rows = [], big = $('screen').clientWidth / parseFloat(getComputedStyle($('screen')).fontSize) < 17, n = Math.ceil(need.length / (big ? 1 : 3)); let i = 0;
+  for (let k = 0; k < n; k++) { const c = Math.ceil((need.length - i) / (n - k)); rows.push(need.slice(i, i += c)); }
+  $('low').hidden = !need.length; lowRows = n;
+  $('low').innerHTML = rows.map(row => `<div class="row" style="--n:${row.length}">` + row.map(s => {
+    const w = Math.round((($('low').clientWidth || 358) - 10 * (row.length - 1)) / row.length), k = S.stock.indexOf(s), qty = s.full - s.left;
+    const well = `<span class="well${dropId === k ? ' drop' : ''}">` + pan({ look: s.look, ratio: s.bought ? 1 : s.left / s.full * .85, w, h: panH, foot: 20, seed: 77 + k * 131, scraps: s.look === 'basil' ? 1 : 0 });
+    if (s.bought) return `<div class="pan done"><span class="name">${s.name}</span><span class="left">補了 ${s.bought} ${s.unit}</span>${well}</span></div>`;
+    return `<button class="pan" type="button" data-stock="${k}"><span class="name">${s.name}</span><span class="left">${s.left ? `剩 ${s.left} ${s.unit}` : '用完了'}</span>${well}<span class="tag">補 ${qty} ${s.unit}</span></span></button>`;
+  }).join('') + '</div>').join('');
+  [['sideL', 0, 9], ['sideR', 2, 33]].forEach(([id, k, seed]) => { // 桌面兩側是同一批料的放大，數量跟手機裡一致
+    const s = S.stock[k]; if (s) $(id).innerHTML = pan({ look: s.look, ratio: s.bought || !s.need ? 1 : s.left / s.full, w: 310, h: 400, seed, lip: 11, scale: 1.7, spots: s.look === 'basil' && [[92, 96], [134, 132], [226, 196], [62, 268], [176, 322]] });
+    $(id).classList.toggle('drop', dropId === k);
+  });
+  $('enoughWrap').hidden = !ok.length;
+  const all = !need.length, w = all ? 82 : 55; // 都夠賣時，小盆放大，把檯面用滿
+  $('enough').classList.toggle('all', all);
+  $('enough').innerHTML = '<li class="lead">還夠賣</li>' + ok.map(s => `<li>${pan({ look: s.look, ratio: 1, w, h: all ? 92 : 44, seed: 501 + S.stock.indexOf(s) * 97, lip: all ? 5 : 3.5, scale: all ? .95 : .72 })}<span>${s.name}</span></li>`).join('');
+}
+function drawLedger() {
+  $('ledgerHint').textContent = S.spent.length ? '按一筆可以改或刪' : '今天還沒花錢。按下面的黃牌，第一筆就會出現在這裡。';
+  $('items').innerHTML = S.spent.map(x => `<li><button class="item" type="button" data-item="${x.id}"><span>${x.name}${x.fresh ? '<small>剛剛</small>' : ''}</span><span class="num">${money(x.amt)}</span></button></li>`).join('');
+}
+function drawTags() {
+  $('tags').innerHTML = DATA.quick.slice(0, 5).map((q, i) => `<button class="card" type="button" data-quick="${i}" aria-label="記 ${q.name} ${q.amt} 元"><span class="name">${q.name}</span><span class="num${q.amt > 9999 ? ' long' : ''}">${money(q.amt)}</span></button>`).join('') +
+    `<button class="card other" type="button" id="other"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="2"/><rect x="10.5" y="1" width="7" height="7" rx="2"/><rect x="20" y="1" width="7" height="7" rx="2"/><rect x="1" y="10.5" width="7" height="7" rx="2"/><rect x="10.5" y="10.5" width="7" height="7" rx="2"/><rect x="20" y="10.5" width="7" height="7" rx="2"/><rect x="10.5" y="20" width="7" height="7" rx="2"/></svg><span class="name">打金額</span></button>`;
+}
+function say(text, edit, undo) {
+  $('say').textContent = text;
+  $('acts').innerHTML = (edit != null ? `<button class="key" type="button" data-edit="${edit}">改</button>` : '') + (undo ? '<button class="key" type="button" id="undo">復原</button>' : '');
+}
+function commit(change, text, edit, dropId) {
+  before = structuredClone(S); change(); drawMoney(); drawStock(dropId); drawLedger(); say(text, edit, true); fit();
+  navigator.vibrate?.(12);
+}
+function undo() {
+  if (!before) return; S = before; before = null; drawMoney(); drawStock(); drawLedger(); say('已復原，按一下再記'); fit(); $('tags').firstElementChild.focus({ preventScroll: true });
+}
+
+/* ───────── 記一筆 ───────── */
+let lastTap = { key: null, t: 0 };
+const add = (name, amt) => { const id = nextId++; S.spent.unshift({ id, name, amt, fresh: true }); return id; };
+$('tags').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'other') return openSheet({ mode: 'new' }, b);
+  const q = DATA.quick[b.dataset.quick], now = performance.now();
+  if (lastTap.key === q && now - lastTap.t < 600) return; // 手滑連點兩下只算一筆
+  lastTap = { key: q, t: now };
+  commit(() => add(q.name, q.amt), `${q.name} ${money(q.amt)} 元，記好了`, nextId);
+});
+$('acts').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'undo') return undo();
+  openSheet({ mode: 'edit', id: +b.dataset.edit }, b);
+});
+$('items').addEventListener('click', e => { const b = e.target.closest('[data-item]'); if (b) openSheet({ mode: 'edit', id: +b.dataset.item }, b); });
+$('low').addEventListener('click', e => { const b = e.target.closest('[data-stock]'); if (b) openSheet({ mode: 'stock', k: +b.dataset.stock }, b); });
+$('toLedger').addEventListener('click', () => { $('scroll').scrollTo({ top: $('ledger').offsetTop - 12, behavior: calm.matches ? 'auto' : 'smooth' }); $('hLedger').focus({ preventScroll: true }); });
+$('sales').addEventListener('click', e => openSheet({ mode: 'sales' }, e.currentTarget));
+
+/* ───────── 面板 ───────── */
+const KINDS = ['冰塊', '九層塔', '塑膠袋', '瓦斯', '停車', '食材', '吃飯', '其他'];
+let sheet = null, opener = null, draft = { amt: '', kind: '其他' };
+function openSheet(o, from) {
+  sheet = { ...o, kind: null, fresh: true }; opener = from;
+  const item = o.mode === 'edit' && S.spent.find(x => x.id === o.id), st = o.mode === 'stock' && S.stock[o.k];
+  if (o.mode === 'new') { sheet.amt = draft.amt; sheet.kind = draft.kind; sheet.fresh = false; }
+  if (o.mode === 'edit') sheet.amt = String(item.amt);
+  if (o.mode === 'sales') sheet.amt = S.sales ? String(S.sales) : '';
+  if (st) { sheet.qty = st.full - st.left; sheet.amt = String(sheet.qty * st.cost); }
+  $('hSheet').textContent = o.mode === 'new' ? '花了多少？' : o.mode === 'sales' ? '今天賣了多少？' : o.mode === 'edit' ? `改「${item.name}」` : `${st.name} ${sheet.qty} ${st.unit}，花了多少？`;
+  $('kinds').hidden = o.mode !== 'new'; $('wipe').hidden = o.mode !== 'edit';
+  drawSheet(); $('screen').classList.add('open'); $('sheet').inert = false; $('scroll').inert = true; $('sheet').scrollTop = 0; $('sheet').focus({ preventScroll: true });
+}
+function closeSheet(done) {
+  if (!sheet) return;
+  if (sheet.mode === 'new') draft = done ? { amt: '', kind: '其他' } : { amt: sheet.amt, kind: sheet.kind }; // 不小心關掉，剛打的還在
+  sheet = null; $('screen').classList.remove('open'); $('sheet').inert = true; $('scroll').inert = false;
+  const back = opener?.isConnected ? opener : opener?.dataset.item && document.querySelector(`[data-item="${opener.dataset.item}"]`);
+  (back || $('undo') || $('other')).focus({ preventScroll: true });
+}
+function drawSheet() {
+  const n = +sheet.amt || 0, st = S.stock[sheet.k];
+  $('amt').textContent = money(n); $('amt').classList.toggle('zero', !n);
+  $('kinds').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', sheet.kind === b.dataset.kind));
+  const off = !n && sheet.mode !== 'sales', s = $('save');
+  s.setAttribute('aria-disabled', off);
+  s.textContent = off ? '先打金額' : sheet.mode === 'new' ? `記下 ${sheet.kind} ${money(n)} 元` : sheet.mode === 'sales' ? `賣了 ${money(n)} 元` : sheet.mode === 'edit' ? `改成 ${money(n)} 元` : `記下 ${st.name} ${money(n)} 元`;
+}
+const press = k => {
+  if (!sheet) return;
+  if (k === 'del') sheet.amt = sheet.amt.slice(0, -1);
+  else { const base = sheet.fresh ? '' : sheet.amt, v = (base + k).replace(/^0+/, ''); if (v.length <= 6) sheet.amt = v; } // 帶入的舊數字，一打就整個換掉
+  sheet.fresh = false; drawSheet();
+};
+$('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '00', 0].map(k => `<button class="key num" type="button" data-k="${k}">${k}</button>`).join('') + '<button class="key" type="button" data-k="del" aria-label="退一格"><svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 2h19a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H11L2 13Z"/><path d="m16 9 8 8m0-8-8 8"/></svg></button>';
+$('pad').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); });
+$('kinds').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (!b) return; sheet.kind = b.dataset.kind; drawSheet(); });
+$('kinds').innerHTML = KINDS.map(k => `<button type="button" data-kind="${k}">${k}</button>`).join('');
+$('close').addEventListener('click', () => closeSheet());
+$('veil').addEventListener('click', () => closeSheet());
+$('save').addEventListener('click', () => {
+  const n = +sheet.amt || 0, o = sheet; if (!n && o.mode !== 'sales') return;
+  if (o.mode === 'new') commit(() => add(o.kind, n), `${o.kind} ${money(n)} 元，記好了`, nextId);
+  if (o.mode === 'sales') commit(() => S.sales = n, `今天賣了 ${money(n)} 元`);
+  if (o.mode === 'edit') { const x = S.spent.find(x => x.id === o.id); commit(() => S.spent.find(x => x.id === o.id).amt = n, `${x.name} 改成 ${money(n)} 元`, o.id); }
+  if (o.mode === 'stock') { const s = S.stock[o.k]; commit(() => { S.stock[o.k].bought = o.qty; add(`${s.name} ${o.qty} ${s.unit}`, n); }, `${s.name} ${money(n)} 元，記好了`, nextId, o.k); }
+  closeSheet(true);
+});
+$('wipe').addEventListener('click', () => {
+  const o = sheet, x = S.spent.find(x => x.id === o.id);
+  commit(() => S.spent = S.spent.filter(y => y.id !== o.id), `${x.name} ${money(x.amt)} 元，刪掉了`); closeSheet(true);
+});
+document.addEventListener('keydown', e => {
+  if (!sheet) return;
+  if (e.key === 'Escape') closeSheet();
+  else if (/^\d$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') { e.preventDefault(); press('del'); }
+  else if (e.key === 'Enter' && document.activeElement === $('sheet')) $('save').click();
+  else if (e.key === 'Tab') { const f = [...$('sheet').querySelectorAll('button')].filter(b => b.offsetParent), a = document.activeElement; if (e.shiftKey && (a === f[0] || a === $('sheet'))) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && a === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+});
+
+/* ───────── 日期、版面 ───────── */
+function drawDate() {
+  const now = query.get('now') ? new Date(query.get('now')) : new Date(), day = new Date(now - DATA.dayEndsAt * 36e5);
+  $('date').textContent = `${day.getMonth() + 1}/${day.getDate()} 週${'日一二三四五六'[day.getDay()]}這攤`;
+  $('clock').textContent = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+}
+const framed = matchMedia('(min-width: 600px) and (min-height: 640px)');
+function frame() { document.querySelector('.phone').style.zoom = framed.matches ? Math.min(1, (innerHeight - 32) / 898) : ''; } // 桌面視窗不夠高時，整支手機等比縮小
+function fit() {
+  const H = $('screen').clientHeight, dock = $('dock').offsetHeight, flow = dock > H * .46;
+  // 字放很大或螢幕很矮時，黃牌不再黏在底部，改排到補貨後面，才不會蓋住整個畫面
+  if (flow !== $('screen').classList.contains('flow')) { $('screen').classList.toggle('flow', flow); flow ? $('ledger').before($('dock')) : $('ledger').after($('dock')); }
+  // 調理盆的高度吃掉多出來的空間，第一屏剛好放完「還夠賣」
+  const c = $('counter'), room = H - $('sign').offsetHeight - dock, W = $('low').clientWidth; c.style.minHeight = '';
+  const h = flow ? 108 : Math.round(Math.min(196, Math.max(84, panH + (room - c.offsetHeight) / Math.max(1, lowRows))));
+  if (Math.abs(h - panH) > 1 || Math.abs(W - lastW) > 1) { panH = h; lastW = W; drawStock(); }
+  if (!flow) c.style.minHeight = Math.max(0, room) + 'px';
+}
+$('demo').hidden = !DATA.demo;
+frame(); addEventListener('resize', frame);
+drawTags(); drawMoney(); drawStock(); drawLedger(); drawDate(); setInterval(drawDate, 30000);
+new ResizeObserver(fit).observe($('screen')); new ResizeObserver(fit).observe($('dock'));
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

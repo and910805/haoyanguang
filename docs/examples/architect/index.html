@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十五坪建築師事務所｜沒用的地，蓋過 23 棟（台北）</title>
+<meta name="description" content="台北的建築師事務所，四個人，專門做 15 坪以下的小地。輸入寬和深，先看你的地大概能變成什麼樣子。現勘一次 6,000 元，兩週後給圖，再決定要不要往下走。">
+<meta name="theme-color" content="#C7CAC6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="沒用的地，蓋過 23 棟｜十五坪建築師事務所">
+<meta property="og:description" content="台北的建築師事務所，四個人，專門做 15 坪以下的小地。輸入寬和深，先看你的地大概能變成什麼樣子。現勘一次 6,000 元，兩週後給圖，再決定要不要往下走。">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/architect/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20fill%3D'%23C7CAC6'%20d%3D'M0%200h32v32H0z'%2F%3E%3Cpath%20fill%3D'%23fff'%20d%3D'M11%200h11v32H11z'%2F%3E%3Cpath%20fill%3D'%23DB260E'%20d%3D'M11%206h2v23h-2zM20%206h2v23h-2zM11%209h11v2H11zM11%2018h11v2H11zM11%2027h11v2H11z'%2F%3E%3C%2Fsvg%3E">
+<script>
+/* ══ 設定區：事務所要改的東西都在這裡 ═══════════════════════
+   空的項目不會出現在頁面上。網址後面加 #check，可以列出還沒填的。 */
+const CONFIG = {
+  phone: '',      // 電話，例：02-1234-5678
+  email: '',      // 填了以後，「約現勘」會直接開一封寫好的信
+  line: '',       // LINE 加好友的網址
+  bookingUrl: '', // 線上預約現勘的網址（Google 表單也可以）
+  address: '',    // 事務所地址
+  mapUrl: '',     // 地圖連結
+  hours: '',      // 什麼時候開，例：週一到週五 10:00–18:00
+  start: { w: 3.5, d: 12 }, // 一打開時，那塊地的寬與深（公尺）
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&text=%E6%B2%92%E7%94%A8%E7%9A%84%E5%9C%B0%E8%93%8B%E9%81%8E%E6%A3%9F%E9%80%99%E6%A2%9D%E7%B8%AB%E9%82%84%E7%A9%BA%E8%91%97%E7%B4%84%E7%8F%BE%E5%8B%98%E5%85%88%E8%8A%B1%E5%85%83%EF%BC%8C%E7%9C%8B%E5%AE%8C%E5%9C%96%E5%86%8D%E6%B1%BA%E5%AE%9A%E6%9C%80%E5%B0%8F%E5%9D%AA%E5%8D%81%E4%BA%94%E5%BB%BA%E7%AF%89%E5%B8%AB%E4%BA%8B%E5%8B%99%E6%89%80&display=swap" media="print" onload="this.media='all'">
+<style>
+:root {
+  --ink: #111312; --soft: #3F4541; --mass: #C7CAC6; --mass2: #B7BBB6; --paper: #fff; --red: #DB260E; --red-d: #B31C08; --yellow: #F2C200;
+  --sans: "Archivo", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --t1: 14px; --t2: 17px; --t3: 32px; --t4: clamp(48px, 5.9vw, 92px);
+  --pad: 32px; --L: 40%; --gap: 182px; --ease: cubic-bezier(.77, 0, .175, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--mass); color: var(--ink); font: 500 var(--t2)/1.75 var(--sans); font-synthesis: none; line-break: strict; overflow-x: clip; }
+b, h1, h2, h3, strong { font-weight: 900; }
+h2 { font-size: var(--t4); line-height: 1.12; }
+h3 { font-size: var(--t3); line-height: 1.3; }
+.w { display: inline-block; text-indent: 0; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+button, input { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.small { font-size: var(--t1); line-height: 1.6; }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; background: var(--red); color: #fff; font-weight: 900; text-decoration: none; white-space: nowrap; transition: background .16s ease; }
+.btn:active { background: var(--red-d); }
+.btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--red-d); } .btn.line:hover { background: var(--ink); color: #fff; } nav a:hover, .foot a:hover { text-decoration: underline; } }
+
+/* ── 第一個畫面：兩邊是隔壁，中間那條縫是你的地 ── */
+.hero { position: relative; display: grid; grid-template-columns: var(--L) var(--gap) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 600px; max-height: 1000px; background: var(--paper); }
+.hero > * { min-width: 0; }
+.nbL, .nbR { position: relative; background: var(--mass); container-type: size; grid-row: 1; }
+.nbL { grid-column: 1; }
+.nbR { grid-column: 3; margin-top: 108px; }
+.roof { position: absolute; right: 32px; bottom: 100%; width: 92px; height: 43px; fill: var(--mass); }
+.big { display: block; font-weight: 900; line-height: 1.04; letter-spacing: -.02em; white-space: nowrap; }
+.nbL .big { position: absolute; left: calc(var(--pad) - .05em); top: 84px; font-size: min(38.5cqi, (100cqb - 204px) / 2.1, 280px); }
+.nbR .big { position: absolute; left: 24px; bottom: .1em; font-size: min(27.5cqi, (100cqb - 150px - var(--facts, 0px)) / 2.26, 260px); }
+.big .n { font-size: 1.06em; letter-spacing: -.04em; margin-right: .06em; line-height: .9; }
+.big .mob { display: none; }
+.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; height: 64px; padding: 0 var(--pad); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.logo small { display: none; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 18px; text-decoration: none; white-space: nowrap; min-height: 44px; }
+.cells { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5px; flex: none; }
+.logo .cells { width: 41px; }
+.cells i { display: block; aspect-ratio: 1; background: linear-gradient(to right, var(--red) var(--f, 0%), var(--off, #fff) 0); }
+nav { margin-left: auto; display: flex; gap: 28px; font-size: 16px; }
+nav a { text-decoration: none; display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.who { grid-area: 1 / 1; align-self: end; padding: 0 var(--pad) 26px; z-index: 1; }
+.facts { grid-area: 1 / 3; align-self: start; margin: 108px 0 0; padding: 20px var(--pad) 0 24px; z-index: 1; }
+.facts div { display: flex; gap: 0 16px; }
+.facts dt { flex: none; width: 7.2em; font-weight: 900; }
+.facts dd { margin: 0; }
+.slit { grid-area: 1 / 2; position: relative; }
+.slit .draw { position: absolute; left: 0; bottom: 0; transform: translateY(var(--below, 12px)); }
+
+/* 馬路：尺和輸入 */
+.street { grid-area: 2 / 1 / 3 / 4; position: relative; background: var(--paper); border-top: 2px solid var(--ink); z-index: 2; }
+.ruler { position: relative; height: 52px; }
+.ruler svg { position: absolute; left: var(--L); top: 0; overflow: visible; }
+.ruler .tick { stroke: var(--ink); stroke-width: 1; opacity: .35; } .ruler .dim { stroke: var(--ink); stroke-width: 2; }
+.wall { position: absolute; top: -2px; left: calc(var(--L) + var(--gap)); width: 56px; height: 40px; border: 0; padding: 0; background: var(--red); color: #fff; cursor: ew-resize; touch-action: none; z-index: 3; display: grid; place-items: center; }
+.wall::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 22px; height: var(--wallh, 500px); cursor: ew-resize; }
+.wall::after { content: "拖這面牆"; position: absolute; left: 68px; top: 7px; color: var(--ink); font-size: var(--t1); line-height: 26px; white-space: nowrap; }
+.wall svg { position: static; width: 26px; height: 16px; }
+.wall:active, .drag .wall { background: var(--red-d); }
+.drag, .drag * { cursor: ew-resize !important; user-select: none; }
+.drag.v, .drag.v * { cursor: ns-resize !important; }
+.ctrl { position: relative; z-index: 1; display: grid; grid-template-columns: var(--L) minmax(0, 1fr) auto; align-items: start; min-height: 132px; padding: 0 0 16px; pointer-events: none; }
+.ctrl > * { pointer-events: auto; }
+.dims { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 0 36px 0 var(--pad); margin-top: -30px; }
+.dim-in { display: block; }
+.dim-in > span { display: flex; align-items: baseline; gap: 8px; font-weight: 900; }
+.dim-in input[type=text] { width: 2em; border: 0; border-bottom: 2px solid var(--ink); background: none; font-weight: 900; font-size: 48px; line-height: 56px; height: 56px; padding: 0; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.dim-in input[type=text]:focus { outline: 0; border-color: var(--red); box-shadow: 0 2px 0 var(--red); }
+input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) 0 21px / 100% 2px no-repeat, repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px var(--step, 20%)) 0 21px / 100% 9px no-repeat; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 30px; background: var(--red); border: 0; border-radius: 0; }
+input[type=range]::-moz-range-thumb { width: 18px; height: 30px; background: var(--red); border: 0; border-radius: 0; }
+.res { display: flex; gap: 20px; align-items: flex-start; }
+.res .cells { width: 118px; gap: 3px; margin-top: 6px; --off: var(--mass); }
+.res p { max-width: 25em; line-height: 1.6; }
+.res .ping { display: block; font-weight: 900; font-size: var(--t3); line-height: 1.15; }
+@media (min-width: 721px) { .hand { display: none; } }
+@media (max-width: 720px) { .desk { display: none; } }
+.hint { font-size: var(--t1); line-height: 1.6; }
+.ctrl .btn { margin: 4px var(--pad) 0 16px; }
+.taper { position: absolute; right: var(--pad); top: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; min-height: 28px; font-size: var(--t1); }
+.taper i { width: 16px; height: 16px; border: 2px solid var(--ink); background: #fff; } .taper[aria-checked=true] i { background: var(--red); box-shadow: inset 0 0 0 2px #fff; }
+
+/* ── 往下捲，從路邊走進去：平面圖 ── */
+.walk { position: relative; display: grid; grid-template-columns: var(--L) var(--gap) minmax(0, 1fr); grid-template-rows: auto repeat(4, minmax(min-content, 1fr)); padding-bottom: 120px; }
+.lotcol { grid-column: 2; grid-row: 1 / 6; position: relative; }
+.lotcol .depth { position: relative; height: 40px; border: 0; padding: 0; background: var(--red); display: grid; place-items: center; cursor: ns-resize; touch-action: none; }
+.lotcol .depth svg { width: 16px; height: 26px; }
+.lotcol .depth::after { content: attr(data-t); position: absolute; top: calc(100% + 8px); left: 0; color: var(--ink); font-size: var(--t1); white-space: nowrap; }
+.walk .say, .walk .ans { padding-top: 40px; border-top: 0; }
+.walk .say { grid-column: 1; padding-left: var(--pad); padding-right: 32px; }
+.walk .ans { grid-column: 3; padding-left: 24px; padding-right: var(--pad); }
+.walk .ans p { max-width: 27em; padding-top: .55em; }
+.walk h2 { font-size: var(--t2); line-height: 1.6; }
+.walk .say h3 { font-size: clamp(28px, 3vw, 44px); text-indent: -.5em; padding-left: .5em; }
+.floors { display: flex; }
+.floors button { min-width: 64px; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); margin-right: -2px; background: none; font-weight: 900; }
+.floors button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+/* ── 蓋過的地 ── */
+.built { padding: 24px 0 0; }
+.cols { display: grid; grid-template-columns: var(--L) minmax(0, 1fr); }
+.built .lead { padding: 0 32px 0 var(--pad); }
+.built h2 { margin-bottom: 28px; }
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-right: var(--pad); align-items: end; }
+.kind .hole { background: var(--paper); position: relative; width: max-content; }
+.kind .hole .draw { position: relative; }
+.under { background: var(--paper); border-top: 2px solid var(--ink); }
+.under .cols { padding: 24px 0 40px; }
+.under .kinds { align-items: start; }
+.under .kind p { max-width: 15em; margin: 6px 0 8px; }
+.link { border: 0; background: none; padding: 0; min-height: 44px; font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-color: var(--red); }
+.six { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 32px; overflow: visible; }
+#row { background: var(--paper); padding-top: 48px; border-bottom: 2px solid var(--ink); }
+.row23 { display: block; width: 100%; height: auto; background: var(--mass); }
+
+/* ── 流程與費用 ── */
+.how { padding: 96px 0 0; }
+.how > h2 { padding: 0 var(--pad); }
+.steps { list-style: none; padding: 0 var(--pad); margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; }
+.step { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; }
+.step .hole { background: var(--paper); height: 100%; display: flex; align-items: flex-end; }
+.step .txt { padding: 0 14px 22px 14px; align-self: end; }
+.step h3 { font-size: 24px; margin-bottom: 4px; } .step p { line-height: 1.65; }
+.time { background: var(--paper); border-top: 2px solid var(--ink); padding: 14px var(--pad) 0; display: grid; grid-template-columns: repeat(4, 1fr); font-weight: 900; }
+.time span { position: relative; } .time .stop { display: flex; align-items: center; gap: 12px; }
+.time .stop::before { content: ""; position: absolute; left: -46px; top: -34px; width: 22px; height: 40px; background: linear-gradient(105deg, transparent 32%, var(--ink) 33% 40%, var(--paper) 41% 59%, var(--ink) 60% 67%, transparent 68%); }
+.fee { background: var(--paper); padding: 56px var(--pad) 64px; }
+.fee .line { font-size: var(--t3); font-weight: 900; line-height: 1.5; }
+.fee input[type=text] { width: 3.1em; border: 0; border-bottom: 2px solid var(--ink); background: none; font-weight: 900; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.fee input[type=text]:focus { outline: 0; border-color: var(--red); box-shadow: 0 2px 0 var(--red); }
+.bar { position: relative; height: 56px; margin: 22px 0 10px; background: var(--mass); }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--red); } .bar i + i { background: repeating-linear-gradient(115deg, var(--red) 0 3px, transparent 3px 8px); }
+
+/* ── 約現勘：你的地現在的樣子 ── */
+.book { display: grid; grid-template-columns: var(--L) var(--gap) minmax(0, 1fr); border-bottom: 2px solid var(--ink); }
+.book .form { padding: 88px 36px 48px var(--pad); }
+.book h2 { margin-bottom: 20px; }
+.book .slit { grid-area: 1 / 2; background: var(--paper); --below: 0px; }
+.book .note { padding: 72px var(--pad) 40px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; container-type: inline-size; }
+.book .big { font-size: min(27cqi, 168px); }
+.f { display: block; margin-top: 18px; }
+.f > span, .f legend { font-weight: 900; padding: 0; }
+.f input[type=text] { display: block; width: 100%; min-height: 48px; border: 2px solid var(--ink); background: var(--paper); padding: 0 12px; }
+.f input::placeholder { color: #666C68; opacity: 1; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+.opts { display: flex; flex-wrap: wrap; }
+.opts label { position: relative; margin: 0 -2px -2px 0; }
+.opts input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+.opts span { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); }
+.opts input:checked + span { background: var(--ink); color: #fff; }
+.opts input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; z-index: 1; position: relative; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 20px 22px; margin: 0 0 16px; font: inherit; line-height: 1.8; user-select: all; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.next { margin-top: 14px; max-width: 30em; }
+
+.foot { background: var(--paper); padding: 40px 0 136px; display: grid; grid-template-columns: var(--L) minmax(0, 1fr); }
+.foot > div { padding: 0 32px 0 var(--pad); }
+.foot nav { margin: 0; align-self: start; flex-wrap: wrap; gap: 0 28px; }
+.foot dl { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; } .foot dl:empty { display: none; } .foot dd { margin: 0; } .foot dt { font-weight: 900; }
+
+/* 捲過第一個畫面之後，一直看得到自己的地和下一步 */
+.dock { position: fixed; right: 0; bottom: 0; z-index: 20; display: flex; align-items: stretch; background: var(--ink); color: #fff; transform: translateY(101%); visibility: hidden; transition: transform .28s var(--ease), visibility 0s .28s; }
+.dock.on { transform: none; visibility: visible; transition: transform .28s var(--ease); }
+.dock p { padding: 0 18px; display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+.dock .cells { width: 41px; --off: #4A504C; }
+.dock .btn { padding: 0 22px; }
+.check { position: fixed; inset: auto 16px 16px auto; z-index: 40; background: #fff; border: 2px solid var(--ink); padding: 16px 20px; max-width: 340px; }
+
+@media (min-width: 1500px) { :root { --pad: 48px; --t2: 18px; } .logo { font-size: 20px; } }
+@media (max-width: 1100px) and (min-width: 721px) {
+  :root { --pad: 24px; } nav { gap: 18px; } .ctrl { grid-template-columns: var(--L) minmax(0, 1fr); } .ctrl .btn { grid-column: 2; justify-self: start; margin: 12px 0 0; }
+  .dims { gap: 0 16px; padding-right: 20px; } .dim-in input[type=text] { font-size: 36px; } .res .cells { width: 88px; } .facts dt { width: 6.5em; } .facts { font-size: 15px; } .who { font-size: 15px; }
+  .steps, .time { grid-template-columns: 1fr 1fr; } .steps { row-gap: 40px; } .time { display: none; }
+}
+@media (max-height: 720px) and (min-width: 721px) { .facts, .who { line-height: 1.55; } .nbR { margin-top: 84px; } .facts { margin-top: 84px; padding-top: 12px; } .top { height: 56px; } .nbL .big { top: 60px; font-size: min(38.5cqi, (100cqb - 162px) / 2.1); } .nbR .big { font-size: min(27.5cqi, (100cqb - 126px - var(--facts, 0px)) / 2.26); } .roof { height: 34px; } }
+
+/* ── 手機 ── */
+@media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
+  :root { --pad: 20px; --L: 47%; --t2: 16px; --t3: 26px; --t4: 46px; }
+  .hero { height: auto; min-height: 0; max-height: none; grid-template-rows: clamp(340px, 47svh, 480px) auto auto; }
+  .top { height: 62px; } .logo { font-size: 16px; line-height: 1.3; gap: 10px; } .logo .cells { width: 34px; } .logo small { display: block; font-size: 13px; font-weight: 500; }
+  .top nav { display: none; }
+  .nbR { margin-top: 96px; } .nbR .big { display: none; } .roof { width: 74px; height: 36px; right: 10%; }
+  .nbL .big { top: 68px; font-size: min(35cqi, (100cqb - 80px) / 4.3); line-height: 1.07; }
+  .big .mob { display: block; }
+  .ruler { height: 44px; overflow-x: clip; } .wall { width: 48px; height: 44px; left: min(var(--L) + var(--gap), 100% - 48px); } .wall::after { display: none; } .taper { left: var(--pad); right: auto; top: 0; min-height: 44px; }
+  .ctrl { display: block; padding: 0 var(--pad) 12px; }
+  .dims { padding: 0; margin-top: 0; gap: 0 24px; } .dim-in input[type=text] { font-size: 34px; height: 44px; line-height: 44px; }
+  .res { gap: 14px; margin-top: 2px; } .res .cells { width: 74px; gap: 2px; margin-top: 4px; } .res p { font-size: 15px; line-height: 1.5; } .hint { margin: 4px 0 0; }
+  .ctrl .btn { display: none; }
+  .who, .facts { grid-column: 1 / 4; grid-row: auto; margin: 0; background: var(--mass); }
+  .facts { grid-row: 3; padding: 12px var(--pad) 0; line-height: 1.65; } .who { grid-row: 4; padding: 10px var(--pad) 28px; }
+  .facts div { gap: 0 10px; } .facts dt { width: 6.4em; }
+  .walk { display: block; padding-bottom: 64px; }
+  .walk .lotcol { width: var(--gap); margin: 0 0 80px var(--L); }
+  .walk .floorsbox { position: absolute; top: 0; left: var(--pad); width: 130px; padding: 24px 0 0; }
+  .floors { flex-wrap: wrap; width: 130px; } .floors button { margin: 0 -2px -2px 0; }
+  .walk .say, .walk .ans { padding: 0 var(--pad); } .walk .say { padding-top: 24px; } .walk .ans p { padding-top: 6px; } .walk .hd2 { display: none; }
+  .cols { display: block; } .built { padding-top: 8px; } .built .lead { padding: 0 var(--pad); }
+  .six { margin: 24px 0 8px; }
+  .kinds { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0; padding: 0 var(--pad); }
+  .built > .cols .kinds { margin-top: 40px; }
+  .under .kinds { display: block; } .under .kind { padding: 0 0 18px; } .under .kind p { max-width: none; margin: 2px 0 0; }
+  .how { padding-top: 64px; }
+  .steps { display: block; padding: 0; margin-top: 32px; } .step { grid-template-columns: var(--L) minmax(0, 1fr); border-bottom: 2px solid var(--ink); } .step + .step { margin-top: 0; }
+  .step .hole { background: none; justify-content: flex-end; padding-top: 28px; } .step .hole > div { background: var(--paper); height: 100%; display: flex; align-items: flex-end; } .step .txt { padding: 28px var(--pad) 18px 16px; }
+  .step .when { display: block; } .time { display: none; }
+  .fee { padding: 40px var(--pad) 48px; }
+  .book { display: flex; flex-direction: column; border: 0; } .book .form { padding: 64px var(--pad) 32px; } .book .slit { order: -1; width: var(--gap); height: 300px; margin-left: var(--L); } .book .note { display: block; padding: 8px var(--pad) 56px; } .book .big { position: absolute; left: calc(var(--pad) - .05em); top: 72px; font-size: 49px; line-height: 1.1; } .book { position: relative; } .book .note { container-type: normal; }
+  .foot { display: block; padding: 32px var(--pad) 176px; } .foot > div { padding: 0; } .foot nav { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
+  .dock { left: 0; } .dock p { flex: 1; font-size: 15px; } .dock .btn { min-height: 56px; }
+}
+.step .when { display: none; }
+@media (max-width: 1100px) { .step .when { display: block; font-weight: 900; } }
+@media (max-width: 360px) { :root { --t4: 39px; } .walk .say h3 { font-size: 25px; } .opts span { padding: 0 10px; } .dock .cells { display: none; } .dock p { padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dock, .dock.on, .btn { transition: none; } }
+@media print { .dock, .wall, .depth { display: none !important; } }
+
+.draw { display: block; overflow: visible }
+.draw path, .draw circle, .draw ellipse { vector-effect: non-scaling-stroke }
+.draw .o { fill: #fff; stroke: var(--ink); stroke-width: .8; stroke-linejoin: round }
+.draw .n { fill: none; stroke: var(--ink); stroke-width: .8; stroke-linecap: round; stroke-linejoin: round }
+.draw .b { stroke-width: 1.3 }
+.draw .g { fill: none; stroke: var(--ink); stroke-width: .5; opacity: .32 }
+.draw .g2 { fill: none; stroke: var(--ink); stroke-width: .6; opacity: .6 }
+.draw .fl, .draw .w0, .draw .w1, .draw .w2, .draw .ce { stroke: var(--ink); stroke-width: .7; stroke-linejoin: round }
+.draw .fl { fill: #fff } .draw .w0 { fill: #fff } .draw .w1 { fill: #F4F5F3 } .draw .w2 { fill: #E9EBE8 } .draw .ce { fill: #DDE0DB }
+.draw .sh { fill: #E3E6E1 }
+.draw .m { fill: var(--mass) }
+.draw .k { fill: var(--ink) }
+.draw .lf ellipse { fill: #757D76 }
+.draw .r { fill: var(--red) }
+.draw .y { fill: var(--yellow); stroke: var(--ink); stroke-width: .8; stroke-linejoin: round }
+.draw .only path, .draw .only circle { fill: #fff; stroke: var(--red); stroke-width: .9; opacity: 1 }
+.draw .only .n, .draw .only .g, .draw .only .g2 { fill: none }
+.draw .lot, .draw .win { fill: #fff }
+.plan .o, .plan .n { stroke-width: .8 } .plan .b { stroke-width: 1.4 }
+.plan .lb text { font: 500 13px/1 var(--sans); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round }
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="top" aria-labelledby="t">
+  <h1 class="sr" id="t">沒用的地，蓋過 23 棟</h1>
+  <header class="top">
+    <a class="logo" href="#top"><span class="cells" data-cells aria-hidden="true"></span><span>十五坪建築師事務所<small>台北，專門做 15 坪以下的小地</small></span></a>
+    <nav aria-label="頁面段落"><a href="#walk">走進去看</a><a href="#built">蓋過的地</a><a href="#how">流程與費用</a><a href="#book">約現勘</a></nav>
+  </header>
+  <div class="nbL" aria-hidden="true"><span class="big">沒用<br>的地<span class="mob">蓋過<br><span class="n">23</span>棟</span></span></div>
+  <div class="slit" id="slit"></div>
+  <div class="nbR" aria-hidden="true"><svg class="roof" viewBox="0 0 132 62" preserveAspectRatio="xMaxYMax meet"><path d="M58 62V46h4V20q24 -12 48 0v26h4v16h-5l-12 -16h-22l-12 16zM18 62V6h-10v-3h10v-3h3v3h11v3h-11v8h8v3h-8v45z"/></svg><span class="big">蓋過<br><span class="n">23</span>棟</span></div>
+  <p class="who">台北的建築師事務所，四個人，<br>專門做 15 坪以下的小地：<br>畸零地、狹長透天、合法小屋。</p>
+  <dl class="facts">
+    <div><dt>現勘一次</dt><dd>6,000 元</dd></div>
+    <div><dt>兩週後</dt><dd>給你「這塊地<span class="w">可以蓋什麼」的圖</span></dd></div>
+    <div><dt>看完圖</dt><dd>再決定要不要往下走</dd></div>
+    <div><dt>現勘到入住</dt><dd>通常 18 到 26 個月</dd></div>
+    <div data-hours hidden><dt>什麼時候開</dt><dd></dd></div>
+  </dl>
+  <div class="street" id="try">
+    <div class="ruler"><svg id="ruler" width="10" height="52" aria-hidden="true"></svg>
+      <button class="wall" id="wall" type="button" role="slider" aria-label="拖隔壁的牆，改地的寬度" aria-valuemin="2" aria-valuemax="7"><svg viewBox="0 0 26 16" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><path d="M8 1L1.5 8L8 15M18 1L24.5 8L18 15M2 8h22"/></svg></button></div>
+    <button class="taper" id="taper" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>後面比較窄</button>
+    <div class="ctrl">
+      <div class="dims">
+        <div class="dim-in"><span><label for="wn">寬</label><input id="wn" type="text" inputmode="decimal" autocomplete="off">米</span><input id="wr" type="range" min="2" max="7" step="0.1" aria-label="地的寬度，單位公尺"></div>
+        <div class="dim-in"><span><label for="dn">深</label><input id="dn" type="text" inputmode="decimal" autocomplete="off">米</span><input id="dr" type="range" min="4" max="20" step="0.5" aria-label="地的深度，單位公尺"></div>
+      </div>
+      <div class="res"><span class="cells" data-cells aria-hidden="true"></span><p><span class="ping num" id="ping"></span><span id="what"></span><br><span class="hint desk">示意圖，先抓蓋一半、留一半。實際依法規與現勘。</span></p></div>
+      <p class="hint hand">示意圖，先抓蓋一半、留一半。實際依法規與現勘。</p>
+      <a class="btn" href="#book">約現勘</a>
+    </div>
+  </div>
+</section>
+
+<section class="walk" id="walk" aria-label="從路邊走進你的地">
+  <div class="lotcol" id="lotcol"><div id="plan"></div><button class="depth" id="depth" type="button" role="slider" aria-orientation="vertical" aria-label="拖後面的地界，改地的深度" aria-valuemin="4" aria-valuemax="20" data-t="往下拖，地就更深"><svg viewBox="0 0 16 26" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><path d="M1 8L8 1.5L15 8M1 18L8 24.5L15 18M8 2v22"/></svg></button></div>
+  <div class="say hd2"><h2>隔壁怎麼說</h2></div>
+  <div class="ans floorsbox"><div class="floors" id="floors" role="group" aria-label="看哪一層"></div></div>
+  <div class="say"><h3>「太窄了，<span class="w">擺張床就滿。」</span></h3></div>
+  <div class="ans"><p id="a-narrow"></p></div>
+  <div class="say"><h3>「中間一定很暗。」</h3></div>
+  <div class="ans"><p id="a-dark"></p></div>
+  <div class="say"><h3>「畸零地啦，<span class="w">不能蓋。」</span></h3></div>
+  <div class="ans"><p>有的可以，有的要先跟隔壁談合併。你的是哪一種，現勘後那張圖會講清楚，看完再決定要不要花下一筆錢。</p></div>
+  <div class="say"><h3>「頂樓再加一層<span class="w">不就好了。」</span></h3></div>
+  <div class="ans"><p>頂樓加蓋不做。屋頂留給衣服、水塔和盆栽。</p></div>
+</section>
+
+<section class="built" id="built">
+  <div class="cols">
+    <div class="lead"><h2>蓋過 23 棟，<span class="w">最小的地</span> <span class="w">6.8 坪</span></h2>
+      <p>一坪差不多就是一張雙人床。6.8 坪，連下面這十五格的一半都不到。</p>
+      <div id="six"></div></div>
+    <div class="kinds" id="kinds"></div>
+  </div>
+  <div class="under"><div class="cols"><p class="lead small">三張都是示意，比例相同，不是哪一棟的完工照。</p>
+    <div class="kinds" id="kindtxt"></div></div></div>
+</section>
+
+<section class="how" id="how">
+  <h2>先花 6,000 元，<span class="w">看完圖再決定</span></h2>
+  <ol class="steps" id="steps">
+    <li class="step"><div class="hole"><div data-stage="old"></div></div><div class="txt"><span class="when">第一次見面</span><h3>現勘，<span class="w">6,000 元</span></h3><p>約好時間到你的地，看路、看隔壁，把寬和深量清楚。</p></div></li>
+    <li class="step"><div class="hole"><div data-stage="line"></div></div><div class="txt"><span class="when">兩週後</span><h3>拿到圖</h3><p>一張「這塊地可以蓋什麼」的圖。不想往下走，就停在這裡。</p></div></li>
+    <li class="step"><div class="hole"><div data-stage="frame"></div></div><div class="txt"><span class="when">決定往下走</span><h3>設計、<span class="w">施工</span></h3><p>設計費是工程費的 8% 到 12%。</p></div></li>
+    <li class="step"><div class="hole"><div data-stage="full"></div></div><div class="txt"><span class="when">第 18 到 26 個月</span><h3>入住</h3><p>從現勘那天<span class="w">算起。</span></p></div></li>
+  </ol>
+  <div class="time" aria-hidden="true"><span>第一次見面</span><span>兩週後</span><span class="stop">決定往下走</span><span>第 18 到 26 個月</span></div>
+  <div class="fee">
+    <p class="line"><label for="cost">工程費如果是</label> <input id="cost" type="text" inputmode="numeric" autocomplete="off" value="600"> 萬元，<span class="w">設計費大約</span><span class="w num" id="fee"></span></p>
+    <div class="bar" aria-hidden="true"><i style="width:8%"></i><i style="left:8%;width:4%"></i></div>
+    <p class="small">整條是工程費，紅色是設計費的 8% 到 12%。估算用，工程費要看過現場、畫完圖才算得準。</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="form">
+    <h2>約現勘</h2>
+    <p>填多少算多少，旁邊會自己寫成一段話。</p>
+    <label class="f"><span>地在哪裡</span><input type="text" id="where" autocomplete="off" placeholder="例如：新北市三重區"></label>
+    <fieldset class="f"><legend>現在上面有什麼</legend><div class="opts" id="now"></div></fieldset>
+    <label class="f"><span>哪些時間方便看地</span><input type="text" id="when" autocomplete="off" placeholder="例如：週六下午"></label>
+    <label class="f"><span>怎麼聯絡你</span><input type="text" id="me" autocomplete="off" placeholder="電話、LINE 或 Email"></label>
+  </div>
+  <div class="slit" id="slit2"></div>
+  <div class="note">
+    <p class="big">這條縫<br>還空著</p>
+    <div>
+    <p class="msg" id="msg"></p>
+    <div class="acts" id="acts"></div>
+    <p class="next small" id="next" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="row"></div>
+<footer class="foot">
+  <div><p><b>十五坪建築師事務所</b></p><p>台北，四個人，專門做小地。</p><dl id="contact"></dl></div>
+  <nav aria-label="頁尾"><a href="#try">試你的地</a><a href="#built">蓋過的地</a><a href="#how">流程與費用</a><a href="#book">約現勘</a></nav>
+</footer>
+<div class="dock" id="dock"><p><span class="cells" data-cells aria-hidden="true"></span><span class="num" id="dockt"></span></p><a class="btn" href="#book">約現勘</a></div>
+<script>
+/* ── 畫圖的部分 ──────────────────────────────────────────────
+   單位都是公尺。x 往右、y 往上、z 往地的深處。
+   剖面圖：把房子靠馬路的那一面切開，往裡面看（一點透視）。
+   灰＝本來就在的，紅＝新蓋的，黃＝要拆的。 */
+const PING = 3.305785;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const H = 3, SLAB = .24, WALL = .16, GAP = .05; // 樓高、樓板、牆厚、跟隔壁之間的縫
+
+// 由寬、深決定大概的配置。先抓「蓋一半、留一半」。
+function goal(w, d, wr = w) {
+  const area = (w + wr) / 2 * d, half = area / 2, type = Math.min(w, wr) >= 5 ? 'side' : d >= 9 ? 'court' : 'tower';
+  const g = { w, d, wr, side: 0, a: 0, c: 0, b: 0, n: 3 };
+  if (type === 'side') { g.side = clamp(w * .36, 1.9, 2.5); g.a = Math.min(d - .5, half / (w - g.side)); g.n = 2; }
+  else if (type === 'court') { g.c = clamp(d * .16, 1.5, 2.8); const built = d / 2; g.a = built * .52; g.b = built * .48; }
+  else g.a = d / 2;
+  if (w < 2.5) g.n = 2; else if (type === 'tower' && d <= 6.5 && w >= 3.6) { g.n = 2; g.hut = true; }
+  return { ...g, type: w < 2.5 ? 'thin' : g.hut ? 'hut' : type, area, ping: area / PING, inside: half * g.n / PING };
+}
+
+// 圓頭漸細的肢體，全部同方向，疊起來才不會破洞
+function limb(pts) {
+  let s = '';
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y, r] = pts[i]; s += `M${(x - r).toFixed(3)} ${(-y).toFixed(3)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+    const n = pts[i + 1]; if (!n) continue;
+    const dx = n[0] - x, dy = y - n[1], D = Math.hypot(dx, dy) || 1e-6, t = Math.atan2(dy, dx), b = Math.acos(clamp((r - n[2]) / D, -1, 1));
+    let q = [[x + r * Math.cos(t - b), -y + r * Math.sin(t - b)], [n[0] + n[2] * Math.cos(t - b), -n[1] + n[2] * Math.sin(t - b)], [n[0] + n[2] * Math.cos(t + b), -n[1] + n[2] * Math.sin(t + b)], [x + r * Math.cos(t + b), -y + r * Math.sin(t + b)]];
+    let A = 0; q.forEach((p, j) => { const m = q[(j + 1) % 4]; A += p[0] * m[1] - m[0] * p[1]; }); if (A < 0) q.reverse();
+    s += 'M' + q.map(p => p.map(v => v.toFixed(3)).join(' ')).join('L') + 'z';
+  }
+  return s;
+}
+const body = (...limbs) => limbs.map(limb).join('');
+const POSE = {
+  // 曬衣服：兩手往上
+  hang: body([[.0, 1.6, .1], [.01, 1.57, .098]], [[-.06, 1.63, .07]], [[0, 1.45, .05], [-.01, 1.36, .085], [-.02, 1.12, .1], [-.01, .92, .118]], [[-.03, .9, .1], [-.05, .5, .062], [-.1, .07, .04]], [[-.1, .035, .035], [.03, .028, .026]], [[.03, .9, .095], [.07, .5, .06], [.05, .07, .04]], [[.05, .035, .035], [.18, .028, .026]],
+    [[.04, 1.38, .05], [.2, 1.55, .038], [.24, 1.84, .03]], [[-.02, 1.38, .05], [.06, 1.62, .036], [.12, 1.88, .028]], [[-.02, 1.05, .12], [.0, .72, .155]]),
+  // 剛進門：一手提袋子
+  come: body([[.03, 1.63, .1], [.035, 1.6, .096]], [[0, 1.48, .052], [-.01, 1.38, .1], [-.01, 1.12, .115], [-.01, .95, .108]], [[-.01, .92, .1], [.12, .52, .064], [.1, .08, .042]], [[.1, .038, .038], [.24, .035, .027]], [[-.02, .92, .095], [-.08, .5, .062], [-.26, .1, .04]], [[-.26, .06, .036], [-.14, .03, .026]],
+    [[-.03, 1.37, .052], [-.1, 1.1, .04], [-.06, .84, .032]], [[.02, 1.37, .05], [.14, 1.12, .038], [.2, .9, .03]]) + 'M.1 -.88h.22v.32h-.22z',
+  // 站著做菜
+  cook: body([[.05, 1.55, .098], [.055, 1.52, .094]], [[-.05, 1.57, .06], [-.09, 1.5, .035]], [[0, 1.41, .048], [-.01, 1.32, .09], [-.02, 1.08, .1], [-.01, .9, .118]], [[-.02, .9, .105], [-.02, .5, .062], [-.03, .07, .04]], [[-.03, .035, .035], [.1, .028, .026]], [[.02, .9, .1], [.06, .5, .06], [.1, .07, .04]], [[.1, .035, .035], [.23, .028, .026]],
+    [[0, 1.32, .05], [.08, 1.08, .038], [.33, 1.04, .03]], [[-.02, 1.3, .05], [.02, 1.04, .038], [.27, .98, .03]]),
+  // 坐著看書
+  sit: body([[.06, 1.24, .098], [.066, 1.21, .094]], [[-.01, 1.1, .048], [-.03, 1.0, .092], [-.05, .76, .105], [-.03, .55, .115]], [[-.02, .53, .095], [.38, .53, .068], [.36, .08, .042]], [[.36, .038, .036], [.5, .03, .026]], [[-.02, .5, .09], [.33, .5, .066], [.24, .1, .04]], [[.24, .04, .034], [.36, .03, .026]],
+    [[-.01, .99, .048], [.07, .74, .037], [.3, .82, .029]]) + 'M.24 -.78L.5 -.92L.52 -.88L.27 -.74z',
+  // 小孩坐在階梯上
+  kid: body([[.04, .86, .098], [.045, .84, .094]], [[-.03, .72, .04], [-.04, .64, .068], [-.05, .46, .08], [-.03, .34, .088]], [[-.02, .33, .07], [.24, .4, .05], [.27, .06, .034]], [[.27, .03, .03], [.38, .025, .022]], [[-.02, .33, .07], [.18, .36, .05], [.16, .06, .034]], [[.16, .03, .03], [.27, .025, .022]], [[-.02, .63, .038], [.06, .46, .03], [.2, .44, .024]]),
+  // 小孩站著
+  boy: body([[.02, 1.06, .098], [.022, 1.04, .094]], [[0, .92, .042], [0, .84, .078], [-.01, .62, .085], [0, .52, .088]], [[-.02, .5, .07], [-.05, .28, .05], [-.09, .06, .033]], [[-.09, .03, .03], [.02, .025, .022]], [[.02, .5, .07], [.06, .28, .05], [.06, .06, .033]], [[.06, .03, .03], [.17, .025, .022]], [[.02, .84, .038], [.13, .7, .03], [.26, .74, .024]], [[-.02, .84, .038], [-.08, .66, .03], [-.05, .5, .024]]),
+  // 貓，坐著
+  cat: body([[.08, .33, .062], [.09, .325, .058]], [[.05, .25, .05], [.0, .14, .085], [-.03, .08, .088]], [[.07, .2, .035], [.08, .03, .024]], [[-.08, .04, .03], [-.2, .03, .022], [-.27, .09, .018]]) + 'M.03 -.375L.035 -.45L.085 -.39zM.1 -.39L.145 -.445L.145 -.365z',
+};
+
+// 一棵樹：固定種子，枝幹與葉子，單位公尺，根在 (0,0)
+const TREE = (() => {
+  let s = 7, br = '', lf = ''; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const grow = (x, y, a, l, lv) => {
+    const x1 = x + Math.cos(a) * l, y1 = y + Math.sin(a) * l; br += `M${x.toFixed(2)} ${(-y).toFixed(2)}L${x1.toFixed(2)} ${(-y1).toFixed(2)}`;
+    if (lv < 3) for (let i = 0; i < (lv < 1 ? 9 : 3); i++) { const lx = x1 + (R() - .5) * .62, ly = y1 + (R() - .5) * .55, r = .035 + R() * .035, t = R() * 180 | 0; lf += `<ellipse cx="${lx.toFixed(2)}" cy="${(-ly).toFixed(2)}" rx="${(r * 1.7).toFixed(3)}" ry="${(r * .8).toFixed(3)}" transform="rotate(${t} ${lx.toFixed(2)} ${(-ly).toFixed(2)})"/>`; }
+    if (!lv) return; const k = lv > 3 ? 2 : 2 + (R() > .45); for (let i = 0; i < k; i++) grow(x1, y1, a + (i - (k - 1) / 2) * (.62 + R() * .3) + (R() - .5) * .25 + (1.57 - a) * .18, l * (.7 + R() * .16), lv - 1);
+  };
+  grow(0, 0, 1.6, 2.1, 5); return { br, lf };
+})();
+
+let uid = 0;
+/* 剖面圖。p：配置（可以是變形到一半的數字），k：一公尺幾個像素，top／base：地面以上與以下各畫幾公尺
+   stage：full 住進去了｜frame 只有結構｜line 紅線的草圖｜old 現在的樣子 */
+function section(p, k, { top = 11.9, base = .5, stage = 'full' } = {}) {
+  const id = 's' + (++uid), F = 15, N = Math.ceil(p.n - .02), hw = p.w - p.side, e = p.a + p.c + p.b, full = stage === 'full';
+  const vx = hw * .44, vy = 1.55 + (p.n - 1) * 1.5, L = WALL + GAP, RB = z => p.w + (p.wr - p.w) * z / p.d, RI = z => RB(z) - p.side - L;
+  const P = (x, y, z = 0) => { const s = F / (F + z); return [((vx + (x - vx) * s) * k).toFixed(1), ((top - (vy + (y - vy) * s)) * k).toFixed(1)]; };
+  const pg = (c, ...q) => `<path class="${c}" d="M${q.map(a => P(...a).join(' ')).join('L')}z"/>`;
+  const ln = (c, ...q) => `<path class="${c}" d="M${q.map(a => P(...a).join(' ')).join('L')}"/>`;
+  const at = (x, y, z, inner, sx = 1) => { const [X, Y] = P(x, y, z), s = F / (F + z) * k; return `<g transform="translate(${X} ${Y}) scale(${(s * sx).toFixed(3)} ${s.toFixed(3)})">${inner}</g>`; };
+  const man = (pose, x, y, z, sx = 1) => at(x, y, z, `<path class="k" d="${POSE[pose]}"/>`, sx);
+  const box = (x0, x1, y0, y1, z0, z1, c = 'o') => (x1 < vx ? pg(c + ' sh', [x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]) : x0 > vx ? pg(c + ' sh', [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]) : '')
+    + (y1 < vy ? pg(c, [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]) : y0 > vy ? pg(c + ' sh', [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]) : '') + pg(c, [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]);
+  const pot = (x, y, z, h = .5) => { let s = ''; for (let i = 0; i < 9; i++) { const a = -1.15 + i * .29; s += `M0 -.2Q${(Math.sin(a) * h * .5).toFixed(2)} ${(-.2 - h * .75).toFixed(2)} ${(Math.sin(a) * h).toFixed(2)} ${(-.2 - Math.cos(a) * h).toFixed(2)}`; } return at(x, y, z, `<path class="n" d="${s}"/><path class="o" d="M-.13 -.22h.26l-.04 .22h-.18z"/>`); };
+  const tree = (x, z, sc = 1) => { const [X, Y] = P(x, 0, z), s = F / (F + z) * k * sc; return `<g transform="translate(${X} ${Y}) scale(${s.toFixed(3)})"><path class="n b" d="${TREE.br}"/><g class="lf">${TREE.lf}</g></g>`; };
+  const weeds = (x0, x1, z, n, h = .4, y = 0) => { let s = ''; for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * ((i * .618) % 1), q = h * (.5 + (i * .377) % 1 * .7), t = ((i * .73) % 1 - .5) * .3; s += ln('n', [x, y, z], [x + t * .4, y + q * .6, z], [x + t, y + q, z]); } return s; };
+
+  let o = '', defs = '';
+  const back = pg('m', [GAP, 0, p.d], [RB(p.d), 0, p.d], [RB(p.d), 7.4, p.d], [GAP, 7.4, p.d]); // 後面那戶
+  const ground = (z0, z1, x0 = () => GAP, x1 = RB) => { let s = pg('fl', [x0(z0), 0, z0], [x1(z0), 0, z0], [x1(z1), 0, z1], [x0(z1), 0, z1]); for (let z = Math.ceil(z0 + .01); z < z1; z++) s += ln('g', [x0(z), 0, z], [x1(z), 0, z]); return s; };
+
+  if (stage === 'old') { // 現在：雜草、鐵皮棚、舊家具，黃色是要拆的
+    o += back + ground(0, p.d) + weeds(.3, RB(p.d * .8) - .3, p.d * .8, 14, .8);
+    const z1 = Math.min(p.d - .5, 5.4), z0 = z1 - 2.6, x1 = Math.min(RB(z0) - .3, 2.6);
+    o += pg('y', [.25, 0, z1], [x1, 0, z1], [x1, 2.1, z1], [.25, 2.5, z1]) + pg('y', [.25, 0, z0], [.25, 0, z1], [.25, 2.5, z1], [.25, 2.5, z0]) + pg('y', [.1, 2.55, z0 - .2], [x1 + .15, 2.1, z0 - .2], [x1 + .15, 2.1, z1], [.1, 2.55, z1]);
+    for (let i = 1; i < 9; i++) o += ln('n', [.1 + (x1 + .05) * i / 9, 2.55 - .45 * i / 9, z0 - .2], [.1 + (x1 + .05) * i / 9, 2.55 - .45 * i / 9, z1]);
+    o += pg('y', [x1 - .06, 0, z0], [x1, 0, z0], [x1, 2.12, z0], [x1 - .06, 2.13, z0]) + pg('y', [.25, 0, z0], [.31, 0, z0], [.31, 2.5, z0], [.25, 2.5, z0]);
+    o += weeds(.25, RB(1.6) - .2, 1.6, 20, .7) + weeds(.15, RB(.4) - .15, .4, 26, .5);
+  } else {
+    const treeAt = p.c > .9 ? [RI(p.a + p.c / 2) * .36, p.a + p.c / 2, clamp(.62 + p.c * .1, .7, .92) * (p.n / 3)] : null;
+    for (let i = 0; i < N; i++) {
+      const hi = H * Math.min(1, p.n - i), y0 = i * H, y1 = y0 + hi - SLAB; if (y1 - y0 < .4) continue;
+      const cl = i, [cx, cy] = P(L, y1), [dx, dy] = P(hw - L, y0); defs += `<clipPath id="${id}c${i}"><path d="M${cx} ${cy}H${dx}V${dy}H${cx}z"/></clipPath>`;
+      // 一段房間的四個面：天花板、地板、左牆、右牆，地上每一公尺一條線
+      const room = (z0, z1, ceil = true) => {
+        let s = pg('w1', [L, y0, z0], [L, y0, z1], [L, y1, z1], [L, y1, z0]) + pg('w2', [RI(z0), y0, z0], [RI(z1), y0, z1], [RI(z1), y1, z1], [RI(z0), y1, z0]);
+        if (y0 < vy) { s += pg('fl', [L, y0, z0], [RI(z0), y0, z0], [RI(z1), y0, z1], [L, y0, z1]); for (let z = Math.ceil(z0 + .01); z < z1; z++) s += ln('g', [L, y0, z], [RI(z), y0, z]); }
+        if (ceil && y1 > vy) s += pg('ce', [L, y1, z0], [RI(z0), y1, z0], [RI(z1), y1, z1], [L, y1, z1]);
+        return s;
+      };
+      const glass = z => { const r = RI(z), m = L + (r - L) * .5; return ln('n', [L, y0, z], [r, y0, z], [r, y1, z], [L, y1, z], [L, y0, z]) + ln('n', [m, y0, z], [m, y1, z]); };
+      let s = back + (i ? '' : ground(e, p.d) + (full ? weeds(L + .2, RI(p.d - .6) - .2, Math.max(e + .3, p.d - .9), 12, .7) : ''));
+      { // 屋後那面牆，開一扇大窗
+        const r = RI(e), a = L + (r - L) * .1, b = r - (r - L) * .1, s0 = y0 + (i ? .7 : .05), s1 = y1 - .3, pt = q => q.map(v => P(...v).join(' ')).join('L');
+        s += `<path class="w0" fill-rule="evenodd" d="M${pt([[L, y0, e], [r, y0, e], [r, y1, e], [L, y1, e]])}zM${pt([[a, s0, e], [b, s0, e], [b, s1, e], [a, s1, e]])}z"/>` + ln('n', [(a + b) / 2, s0, e], [(a + b) / 2, s1, e]);
+      }
+      const zs = p.c > .3 ? [p.a - .7, p.a + p.c + 1] : [Math.max(.5, p.a - 3.1), p.a - .1]; // 樓梯的前後
+      if (p.c > .05) {
+        s += room(p.a + p.c, e);
+        if (full && p.b > 1.2) s += i === 1 ? box(L, L + .55, y0, y0 + .85, p.a + p.c + .3, e - .3) : box(L, L + .38, y0, y0 + 2.1, p.a + p.c + .4, e - .2) + (i === 2 ? '' : man('boy', L + (RI(p.a + p.c + .8) - L) * .52, y0, p.a + p.c + .8, -1));
+        s += glass(p.a + p.c) + (i ? '' : ground(p.a, p.a + p.c, () => L, RI));
+        s += pg('w0', [L, y0 - SLAB, p.a], [L, y0 - SLAB, p.a + p.c], [L, y1 + SLAB, p.a + p.c], [L, y1 + SLAB, p.a]);
+        if (treeAt && full) s += tree(...treeAt);
+      }
+      s += room(0, p.a) + (p.c > .05 ? glass(p.a).replace(/class="n"/g, 'class="g2"') : '');
+      if (stage !== 'bare') { // 樓梯：一階一階往深處走上去
+        const m = 15, W = Math.min(.82, (hw - 2 * L) * .36), [za, zb] = zs; let st = '';
+        for (let q = m - 1; q >= 0; q--) { const zq = za + (zb - za) * q / m, zn = za + (zb - za) * (q + 1) / m, yq = y0 + H * q / m, yn = y0 + H * (q + 1) / m, r0 = RI(zq), r1 = RI(zn); st += (yn < vy ? pg('o', [r0 - W, yn, zq], [r0, yn, zq], [r1, yn, zn], [r1 - W, yn, zn]) : '') + pg('o', [r0 - W, yq, zq], [r0, yq, zq], [r0, yn, zq], [r0 - W, yn, zq]); }
+        if (st) { const xz = z => RI(z) - W; let step = []; for (let q = 0; q < m; q++) { const zq = za + (zb - za) * q / m, zn = za + (zb - za) * (q + 1) / m, yn = y0 + H * (q + 1) / m; step.push([xz(zq), yn, zq], [xz(zn), yn, zn]); } s += (P(xz(zb), 0, zb)[0] < P(xz(za), 0, za)[0] ? st + pg('o sh', [xz(za), y0, za], ...step, [xz(zb), y0, zb]) : pg('o sh', [xz(za), y0, za], ...step, [xz(zb), y0, zb]) + st); }
+      }
+      if (full) s += furnish(i);
+      o += `<g clip-path="url(#${id}c${cl})">${s}</g>`;
+      function furnish(i) {
+        const wd = hw - 2 * L, big = wd > 2.4; let q = '';
+        if (i === 0) { // 一樓：玄關、腳踏車、剛進門的人
+          q += box(L, L + .36, y0, y0 + 2.2, Math.min(1.9, p.a * .6), Math.min(p.a - .1, 3.6));
+          const z = Math.min(1.35, p.a * .5); if (wd > 1.9) q += at(L + .95 + (big ? .1 : 0), y0, z, '<g class="n"><circle cx="-.5" cy="-.33" r=".33"/><circle cx=".52" cy="-.33" r=".33"/><path d="M-.5 -.33L-.28 -.78L.32 -.82L.02 -.33zM-.28 -.78L.02 -.33M.52 -.33L.3 -.98L.42 -1.02M-.34 -.92L-.28 -.78M-.44 -.93h.2"/></g>');
+          q += man('come', hw - L - Math.min(.62, wd * .24), y0, .35, -1);
+        } else if (i === 1 && p.n > 1.9) { // 二樓：廚房與長桌
+          const zc = Math.min(1.5, p.a * .45); q += box(L, L + .58, y0, y0 + .88, zc, p.a - .15) + box(L, L + .34, y0 + 1.55, y0 + 2.2, zc, p.a - .15);
+          if (wd > 1.75) { const x1 = hw - L - .52, x0 = Math.max(L + wd * .44, x1 - 1.7), z = .55; if (big) q += man('cook', L + .92, y0, zc + .5, -1);
+            q += ln('n', [(x0 + x1) / 2, y1, z + .3], [(x0 + x1) / 2, y0 + 1.72, z + .3]) + at((x0 + x1) / 2, y0 + 1.5, z + .3, '<path class="k" d="M-.2 0L-.07 -.22H.07L.2 0z"/>');
+            q += box(x0, x1, y0 + .68, y0 + .73, z, z + .8) + ln('n b', [x0 + .06, y0, z], [x0 + .06, y0 + .68, z]) + ln('n b', [x1 - .06, y0, z], [x1 - .06, y0 + .68, z]);
+            const sx = x1 + .12; q += man('sit', sx, y0, z - .15, -1) + ln('n b', [sx - .2, y0 + .43, z - .15], [sx + .2, y0 + .43, z - .15]) + ln('n b', [sx + .16, y0, z - .15], [sx + .14, y0 + .43, z - .15]) + ln('n b', [sx - .16, y0, z - .15], [sx - .14, y0 + .43, z - .15]); }
+          else q += man('cook', L + wd * .55, y0, .5, -1);
+        } else if (i === 2) { // 三樓：床、書架
+          q += box(L, L + .32, y0 + 1.1, y0 + 2.3, .7, p.a - .3); for (const h of [1.5, 1.9]) q += ln('n', [L + .32, y0 + h, .7], [L + .32, y0 + h, p.a - .3], [L + .32, y0 + h, .7], [L, y0 + h, .7]);
+          q += box(L + .1, Math.min(L + 2.1, hw - L - .85), y0 + .1, y0 + .42, .4, 1.6) + box(L + .1, L + .5, y0 + .42, y0 + .56, .5, 1.4); q += man('kid', Math.min(L + 1.45, hw - L - 1.1), y0 + .24, .38);
+          if (big) q += man('boy', hw - L - .5, y0, .5, -1);
+        }
+        return q;
+      }
+    }
+    // 旁邊那條院子
+    if (p.side > .25) {
+      const x0 = hw - GAP, [cx] = P(x0, 0), [dx] = P(p.w, 0); defs += `<clipPath id="${id}g"><path d="M${cx} 0H${dx}V${P(0, 0)[1]}H${cx}z"/></clipPath>`;
+      const X0 = () => x0; let s = back + ground(0, p.d, X0) + pg('w1', [p.w, 0, 0], [RB(p.d), 0, p.d], [RB(p.d), 60, p.d], [p.w, 60, 0]) + pg('w0', [x0, 0, 0], [x0, 0, e], [x0, p.n * H + .9, e], [x0, p.n * H + .9, 0]);
+      for (let i = 0; i < N; i++) if (e > 2) for (const [a, b] of [[.7, e * .45], [e * .55, e - .5]]) if (vx < x0) s += pg('w2', [x0, i * H + (i ? .8 : .1), a], [x0, i * H + (i ? .8 : .1), b], [x0, i * H + 2.4, b], [x0, i * H + 2.4, a]);
+      if (full && p.side > 1.2) s += weeds(x0 + .1, p.w - .1, p.d - .4, 12, .8) + tree(x0 + p.side * .56, Math.min(2.6, p.d * .5), .86) + pot(p.w - .3, 0, .9, .55) + man('boy', x0 + .5, 0, .6) + man('cat', x0 + 1.25, 0, .3, -1);
+      o += `<g clip-path="url(#${id}g)">${s}</g>`;
+    }
+    // 屋頂：不加蓋，留給衣服、水塔、盆栽
+    const R0 = p.n * H, r = RI(e) + L;
+    let u = ''; if (stage !== 'old') u += pg('w0', [GAP, R0, e], [r, R0, e], [r, R0 + .9, e], [GAP, R0 + .9, e]) + pg('w1', [L, R0, 0], [L, R0, e], [L, R0 + .9, e], [L, R0 + .9, 0]) + pg('w2', [hw - L, R0, 0], [RI(e), R0, e], [RI(e), R0 + .9, e], [hw - L, R0 + .9, 0]);
+    if (full) {
+      const zt = Math.max(.9, e - 1), xt = RI(zt) - .55; u += at(xt, R0, zt, '<path class="o" d="M-.42 -.75L-.42 0M.42 -.75L.42 0M-.42 0L.42 -.75M.42 0L-.42 -.75M-.5 -.75h1v-1.25q-.5 -.28 -1 0z"/><path class="n" d="M-.5 -1.02h1M-.5 -1.3h1M-.5 -1.58h1M-.5 -1.85h1"/>');
+      const z = .9, y = R0 + 1.92, x0 = L + .05, x1 = hw - L - .05; u += ln('n b', [x0, R0, z], [x0, y + .1, z]) + ln('n b', [x1, R0, z], [x1, y + .1, z]) + ln('n', [x0, y, z], [x1, y, z]);
+      const wash = ['<path class="o" d="M-.22 0h.12q.1 .08 .2 0h.12l.16 .22l-.12 .1l-.06 -.08v.5h-.4v-.5l-.06 .08l-.12 -.1z"/>', '<path class="o" d="M-.2 0h.4l.04 .86h-.17l-.07 -.55l-.07 .55h-.17z"/>', '<path class="o" d="M-.42 0h.84v1.0h-.84z"/>', '<path class="k" d="M-.18 0h.1q.08 .07 .16 0h.1l.14 .2l-.1 .08l-.06 -.06v.44h-.32v-.44l-.06 .06l-.1 -.08z"/>'];
+      let x = x0 + .45, j = 0; while (x < x1 - .35 && j < 9) { if (Math.abs(x - (x0 + Math.min(1.45, hw * .42))) > .3 || hw < 2.6) u += at(x, y, z, wash[j % 4]); x += [.72, .72, .85, .78][j++ % 4]; }
+      if (hw > 1.9) u += man('hang', x0 + Math.min(1.25, hw * .36), R0, .55);
+      u += pot(hw - L - .28, R0, .3, .42);
+    }
+    { const [cx, cy] = P(0, R0), [dx] = P(hw, R0); defs += `<clipPath id="${id}r"><path d="M${cx} -999H${dx}V${cy}H${cx}z"/></clipPath>`; o += `<g clip-path="url(#${id}r)">${u}</g>`; }
+    // 切到的地方：塗紅
+    const X = x => (x * k).toFixed(1), Y = y => ((top - y) * k).toFixed(1); let c = '';
+    for (let i = 0; i <= N; i++) { const y = Math.min(i, p.n) * H; c += `M${X(GAP)} ${Y(y)}H${X(hw - GAP)}V${Y(y - SLAB)}H${X(GAP)}z`; }
+    c += `M${X(GAP)} ${Y(R0 + .95)}H${X(L)}V${Y(0)}H${X(GAP)}zM${X(hw - L)} ${Y(R0 + .95)}H${X(hw - GAP)}V${Y(0)}H${X(hw - L)}z`; o += `<path class="r" d="${c}"/>`;
+  }
+  const w = p.w * k, h = (top + base) * k;
+  return `<svg class="draw" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true"><defs>${defs}</defs>${stage === 'line' ? `<g class="only">${o}</g>` : o}</svg>`;
+}
+
+/* 平面圖：從馬路（上）往地的深處（下）看。floor 0、1、2 是樓層，等於樓層數就是屋頂 */
+function plan(p, k, floor) {
+  const X = x => (x * k).toFixed(1), hw = p.w - p.side, e = p.a + p.c + p.b, L = GAP + WALL, RB = z => p.w + (p.wr - p.w) * z / p.d, RO = z => RB(z) - p.side - GAP, RI = z => RO(z) - WALL;
+  const pl = (c, ...q) => `<path class="${c}" d="M${q.map(a => X(a[0]) + ' ' + X(a[1])).join('L')}"/>`, pg = (c, ...q) => pl(c, ...q).replace('"/>', 'z"/>');
+  const rc = (c, x, y, w, h, r = 0) => `<rect class="${c}" x="${X(x)}" y="${X(y)}" width="${X(Math.max(0, w))}" height="${X(Math.max(0, h))}"${r ? ` rx="${X(r)}"` : ''}/>`, ci = (c, x, y, r) => `<circle class="${c}" cx="${X(x)}" cy="${X(y)}" r="${X(r)}"/>`;
+  const tx = (x, y, t) => `<text x="${X(x)}" y="${X(y)}">${t}</text>`, roof = floor >= Math.round(p.n); let s = '', t = '';
+  const canopy = (x, y, r) => { let q = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, w = r * (.82 + ((i * .618) % 1) * .24); q += pl('n', [x + Math.cos(a) * r * .12, y + Math.sin(a) * r * .12], [x + Math.cos(a) * w, y + Math.sin(a) * w]); } return ci('o', x, y, r) + q + ci('k', x, y, .07); };
+  const tuft = (x0, x1, y0, y1, n) => { let q = ''; for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * ((i * .7549 + .3) % 1), y = y0 + (y1 - y0) * ((i * .5698 + .5) % 1); q += pl('n', [x - .1, y - .12], [x, y], [x, y - .18]) + pl('n', [x, y], [x + .1, y - .12]); } return q; };
+  const table = (x, y, w, h) => { let q = ''; const n = Math.max(1, Math.round(h / .7)); for (let i = 0; i < n; i++) { const yy = y + h * (i + .5) / n; q += rc('o', x - .34, yy - .19, .38, .38, .06) + rc('o', x + w - .04, yy - .19, .38, .38, .06); } return q + rc('o', x, y, w, h); };
+  // 地
+  s += pg('lot', [0, 0], [p.w, 0], [p.wr, p.d], [0, p.d]); for (let z = 1; z < p.d; z++) s += pl('g', [0, z], [RB(z), z]);
+  if (e < p.d - .9) { const y0 = e + .3, y1 = p.d - .25; s += tuft(.3, Math.max(.6, RB((e + p.d) / 2) - .3), y0, y1, Math.round((p.d - e) * 4)); t += tx(RB((e + p.d) / 2) / 2, (e + p.d) / 2, '後院'); }
+  if (p.side > 1) { s += tuft(hw + .2, p.w - .25, .4, e, 12) + canopy(hw + p.side * .52, Math.min(2.6, p.d * .5), p.side * .42); t += tx(hw + p.side * .52, Math.min(2.6, p.d * .5) + p.side * .42 + .45, '院子'); }
+  // 房子
+  const vol = (z0, z1) => pg('w0', [GAP, z0], [RO(z0), z0], [RO(z1), z1], [GAP, z1]);
+  s += vol(0, p.a); if (p.b > .2) s += vol(p.a + p.c, e); if (p.c > .2) { s += pg('fl', [GAP, p.a], [RO(p.a), p.a], [RO(p.a + p.c), p.a + p.c], [GAP, p.a + p.c]); if (!roof || p.c > 1) s += canopy(L + (RI(p.a) - L - .85) * .5, p.a + p.c / 2, Math.min(p.c * .42, (RI(p.a) - L - .85) * .46)); t += tx(L + (RI(p.a) - L - .85) * .5, p.a + p.c / 2 + .42, '天井'); }
+  const [za, zb] = p.c > .3 ? [p.a - .7, p.a + p.c + 1] : [Math.max(.5, p.a - 3.1), p.a - .1], W = Math.min(.82, (hw - 2 * L) * .36), wd = hw - 2 * L, r0 = RI(1) - W;
+  if (!roof) {
+    s += pg('o', [RI(za) - W, za], [RI(za), za], [RI(zb), zb], [RI(zb) - W, zb]); for (let i = 1; i < 15; i++) { const z = za + (zb - za) * i / 15; s += pl('n', [RI(z) - W, z], [RI(z), z]); }
+    s += pl('n b', [RI(za) - W / 2, za + .15], [RI(zb) - W / 2, zb - .15], [RI(zb) - W / 2 - .14, zb - .4]) + pl('n b', [RI(zb) - W / 2, zb - .15], [RI(zb) - W / 2 + .14, zb - .4]);
+    if (p.b > 1.5) { const y1 = e - WALL, bw = Math.min(1.5, (RI(e) - L) * .62), bh = Math.min(1.5, p.b * .5); // 後面那間：浴室
+      s += rc('o', L, y1 - bh, bw, bh) + rc('o', L + bw - .52, y1 - bh + .12, .4, .2) + `<ellipse class="o" cx="${X(L + bw - .32)}" cy="${X(y1 - bh + .52)}" rx="${X(.17)}" ry="${X(.22)}"/>` + rc('o', L + .1, y1 - .5, .5, .38, .08) + ci('n', L + .35, y1 - .3, .1);
+      if (floor === 1) s += rc('o', L, p.a + p.c + .3, .55, p.b - bh - .6); else s += rc('o', L, p.a + p.c + .4, .36, p.b - bh - .7); }
+    if (floor === 0) { s += rc('o', L, Math.min(1.9, p.a * .6), .36, Math.max(.4, Math.min(p.a - .1, 3.6) - Math.min(1.9, p.a * .6)));
+      if (wd > 1.9) { const y = Math.min(1.1, p.a * .42), x = L + .3; s += `<path class="n b" d="M${X(x)} ${X(y)}H${X(x + 1.7)}M${X(x + 1.25)} ${X(y - .26)}V${X(y + .26)}"/>` + rc('k', x + .4, y - .06, .3, .12, .06); } }
+    else if (floor === 1) { const zc = Math.min(1.5, p.a * .45), n = p.a - .15 - zc; s += rc('o', L, zc, .58, n) + rc('n', L + .1, zc + .12, .38, .42, .05) + ci('n', L + .29, zc + n - .3, .13) + (n > 1.3 ? ci('n', L + .29, zc + n - .68, .13) : ''); if (wd > 1.75) { const tw = Math.min(1.7, wd * .5); s += rc('o', RI(.5) - .52 - tw + .05, .32, .4, .4, .06).replace(/x="[^"]*"/, `x="${X(RI(.5) - .42)}"`) + rc('o', RI(.5) - .52 - tw, .35, tw, .8); s += rc('o', RI(.5) - .52 - tw * .7, 1.2, .38, .38, .06) + rc('o', RI(.5) - .52 - tw * .7, -.06, 0, 0); } }
+    else { const bw = Math.min(2, wd - .9); s += rc('o', L + .1, .4, bw, 1.35) + rc('o', L + .18, .5, .36, .5, .05) + rc('o', L + .18, 1.12, .36, .5, .05) + pl('n', [L + .75, .4], [L + .75, 1.75]); }
+  } else { // 屋頂
+    s += pl('n', [L, .9], [RI(.9), .9]) + pl('n', [L, 1.5], [RI(1.5), 1.5]); for (let x = L + .3; x < RI(1) - .4; x += .5) s += rc('o', x, .84, .36, .12) + rc('o', x + .08, 1.44, .36, .12);
+    const y = Math.max(1.9, e - 1); s += ci('o', RI(y) - .6, y - .05, .5) + ci('n', RI(y) - .6, y - .05, .36) + ci('n', RI(y) - .6, y - .05, .1); for (let i = 0; i < 4; i++) if (1.9 + i * .5 < p.a - .2) s += canopy(L + .25, 1.9 + i * .5, .19);
+  }
+  { const x = (L + .5 + RI(p.a) - W) / 2; t += tx(roof ? (L + RI(p.a)) / 2 : x, roof ? Math.min(2.3, p.a - .5) : p.a - WALL - .22, roof ? '曬衣服' : ['玄關', '餐桌', '床'][floor]); if (!roof && p.b > 1.9) t += tx((L + .6 + RI(p.a + p.c) - W) / 2, p.a + p.c + WALL + .55, floor === 1 ? '客廳' : '收納'); }
+  // 牆塗紅，窗是白的
+  const wall = (z0, z1, f, b) => { const a = RO(z0), c = RO(z1), i = RI(z0), j = RI(z1), w = WALL; let q = `<path class="r" fill-rule="evenodd" d="M${[[GAP, z0], [a, z0], [c, z1], [GAP, z1]].map(v => X(v[0]) + ' ' + X(v[1])).join('L')}zM${[[L, z0 + w], [i, z0 + w], [j, z1 - w], [L, z1 - w]].map(v => X(v[0]) + ' ' + X(v[1])).join('L')}z"/>`;
+    for (const [y, r, v] of [[z0, i, f], [z1 - w, j, b]]) if (v) { const g = (r - L) * v; q += rc('win', L + (r - L) * (1 - v) / 2, y, g, w) + pl('n', [L + (r - L) * (1 - v) / 2, y + w / 2], [L + (r - L) * (1 + v) / 2, y + w / 2]); } return q; };
+  if (p.b > .2) s += wall(0, p.a, .62, .9) + wall(p.a + p.c, e, .9, .74); else s += wall(0, p.a, .62, .74);
+  return `<svg class="draw plan" width="${X(p.w)}" height="${X(p.d)}" viewBox="0 0 ${X(p.w)} ${X(p.d)}" aria-hidden="true">${s}<g class="lb">${p.w * k > 96 ? t : ''}</g></svg>`;
+}
+
+/* ── 頁面 ── */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 720px), (max-width: 900px) and (orientation: portrait)');
+const land = { w: CONFIG.start.w, d: CONFIG.start.d, taper: false, floor: 0 };
+const far = () => land.taper ? land.w * .36 : land.w, aim = () => goal(land.w, land.d, far());
+let cur = aim(), k = 50, base = .3, topM = 11.9, raf = 0, anim = null;
+const one = v => String(+v.toFixed(1)), KEYS = ['w', 'd', 'wr', 'side', 'a', 'c', 'b', 'n'];
+
+const KIND = {
+  court: ['中間留一口天井的三層長屋', '蓋一半、留一半。留的那一半，分一段到房子中間當天井，前後兩間都有窗。'],
+  tower: ['一層做一件事的三層小塔', '房子不深，前後都開窗，光就走得到底。留的那一半放在屋後，不拿來堆東西。'],
+  hut: ['前後都有窗的兩層小屋', '房子不深，前後都開窗，光就走得到底。留的那一半放在屋後，不拿來堆東西。'],
+  side: ['旁邊留一條院子的兩層樓', '蓋一半、留一半。留的那一半變成旁邊的院子，房子的長邊整面都能開窗。'],
+  thin: ['家具排成一排的兩層窄屋', '家具全部靠同一面牆，另一邊整條留空，光從前後都進得來。'],
+};
+
+function measure() { // 圖的比例：先看高度放不放得下，手機再看寬度
+  const s = $('#slit'), W = root.clientWidth, L = $('.nbL').offsetWidth; topM = phone.matches ? 11.6 : 11.9;
+  k = (s.offsetHeight - (phone.matches ? 26 : 16)) / topM; k = Math.min(k, 62); if (!phone.matches) k = Math.min(k, (W - L - 300) / 7);
+}
+const scale = () => Math.max(4, phone.matches ? Math.min(k, (root.clientWidth - $('.nbL').offsetWidth - 22) / cur.w) : k);
+
+const lazy = new Map(); // 看不到的圖先不畫，捲到才畫
+const seen = new IntersectionObserver(es => es.forEach(e => { const v = lazy.get(e.target); if (!v) return; v.on = e.isIntersecting; if (v.on && v.dirty) { v.dirty = false; v.draw(e.target); } }), { rootMargin: '300px' });
+const later = (el, draw) => { lazy.set(el, { draw, on: false, dirty: true }); seen.observe(el); };
+const touch = () => lazy.forEach((v, el) => { if (v.on) v.draw(el); else v.dirty = true; });
+
+function draw() {
+  const kk = scale(); root.style.setProperty('--gap', (cur.w * kk).toFixed(1) + 'px'); root.style.setProperty('--below', (base * kk).toFixed(1) + 'px');
+  $('#slit').innerHTML = section(cur, kk, { top: topM, base });
+  let r = ''; const max = phone.matches ? Math.floor((root.clientWidth - $('.nbL').offsetWidth) / kk) : 7; for (let i = 0; i <= max * 2; i++) r += `<path class="tick" d="M${(i * kk / 2).toFixed(1)} ${24}v${i % 2 ? 6 : 12}"/>`;
+  const x = cur.w * kk; $('#ruler').innerHTML = r + `<path class="dim" d="M0 24H${x.toFixed(1)}M1 16v16"/>`;
+  touch();
+}
+function text() { // 所有跟這塊地有關的字
+  const g = aim(), [name, dark] = KIND[g.type], p = +g.ping.toFixed(1), W = one(land.w), D = one(land.d);
+  if (document.activeElement !== $('#wn')) $('#wn').value = W; if (document.activeElement !== $('#dn')) $('#dn').value = D;
+  $('#wr').value = land.w; $('#dr').value = land.d; $('#wr').setAttribute('aria-valuetext', W + ' 公尺'); $('#dr').setAttribute('aria-valuetext', D + ' 公尺');
+  for (const [el, v] of [['#wall', land.w], ['#depth', land.d]]) { $(el).setAttribute('aria-valuenow', v); $(el).setAttribute('aria-valuetext', one(v) + ' 公尺'); }
+  $('#ping').textContent = `約 ${p} 坪`; $('#what').textContent = `${name}，室內大概\u00a0${Math.round(g.inside)}\u00a0坪。${p < 6.8 ? '比我們蓋過最小的 6.8 坪還小。' : p === 6.8 ? '跟我們蓋過最小的那塊一樣大。' : p > 15 ? '比我們平常做的大。' : ''}`;
+  $('#a-narrow').textContent = g.type === 'side' ? `你的地寬 ${W} 米，不算窄。樓梯靠一邊走，房間還是方的，旁邊多出一條院子。` : `你的地寬 ${W} 米。樓梯靠同一邊往上走，踏階底下拿來收東西，剩下的寬度整段留給人。`;
+  $('#a-dark').textContent = dark; $('#taper').setAttribute('aria-checked', land.taper);
+  $$('[data-cells]').forEach(c => { [...c.children].forEach((i, j) => i.style.setProperty('--f', clamp(p - j, 0, 1) * 100 + '%')); });
+  $('#dockt').textContent = `${W} × ${D} 米，約 ${p} 坪`;
+  const n = g.n, f = Math.min(land.floor, n); land.floor = f; $('#floors').innerHTML = [...Array(n + 1)].map((_, i) => `<button type="button" aria-pressed="${i === f}" data-f="${i}">${i === n ? '屋頂' : i + 1 + ' 樓'}</button>`).join('');
+  note();
+}
+const paint = () => { raf ||= requestAnimationFrame(() => { raf = 0; draw(); }); };
+
+// 寬深直接跟著手；天井、院子、樓層這些會變形的，花一點時間過去
+function go(patch, slow) {
+  Object.assign(land, patch); land.w = +clamp(land.w, 2, 7).toFixed(1); land.d = +clamp(land.d, 4, 20).toFixed(1); const to = aim(); text();
+  if (!slow) for (const q of ['w', 'd', 'wr']) cur[q] = to[q];
+  const from = { ...cur }, span = calm.matches ? 0 : slow || 320, t0 = performance.now();
+  if (KEYS.every(q => Math.abs(from[q] - to[q]) < .002)) { cur = to; anim && cancelAnimationFrame(anim); anim = null; return paint(); }
+  if (anim) cancelAnimationFrame(anim);
+  const step = t => { const u = span ? clamp((t - t0) / span, 0, 1) : 1, e = 1 - (1 - u) ** 3; for (const q of KEYS) cur[q] = (!slow && 'w d wr'.split(' ').includes(q)) ? to[q] : from[q] + (to[q] - from[q]) * e; if (u >= 1) cur = to; draw(); anim = u < 1 ? requestAnimationFrame(step) : null; };
+  if (span) anim = requestAnimationFrame(step); else step(t0);
+}
+
+// 拖牆、拖地界
+function drag(el, read, cls) {
+  let off = 0; el.addEventListener('pointerdown', e => { if (e.button) return; hint = 0; el.setPointerCapture(e.pointerId); off = read(e, true); document.body.classList.add('drag', ...cls); });
+  el.addEventListener('pointermove', e => { if (el.hasPointerCapture(e.pointerId)) read(e, false, off); });
+  for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => document.body.classList.remove('drag', 'v'));
+}
+let hint = 1;
+drag($('#wall'), (e, down, off) => { const x = e.clientX - $('#slit').getBoundingClientRect().left, kk = scale(); if (down) return x - cur.w * kk; go({ w: Math.round((x - off) / kk * 10) / 10 }); }, []);
+drag($('#depth'), (e, down, off) => { const y = e.clientY - $('#plan').getBoundingClientRect().top, kk = scale(); if (down) return y - cur.d * kk; go({ d: Math.round((y - off) / kk * 2) / 2 }); }, ['v']);
+const keys = (el, prop, st) => el.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowUp: prop === 'd' ? -1 : 1, ArrowLeft: -1, ArrowDown: prop === 'd' ? 1 : -1, PageUp: 5, PageDown: -5 }[e.key]; if (s) { e.preventDefault(); hint = 0; go({ [prop]: land[prop] + s * st }); } });
+keys($('#wall'), 'w', .1); keys($('#depth'), 'd', .5);
+for (const [r, n, prop] of [['#wr', '#wn', 'w'], ['#dr', '#dn', 'd']]) {
+  $(r).addEventListener('input', e => { hint = 0; go({ [prop]: +e.target.value }); });
+  const num = v => parseFloat(v.replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[^\d.]/g, ''));
+  $(n).addEventListener('input', e => { hint = 0; const v = num(e.target.value); if (v >= (prop === 'w' ? 2 : 4) && v <= (prop === 'w' ? 7 : 20)) go({ [prop]: v }); });
+  $(n).addEventListener('change', e => { const v = num(e.target.value); if (v) go({ [prop]: v }); e.target.value = one(land[prop]); });
+  $(n).addEventListener('focus', e => e.target.select()); $(n).addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+}
+$('#floors').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; land.floor = +b.dataset.f; text(); $(`#floors [data-f="${land.floor}"]`).focus({ preventScroll: true }); touch(); });
+
+// 十五格，一格一坪
+$$('[data-cells]').forEach(c => { c.innerHTML = '<i></i>'.repeat(15); });
+
+// 三種地
+const LOTS = [
+  ['畸零地', 4.6, 10, .36, '一頭寬、一頭尖。寬的那頭住人，尖的那頭拿來收東西。'],
+  ['狹長透天', 3, 15, 1, '窄，但是很深。中間挖一口天井，前後都有光。'],
+  ['合法小屋', 4.2, 6, 1, '地小，房子也小，兩層就好。頂樓加蓋不接。'],
+];
+$('#kinds').innerHTML = LOTS.map((l, i) => `<div class="kind"><div class="hole" data-lot="${i}"></div></div>`).join('');
+$('#kindtxt').innerHTML = LOTS.map((l, i) => `<div class="kind"><h3>${l[0]}</h3><p>${l[4]}</p><button class="link" type="button" data-use="${i}">寬 ${l[1]}、深 ${l[2]} 米，試試看</button></div>`).join('');
+const kk3 = () => { const box = $('#kinds').clientWidth - (phone.matches ? 40 : 32); return phone.matches ? clamp((box - 24) / 11.8, 8, 44) : clamp((box - 48) / 3 / 5, 8, 48); };
+$$('[data-lot]').forEach(el => later(el, () => { const [, w, d, t] = LOTS[el.dataset.lot], q = kk3(); el.innerHTML = section(goal(w, d, w * t), q, { top: 12.4, base: 0 }); }));
+$('#kindtxt').addEventListener('click', e => { const b = e.target.closest('[data-use]'); if (!b) return; hint = 0; const [, w, d, t] = LOTS[b.dataset.use]; $('#top').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); setTimeout(() => go({ w, d, taper: t < 1 }, 900), calm.matches ? 0 : 500); });
+
+// 6.8 坪：十五格裡的六格又八成
+$('#six').innerHTML = (() => { const c = 88; let s = ''; for (let i = 0; i < 15; i++) { const x = i % 5 * c, y = (i / 5 | 0) * c, f = clamp(6.8 - i, 0, 1); s += `<path d="M${x} ${y}h${c * f}v${c}h${-c * f}z" fill="#fff"/><path d="M${x} ${y}h${c}v${c}h${-c}z" fill="none" stroke="#111312" stroke-width="1" opacity=".45"/>`; }
+  const bed = (x, y) => `<g transform="translate(${x} ${y})" class="draw"><path class="o" d="M7 2h74v85h-74z"/><path class="n" d="M7 27h74M7 33h74"/><rect class="o" x="12" y="8" width="29" height="15" rx="3"/><rect class="o" x="47" y="8" width="29" height="15" rx="3"/></g>`;
+  return `<svg class="six" viewBox="-2 -2 444 268" role="img" aria-label="十五格，一格一坪，其中 6.8 格塗白">${s}<path d="M0 0H440V88H${c * 1.8}V176H0z" fill="none" stroke="#DB260E" stroke-width="5"/>${bed(0, 0)}</svg>`; })();
+
+// 同一塊地，四個時間點
+$$('[data-stage]').forEach(el => later(el, () => { const w = phone.matches ? 26 : clamp((el.closest('.step').clientWidth - 160) / 3.7, 14, 34), q = Math.min(w, (el.closest('.step').clientWidth * (phone.matches ? .44 : .55)) / cur.w); el.innerHTML = section(cur, q, { top: 11.6, base: 0, stage: el.dataset.stage }); }));
+later($('#plan'), el => { const kk = scale(); el.innerHTML = plan(cur, kk, land.floor); $('#depth').style.width = Math.max(56, cur.wr * kk).toFixed(1) + 'px'; });
+$('#taper').addEventListener('click', () => { hint = 0; go({ taper: !land.taper }, 500); });
+later($('#slit2'), el => { el.innerHTML = section(cur, scale(), { top: 6, base: 0, stage: 'old' }); });
+
+// 頁尾：蓋過的 23 棟，和還空著的那一條
+later($('#row'), el => { const W = root.clientWidth, pad = parseFloat(getComputedStyle(root).getPropertyValue('--pad')), st = (W - 2 * pad) / 24, w = Math.round(st * .46), h = phone.matches ? 60 : 96, f = phone.matches ? 12 : 22, t = phone.matches ? 1.5 : 3; let a = '', b = '';
+  for (let i = 0; i < 24; i++) { const x = Math.round(pad + i * st); a += `M${x} 0h${w}v${h}h${-w}z`; if (i < 23) { b += `M${x} ${h - f * 3 - t * 2}h${t}v${f * 3 + t * 2}h${-t}zM${x + w - t} ${h - f * 3 - t * 2}h${t}v${f * 3 + t * 2}h${-t}z`; for (let j = 0; j < 4; j++) b += `M${x} ${h - t - j * f}h${w}v${t}h${-w}z`; } }
+  el.innerHTML = `<svg class="row23" viewBox="0 0 ${W} ${h}" role="img" aria-label="23 條縫裡蓋了房子，最後一條還空著"><path fill="#fff" d="${a}"/><path fill="#DB260E" d="${b}"/></svg>`; });
+
+// 設計費
+const cost = () => { const v = parseInt($('#cost').value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\D/g, '')) || 0; const f = x => (Math.round(x * 10) / 10).toLocaleString('en-US'); $('#fee').textContent = v ? `\u00a0${f(v * .08)} 萬到 ${f(v * .12)} 萬元` : '是它的 8% 到 12%'; };
+$('#cost').addEventListener('input', cost); $('#cost').addEventListener('focus', e => e.target.select()); cost();
+
+// 約現勘：把這塊地寫成一段話
+$('#now').innerHTML = ['空地', '老房子', '鐵皮屋', '不確定'].map(t => `<label><input type="radio" name="now" value="${t}"><span>${t}</span></label>`).join('');
+let msg = '';
+function note() {
+  const g = aim(), v = id => $(id).value.trim(), now = $('#now input:checked')?.value; const was = msg;
+  msg = ['十五坪建築師事務所，你好：', '我想約現勘，一次 6,000 元。', `地：寬約 ${one(land.w)} 米、深約 ${one(land.d)} 米${land.taper ? '，後面比較窄' : ''}，約 ${g.ping.toFixed(1)} 坪`, v('#where') && `位置：${v('#where')}`, now && `現在上面：${now}`, v('#when') && `方便看地的時間：${v('#when')}`, v('#me') && `聯絡我：${v('#me')}`].filter(Boolean).join('\n');
+  $('#msg').textContent = msg; if (was !== msg) ready();
+}
+const online = CONFIG.bookingUrl || CONFIG.email || CONFIG.line || CONFIG.phone;
+function ready() { // 內容一改，按鈕就回到還沒複製的樣子
+  const b = $('#copy'); if (b) b.textContent = '複製這段話'; const m = $('#mail'); if (m) m.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('約現勘')}&body=${encodeURIComponent(msg)}`;
+  $('#next').textContent = online ? '' : '目前還不能線上送出。先複製起來，傳給把這個網址給你的人。記得留聯絡方式，才約得到時間。';
+}
+$('#acts').innerHTML = (CONFIG.email ? '<a class="btn" id="mail">寄出這段話</a>' : '') + `<button class="btn${CONFIG.email ? ' line' : ''}" id="copy" type="button">複製這段話</button>` + (CONFIG.bookingUrl ? `<a class="btn line" href="${CONFIG.bookingUrl}">線上預約</a>` : '') + (CONFIG.line ? `<a class="btn line" href="${CONFIG.line}">用 LINE 傳</a>` : '') + (CONFIG.phone ? `<a class="btn line" href="tel:${CONFIG.phone.replace(/[^\d+]/g, '')}">打 ${CONFIG.phone}</a>` : '');
+$('#copy').addEventListener('click', async e => { let ok = true; try { await navigator.clipboard.writeText(msg); } catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#msg')); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); }
+  e.target.textContent = ok ? '複製好了' : '再按一次複製'; $('#next').textContent = ok ? (online ? '貼到訊息裡傳給我們就可以。' : '複製好了，傳給把這個網址給你的人。') : '這個瀏覽器不讓網頁複製，已經幫你選好整段字，按複製就可以。'; });
+$('.form').addEventListener('input', note);
+$('#contact').innerHTML = [['電話', CONFIG.phone], ['Email', CONFIG.email], ['地址', CONFIG.address && (CONFIG.mapUrl ? `<a href="${CONFIG.mapUrl}">${CONFIG.address}</a>` : CONFIG.address)], ['開放時間', CONFIG.hours]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+if (CONFIG.hours) { const h = $('[data-hours]'); h.hidden = false; root.style.setProperty('--facts', '30px'); h.lastElementChild.textContent = CONFIG.hours; }
+if (location.hash === '#check') { const n = { phone: '電話', email: 'Email', line: 'LINE 連結', bookingUrl: '線上預約連結', address: '地址', mapUrl: '地圖連結', hours: '什麼時候開' }, m = Object.keys(n).filter(q => !CONFIG[q]); document.body.insertAdjacentHTML('beforeend', `<div class="check"><b>設定區還沒填：</b><br>${m.map(q => n[q]).join('、') || '都填好了'}</div>`); }
+
+// 底部那一條：離開第一個畫面才出現，到約現勘就收起來
+{ let a = true, b = false; const io = new IntersectionObserver(es => { es.forEach(e => e.target.id === 'try' ? a = e.isIntersecting || e.boundingClientRect.top > 0 : b = e.isIntersecting); $('#dock').classList.toggle('on', (phone.matches || !a) && !b); }); io.observe($('#try')); io.observe($('#book')); }
+
+let vw = 0, vh = 0;
+function fit() { if (root.clientWidth === vw && (phone.matches || innerHeight === vh)) return; vw = root.clientWidth; vh = innerHeight; measure(); $('#wall').style.setProperty('--wallh', $('#slit').offsetHeight + 'px'); draw(); }
+addEventListener('resize', () => requestAnimationFrame(fit)); text(); fit();
+
+// 進站後，牆自己挪一下，只有一次：告訴人這面牆推得動
+if (!calm.matches) setTimeout(() => { if (!hint || scrollY > 40 || document.hidden) return; const { w } = land; go({ w: w + .9 }, 420); setTimeout(() => { if (hint) go({ w }, 420); hint = 0; }, 560); }, 1100);
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

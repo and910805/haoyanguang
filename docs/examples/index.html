@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你是哪一行？｜好眼光的 24 個示範網站</title>
+<meta name="description" content="修傘、牙醫、書店、民宿、律師……24 種行業，各給 AI 一段話，用好眼光做出來的網站。每一件都能點進去用。">
+<link rel="canonical" href="https://and910805.github.io/haoyanguang/examples/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="https://and910805.github.io/haoyanguang/examples/">
+<meta property="og:title" content="你是哪一行？"><meta property="og:description" content="24 種行業，各給 AI 一段話，用好眼光做出來的網站。每一件都能點進去用。">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6D7D3"><link rel="icon" type="image/svg+xml" href="../site/img/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="../">好眼光</a><nav aria-label="網站"><a href="../#blind">盲選</a><a href="./" aria-current="page">示範</a><a href="../#install">安裝</a><a href="https://github.com/and910805/haoyanguang">GitHub</a></nav></header>
+<main>
+<section class="hero">
+  <div class="card">
+    <h1>你是哪一行？</h1>
+    <p class="intro">24 種行業，各給 AI 一段話，用好眼光做出來的網站。<span class="fine-ptr">滑過一個字，<span class="nb">從鏡片看看</span>，點下去就打開。</span><span class="touch">點一個字，跳到那一件。</span></p>
+    <ul class="chart" id="chart">
+        <li class="r1"><span class="n" aria-hidden="true">0.1</span><a href="umbrella/" data-k="umbrella">修傘</a><a href="kids-dentist/" data-k="kids-dentist">牙醫</a></li>
+        <li class="r2"><span class="n" aria-hidden="true">0.2</span><a href="bookshop/" data-k="bookshop">書店</a><a href="guesthouse/" data-k="guesthouse">民宿</a><a href="labor-lawyer/" data-k="labor-lawyer">律師</a></li>
+        <li class="r3"><span class="n" aria-hidden="true">0.4</span><a href="douhua/" data-k="douhua">豆花</a><a href="climbing-gym/" data-k="climbing-gym" class="on">抱石</a><a href="florist/" data-k="florist">花店</a><a href="cinema/" data-k="cinema">戲院</a></li>
+        <li class="r4"><span class="n" aria-hidden="true">0.6</span><a href="scooter-garage/" data-k="scooter-garage">機車</a><a href="nail-studio/" data-k="nail-studio">美甲</a><a href="pomelo-farm/" data-k="pomelo-farm">果園</a><a href="piano-tuner/" data-k="piano-tuner">鋼琴</a><a href="night-run/" data-k="night-run">夜跑</a></li>
+        <li class="r5"><span class="n" aria-hidden="true">0.8</span><a href="vinyl-night/" data-k="vinyl-night">黑膠</a><a href="indie-game/" data-k="indie-game">遊戲</a><a href="bakery-board/" data-k="bakery-board">麵包店</a><a href="architect/" data-k="architect">建築師</a><a href="tide-tour/" data-k="tide-tour">潮間帶</a></li>
+        <li class="r6"><span class="n" aria-hidden="true">1.0</span><a href="vet-clinic/" data-k="vet-clinic">動物醫院</a><a href="data-rescue/" data-k="data-rescue">資料救援</a><a href="night-market/" data-k="night-market">夜市記帳</a><a href="community-kitchen/" data-k="community-kitchen">社區共餐</a><a href="cron-tool/" data-k="cron-tool">開源工具</a></li>
+    </ul>
+  </div>
+  <div class="case">
+    <a class="lens" id="lens" href="climbing-gym/" aria-label="打開沒關係抱石"><span class="glass"><img src="img/climbing-gym.webp" width="1120" height="700" alt=""></span><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><g><rect x="186" y="1" width="28" height="30" rx="5"/><circle cx="200" cy="208" r="180"/><path d="M200 34v14M200 368v14M26 208h14M360 208h14"/></g></svg></a>
+    <div class="plate" aria-live="polite"><p><span id="kind">抱石館</span><b id="name">沒關係抱石</b></p><a class="btn" id="go" href="climbing-gym/">打開網站</a><p class="made" id="made">「係」的人字旁掛在牆上。手一鬆，他掉進軟墊，再自己爬回去。可以按按鈕叫他再掉一次。</p></div>
+  </div>
+</section>
+<div class="wrap">
+  <p class="note">好眼光是一份免費的說明書，裝進 Claude Code 這類 AI 工具，它做網站前就會先讀。</p>
+  <p class="note">店家都是虛構的，沒有真的電話和地址，預約、下單這些按鈕不會真的送出去。標著「盲測題目」的 10 件是<a href="https://github.com/and910805/haoyanguang/blob/main/docs/benchmark.md">五輪測試</a>留下來的，評審看過也打過分；另外 14 件是為了這一頁新做的。</p>
+  <section class="group"><h2>開店的<span>8 件</span></h2>
+    <ul class="works">
+    <li class="work" id="umbrella">
+      <a class="shot" href="umbrella/"><picture><source media="(max-width: 640px)" srcset="img/umbrella-m.webp" width="585" height="1050"><img src="img/umbrella.webp" width="1120" height="700" loading="lazy" alt="阿滿修傘的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">修傘攤<i>盲測題目</i></p><h3><a href="umbrella/">阿滿修傘</a></h3>
+        <p class="ask"><b>他說</b>「阿滿在台南修傘四十年……換一支傘骨八十元……目標是讓人願意把壞掉的傘拿來修，不要丟掉。」</p><p class="made"><b>做出來</b>「傘」字就是一把壞掉的傘，有個「人」在外面淋雨。換好骨頭，他就跳回傘下。</p>
+        <details><summary>完整需求，風格是動態大字</summary><p>不要問我問題，直接做完。幫「阿滿修傘」做一頁式網站，單一 HTML 檔就好。阿滿在台南修傘四十年，攤位在東菜市場裡面，早上七點到十一點，星期一休息。換一支傘骨八十元，換傘布三百五十元起，大部分當天可以拿。也收別人不要的傘，拆零件再用。目標是讓人願意把壞掉的傘拿來修，不要丟掉。</p></details></div>
+    </li>
+    <li class="work" id="piano-tuner">
+      <a class="shot" href="piano-tuner/"><picture><source media="(max-width: 640px)" srcset="img/piano-tuner-m.webp" width="585" height="1050"><img src="img/piano-tuner.webp" width="1120" height="700" loading="lazy" alt="阿芬調音的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">鋼琴調音<i>盲測題目</i></p><h3><a href="piano-tuner/">阿芬調音</a></h3>
+        <p class="ask"><b>他說</b>「很多人家裡的鋼琴放了十年沒動，不知道還能不能救，阿芬可以先到府看，看一次五百元，決定要調就折抵。」</p><p class="made"><b>做出來</b>標題印在琴鍵上，字跟著走音的琴高高低低。按「調好之後」，一個一個站直。</p>
+        <details><summary>完整需求，風格是動態大字</summary><p>不要問我問題，直接做完。幫「阿芬調音」做一頁式網站，單一 HTML 檔就好。阿芬在台中幫人調鋼琴二十二年，直立鋼琴一次兩千二，平台鋼琴三千，大約兩個小時。台中市區到府，彰化要加三百元車馬費。很多人家裡的鋼琴放了十年沒動，不知道還能不能救，阿芬可以先到府看，看一次五百元，決定要調就折抵。目標是讓人約阿芬來看琴。</p></details></div>
+    </li>
+    <li class="work" id="bookshop">
+      <a class="shot" href="bookshop/"><picture><source media="(max-width: 640px)" srcset="img/bookshop-m.webp" width="585" height="1050"><img src="img/bookshop.webp" width="1120" height="700" loading="lazy" alt="摺角書店的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">二手書店</p><h3><a href="bookshop/">摺角書店</a></h3>
+        <p class="ask"><b>他說</b>「只收『前一個主人有摺過角或畫過線』的書，每本夾一張紙條，寫摺在哪一頁、那頁在講什麼。」</p><p class="made"><b>做出來</b>理髮店的圍布就是一頁書。看中哪一本，把它的角摺起來，到店裡好找。</p>
+        <details><summary>完整需求，風格是拼貼小誌</summary><p>不要問我問題，直接做完。幫嘉義的二手獨立書店「摺角書店」，在一棟老理髮廳裡，理髮椅還在，坐著可以看書。只收「前一個主人有摺過角或畫過線」的書，每本夾一張紙條，寫摺在哪一頁、那頁在講什麼。約 3,000 本，每本 80 到 200 元。週四到週日 13:00–20:00。每個月最後一個週六晚上七點有「唸一頁」，每個人帶一本書唸一頁，免費，最多 16 人。可以拿書來換，兩本換一本。目的是讓人想專程跑一趟。書名請用你自己編的，不要用真實作者。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 collage-zine（拼貼小誌）。</p></details></div>
+    </li>
+    <li class="work" id="scooter-garage">
+      <a class="shot" href="scooter-garage/"><picture><source media="(max-width: 640px)" srcset="img/scooter-garage-m.webp" width="585" height="1050"><img src="img/scooter-garage.webp" width="1120" height="700" loading="lazy" alt="怠速車業的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">機車行</p><h3><a href="scooter-garage/">怠速車業</a></h3>
+        <p class="ask"><b>他說</b>「最常見的客人是聽到怪聲音，不知道要不要緊，又怕被當盤子。希望他在網站上先搞懂那個聲音大概是什麼、還能不能騎、大概多少錢。」</p><p class="made"><b>做出來</b>照平常那樣轉油門、按煞車，在會響的那一刻，儀表就說可能是什麼、還能不能騎、大概多少錢。</p>
+        <details><summary>完整需求，風格是工業儀表</summary><p>不要問我問題，直接做完。幫台北萬華的機車行「怠速車業」，老闆做了 22 年，只修油車，各廠牌都修。特色是價目表全部公開，修之前先拍照傳給你看，換下來的零件會裝袋還你。換機油 250 起、煞車皮 350 起、皮帶 900 起、傳動系統保養 1,200 起，都含工。週一到週六 9:00–19:00，中午不休。最常見的客人是聽到怪聲音，不知道要不要緊，又怕被當盤子。希望他在網站上先搞懂那個聲音大概是什麼、還能不能騎、大概多少錢，再騎過來。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 industrial（工業儀表）。</p></details></div>
+    </li>
+    <li class="work" id="douhua">
+      <a class="shot" href="douhua/"><picture><source media="(max-width: 640px)" srcset="img/douhua-m.webp" width="585" height="1050"><img src="img/douhua.webp" width="1120" height="700" loading="lazy" alt="晚點豆花的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">宵夜豆花攤</p><h3><a href="douhua/">晚點豆花</a></h3>
+        <p class="ask"><b>他說</b>「晚上九點開到凌晨兩點，賣完就收……攤子在巷口路燈下，六張矮凳子。客人多半是下班很晚、讀書讀到半夜、睡不著的人。」</p><p class="made"><b>做出來</b>點凳子上的料，它自己跳進碗裡。配好一碗，照著念給老闆聽。</p>
+        <details><summary>完整需求，風格是手繪插畫</summary><p>不要問我問題，直接做完。幫台南的宵夜豆花攤「晚點豆花」，晚上九點開到凌晨兩點，賣完就收，週日休。一碗 45 元選三種料，料有花生、粉圓、紅豆、薏仁、芋圓、檸檬愛玉六種，冬天有薑湯加 5 元。豆花是下午四點開始煮豆漿點的，一天三桶。攤子在巷口路燈下，六張矮凳子。客人多半是下班很晚、讀書讀到半夜、睡不著的人。目的是讓人今天晚上就想去，也可以先在網站上配好自己那一碗，到現場直接念給老闆聽。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 hand-drawn（手繪插畫）。</p></details></div>
+    </li>
+    <li class="work" id="pomelo-farm">
+      <a class="shot" href="pomelo-farm/"><picture><source media="(max-width: 640px)" srcset="img/pomelo-farm-m.webp" width="585" height="1050"><img src="img/pomelo-farm.webp" width="1120" height="700" loading="lazy" alt="七十二欉的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">柚子果園</p><h3><a href="pomelo-farm/">七十二欉</a></h3>
+        <p class="ask"><b>他說</b>「祖父種的 72 棵老欉，樹齡都超過 40 年，一年只收一次……網站要讓人平常也想回來看樹現在在做什麼。」</p><p class="made"><b>做出來</b>樹冠中間留了一個文旦形狀的洞。拉過一年，開花、結果，白露那天剛好填滿。</p>
+        <details><summary>完整需求，風格是自然有機</summary><p>不要問我問題，直接做完。幫花蓮瑞穗的文旦果園「七十二欉」，祖父種的 72 棵老欉，樹齡都超過 40 年，一年只收一次，白露前後採，採完要放 7 到 10 天退水才好吃。10 斤一箱約 10 到 12 顆，850 元含運，一年大約 600 箱。可以認一棵樹：一年 6,800 元，那棵樹收的都是你的，大概 9 箱，也可以自己來採。現在是冬天，正在修枝施肥。目的是讓人先登記明年的箱數或認一棵樹。一年裡大部分時間沒有東西可以買，網站要讓人平常也想回來看樹現在在做什麼。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 organic（自然有機）。</p></details></div>
+    </li>
+    <li class="work" id="nail-studio">
+      <a class="shot" href="nail-studio/"><picture><source media="(max-width: 640px)" srcset="img/nail-studio-m.webp" width="585" height="1050"><img src="img/nail-studio.webp" width="1120" height="700" loading="lazy" alt="反光美甲的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">美甲工作室</p><h3><a href="nail-studio/">反光美甲</a></h3>
+        <p class="ask"><b>他說</b>「客人最煩的是照片跟實際光線下差很多。希望在網站上移動手指或滑鼠，就能看到那個顏色在光底下怎麼跑。」</p><p class="made"><b>做出來</b>「反光」剛好十畫，就用十片甲片排出來。滑鼠是燈，按一下，十片飛到手指上。</p>
+        <details><summary>完整需求，風格是千禧鉻金屬</summary><p>不要問我問題，直接做完。幫台北東區的美甲工作室「反光美甲」，只做鏡面、貓眼、金屬漸層這種會反光的款式，一次只接一位客人，兩位美甲師。單色鏡面 1,200 元 75 分鐘，貓眼 1,500 元 90 分鐘，十指不同款 2,400 元 150 分鐘，卸甲 300 元，做新的就免費。每天 12:00–21:00，要預約。客人最煩的是照片跟實際光線下差很多。希望在網站上移動手指或滑鼠，就能看到那個顏色在光底下怎麼跑。目的是讓人選好款式再預約。圖請自己畫，不要用照片。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 y2k-chrome（千禧鉻金屬）。</p></details></div>
+    </li>
+    <li class="work" id="florist">
+      <a class="shot" href="florist/"><picture><source media="(max-width: 640px)" srcset="img/florist-m.webp" width="585" height="1050"><img src="img/florist.webp" width="1120" height="700" loading="lazy" alt="禮拜三花店的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">訂閱花店</p><h3><a href="florist/">禮拜三花店</a></h3>
+        <p class="ask"><b>他說</b>「只在禮拜三送花……沒有照片，請用畫的，要畫得值得這個價錢。」</p><p class="made"><b>做出來</b>「禮拜三」的三，是三枝花。不要哪一枝，按一下，它就被抽走換一枝。</p>
+        <details><summary>完整需求，風格是靜奢</summary><p>不要問我問題，直接做完。幫台北大安的「禮拜三花店」，只在禮拜三送花。花農禮拜二半夜到花市，禮拜三早上配好，下午四點前送到。一季 12 次，小束 6,600 元，大束 10,800 元，也可以先試一次 650 元。每週花材不同，不能指定，但可以說不要什麼（例如對貓有毒的百合）。只送台北市與新北市的永和、板橋、新店。附的卡片寫這週的花叫什麼、可以放幾天、水要怎麼換。店裡沒有門市。客人多半是想讓家裡或辦公桌有花、但不想每次挑的人。沒有照片，請用畫的，要畫得值得這個價錢。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 quiet-luxury（靜奢）。</p></details></div>
+    </li>
+    </ul></section>
+  <section class="group"><h2>帶人出門的<span>6 件</span></h2>
+    <ul class="works">
+    <li class="work" id="vinyl-night">
+      <a class="shot" href="vinyl-night/"><picture><source media="(max-width: 640px)" srcset="img/vinyl-night-m.webp" width="585" height="1050"><img src="img/vinyl-night.webp" width="1120" height="700" loading="lazy" alt="一面之後的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">黑膠聆聽會<i>盲測題目</i></p><h3><a href="vinyl-night/">一面之後</a></h3>
+        <p class="ask"><b>他說</b>「每週五晚上八點的黑膠聆聽會，在我家客廳，一次八個人，一人一張椅子，從頭到尾聽完一張唱片……手機進門先放進抽屜。」</p><p class="made"><b>做出來</b>店名少了「一」，因為那一橫就是椅子底下的唱片。往下捲，它會變成抽屜、托盤，最後是一排椅子。</p>
+        <details><summary>完整需求，風格是動態大字</summary><p>不要問我問題，直接做完。幫台南的「一面之後」做一頁式網站，單一 HTML 檔就好。這是每週五晚上八點的黑膠聆聽會，在我家客廳，一次八個人，一人一張椅子，從頭到尾聽完一張唱片，只有翻面的時候可以講話。手機進門先放進抽屜。一個人六百，含一杯熱可可。聽哪張不先公布。下雨天照常，雨聲也算在裡面。目標是讓很久沒有好好聽完一張唱片的人來訂位。</p></details></div>
+    </li>
+    <li class="work" id="night-run">
+      <a class="shot" href="night-run/"><picture><source media="(max-width: 640px)" srcset="img/night-run-m.webp" width="585" height="1050"><img src="img/night-run.webp" width="1120" height="700" loading="lazy" alt="河堤夜跑的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">夜跑團<i>盲測題目</i></p><h3><a href="night-run/">河堤夜跑</a></h3>
+        <p class="ask"><b>他說</b>「很多人怕自己跑太慢被丟下，所以隊伍最後面一定有一個人陪你。目標是讓不敢跑的人第一次來。」</p><p class="made"><b>做出來</b>把自己的速度往慢的拉，隊伍跑遠了，陪你的那個人還在旁邊。</p>
+        <details><summary>完整需求，風格是動態大字</summary><p>不要問我問題，直接做完。幫「河堤夜跑」做一個活動頁，單一 HTML 檔就好。每週二、四晚上七點半，在高雄的中都濕地公園集合，跑五公里，一公里大概七分鐘，不收費，第一次來也可以。下雨看降雨機率，超過六成就取消。帶隊的是阿傑，跑了九年。很多人怕自己跑太慢被丟下，所以隊伍最後面一定有一個人陪你。目標是讓不敢跑的人第一次來。</p></details></div>
+    </li>
+    <li class="work" id="guesthouse">
+      <a class="shot" href="guesthouse/"><picture><source media="(max-width: 640px)" srcset="img/guesthouse-m.webp" width="585" height="1050"><img src="img/guesthouse.webp" width="1120" height="700" loading="lazy" alt="慢浪的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">海邊民宿<i>盲測題目</i></p><h3><a href="guesthouse/">慢浪</a></h3>
+        <p class="ask"><b>他說</b>「三間房，每間都看得到海……沒有電視，晚上很暗，可以看星星……目標是讓想放空的人來問房間。」</p><p class="made"><b>做出來</b>「浪」的三點水是三扇窗，一扇就是一間房，裡面的海會動。</p>
+        <details><summary>完整需求，風格是東方留白</summary><p>不要問我問題，直接做完。幫台東長濱的民宿「慢浪」做一頁式網站，單一 HTML 檔就好。三間房，每間都看得到海：一樓的「礁」兩個人住兩千八，二樓的「潮」兩個人住三千二、可以加一張床加六百，閣樓的「雲」四個人住四千八。含早餐，是老闆娘自己做的飯糰跟豆漿。下午三點入住，早上十一點退房。沒有電視，晚上很暗，可以看星星。離長濱市區開車十分鐘，沒有車不方便來。現在沒有照片。目標是讓想放空的人來問房間。</p></details></div>
+    </li>
+    <li class="work" id="tide-tour">
+      <a class="shot" href="tide-tour/"><picture><source media="(max-width: 640px)" srcset="img/tide-tour-m.webp" width="585" height="1050"><img src="img/tide-tour.webp" width="1120" height="700" loading="lazy" alt="潮間帶的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">生態導覽<i>盲測題目</i></p><h3><a href="tide-tour/">潮間帶</a></h3>
+        <p class="ask"><b>他說</b>「台東的潮間帶生態導覽，一次最多八個人，依退潮時間出團，兩小時，每人六百元。」</p><p class="made"><b>做出來</b>三個字是退潮後露出來的礁石，水位照當天的潮汐時間升降。</p>
+        <details><summary>完整需求，風格是動態大字</summary><p>不要問我問題，直接做完。幫「潮間帶」做一頁式網站，單一 HTML 檔就好。它是台東的潮間帶生態導覽，一次最多八個人，依退潮時間出團，兩小時，每人六百元，導覽員是在地長大的漁村居民。目標是讓人預約。</p></details></div>
+    </li>
+    <li class="work" id="climbing-gym">
+      <a class="shot" href="climbing-gym/"><picture><source media="(max-width: 640px)" srcset="img/climbing-gym-m.webp" width="585" height="1050"><img src="img/climbing-gym.webp" width="1120" height="700" loading="lazy" alt="沒關係抱石的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">抱石館</p><h3><a href="climbing-gym/">沒關係抱石</a></h3>
+        <p class="ask"><b>他說</b>「大部分人是第一次來、怕自己手沒力、怕掉下來很糗。目的是約新手體驗課。」</p><p class="made"><b>做出來</b>「係」的人字旁掛在牆上。手一鬆，他掉進軟墊，再自己爬回去。可以按按鈕叫他再掉一次。</p>
+        <details><summary>完整需求，風格是新粗獷</summary><p>不要問我問題，直接做完。幫高雄鹽埕的抱石館「沒關係抱石」，舊倉庫改的，牆高 4.2 公尺，不用繩子，底下是厚墊子。單次入場 350 元不限時，岩鞋租借 80 元，新手體驗課 600 元含鞋與 60 分鐘教練，每天 19:30 一班，一班 8 人。週一公休，其他天 12:00–23:00。每週三換一面牆的路線。路線用顏色分難度：黃、綠、藍、紅、黑。大部分人是第一次來、怕自己手沒力、怕掉下來很糗。目的是約新手體驗課。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 neo-brutalism（新粗獷）。</p></details></div>
+    </li>
+    <li class="work" id="cinema">
+      <a class="shot" href="cinema/"><picture><source media="(max-width: 640px)" srcset="img/cinema-m.webp" width="585" height="1050"><img src="img/cinema.webp" width="1120" height="700" loading="lazy" alt="重映戲院的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">老戲院</p><h3><a href="cinema/">重映戲院</a></h3>
+        <p class="ask"><b>他說</b>「只放公共領域的老默片，每場都有一位鋼琴師現場配樂……坐最後一排的『打瞌睡區』150 元，睡著沒關係。」</p><p class="made"><b>做出來</b>銀幕上的老片，上下顛倒映在鋼琴蓋上。按下去就有人彈琴，每次都不一樣。</p>
+        <details><summary>完整需求，風格是電影暗黑</summary><p>不要問我問題，直接做完。幫基隆的老戲院「重映戲院」，1968 年蓋的，只有一個廳 212 個位子，只放公共領域的老默片，每場都有一位鋼琴師現場配樂，所以每場聽起來都不一樣。這個月放三部：《月球旅行記》（1902，喬治・梅里葉）、《將軍號》（1926，巴斯特・基頓）、《大都會》（1927，佛列茲・朗）。週五、週六 19:30，週日 15:00。全票 280 元，學生與長輩 200 元，坐最後一排的「打瞌睡區」150 元，睡著沒關係。目的是讓沒看過默片的人願意來坐一次。畫面請自己畫，不要用劇照。片名、年份與導演要正確，其他查不到的不要寫。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 cinematic-dark（電影暗黑）。</p></details></div>
+    </li>
+    </ul></section>
+  <section class="group"><h2>靠專業吃飯的<span>4 件</span></h2>
+    <ul class="works">
+    <li class="work" id="kids-dentist">
+      <a class="shot" href="kids-dentist/"><picture><source media="(max-width: 640px)" srcset="img/kids-dentist-m.webp" width="585" height="1050"><img src="img/kids-dentist.webp" width="1120" height="700" loading="lazy" alt="換牙日兒童牙醫的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">兒童牙醫</p><h3><a href="kids-dentist/">換牙日兒童牙醫</a></h3>
+        <p class="ask"><b>他說</b>「第一次來不治療，只帶小孩坐椅子、數牙齒、認識器械……希望爸媽帶小孩一起看這個網站，看完小孩不怕。」</p><p class="made"><b>做出來</b>整個畫面是一張嘴。小孩一顆一顆點著數，搖搖的那顆會掉下來。拉到幾歲，就看到那時候換哪一顆。</p>
+        <details><summary>完整需求，風格是黏土軟萌</summary><p>不要問我問題，直接做完。幫新竹的兒童牙醫診所「換牙日兒童牙醫」。只看 0 到 12 歲，兩位醫師。第一次來不治療，只帶小孩坐椅子、數牙齒、認識器械，40 分鐘，掛號費 150 元。週二到週六 10:00–12:30、14:00–18:30，晚上不看，因為那時間小孩累了容易哭。會送一個小盒子裝掉下來的乳牙。家長最常問：什麼時候會換哪一顆。希望爸媽帶小孩一起看這個網站，看完小孩不怕。目的是讓人預約第一次的「數牙齒」。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 claymorphism（黏土軟萌）。</p></details></div>
+    </li>
+    <li class="work" id="labor-lawyer">
+      <a class="shot" href="labor-lawyer/"><picture><source media="(max-width: 640px)" srcset="img/labor-lawyer-m.webp" width="585" height="1050"><img src="img/labor-lawyer.webp" width="1120" height="700" loading="lazy" alt="準時下班勞動法律事務所的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">勞動律師</p><h3><a href="labor-lawyer/">準時下班勞動法律事務所</a></h3>
+        <p class="ask"><b>他說</b>「來的人通常很緊張，也怕被公司知道。希望他看完知道自己手上該先留什麼證據、現在還來不來得及。」</p><p class="made"><b>做出來</b>一棟加班的大樓，一格窗是一個月。燈還亮著，就還來得及。換成「違法調動」，只剩一格還全亮。</p>
+        <details><summary>完整需求，風格是編輯雜誌</summary><p>不要問我問題，直接做完。幫台中的「準時下班勞動法律事務所」，兩位律師，只接勞工這一方的案子：加班費、資遣、職災、違法調動。第一次諮詢 30 分鐘 1,500 元，之後委任可以全額折抵。平日 10:00–19:00，週二、週四到 21:00，因為客人要下班才能來。來的人通常很緊張，也怕被公司知道。希望他看完知道自己手上該先留什麼證據、現在還來不來得及，再決定要不要約。文字要像人講話，不要像法條，也不要保證勝訴。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 editorial（編輯雜誌）。</p></details></div>
+    </li>
+    <li class="work" id="architect">
+      <a class="shot" href="architect/"><picture><source media="(max-width: 640px)" srcset="img/architect-m.webp" width="585" height="1050"><img src="img/architect.webp" width="1120" height="700" loading="lazy" alt="十五坪建築師事務所的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">建築師</p><h3><a href="architect/">十五坪建築師事務所</a></h3>
+        <p class="ask"><b>他說</b>「客人手上通常有一塊阿公留下來、大家都說沒用的地。希望他輸入自己的地大概幾米寬幾米深，就能看到大概能變成什麼樣子。」</p><p class="made"><b>做出來</b>版面就是兩戶中間那條縫。拖開隔壁的牆，縫裡的房子跟著變寬、變矮，還多出院子。</p>
+        <details><summary>完整需求，風格是瑞士網格</summary><p>不要問我問題，直接做完。幫台北的「十五坪建築師事務所」，四個人，專門做很小的地：畸零地、狹長透天、頂樓以外的合法小屋，基地大多在 15 坪以下。做過 23 棟，最小的一塊地 6.8 坪。流程是先現勘一次 6,000 元，兩週後給一張「這塊地可以蓋什麼」的圖，要不要往下走再決定。設計費抓工程費的 8% 到 12%，從現勘到入住通常 18 到 26 個月。客人手上通常有一塊阿公留下來、大家都說沒用的地。希望他輸入自己的地大概幾米寬幾米深，就能看到大概能變成什麼樣子（要標明是示意，實際依法規與現勘）。作品沒有照片，請用圖說明，不要假裝有照片。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 swiss（瑞士網格）。</p></details></div>
+    </li>
+    <li class="work" id="data-rescue">
+      <a class="shot" href="data-rescue/"><picture><source media="(max-width: 640px)" srcset="img/data-rescue-m.webp" width="585" height="1050"><img src="img/data-rescue.webp" width="1120" height="700" loading="lazy" alt="先拔電資料救援的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">資料救援</p><h3><a href="data-rescue/">先拔電資料救援</a></h3>
+        <p class="ask"><b>他說</b>「來的人通常很慌，裡面是小孩的照片或論文。網站要先讓他停下來不要把資料弄得更糟，再告訴他下一步。」</p><p class="made"><b>做出來</b>照片正被一塊一塊蓋掉。把「電」字拖出來的那條插頭拔掉，它就停了。</p>
+        <details><summary>完整需求，風格是復古作業系統</summary><p>不要問我問題，直接做完。幫桃園的「先拔電資料救援」，救硬碟、隨身碟、手機、記憶卡，做了 15 年。檢測免費，2 個工作天內報價，救不回來不收錢。一般誤刪 2,500 元起，硬碟有異音要開盤 9,000 元起，手機泡水 6,000 元起。週一到週五 10:00–19:00，可以寄件。名字的意思是：東西壞掉第一件事是先拔電，不要一直重開機，不要自己下載救援軟體寫進去。來的人通常很慌，裡面是小孩的照片或論文。網站要先讓他停下來不要把資料弄得更糟，再告訴他下一步。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 retro-os（復古作業系統）。</p></details></div>
+    </li>
+    </ul></section>
+  <section class="group"><h2>店裡自己用的畫面<span>4 件</span></h2>
+    <ul class="works">
+    <li class="work tall" id="night-market">
+      <a class="shot" href="night-market/"><picture><source media="(max-width: 640px)" srcset="img/night-market-m.webp" width="585" height="1050"><img src="img/night-market.webp" width="585" height="1050" loading="lazy" alt="夜市記帳的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">攤位記帳 App<i>盲測題目</i></p><h3><a href="night-market/">夜市記帳</a></h3>
+        <p class="ask"><b>他說</b>「給夜市攤主記帳用，收攤後站著、單手、手上還有油的時候打開。要看到今天賣了多少……哪些東西快沒了明天要補。」</p><p class="made"><b>做出來</b>剩多少料直接畫在鐵盤裡。買冰塊，按一下就記好。</p>
+        <details><summary>完整需求</summary><p>不要問我問題，直接做完。做一個手機 App 的首頁畫面，單一 HTML 檔模擬就好，資料先用假的，但要標示是示範資料。這個 App 給夜市攤主記帳用，收攤後站著、單手、手上還有油的時候打開。要看到今天賣了多少、扣掉成本賺多少、哪些東西快沒了明天要補，還要能很快記一筆剛剛花掉的錢，例如買冰塊 120 元。</p></details></div>
+    </li>
+    <li class="work" id="vet-clinic">
+      <a class="shot" href="vet-clinic/"><picture><source media="(max-width: 640px)" srcset="img/vet-clinic-m.webp" width="1120" height="630"><img src="img/vet-clinic.webp" width="1120" height="630" loading="lazy" alt="動物醫院櫃台的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">動物醫院看診畫面<i>盲測題目</i></p><h3><a href="vet-clinic/">動物醫院櫃台</a></h3>
+        <p class="ask"><b>他說</b>「整天開著，邊接電話邊看……要看到現在輪到誰、誰在等、等多久……還要標出會咬人的。」</p><p class="made"><b>做出來</b>等越久，狗的身體就越長，一眼看出誰等太久。</p>
+        <details><summary>完整需求</summary><p>不要問我問題，直接做完。做一個動物醫院櫃台用的今日看診畫面，單一 HTML 檔，資料先用假的，但要標示是示範資料。用的人是櫃台助理，二三十歲，整天開著，邊接電話邊看，用 1920×1080 的螢幕。要看到現在輪到誰、誰在等、等多久、哪隻在打點滴或手術中、誰可以接回家要通知主人，還要標出會咬人的，以及貓跟狗要分開等。可以把一隻動物移到下一個狀態，按錯要能改回來。</p></details></div>
+    </li>
+    <li class="work" id="bakery-board">
+      <a class="shot" href="bakery-board/"><picture><source media="(max-width: 640px)" srcset="img/bakery-board-m.webp" width="1120" height="630"><img src="img/bakery-board.webp" width="1120" height="630" loading="lazy" alt="麵包店看板的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">麵包店廚房看板<i>盲測題目</i></p><h3><a href="bakery-board/">麵包店看板</a></h3>
+        <p class="ask"><b>他說</b>「用的人是三個師傅，手上常有麵粉，平常站在兩公尺外看，要按的時候才走過去，用指節按。」</p><p class="made"><b>做出來</b>字大到兩公尺外也看得到，按鈕大到能用指節按。牆上大螢幕用的，請用電腦打開。</p>
+        <details><summary>完整需求，風格是公共服務</summary><p>不要問我問題，直接做完。做一個麵包店廚房用的今日看板，單一 HTML 檔，資料先用假的，但要標示是示範資料。掛在牆上，27 吋觸控螢幕，1920×1080 全螢幕。用的人是三個師傅，手上常有麵粉，平常站在兩公尺外看，要按的時候才走過去，用指節按。要看到哪一盤現在該進爐、爐子裡的還要幾分鐘、哪些還在發酵要等到幾點、今天預訂的要留幾個、哪樣快賣完要補做。烤好了按一下就出爐，按錯要能改回來。</p></details></div>
+    </li>
+    <li class="work" id="community-kitchen">
+      <a class="shot" href="community-kitchen/"><picture><source media="(max-width: 640px)" srcset="img/community-kitchen-m.webp" width="585" height="1050"><img src="img/community-kitchen.webp" width="1120" height="700" loading="lazy" alt="共餐後台的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">社區共餐據點後台<i>盲測題目</i></p><h3><a href="community-kitchen/">共餐後台</a></h3>
+        <p class="ask"><b>他說</b>「使用者是據點的志工，多半五十歲以上，用一台舊筆電。每天早上要看：今天幾個人用餐、誰要送餐到家……」</p><p class="made"><b>做出來</b>照早上做事的順序排，誰該打電話關心，打完就標記。</p>
+        <details><summary>完整需求，風格是公共服務</summary><p>不要問我問題，直接做完。做一個社區共餐據點的後台首頁，單一 HTML 檔，資料先用假的，但要標示是示範資料。使用者是據點的志工，多半五十歲以上，用一台舊筆電。每天早上要看：今天幾個人用餐、誰要送餐到家、誰有飲食禁忌（例如糖尿病、不吃牛、吞嚥困難要切碎）、誰連續三天沒來需要打電話關心。志工打完電話要能標記完成。</p></details></div>
+    </li>
+    </ul></section>
+  <section class="group"><h2>做軟體的<span>2 件</span></h2>
+    <ul class="works">
+    <li class="work" id="indie-game">
+      <a class="shot" href="indie-game/"><picture><source media="(max-width: 640px)" srcset="img/indie-game-m.webp" width="585" height="1050"><img src="img/indie-game.webp" width="1120" height="700" loading="lazy" alt="末班貓的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">獨立遊戲</p><h3><a href="indie-game/">末班貓</a></h3>
+        <p class="ask"><b>他說</b>「玩家是一隻橘貓，在末班車開走以後的車站當站長，要把乘客掉的東西送回去……最好在網站上就能玩一小段。」</p><p class="made"><b>做出來</b>末班車開走，招牌的「車」跟著開出去，變成「貓」。貓只看得到腳，要靠鞋子認出東西是誰的。</p>
+        <details><summary>完整需求，風格是像素復古</summary><p>不要問我問題，直接做完。幫兩個人的獨立遊戲工作室「再試一次」，要替第一款遊戲《末班貓》做網站。玩家是一隻橘貓，在末班車開走以後的車站當站長，要把乘客掉的東西送回去：一支雨傘、一張考卷、一條圍巾。一個晚上大概 20 分鐘，總共 14 個晚上，沒有戰鬥，不會死掉，失敗就再試一次。PC 與 Mac，預計明年秋天，售價 290 元。支援繁體中文、英文、日文。目的是讓人留下信箱等試玩版。最好在網站上就能玩一小段，用鍵盤或手機點都可以。角色和畫面請自己畫，不要用別人的素材。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 retro-pixel（像素復古）。</p></details></div>
+    </li>
+    <li class="work" id="cron-tool">
+      <a class="shot" href="cron-tool/"><picture><source media="(max-width: 640px)" srcset="img/cron-tool-m.webp" width="585" height="1050"><img src="img/cron-tool.webp" width="1120" height="700" loading="lazy" alt="跑了沒的第一個畫面"></picture></a>
+      <div class="cap"><p class="kind">工程師的小工具</p><h3><a href="cron-tool/">跑了沒</a></h3>
+        <p class="ask"><b>他說</b>「客人是一個人顧好幾台機器的工程師，最怕的是三個月後才發現備份根本沒跑。目的是讓人複製安裝指令。」</p><p class="made"><b>做出來</b>名字就是答案：跑、了、沒，三個字亮哪幾個，就知道昨晚的備份怎麼了。</p>
+        <details><summary>完整需求，風格是終端機</summary><p>不要問我問題，直接做完。幫一個免費開源的小工具「跑了沒」，指令叫 paolemei。電腦上排好的定時工作（cron）如果沒跑、跑太久、跑完但失敗，它會傳訊息告訴你。單一執行檔，約 6 MB，Linux 與 macOS，不用帳號，資料不離開自己的機器，MIT 授權。用法是在原本的指令前面加 paolemei，例如 paolemei --name 每日備份 --every 1d -- ./backup.sh。可以通知到 Email、Slack、Discord 與任何 webhook。客人是一個人顧好幾台機器的工程師，最怕的是三個月後才發現備份根本沒跑。目的是讓人複製安裝指令。還沒公開發佈，安裝指令請用 example.com 的網址。做一頁式網站，單一 HTML 檔就好，手機和電腦都要好看。風格我想要 terminal（終端機）。</p></details></div>
+    </li>
+    </ul></section>
+</div>
+<section class="end"><div class="wrap">
+  <h2><span>沒看到你那一行？</span><span>跟 AI 說就好。</span></h2>
+  <div class="how"><p>上面每一件的「完整需求」都可以打開來抄。寫得出這四件事，就夠它開始做：</p>
+  <ol><li>你賣什麼、多少錢</li><li>什麼時候開、在哪裡</li><li>客人來之前最怕什麼</li><li>看完網站，你希望他做什麼</li></ol>
+  <p class="tip">想先看三種風格再選，就把開頭的「不要問我問題，直接做完」拿掉。</p>
+  <a class="btn" href="../#install">安裝好眼光</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="mark" href="../">好眼光</a><ul><li><a href="https://github.com/and910805/haoyanguang">GitHub</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/docs/benchmark.md">測試方法</a></li><li><a href="https://github.com/and910805/haoyanguang/blob/main/LICENSE">MIT 授權</a></li></ul></div></footer>
+<script type="application/json" id="data">{"vinyl-night":{"n":"一面之後","k":"黑膠聆聽會","m":"店名少了「一」，因為那一橫就是椅子底下的唱片。往下捲，它會變成抽屜、托盤，最後是一排椅子。","x":42},"umbrella":{"n":"阿滿修傘","k":"修傘攤","m":"「傘」字就是一把壞掉的傘，有個「人」在外面淋雨。換好骨頭，他就跳回傘下。","x":66},"night-run":{"n":"河堤夜跑","k":"夜跑團","m":"把自己的速度往慢的拉，隊伍跑遠了，陪你的那個人還在旁邊。","x":50},"piano-tuner":{"n":"阿芬調音","k":"鋼琴調音","m":"標題印在琴鍵上，字跟著走音的琴高高低低。按「調好之後」，一個一個站直。","x":50},"guesthouse":{"n":"慢浪","k":"海邊民宿","m":"「浪」的三點水是三扇窗，一扇就是一間房，裡面的海會動。","x":44},"night-market":{"n":"夜市記帳","k":"攤位記帳 App","m":"剩多少料直接畫在鐵盤裡。買冰塊，按一下就記好。","x":50},"tide-tour":{"n":"潮間帶","k":"生態導覽","m":"三個字是退潮後露出來的礁石，水位照當天的潮汐時間升降。","x":50},"vet-clinic":{"n":"動物醫院櫃台","k":"動物醫院看診畫面","m":"等越久，狗的身體就越長，一眼看出誰等太久。","x":50},"bakery-board":{"n":"麵包店看板","k":"麵包店廚房看板","m":"字大到兩公尺外也看得到，按鈕大到能用指節按。牆上大螢幕用的，請用電腦打開。","x":50},"community-kitchen":{"n":"共餐後台","k":"社區共餐據點後台","m":"照早上做事的順序排，誰該打電話關心，打完就標記。","x":50},"climbing-gym":{"n":"沒關係抱石","k":"抱石館","m":"「係」的人字旁掛在牆上。手一鬆，他掉進軟墊，再自己爬回去。可以按按鈕叫他再掉一次。","x":74},"bookshop":{"n":"摺角書店","k":"二手書店","m":"理髮店的圍布就是一頁書。看中哪一本，把它的角摺起來，到店裡好找。","x":50},"kids-dentist":{"n":"換牙日兒童牙醫","k":"兒童牙醫","m":"整個畫面是一張嘴。小孩一顆一顆點著數，搖搖的那顆會掉下來。拉到幾歲，就看到那時候換哪一顆。","x":50},"labor-lawyer":{"n":"準時下班勞動法律事務所","k":"勞動律師","m":"一棟加班的大樓，一格窗是一個月。燈還亮著，就還來得及。換成「違法調動」，只剩一格還全亮。","x":50},"scooter-garage":{"n":"怠速車業","k":"機車行","m":"照平常那樣轉油門、按煞車，在會響的那一刻，儀表就說可能是什麼、還能不能騎、大概多少錢。","x":50},"douhua":{"n":"晚點豆花","k":"宵夜豆花攤","m":"點凳子上的料，它自己跳進碗裡。配好一碗，照著念給老闆聽。","x":50},"pomelo-farm":{"n":"七十二欉","k":"柚子果園","m":"樹冠中間留了一個文旦形狀的洞。拉過一年，開花、結果，白露那天剛好填滿。","x":50},"indie-game":{"n":"末班貓","k":"獨立遊戲","m":"末班車開走，招牌的「車」跟著開出去，變成「貓」。貓只看得到腳，要靠鞋子認出東西是誰的。","x":50},"architect":{"n":"十五坪建築師事務所","k":"建築師","m":"版面就是兩戶中間那條縫。拖開隔壁的牆，縫裡的房子跟著變寬、變矮，還多出院子。","x":50},"cinema":{"n":"重映戲院","k":"老戲院","m":"銀幕上的老片，上下顛倒映在鋼琴蓋上。按下去就有人彈琴，每次都不一樣。","x":50},"nail-studio":{"n":"反光美甲","k":"美甲工作室","m":"「反光」剛好十畫，就用十片甲片排出來。滑鼠是燈，按一下，十片飛到手指上。","x":50},"data-rescue":{"n":"先拔電資料救援","k":"資料救援","m":"照片正被一塊一塊蓋掉。把「電」字拖出來的那條插頭拔掉，它就停了。","x":50},"cron-tool":{"n":"跑了沒","k":"工程師的小工具","m":"名字就是答案：跑、了、沒，三個字亮哪幾個，就知道昨晚的備份怎麼了。","x":50},"florist":{"n":"禮拜三花店","k":"訂閱花店","m":"「禮拜三」的三，是三枝花。不要哪一枝，按一下，它就被抽走換一枝。","x":50}}</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日看診</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312282b'/%3E%3Cpath d='M6 8l5 4h10l5-4v12c0 5-4 7-10 7S6 25 6 20z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap">
+<script>
+/* ───────── 設定區：上線前改這裡 ───────── */
+const CFG = {
+  clinic: '',                 // 醫院名稱，填了會出現在左上角
+  rooms: ['一診', '二診'],      // 診間名稱，一到三間最好看，四間以上這一塊會變成可以捲動
+  dogSide: 'left',            // 從櫃台看出去，狗坐哪一邊：'left' 或 'right'
+  longWait: 30,               // 等超過幾分鐘算太久，畫面上那條直線的位置
+};
+
+/* ───────── 示範資料：動物、姓氏、電話都是假的 ─────────
+   ago 是幾分鐘前進到這個狀態；left 是點滴還剩幾分鐘；keep 是要還給主人的東西；bite 寫了就代表會咬人 */
+const DEMO = [
+  { sur: '林', name: '麻糬', sp: '狗', breed: '柴犬', why: '打疫苗', at: 'wait', ago: 48, tel: '02-0000-0101' },
+  { sur: '陳', name: '黑輪', sp: '狗', breed: '米克斯', why: '皮膚癢', at: 'wait', ago: 34, tel: '02-0000-0102', bite: '量體溫會回頭' },
+  { sur: '吳', name: '布丁', sp: '狗', breed: '柯基', why: '耳朵臭', at: 'wait', ago: 21, tel: '02-0000-0103' },
+  { sur: '許', name: '豆漿', sp: '狗', breed: '馬爾濟斯', why: '剪指甲', at: 'wait', ago: 10, tel: '02-0000-0104' },
+  { sur: '郭', name: '阿肥', sp: '狗', breed: '法鬥', why: '拉肚子', at: 'wait', ago: 3, tel: '02-0000-0105' },
+  { sur: '周', name: '湯圓', sp: '貓', breed: '橘貓', why: '不吃飯', at: 'wait', ago: 41, tel: '02-0000-0106' },
+  { sur: '蔡', name: '小虎', sp: '貓', breed: '虎斑', why: '一直吐', at: 'wait', ago: 26, tel: '02-0000-0107', bite: '抱出籠子時會咬' },
+  { sur: '方', name: '麻吉', sp: '貓', breed: '布偶貓', why: '驅蟲', at: 'wait', ago: 14, tel: '02-0000-0108' },
+  { sur: '高', name: '襪子', sp: '貓', breed: '賓士貓', why: '打疫苗', at: 'wait', ago: 6, tel: '02-0000-0109' },
+  { sur: '黃', name: '饅頭', sp: '狗', breed: '臘腸狗', why: '後腳沒力', at: 'room', room: 0, ago: 14, tel: '02-0000-0110' },
+  { sur: '鄭', name: '年糕', sp: '貓', breed: '美國短毛貓', why: '脫水', at: 'drip', ago: 68, left: 12, tel: '02-0000-0111', keep: '外出籠' },
+  { sur: '曾', name: '可樂', sp: '狗', breed: '拉布拉多', why: '中暑', at: 'drip', ago: 35, left: 55, tel: '02-0000-0112', keep: '牽繩' },
+  { sur: '宋', name: '芝麻', sp: '狗', breed: '貴賓', why: '腸胃炎', at: 'drip', ago: 80, left: 40, tel: '02-0000-0113', keep: '牽繩', bite: '碰到腳會咬' },
+  { sur: '葉', name: '地瓜', sp: '貓', breed: '橘貓', why: '結紮', at: 'surgery', ago: 52, tel: '02-0000-0114', keep: '外出籠、毯子' },
+  { sur: '潘', name: '花捲', sp: '貓', breed: '三花貓', why: '結紮', at: 'ready', from: 'surgery', ago: 24, tel: '02-0000-0115', keep: '外出籠', calls: [[9, 0]] },
+  { sur: '蕭', name: '拿鐵', sp: '狗', breed: '黃金獵犬', why: '點滴', at: 'ready', from: 'drip', ago: 16, tel: '02-0000-0116', keep: '牽繩、水碗' },
+  { sur: '江', name: '奶茶', sp: '狗', breed: '比熊', why: '拔牙', at: 'ready', from: 'surgery', ago: 45, tel: '02-0000-0117', keep: '牽繩', calls: [[38, 1]] },
+  { sur: '杜', name: '小白', sp: '狗', at: 'gone', ago: 19, tel: '02-0000-0118' },
+  { sur: '施', name: '肉鬆', sp: '貓', at: 'gone', ago: 37, tel: '02-0000-0119' },
+  { sur: '洪', name: '米漿', sp: '貓', at: 'gone', ago: 58, tel: '02-0000-0120' },
+  { sur: '唐', name: '多多', sp: '狗', at: 'gone', ago: 83, tel: '02-0000-0121' },
+  { sur: '魏', name: '栗子', sp: '狗', at: 'gone', ago: 96, tel: '02-0000-0122' },
+  { sur: '彭', name: '仙草', sp: '狗', at: 'gone', ago: 118, tel: '02-0000-0123' },
+  { sur: '溫', name: '皮蛋', sp: '貓', at: 'gone', ago: 131, tel: '02-0000-0124' },
+];
+</script>
+<style>
+:root {
+  --ground: oklch(.948 .012 190);
+  --back: oklch(.868 .034 188);
+  --off: oklch(.898 .022 190);
+  --lit: oklch(.995 .002 190);
+  --ink: #12282b;
+  --ink-2: oklch(.41 .032 200);
+  --rule: oklch(.72 .03 195);
+  --red: oklch(.51 .195 28);
+  --act: oklch(.87 .168 92);
+  --drape: oklch(.6 .085 188);
+  --fluid: oklch(.76 .09 220);
+  --here: var(--ground);
+  --name: 132px;
+  --go: 84px;
+  --font: "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ease-enter: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: light; background: var(--ground); }
+body {
+  font: 500 15px/1.5 var(--font); color: var(--ink); background: var(--ground);
+  font-variant-numeric: tabular-nums; font-synthesis: none; line-break: strict;
+  -webkit-font-smoothing: antialiased; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto auto;
+}
+h1, h2, h3, b, strong { font-weight: 900; }
+em, i { font-style: normal; }
+ol, ul { list-style: none; padding: 0; }
+svg { display: block; overflow: visible; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 按鈕：實心、外框、黃 三種 */
+button {
+  font: 900 15px/1 var(--font); color: var(--ink); background: rgb(18 40 43 / .11); border: 0; border-radius: 8px; height: 36px; padding: 0 12px; white-space: nowrap; cursor: pointer;
+}
+button.solid { background: var(--ink); color: #fff; }
+button.act { background: var(--act); }
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover { background: var(--ink); color: #fff; }
+  button.solid:not(:disabled):hover { background: oklch(.36 .04 200); }
+  button.act:not(:disabled):hover { background: oklch(.82 .168 92); color: var(--ink); }
+}
+button:not(:disabled):active { transform: scale(.97); }
+button:disabled { color: oklch(.5 .025 200); background: none; padding: 0; cursor: default; font-weight: 500; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* 頁首 */
+.top { display: flex; align-items: center; gap: 20px; padding: 20px 32px 0; min-height: 64px; }
+.top h1 { font-size: 28px; line-height: 1.2; white-space: nowrap; }
+.top .clinic { font-size: 18px; }
+.top .date { font-size: 18px; white-space: nowrap; }
+.top .clock { font: 900 40px/1 var(--font); letter-spacing: .01em; }
+.demo { background: var(--ink); color: #fff; border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
+.find { margin-left: auto; position: relative; display: flex; align-items: center; gap: 12px; }
+.find label { white-space: nowrap; color: var(--ink-2); }
+.find input {
+  font: 500 18px/1 var(--font); color: var(--ink); width: 300px; height: 44px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: var(--lit); box-shadow: inset 0 0 0 1.5px var(--ink-2);
+}
+.find input::placeholder { color: oklch(.5 .025 200); font-size: 15px; }
+.hits {
+  position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); width: min(460px, calc(100vw - 40px)); background: var(--lit); border-radius: 14px; padding: 8px 20px;
+  box-shadow: 0 2px 4px rgb(18 40 43 / .12), 0 16px 40px rgb(18 40 43 / .22);
+}
+.hits li { padding: 12px 0; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: baseline; }
+.hits li + li { border-top: 1px solid var(--rule); }
+.hits b { font-size: 28px; line-height: 1.3; }
+.hits .say { font-size: 18px; }
+.hits .sub { grid-column: 1 / -1; color: var(--ink-2); }
+
+/* 上半：狗、診間、貓 */
+.front { display: grid; grid-template-columns: minmax(0, 1fr) 568px minmax(0, 1fr); gap: 28px; padding: 12px 32px 16px; min-height: 0; }
+.zone { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.zone > header { display: flex; align-items: baseline; gap: 12px; height: 44px; flex: none; }
+h2 { font-size: 28px; line-height: 1.3; }
+.zone > header p, .ready > header p { font-size: 18px; }
+.right > header { flex-direction: row-reverse; }
+
+.lane { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lane ol { position: relative; z-index: 1; overflow-y: auto; scrollbar-width: thin; min-height: 0; }
+.limit { position: absolute; top: -8px; bottom: 0; width: 0; border-left: 2px solid var(--rule); pointer-events: none; }
+.limit span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); color: var(--ink-2); white-space: nowrap; line-height: 1.4; }
+.wait {
+  position: relative; height: var(--row); display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--go); gap: 12px; align-items: end; padding-bottom: 7px;
+  border-bottom: 2px solid var(--rule);
+}
+.wait:last-child { border-bottom-color: var(--rule); }
+.right .wait { grid-template-columns: var(--go) minmax(0, 1fr) var(--name); }
+.right .who { order: 3; text-align: right; }
+.right .wait > button { order: 1; }
+.right .carry { order: 2; }
+.wait > button { align-self: center; padding: 0; }
+.who { align-self: center; min-width: 0; }
+.nm { font-size: 28px; line-height: 1.25; font-weight: 900; white-space: nowrap; display: block; }
+.nm i { font-weight: 500; }
+.meta { color: var(--ink-2); display: block; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carry { position: relative; align-self: end; margin-bottom: -7px; }
+.pet { color: var(--ink); width: max-content; }
+.bites .pet { color: var(--red); }
+.right .pet { margin-left: auto; }
+.mins { position: absolute; bottom: calc(37px * var(--s) + 3px); left: calc(27px * var(--s)); font-size: 28px; font-weight: 500; line-height: .82; white-space: nowrap; }
+.right .mins, .rtl .mins { left: auto; right: calc(27px * var(--s)); }
+.mins small { font-size: 15px; font-weight: 500; margin-left: 3px; }
+.mins.long { font-size: 40px; font-weight: 900; }
+.none { font-size: 18px; color: var(--ink-2); padding: 20px 0; }
+.right .none { text-align: right; }
+.tag { background: var(--red); color: #fff; font: 900 15px/1.5 var(--font); padding: 0 7px; border-radius: 5px; white-space: nowrap; display: inline-block; vertical-align: middle; }
+.tight { --s: .6; }
+.tight .nm { font-size: 18px; } .tight .meta { display: none; } .tight .wait > button { height: 30px; }
+.tight .mins, .tight .mins.long { font-size: 18px; }
+
+.rooms { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.room { --here: var(--lit); background: var(--lit); border-radius: 14px; padding: 14px 20px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; min-height: 212px; }
+.room > header { display: flex; gap: 12px; font-size: 18px; line-height: 1.4; height: 26px; }
+.room.rtl > header { flex-direction: row-reverse; }
+.room.off > header { justify-content: space-between; }
+.room .stage { flex: 1; display: flex; align-items: end; gap: 24px; border-bottom: 3px solid var(--ink); margin-bottom: 14px; min-height: 0; }
+.room .carry { margin: 0; flex: none; }
+.big { flex: 1; min-width: 0; padding-bottom: 8px; }
+.big b { font-size: 72px; line-height: 1.12; display: block; white-space: nowrap; }
+.big b.four { font-size: 60px; } .big b.five { font-size: 48px; }
+.big b i { font-weight: 500; }
+.big p { font-size: 18px; line-height: 1.4; }
+.big .warn { color: var(--red); font-weight: 900; }
+.rtl .big { order: -1; }
+.acts { display: flex; gap: 8px; flex: none; }
+.rtl .acts { justify-content: flex-start; }
+.room.off { background: var(--off); --here: var(--off); }
+.room.off .idle { flex: 1; min-height: 0; margin-top: 8px; display: flex; flex-direction: column; justify-content: end; gap: 8px; }
+.idle button { height: auto; min-height: 60px; padding: 10px 20px; display: flex; align-items: baseline; gap: 12px; text-align: left; border-radius: 10px; font-size: 18px; line-height: 1.3; font-weight: 500; }
+.idle button b { font-size: 28px; }
+.idle button.act { min-height: 76px; flex: 0 1 104px; align-items: center; }
+.idle button.act b { font-size: 40px; line-height: 1.2; }
+.idle button .r { margin-left: auto; }
+.idle button .tag { align-self: center; }
+
+.slim { overflow-y: auto; scrollbar-width: thin; grid-auto-rows: minmax(122px, 1fr) !important; }
+.slim .room { position: relative; padding: 8px 20px 10px; }
+.slim .room > header { height: 36px; align-items: center; }
+.slim .acts { position: absolute; top: 8px; right: 20px; } .slim .rtl .acts { right: auto; left: 20px; }
+.slim .stage { margin: 0; } .slim .big { padding: 0 0 4px; }
+.slim .rtl .big { text-align: right; } .slim .big b { font-size: 40px; line-height: 1; } .slim .big p { display: inline; font-size: 15px; } .slim .big p + p { margin-left: 8px; }
+.slim .idle { flex-direction: row !important; margin-top: 0 !important; } .slim .idle button { flex: 1 1 0; min-height: 0; padding: 4px 16px; flex-wrap: wrap; align-content: center; gap: 0 8px; }
+.slim .idle button b { font-size: 28px; } .slim .idle button { line-height: 1.2; } .slim .idle button > span:not(.tag, .r) { display: none; } .slim .idle button .r { margin: 0; flex-basis: 100%; }
+
+/* 下半：後場 */
+.rear { --here: var(--back); background: var(--back); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 14px 32px 14px; }
+.inside { display: flex; gap: 24px; min-width: 0; }
+.inside section { min-width: 0; }
+.inside header { display: flex; align-items: baseline; gap: 12px; height: 42px; } .inside header p { font-size: 18px; }
+.rail { border-top: 4px solid var(--ink); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(140px, 1fr); gap: 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.care { position: relative; height: 238px; display: flex; flex-direction: column; justify-content: end; }
+.care .scene { position: absolute; left: 0; top: 0; }
+.care .txt { position: absolute; left: 0; top: 10px; }
+.care .left { font-size: 28px; line-height: 1.25; } .care .left small { font-size: 18px; }
+.care .ask { display: flex; gap: 4px; margin-top: 4px; } .care .ask button { height: 28px; padding: 0 7px; font-weight: 500; background: oklch(.8 .036 188); }
+.care .txt { z-index: 1; }
+.care .acts { position: relative; gap: 6px; } .care .acts button { padding: 0 11px; } .narrow .acts button { padding: 0 8px; }
+.ready { min-width: 0; display: flex; flex-direction: column; }
+.ready > header { display: flex; align-items: baseline; gap: 12px; height: 42px; }
+.calls { --here: var(--act); background: var(--act); border-radius: 14px; padding: 4px 20px; }
+.told { padding: 4px 20px 0; }
+.home { display: grid; grid-template-columns: 96px 264px 236px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 76px; }
+.home + .home { border-top: 2px solid rgb(18 40 43 / .28); }
+.home .pet { align-self: end; margin-bottom: 0; }
+.home .sit { align-self: end; }
+.home .tel { font: 900 28px/1.25 var(--font); white-space: nowrap; display: block; }
+.home .acts { justify-content: flex-end; }
+.told .home { min-height: 74px; } .told .tel { font-weight: 500; }
+
+.small .home { min-height: 56px; } .small .meta { line-height: 1.2; } .small .nm, .small .tel { line-height: 1.15; }
+.mini .home { min-height: 42px; grid-template-columns: 48px 310px 330px minmax(0, 1fr); }
+.mini .home > div:nth-child(2), .mini .home > div:nth-child(3) { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.mini .meta { min-width: 0; } .mini .nm, .mini .tel { font-size: 18px; flex: none; } .mini .home button { height: 32px; }
+
+/* 頁尾：剛才按的 */
+.log { display: flex; align-items: center; gap: 24px; padding: 0 32px; min-height: 52px; background: var(--ground); }
+.log .say { flex: 0 0 auto; font-size: 18px; font-weight: 900; }
+.log ol { display: flex; flex-wrap: wrap; gap: 10px 28px; min-width: 0; flex: 1; }
+.slim { font-size: 18px; line-height: 1.9; }
+.log li { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.log li b { font-size: 18px; } .log li button { height: 32px; }
+.log time { color: var(--ink-2); }
+.log .gone { margin-left: auto; font-size: 18px; white-space: nowrap; }
+
+dialog { border: 0; border-radius: 14px; padding: 0; margin: auto; width: min(720px, calc(100vw - 32px)); max-height: min(760px, calc(100dvh - 48px)); color: var(--ink); background: var(--lit); box-shadow: 0 24px 80px rgb(18 40 43 / .4); }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgb(18 40 43 / .5); }
+dialog header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 12px; }
+dialog ol { overflow-y: auto; padding: 0 24px; }
+dialog li { display: grid; grid-template-columns: 56px 112px 1fr auto; gap: 12px; align-items: center; min-height: 48px; border-top: 1px solid var(--rule); }
+dialog li b { font-size: 18px; } dialog li time { color: var(--ink-2); } dialog li button { height: 32px; }
+dialog footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 24px 20px; border-top: 1px solid var(--rule); color: var(--ink-2); }
+
+.dim { opacity: .22; }
+.found .nm, .found .big b { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 6px; }
+.missing { position: fixed; z-index: 9; inset: 0 0 auto; background: var(--act); padding: 10px 32px; font-size: 18px; }
+
+/* 櫃台螢幕：一個畫面看完，不捲動 */
+@media (min-width: 1560px) { .hits { top: -4px; right: calc(100% + 16px); width: 480px; } }
+@media (min-width: 1560px) and (min-height: 890px) {
+  .log ol { height: 32px; overflow: hidden; }
+  body { height: 100dvh; overflow: hidden; grid-template-rows: auto minmax(0, 1fr) 312px auto; }
+  .list { overflow-y: auto; flex: 1; min-height: 0; scrollbar-width: thin; }
+  .room { min-height: 0; }
+}
+@media (max-width: 1559px) {
+  .front { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mid { grid-column: 1 / -1; grid-row: 1; }
+  .rooms { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .rear { grid-template-columns: minmax(0, 1fr); }
+  .ready { order: -1; }
+  .find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .log { flex-wrap: wrap; padding-block: 10px; } .log ol { flex-wrap: wrap; gap: 8px 28px; flex-basis: 100%; order: 3; }
+}
+@media (max-width: 1100px) { .top { flex-wrap: wrap; gap: 10px 16px; } .find { margin: 0; flex: 1 1 100%; } .find input { width: 100%; } }
+@media (max-width: 900px) {
+  .top { padding: 16px 20px 0; }
+  .front, .rear { grid-template-columns: minmax(0, 1fr); padding-inline: 20px; }
+  .rooms { grid-auto-flow: row; grid-auto-rows: auto; } .room.off { min-height: 0; }
+  .inside { flex-direction: column; } .inside section { flex: none !important; }
+  .rail { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); overflow: visible; row-gap: 20px; }
+  .home { grid-template-columns: 84px minmax(0, 1fr); padding: 12px 0; } .home .acts { justify-content: flex-start; } .home > div:nth-child(3) { grid-column: 2; } .home > .acts { grid-column: 2; }
+  .log { padding-inline: 20px; } .log ol { flex-direction: column; } .log li { flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .wait, .right .wait { grid-template-columns: minmax(0, 1fr) var(--go); height: auto; padding-top: 12px; row-gap: 6px; }
+  .wait .who { order: 1; } .wait > button, .right .wait > button { order: 2; } .carry, .right .carry { order: 3; grid-column: 1 / -1; padding-top: 14px; }
+  .right .who { order: 1; text-align: left; } .right > header { flex-direction: row; } .right .none { text-align: left; }
+  .limit { display: none; }
+  .room .stage { flex-direction: column; align-items: flex-start; gap: 20px; } .rtl .big { order: 0; } .rtl .stage .carry { align-self: flex-end; } .room .big { order: -1; }
+  .acts { flex-wrap: wrap; } .front, .rear { overflow-x: clip; } .ready > header { flex-wrap: wrap; height: auto; padding-bottom: 8px; column-gap: 12px; row-gap: 0; }
+  .home > div:nth-child(3), .home > .acts { grid-column: 1 / -1; }
+  .idle button { flex-wrap: wrap; gap: 0 12px; } .idle button .r { margin: 0; }
+  dialog li { grid-template-columns: 52px 1fr auto; } dialog li span { grid-column: 2; grid-row: 2; margin: -8px 0 8px; }
+  dialog footer { flex-direction: column; align-items: flex-start; }
+}
+
+/* 同一台螢幕開 125% 縮放時（視窗變成 1536 寬），縮回原本大小，一樣一個畫面看完 */
+@media (min-width: 1500px) and (max-width: 1559px) and (min-height: 712px) and (min-resolution: 1.2dppx) {
+  html { zoom: .8; }
+  .front { grid-template-columns: minmax(0, 1fr) 568px minmax(0, 1fr); } .mid { grid-column: auto; grid-row: auto; } .rooms { grid-auto-flow: row; }
+  .rear { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ready { order: 0; }
+  .log { flex-wrap: nowrap; padding-block: 0; } .log ol { flex-basis: 0; order: 0; gap: 10px 28px; }
+  .log ol { height: 32px; overflow: hidden; }
+  body { height: 125dvh; overflow: hidden; grid-template-rows: auto minmax(0, 1fr) 312px auto; }
+  .list { overflow-y: auto; flex: 1; min-height: 0; scrollbar-width: thin; }
+  .room { min-height: 0; }
+}
+</style>
+</head>
+<body>
+<p class="missing" id="missing" hidden></p>
+<header class="top">
+  <h1>今日看診</h1><span class="clinic" id="clinic" hidden></span>
+  <span class="clock" id="clock"></span><span class="date" id="date"></span>
+  <span class="demo">示範資料，動物和電話都是假的</span>
+  <div class="find"><label for="q">接電話找動物</label><input id="q" type="search" autocomplete="off" placeholder="找動物：名字、姓，或電話末三碼" aria-describedby="hits"><ul class="hits" id="hits" aria-live="polite" hidden></ul></div>
+</header>
+<main class="front">
+  <section class="zone left" id="left" aria-label="左邊候診區"></section>
+  <section class="zone mid" id="mid" aria-label="診間"></section>
+  <section class="zone right" id="right" aria-label="右邊候診區"></section>
+</main>
+<div class="rear"><div class="inside" id="inside"></div><section class="ready" id="ready" aria-label="可以接回"></section></div>
+<footer class="log"><p class="say" id="say" role="status"></p><ol id="recent"></ol><span class="gone" id="gone"></span><button type="button" id="openAll">今天的紀錄</button></footer>
+<dialog id="all" aria-labelledby="allT"><header><h2 id="allT">今天的紀錄</h2><button type="button" id="closeAll">關閉</button></header><ol id="allList"></ol><footer><span>每隻動物最後一步都可以改回來</span><button type="button" id="reset">重設示範資料</button></footer></dialog>
+<script>
+/* 動物剪影：同一條地面線 y=64、同一種圓頭粗線、同一個側面視角。
+   c = 身體顏色，g = 挖空顏色（跟底色一樣） */
+const Pets = (() => {
+  const S = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const F = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`;
+  const at = (x, y, s) => `<g transform="translate(${x} ${y})">${s}</g>`;
+
+  // 狗頭，原點在脖子根部
+  const dogHead = (c, g, mood) => {
+    const ear = `M-1 -17 C-9 -16 -12 -6 -11 4 C-10.5 11 -4 12 -1 6 C2 0 5 -6 5 -12 C5 -16 3 -18 -1 -17Z`;
+    const neck = F('M-18 14 C-12 4 -10 -8 -4 -16 C2 -23 14 -23 19 -17 L14 4 C8 10 6 16 4 26 Z', c);
+    if (mood === 'bite') return neck +
+      F('M-4 -16 C2 -24 13 -24 19 -19 L38 -21 C43 -21 44 -14 40 -12.5 L37.5 -7.5 L34 -11.5 L30.5 -6 L27 -10 L23 -4.5 L18 -6 L16 -3 L21 3 L24 -1.5 L27.5 4.5 L31 1 L33 6 C35 9 31 12 27 11.5 L12 9 L-2 6 Z', c) +
+      S('M10 -15.5 L17 -12.5', 2.6, g) + F(ear, c, `stroke="${g}" stroke-width="2.4"`);
+    return neck +
+      F('M-4 -16 C2 -24 14 -23 20 -16 C26 -13 33 -12 39 -10 C44 -8 43 0 37 1 C29 3 20 4 12 6 L-2 6 Z', c) +
+      (mood === 'sleep' ? S('M11 -9 C13 -7 16 -7 18 -9', 2.2, g) : `<circle cx="14.5" cy="-10.5" r="2.1" fill="${g}"/>`) +
+      F(ear, c, `stroke="${g}" stroke-width="2.4"`);
+  };
+  // 貓頭，正面看你
+  const catHead = (c, g, mood) => {
+    if (mood === 'bite') return F('M-14 -5 C-17 -9 -20 -15 -21 -19.500 C-21.500 -21.500 -20 -23 -18 -22.300 L-4 -17.300 C2 -18.800 8 -18.800 14 -17.300 L28 -22.300 C30 -23 31.500 -21.500 31 -19.500 C30 -15 27 -9 24 -5 C24 7 16 13 5 13 C-6 13 -14 7 -14 -5Z', c) +
+      S('M-7 -8 L0 -4.5 M17 -8 L10 -4.5', 2.8, g) + F('M-3 1 C1 -1 9 -1 13 1 C13 8 9 10 5 10 C1 10 -3 8 -3 1Z', g) + F('M-1 .4 L3 .2 L1 5Z M11 .4 L7 .2 L9 5Z', c);
+    return F('M-13 -24 C-13 -26 -11 -26.500 -9.500 -25 L-2 -17.500 C2 -18.500 8 -18.500 12 -17.500 L19.500 -25 C21 -26.500 23 -26 23 -24 L24 -4 C24 7 16 13 5 13 C-6 13 -14 7 -14 -4Z', c) +
+      (mood === 'sleep' ? S('M-7 -4 C-5 -1.500 -1 -1.500 1 -4 M9 -4 C11 -1.500 15 -1.500 17 -4', 2.2, g)
+        : `<ellipse cx="-2.500" cy="-4" rx="2.300" ry="3" fill="${g}"/><ellipse cx="12.500" cy="-4" rx="2.300" ry="3" fill="${g}"/>` + F('M3.200 1.500 H6.800 L5 3.600Z', g));
+  };
+  const head = (sp, c, g, mood) => sp === '狗' ? dogHead(c, g, mood) : catHead(c, g, mood);
+
+  // 站著：len 是身體多拉長幾 px。回傳鼻尖位置，數字接在後面
+  const stand = (sp, len, c, g, mood) => {
+    const b = 20, e = b + 62 + len;
+    if (sp === '狗') return { w: e + 38, s:
+      S(`M${b + 5} 34 C${b - 4} 30 ${b - 11} 22 ${b - 12} 11`, 6.5, c) +
+      F(`M${b + 12} 27 H${e - 8} C${e + 4} 27 ${e + 6} 34 ${e + 5} 42 C${e + 4} 51 ${e - 4} 55 ${e - 14} 55 H${b + 12} C${b - 3} 55 ${b - 3} 27 ${b + 12} 27Z`, c) +
+      [b + 3, b + 17, e - 22, e - 7].map(x => F(`M${x} 44 H${x + 10} V58 C${x + 13} 58 ${x + 14} 60 ${x + 14} 64 H${x + 1} C${x} 64 ${x} 63 ${x} 62Z`, c)).join('') +
+      at(e - 4, 24, dogHead(c, g, mood)), tx: b + 6, tw: e - b - 24, ty: 46 };
+    return { w: e + 24, s:
+      S(mood === 'bite' ? `M${b + 4} 36 C${b - 10} 34 ${b - 12} 20 ${b - 8} 8` : `M${b + 4} 36 C${b - 8} 34 ${b - 14} 22 ${b - 10} 12 C${b - 8} 6 ${b - 2} 5 ${b} 9`, mood === 'bite' ? 11 : 6.5, c) +
+      F(`M${b + 11} 29 H${e - 6} C${e + 4} 29 ${e + 6} 34 ${e + 5} 41 C${e + 4} 49 ${e - 4} 53 ${e - 12} 53 H${b + 11} C${b - 2} 53 ${b - 2} 29 ${b + 11} 29Z`, c) +
+      [b + 2, b + 13, e - 17, e - 6].map(x => F(`M${x} 42 H${x + 8} V59 C${x + 10.500} 59 ${x + 11} 61 ${x + 11} 64 H${x + 1} C${x} 64 ${x} 63 ${x} 62Z`, c)).join('') +
+      at(e - 5, 27, catHead(c, g, mood)), tx: b + 4, tw: e - b - 26, ty: 47 };
+  };
+  // 趴著：打點滴、手術用。前腳往前伸，好接管子
+  const lie = (sp, c, g, mood) => sp === '狗'
+    ? { w: 134, leg: [104, 56], s: S('M14 58 C4 60 0 54 -4 50', 6.5, c) + F('M12 64 C2 64 2 34 24 33 H66 C82 33 88 40 88 52 V64Z', c) + F('M70 54 H112 C117 54 118 64 113 64 H70Z', c) + at(80, 36, dogHead(c, g, mood)) }
+    : { w: 120, leg: [104, 57], s: S('M16 59 C2 62 -4 52 2 46', 6.5, c) + F('M12 64 C2 64 4 36 26 35 H66 C82 35 86 42 86 52 V64Z', c) + F('M68 56 H110 C115 56 116 64 111 64 H68Z', c) + at(76, 37, catHead(c, g, mood)) };
+  // 坐著：等主人來接
+  const sit = (sp, c, g, mood, wear, wrap) => {
+    const dog = sp === '狗', hx = dog ? 42 : 36, hy = dog ? 24 : 26;
+    const cone = dog
+      ? `<path d="M${hx - 9} ${hy - 20} L${hx + 45} ${hy - 40} C${hx + 54} ${hy - 20} ${hx + 54} ${hy + 6} ${hx + 45} ${hy + 26} L${hx - 3} ${hy + 12}Z" fill="${wear}" fill-opacity=".62" stroke="${c}" stroke-width="2.600" stroke-linejoin="round"/>`
+      : `<circle cx="${hx + 5}" cy="${hy - 5}" r="28" fill="${wear}" fill-opacity=".62" stroke="${c}" stroke-width="2.600"/>`;
+    const body = dog
+      ? S('M14 60 C4 62 -2 58 -6 52', 6.5, c) + F('M8 64 C2 48 14 34 28 24 C34 18 46 22 48 32 V58 C51 58 52 60 52 64 H38 V54 L34 64Z', c)
+      : S('M14 60 C0 64 -8 56 -4 48', 6.5, c) + F('M8 64 C2 50 14 38 24 32 C32 27 46 30 47 38 V59 C50 59 51 61 51 64 H38 V54 L34 64Z', c);
+    const band = wrap ? `<rect x="36.500" y="48" width="13" height="8.500" rx="1.500" fill="${wrap}"/>` : '';
+    return { w: dog ? 90 : 72, s: body + (wear && !dog ? cone : '') + at(hx, hy, head(sp, c, g, mood)) + band + (wear && dog ? cone : '') };
+  };
+  return { stand, lie, sit };
+})();
+
+/* ───────── 狀態 ───────── */
+const $ = s => document.querySelector(s), MIN = 6e4;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const q = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)');
+let shift = 0; // ?now=23:58 可以假裝現在是幾點，測試用
+if (/^\d\d?:\d\d$/.test(q.get('now') || '')) { const d = new Date(), [h, m] = q.get('now').split(':'); d.setHours(h, m, 0, 0); shift = d - Date.now(); }
+const now = () => Date.now() + shift, mins = t => Math.max(0, Math.floor((now() - t) / MIN));
+const hm = t => new Date(t).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+const full = p => p.sur + p.name, OTHER = { 狗: '貓', 貓: '狗' };
+
+let roomScale = 1.5, pets = [], events = [], said = '', find = '', lastPress = 0;
+const KEEP = ['at', 'since', 'room', 'until', 'from', 'calls'];
+const snap = p => JSON.parse(JSON.stringify(Object.fromEntries(KEEP.map(k => [k, p[k] ?? null]))));
+const log = (p, text, before, t = now()) => events.unshift({ id: `${t}-${p.id}-${events.length}`, pet: p.id, t, text, before });
+
+function seed() {
+  const T = now(); events = []; said = '';
+  pets = DEMO.map((d, i) => ({ ...d, id: 'p' + i, since: T - d.ago * MIN, until: d.left ? T + d.left * MIN : null, calls: (d.calls || []).map(([a, ok]) => ({ t: T - a * MIN, ok: !!ok })) }));
+  const did = { room: p => `請進${CFG.rooms[p.room]}`, drip: () => '打點滴', surgery: () => '進手術', ready: () => '可以接回', gone: () => '看完離開' };
+  const was = { room: 'wait', drip: 'room', surgery: 'room', gone: 'room' };
+  for (const p of pets) {
+    if (p.at === 'wait') continue;
+    const before = { at: p.at === 'ready' ? p.from : was[p.at], since: p.since - 17 * MIN, room: 0, until: null, from: null, calls: [] };
+    log(p, did[p.at](p), before, p.since);
+    for (const c of p.calls) log(p, c.ok ? '通知到了' : '沒人接', { ...snap(p), calls: [] }, c.t);
+  }
+  events.sort((a, b) => b.t - a.t);
+}
+const store = { // 重新整理不會不見，關掉分頁再開就是全新的示範資料
+  save() { try { sessionStorage.setItem('board', JSON.stringify({ pets, events, test: q.get('now') })); } catch {} },
+  load() { try { const d = JSON.parse(sessionStorage.getItem('board')); if (d?.pets?.length && d.test === q.get('now')) { ({ pets, events } = d); return true; } } catch {} return false; },
+};
+
+/* ───────── 查詢 ───────── */
+const inState = at => pets.filter(p => p.at === at).sort((a, b) => a.since - b.since);
+const queue = sp => inState('wait').filter(p => p.sp === sp);
+const freeRoom = () => CFG.rooms.findIndex((_, i) => !pets.some(p => p.at === 'room' && p.room === i));
+const told = p => p.calls.some(c => c.ok);
+const lastCall = p => p.calls.at(-1);
+const toCall = () => inState('ready').filter(p => !told(p)).sort((a, b) => (lastCall(a)?.t ?? a.since) - (lastCall(b)?.t ?? b.since) || a.since - b.since);
+const latest = id => events.find(e => e.pet === id);
+const matches = p => { const s = find.trim().toLowerCase(), n = s.replace(/\D/g, ''); return full(p).includes(s) || (n.length >= 2 && p.tel.replace(/\D/g, '').endsWith(n)); };
+function where(p) { // 電話裡可以直接唸出來的一句
+  const m = mins(p.since);
+  if (p.at === 'wait') return `${p.sp}這邊第 ${queue(p.sp).indexOf(p) + 1} 隻，等了 ${m} 分`;
+  if (p.at === 'room') return `在${CFG.rooms[p.room]}，看了 ${m} 分`;
+  if (p.at === 'drip') return !p.until ? `打點滴，打了 ${m} 分` : p.until > now() ? `打點滴，剩 ${left(p)} 分，約 ${hm(p.until)} 打完` : '點滴打完了，等醫師看';
+  if (p.at === 'surgery') return `手術中，${hm(p.since)} 開始`;
+  if (p.at === 'ready') return told(p) ? '可以接回，已經通知到主人' : '可以接回，還沒通知到主人';
+  return `${hm(p.since)} 已經離開`;
+}
+const left = p => Math.max(0, Math.ceil((p.until - now()) / MIN));
+
+/* ───────── 動作 ───────── */
+function move(p, at, text, extra = {}) {
+  const before = snap(p);
+  Object.assign(p, { at, since: now(), room: null, until: null, from: null, calls: [] }, extra);
+  log(p, text, before); said = '';
+}
+const DO = {
+  call(p, i) { const r = i != null ? +i : freeRoom(); if (r < 0) return; move(p, 'room', `請進${CFG.rooms[r]}`, { room: r }); return { enter: p.id }; },
+  drip(p) { move(p, 'drip', '打點滴'); },
+  surgery(p) { move(p, 'surgery', '進手術'); },
+  leave(p) { move(p, 'gone', '看完離開'); },
+  ready(p) { move(p, 'ready', '可以接回', { from: p.at }); },
+  est(p, n) { const b = snap(p); p.until = p.since + n * MIN; if (p.until < now()) p.until = now() + n * MIN; log(p, `點滴打到 ${hm(p.until)}`, b); said = ''; },
+  told(p) { const b = snap(p); p.calls.push({ t: now(), ok: true }); log(p, '通知到了', b); said = ''; },
+  miss(p) { const b = snap(p); p.calls.push({ t: now(), ok: false }); log(p, '沒人接', b); said = ''; },
+  home(p) { move(p, 'gone', '接走了'); },
+  undo(p) {
+    const e = latest(p.id); if (!e) return; const b = structuredClone(e.before);
+    if (b.at === 'room') {
+      const busy = i => pets.find(x => x !== p && x.at === 'room' && x.room === i);
+      if (busy(b.room)) { const f = freeRoom(); if (f < 0) { said = `診間都有動物，先移走一隻，${full(p)}才回得去`; return; } b.room = f; }
+    }
+    Object.assign(p, b); events.splice(events.indexOf(e), 1);
+    said = /^(通知到了|沒人接|點滴打到)/.test(e.text) ? `${full(p)}的「${e.text}」取消了` : `${full(p)}改回來了，${where(p)}`;
+  },
+};
+function press(btn) {
+  const { do: act, id, arg } = btn.dataset, p = pets.find(x => x.id === id);
+  if (!p || performance.now() - lastPress < 350) return; // 連按兩下只算一下，才不會叫到下一隻
+  lastPress = performance.now();
+  const fx = DO[act](p, arg); store.save(); render(); if (fx?.enter) enter(p);
+}
+
+/* ───────── 畫面 ───────── */
+const cls = (...a) => a.filter(Boolean).join(' ');
+const mark = p => find.trim() && pets.some(matches) ? (matches(p) ? 'found' : 'dim') : '';
+const B = (act, p, text, kind = '', arg) => `<button type="button" class="${kind}" data-do="${act}" data-id="${p.id}"${arg != null ? ` data-arg="${arg}"` : ''} data-key="${act}-${p.id}${arg ?? ''}">${text}<span class="vh">，${esc(full(p))}</span></button>`;
+const nm = p => `<i>${esc(p.sur)}</i>${esc(p.name)}`;
+const about = p => esc([p.breed, p.why].filter(Boolean).join('，'));
+const tag = p => p.bite ? '<span class="tag">會咬人</span>' : '';
+const svg = (o, s, flip, inner = '') => `<svg aria-hidden="true" width="${(o.w * s).toFixed(1)}" height="${(64 * s).toFixed(1)}" viewBox="0 0 ${o.w.toFixed(1)} 64"><g${flip ? ` transform="translate(${o.w.toFixed(1)} 0) scale(-1 1)"` : ''}>${o.s}</g>${inner}</svg>`;
+function standing(p, len, s, flip, word = true) { // 會咬人三個字寫在身上，列變矮放不下時改寫在鼻子前面
+  const o = Pets.stand(p.sp, len, 'currentColor', 'var(--here)', p.bite ? 'bite' : ''), x = o.tx + o.tw / 2;
+  return svg(o, s, flip, p.bite && !word ? `<text x="${flip ? -8 : (o.w + 8).toFixed(1)}" y="40" text-anchor="${flip ? 'end' : 'start'}" fill="currentColor" font-size="${(15 / s).toFixed(2)}" font-weight="900">會咬人</text>` : p.bite ? `<text x="${(flip ? o.w - x : x).toFixed(1)}" y="${o.ty - .5}" text-anchor="middle" fill="#fff" font-size="${(15 / s).toFixed(2)}" font-weight="900">會咬人</text>` : '');
+}
+const BASE = { 狗: 120, 貓: 106 };
+const flipOf = sp => (sp === '狗') !== (CFG.dogSide === 'left');
+
+function sides() {
+  const L = CFG.dogSide === 'left' ? '狗' : '貓', nL = queue('狗').length, nC = queue('貓').length;
+  const box = $('#left'), laneH = box.clientHeight - 44, fixed = getComputedStyle(document.body).overflowY === 'hidden';
+  const most = Math.max(nL, nC, 1), row = fixed ? Math.min(112, Math.max(46, Math.floor((laneH - 2) / Math.max(most, 4)))) : innerWidth <= 560 ? 116 : 88;
+  const tight = row < 66, name = tight ? 96 : 132, w = (innerWidth <= 560 ? box.clientWidth : box.clientWidth - name - 84 - 24) - (tight ? 56 : 0);
+  const s = tight ? .6 : Math.min(1.3, Math.max(.9, (row - 20) / 64), w * .5 / 120);
+  const longest = Math.max(0, ...inState('wait').map(p => mins(p.since))), span = Math.max(60, Math.ceil(longest / 30) * 30);
+  const k = (w - 120 * s - 6) / span;
+  for (const [id, sp] of [['left', L], ['right', OTHER[L]]]) {
+    const list = queue(sp), free = freeRoom(), flip = id === 'right', x = name + 12 + BASE[sp] * s + CFG.longWait * k;
+    const over = list.filter(p => mins(p.since) >= CFG.longWait).length;
+    put('#' + id, `<header><h2>${sp}</h2>${list.length ? `<p>${list.length} 隻在等</p>` : ''}</header>
+      <div class="lane${tight ? ' tight' : ''}" style="--row:${row}px;--name:${name}px;--s:${s.toFixed(3)}">
+      ${list.length ? `<div class="limit" style="${flip ? 'right' : 'left'}:${x.toFixed(0)}px"><span>${CFG.longWait} 分</span></div>` : ''}
+      <ol>${list.map(p => { const m = mins(p.since); return `<li class="${cls('wait', p.bite && 'bites', mark(p))}" data-id="${p.id}">
+        <div class="who"><span class="nm">${nm(p)}</span><span class="meta">${about(p)}</span>${p.bite ? `<span class="vh">會咬人</span>` : ''}</div>
+        <div class="carry"><div class="pet">${standing(p, m * k / s, s, flip, !tight)}</div><span class="${cls('mins', m >= CFG.longWait && 'long')}"><span class="vh">等了</span>${m}<small>分</small></span></div>
+        ${free >= 0 ? B('call', p, `請進${esc(CFG.rooms[free])}`) : `<button type="button" disabled>等診間</button>`}</li>`; }).join('')}</ol>
+      ${list.length ? '' : `<p class="none">${sp}這邊沒有在等的</p>`}</div>`);
+  }
+}
+function rooms() {
+  const heads = ['狗', '貓'].map(sp => queue(sp)[0]).filter(Boolean).sort((a, b) => a.since - b.since); let empty = 0;
+  const busy = inState('room').length, n = CFG.rooms.length, one = ($('#mid').clientHeight - 44 - 16 * (n - 1)) / n, fixed = getComputedStyle(document.body).overflowY === 'hidden', slim = fixed && one < 186; // 三間以上每間變矮，改用橫的排法
+  const s = innerWidth <= 560 ? 1.4 : slim ? 1.05 : fixed ? Math.min(1.95, Math.max(1.4, (one - 116) / 64)) : 1.5;
+  roomScale = s;
+  put('#mid', `<header><h2>現在輪到</h2><p>${busy === n ? '診間都在看' : `空 ${n - busy} 間`}</p></header><div class="${cls('rooms', slim && 'slim')}">${CFG.rooms.map((room, i) => {
+    const p = pets.find(x => x.at === 'room' && x.room === i);
+    if (!p) {
+      const k = empty++, a = heads.length ? [heads[k % heads.length], heads[(k + 1) % heads.length]].filter((x, j, all) => all.indexOf(x) === j) : [];
+      return `<article class="room off"><header><h3>${esc(room)}</h3><span>空著</span></header><div class="idle">${a.map((x, j) =>
+        B('call', x, `<span>請</span><b>${nm(x)}</b><span>進來</span>${tag(x)}<span class="r">${x.sp}，等 ${mins(x.since)} 分</span>`, j ? '' : 'act', i)).join('') || '<p class="none">沒有動物在等</p>'}</div></article>`;
+    }
+    const flip = flipOf(p.sp), m = mins(p.since);
+    return `<article class="${cls('room', flip && 'rtl', p.bite && 'bites', mark(p))}" data-id="${p.id}"><header><h3>${esc(room)}</h3><span>${hm(p.since)} 進去</span></header>
+      <div class="stage"><div class="carry" style="--s:${s}"><div class="pet">${standing(p, Math.min(30, m), s, flip)}</div><span class="mins"><span class="vh">看了</span>${m}<small>分</small></span></div>
+      <div class="big"><b class="${['', 'four', 'five'][Math.min(2, Math.max(0, full(p).length - 3))]}">${nm(p)}</b><p>${about(p)}</p>${p.bite ? `<p class="warn">會咬人，${esc(p.bite)}</p>` : ''}</div></div>
+      <div class="acts">${B('leave', p, '看完離開', 'solid')}${B('drip', p, '打點滴')}${B('surgery', p, '進手術')}</div></article>`;
+  }).join('')}</div>`);
+}
+let careScale = 1; // 隻數多的時候，點滴和手術的圖一起縮小
+const scene = inner => `<svg class="scene" aria-hidden="true" width="${200 * careScale}" height="194" viewBox="0 0 200 ${194 / careScale}">${inner}</svg>`;
+const dripScene = p => {
+  const total = p.until ? p.until - p.since : 0, r = p.until ? Math.min(1, Math.max(0, (p.until - now()) / total)) : null, k = 1.18, y = 194 / careScale - 2 - 64 * k;
+  const o = Pets.lie(p.sp, 'currentColor', 'var(--here)', p.bite ? 'bite' : ''), [lx, ly] = [o.leg[0] * k + 5, o.leg[1] * k + y], h = 50 * (r ?? 0);
+  return scene(`<path d="M176 0 V12" stroke="var(--ink)" stroke-width="3"/><path d="M176 76 C176 128 166 ${ly - 4} ${lx + 6} ${ly}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+    <rect x="157" y="12" width="38" height="58" rx="8" fill="#fff" fill-opacity=".75"/>${r != null ? `<path d="M160 ${67 - h} H192 V60 a7 7 0 0 1 -7 7 H167 a7 7 0 0 1 -7 -7Z" fill="var(--fluid)"/>` : ''}
+    <rect x="157" y="12" width="38" height="58" rx="8" fill="none" stroke="var(--ink)" stroke-width="2.6"${r == null ? ' stroke-dasharray="5 5"' : ''}/><path d="M172 70 h8 v7 h-8Z" fill="var(--ink)"/>
+    <g class="pet" transform="translate(5 ${y}) scale(${k})">${o.s}<rect x="${o.leg[0] - 8}" y="${o.leg[1] - 3}" width="11" height="12" fill="var(--fluid)"/>${p.bite ? `<text x="${p.sp === '狗' ? 43 : 40}" y="54" text-anchor="middle" fill="#fff" font-size="12.700" font-weight="900">會咬人</text>` : ''}</g>`);
+};
+const knifeScene = p => {
+  const k = 1.18, f = 194 / careScale - 4, y = f - 2 - 64 * k, o = Pets.lie(p.sp, 'currentColor', 'var(--here)', 'sleep');
+  return scene(`<path d="M176 0 V22" stroke="var(--ink)" stroke-width="3"/><path d="M150 44 L202 44 L204 ${f} L84 ${f}Z" fill="#fff" fill-opacity=".5"/><path d="M146 44 C146 28 158 20 176 20 C194 20 206 28 206 44Z" fill="var(--ink)"/>
+    <g class="pet" transform="translate(12 ${y}) scale(${k})">${o.s}<path d="M4 64 C4 42 14 28 28 28 H60 C68 28 70 40 71 64 L66 60 L60.500 64 L55 60 L49.500 64 L44 60 L38.500 64 L33 60 L27.500 64 L22 60 L16.500 64 L10 60Z" fill="var(--drape)"/><circle cx="42" cy="44" r="7" fill="currentColor"/></g>
+    <path d="M0 ${f} H204" stroke="var(--ink)" stroke-width="5"/>`);
+};
+function inside() {
+  const D = inState('drip').sort((a, b) => (a.until ?? 9e15) - (b.until ?? 9e15)), O = inState('surgery'), n = Math.max(1, D.length) + Math.max(1, O.length), cw = ($('#inside').clientWidth - 24 - 12 * (n - 2)) / n;
+  careScale = innerWidth <= 900 ? 1 : Math.min(1, Math.max(.7, cw / 206));
+  const drip = p => { const done = p.until && p.until <= now(); return `<article class="${cls('care', p.bite && 'bites', mark(p))}" data-id="${p.id}">${dripScene(p)}<div class="txt"><h3 class="${cls('nm', full(p).length > 3 && careScale < .85 && 'slim')}">${nm(p)}</h3>${p.bite ? '<span class="vh">會咬人</span>' : ''}
+    ${p.until ? done ? `<p class="left"><b>打完了</b></p><p>${hm(p.until)}，等醫師看</p>` : `<p class="left"><small>剩</small> ${left(p)} <small>分</small></p><p>約 ${hm(p.until)} 打完</p>`
+      : `<p class="left">${mins(p.since)} <small>分</small></p><p>要打幾分鐘？</p><div class="ask">${[30, 60, 120].map(n => B('est', p, n, '', n)).join('')}</div>`}</div>
+    <div class="acts">${B('ready', p, '可以接回', done ? 'solid' : '')}</div></article>`; };
+  const op = p => `<article class="${cls('care', p.bite && 'bites', mark(p))}" data-id="${p.id}">${knifeScene(p)}<div class="txt"><h3 class="${cls('nm', full(p).length > 3 && careScale < .85 && 'slim')}">${nm(p)}</h3><p class="left">${mins(p.since)} <small>分</small></p><p>${hm(p.since)} 開始，${esc(p.why)}</p>${tag(p)}</div>
+    <div class="acts">${B('ready', p, '可以接回')}${B('drip', p, '打點滴')}</div></article>`;
+  $('#inside').classList.toggle('narrow', careScale < .85);
+  put('#inside', `<section style="flex:${Math.max(1, D.length)} 1 0"><header><h2>打點滴</h2>${D.length ? `<p>${D.length} 隻</p>` : ''}</header><div class="rail">${D.map(drip).join('') || '<p class="none">現在沒有</p>'}</div></section>
+    <section style="flex:${Math.max(1, O.length)} 1 0"><header><h2>手術中</h2>${O.length ? `<p>${O.length} 隻</p>` : ''}</header><div class="rail">${O.map(op).join('') || '<p class="none">現在沒有</p>'}</div></section>`);
+}
+function ready() {
+  const todo = toCall(), ok = inState('ready').filter(told), n = todo.length + ok.length, mini = innerWidth > 900 && n > 4, small = n === 4;
+  const line = p => { const s = p.at === 'ready' && told(p), c = lastCall(p), o = Pets.sit(p.sp, 'currentColor', 'var(--here)', p.bite ? 'bite' : '', p.from === 'surgery' ? '#fff' : null, p.from === 'drip' ? 'var(--fluid)' : null), k = mini ? .56 : small ? .78 : s ? .9 : 1;
+    const misses = p.calls.filter(x => !x.ok).length;
+    return `<li class="${cls('home', p.bite && 'bites', mark(p))}" data-id="${p.id}"><div class="sit pet">${svg(o, k)}</div>
+      <div><span class="nm">${nm(p)} ${tag(p)}</span><span class="meta">${esc([p.keep && `要還${p.keep}`, p.bite].filter(Boolean).join('，') || p.breed)}</span></div>
+      <div><span class="tel">${esc(p.tel)}</span><span class="meta">${s ? `${hm(c.t)} 通知到了` : misses ? `${hm(c.t)} 沒人接，打過 ${misses} 次` : `還沒打，${hm(p.since)} 就可以接`}</span></div>
+      <div class="acts">${s ? B('home', p, '接走了') : B('told', p, '通知到了', 'solid') + B('miss', p, '沒人接')}</div></li>`; };
+  put('#ready', `<header><h2>可以接回</h2><p>${todo.length ? `${todo.length} 位主人還沒通知到` : ok.length ? '主人都通知到了' : ''}</p></header>
+    <div class="${cls('list', mini && 'mini', small && 'small')}">${todo.length ? `<ul class="calls">${todo.map(line).join('')}</ul>` : ''}${ok.length ? `<ul class="told">${ok.map(line).join('')}</ul>` : ''}${todo.length + ok.length ? '' : '<p class="none">現在沒有要接回的</p>'}</div>`);
+}
+const undoBtn = e => latest(e.pet) === e ? `<button type="button" data-do="undo" data-id="${e.pet}" data-key="undo-${e.id}">改回來<span class="vh">，${esc(full(pets.find(p => p.id === e.pet)))} ${esc(e.text)}</span></button>` : '';
+function foot() {
+  const gone = pets.filter(p => p.at === 'gone').length;
+  put('#recent', events.filter(e => latest(e.pet) === e).slice(0, innerWidth > 1800 ? 4 : 3).map(e => `<li><time>${hm(e.t)}</time><b>${esc(full(pets.find(p => p.id === e.pet)))}</b><span>${esc(e.text)}</span>${undoBtn(e)}</li>`).join(''));
+  put('#say', said || '剛才按的'); put('#gone', `今天已離開 ${gone} 隻`);
+  if ($('#all').open) put('#allList', events.map(e => { const p = pets.find(x => x.id === e.pet); return `<li><time>${hm(e.t)}</time><b>${esc(full(p))}</b><span>${esc(e.text)}</span>${undoBtn(e) || '<span></span>'}</li>`; }).join(''));
+}
+function head() {
+  const d = new Date(now());
+  put('#date', `${d.getMonth() + 1} 月 ${d.getDate()} 日，週${'日一二三四五六'[d.getDay()]}`); put('#clock', hm(d));
+  const n = toCall().length; document.title = `${n ? `${n} 通電話要打，` : ''}今日看診`;
+  const hits = find.trim() ? pets.filter(matches) : [];
+  $('#hits').hidden = !find.trim();
+  put('#hits', find.trim() ? hits.slice(0, 5).map(p => `<li><b>${nm(p)}</b><span class="say">${where(p)}</span><span class="sub">${esc([p.sp, p.tel, p.keep && `要還${p.keep}`, p.bite && `會咬人，${p.bite}`].filter(Boolean).join('　'))}</span></li>`).join('') || `<li><span class="say">今天沒有「${esc(find.trim())}」</span></li>` : '');
+}
+const last = {}; // 內容沒變就不重畫，按鈕不會在手指底下被換掉
+function put(sel, html) { if (last[sel] === html) return; last[sel] = html; $(sel).innerHTML = html; }
+let held = false;
+function render() {
+  const key = document.activeElement?.dataset?.key;
+  head(); rooms(); sides(); inside(); ready(); foot();
+  if (key && document.activeElement?.dataset?.key !== key) (document.querySelector(`[data-key="${CSS.escape(key)}"]`) || $('#all[open] #allList button, #recent button'))?.focus({ preventScroll: true });
+}
+
+/* 請進診間：頭先進門，身體再跟上 */
+function enter(p) {
+  const box = document.querySelector(`.room[data-id="${p.id}"] .pet`); if (!box || calm.matches) return;
+  const flip = flipOf(p.sp), s = roomScale, end = BASE[p.sp] * s + 20, t0 = performance.now(), D = 280, rest = box.innerHTML, fw = box.offsetWidth;
+  box.style.width = fw + 'px';
+  const ease = t => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
+  (function step() {
+    if (!box.isConnected) return; const t = (performance.now() - t0) / D; if (t >= 1) { box.innerHTML = rest; box.removeAttribute('style'); return; }
+    const nose = -end * (1 - ease(t * 1.7)), tail = -end * (1 - ease((t - .3) / .7));
+    box.innerHTML = standing(p, (nose - tail) / s, s, flip); 
+    box.style.transform = `translateX(${flip ? fw - box.firstElementChild.width.baseVal.value - tail : tail}px)`;
+    requestAnimationFrame(step);
+  })();
+}
+
+/* ───────── 啟動 ───────── */
+if (!store.load()) seed();
+if (CFG.clinic) { $('#clinic').textContent = CFG.clinic; $('#clinic').hidden = false; }
+if (location.hash === '#check') { const miss = [!CFG.clinic && '醫院名稱（CFG.clinic）'].filter(Boolean); $('#missing').hidden = false; $('#missing').textContent = miss.length ? `還沒填：${miss.join('、')}` : '設定都填好了'; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) press(b); });
+addEventListener('pointerdown', () => { held = true; }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = false; });
+$('#q').addEventListener('input', e => { find = e.target.value; render(); });
+$('#openAll').addEventListener('click', () => { $('#all').showModal(); foot(); });
+$('#closeAll').addEventListener('click', () => $('#all').close());
+$('#reset').addEventListener('click', () => { seed(); store.save(); $('#all').close(); render(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && find) { find = $('#q').value = ''; render(); }
+  if (e.target.matches('input')) return;
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && events[0]) { e.preventDefault(); DO.undo(pets.find(p => p.id === events[0].pet)); store.save(); render(); }
+});
+render();
+new ResizeObserver(render).observe(document.body); document.fonts?.ready.then(render);
+setInterval(() => { if (!held) render(); }, 5000);
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

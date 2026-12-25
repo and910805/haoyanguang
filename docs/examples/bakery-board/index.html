@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日看板｜麵包廚房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&display=swap">
+
+<script>
+/* ═══════════ 設定區：換成自己店裡的資料，只改這一段 ═══════════
+   目前全部是示範資料。溫度、時間、個數都是假的，不要照著烤。      */
+
+const 設定 = {
+  示範資料: true,                    // 接上真的資料後改成 false，左下角的「示範資料」會消失
+  爐子: ['上層', '中層', '下層'],      // 由上到下，跟真的爐子順序一樣，一到四層，一層放一種
+  再等幾分: 10,                      // 麵團還沒發好時，一次多等幾分鐘
+  再烤幾分: 2,                       // 上色不夠時，一次多烤幾分鐘
+  擦螢幕幾秒: 20,                    // 按「擦螢幕」之後，幾秒內按什麼都不會動
+};
+
+// 快賣完：架上剩這個數字以下，就出現在「快賣完」
+// 畫法可以用：可頌、菠蘿、圓麵包、吐司、鹽可頌、長棍、肉桂捲、蔥花
+const 品項 = {
+  可頌:     { 上火: 200, 下火: 180, 烤幾分: 18, 發幾分: 60, 每盤: 12, 單位: '個', 快賣完: 6, 畫法: '可頌' },
+  法國長棍: { 上火: 230, 下火: 200, 烤幾分: 24, 發幾分: 50, 每盤: 5,  單位: '條', 快賣完: 2, 畫法: '長棍' },
+  生吐司:   { 上火: 180, 下火: 210, 烤幾分: 36, 發幾分: 70, 每盤: 4,  單位: '條', 快賣完: 2, 畫法: '吐司' },
+  鹽可頌:   { 上火: 210, 下火: 180, 烤幾分: 15, 發幾分: 60, 每盤: 12, 單位: '個', 快賣完: 5, 畫法: '鹽可頌' },
+  紅豆麵包: { 上火: 200, 下火: 170, 烤幾分: 13, 發幾分: 55, 每盤: 15, 單位: '個', 快賣完: 5, 畫法: '圓麵包' },
+  肉桂捲:   { 上火: 190, 下火: 170, 烤幾分: 16, 發幾分: 60, 每盤: 12, 單位: '個', 快賣完: 4, 畫法: '肉桂捲' },
+  蔥花麵包: { 上火: 200, 下火: 170, 烤幾分: 13, 發幾分: 55, 每盤: 15, 單位: '個', 快賣完: 5, 畫法: '蔥花' },
+  菠蘿麵包: { 上火: 200, 下火: 170, 烤幾分: 14, 發幾分: 60, 每盤: 15, 單位: '個', 快賣完: 5, 畫法: '菠蘿' },
+};
+
+// 示範用的今天。時間寫「幾分鐘後」，所以不管幾點打開都看得到進行中的樣子
+const 今天 = {
+  爐內: [
+    { 層: '上層', 品項: '可頌',   盤: 2, 還要幾分: 0.9 },
+    { 層: '下層', 品項: '生吐司', 盤: 2, 還要幾分: 19 },
+  ],
+  發酵: [
+    { 品項: '法國長棍', 盤: 2, 幾分後: -1 },   // 負的表示已經發好，該進爐了
+    { 品項: '鹽可頌',   盤: 2, 幾分後: 21 },
+    { 品項: '紅豆麵包', 盤: 1, 幾分後: 34 },
+    { 品項: '肉桂捲',   盤: 1, 幾分後: 46 },
+    { 品項: '蔥花麵包', 盤: 1, 幾分後: 58 },
+  ],
+  預訂: [
+    { 品項: '可頌',   幾個: 12, 幾分後取: 50 },
+    { 品項: '生吐司', 幾個: 4,  幾分後取: 80 },
+    { 品項: '鹽可頌', 幾個: 10, 幾分後取: 140 },
+    { 品項: '肉桂捲', 幾個: 6,  幾分後取: 200 },
+  ],
+  架上: { 菠蘿麵包: 3, 紅豆麵包: 2, 可頌: 9, 蔥花麵包: 11, 肉桂捲: 8, 法國長棍: 4 },
+};
+/* ═══════════ 設定區結束 ═══════════ */
+</script>
+
+<style>
+/* 1rem 在 1920×1080 時剛好 100px，整個畫面跟著螢幕等比縮放 */
+:root {
+  --flour: oklch(.977 .004 240);      /* 底：麵粉白，粉沾上去不明顯 */
+  --steel: oklch(.862 .011 240);      /* 爐體、烤盤、桌面 */
+  --steel-2: oklch(.80 .013 240);     /* 空著的爐膛 */
+  --steel-3: oklch(.62 .016 240);     /* 烤盤的線 */
+  --ink: oklch(.225 .022 262);
+  --ink-2: oklch(.415 .024 258);
+  --blue: oklch(.415 .175 264);       /* 麵粉袋上的藍字。只給可以按的東西 */
+  --blue-down: oklch(.335 .155 264);
+  --gold: oklch(.80 .152 74);         /* 烤好了 */
+  --raw: oklch(.905 .048 88); --raw-line: oklch(.66 .075 74);
+  --crust: oklch(.62 .135 55); --crust-line: oklch(.42 .098 46);
+  --s: .34rem; --m: .52rem; --l: .84rem; --xl: 1.42rem;
+  --font: "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { font-size: min(calc(100vw / 19.2), calc(100vh / 10.8)); height: 100%; font-synthesis: none; }
+body {
+  height: 100%; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) 1.2rem;
+  background: var(--flour); color: var(--ink); font: 500 var(--s)/1.25 var(--font);
+  font-variant-numeric: tabular-nums; line-break: strict;
+  user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none;
+}
+h2 { font-size: var(--s); font-weight: 800; line-height: 1.2; }
+b, strong { font-weight: 800; }
+ul { list-style: none; padding: 0; }
+svg { display: block; overflow: visible; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 按鈕：藍色就是可以按 ── */
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.btn {
+  position: relative; display: grid; place-items: center; align-content: center; text-align: center; min-width: 1.3rem; padding: 0 .26rem; border-radius: .16rem;
+  font-weight: 800; line-height: 1.15; color: var(--blue); background: var(--flour); box-shadow: inset 0 0 0 .045rem var(--blue);
+  transition: transform .12s ease, background-color .12s ease;
+}
+.btn.full { background: var(--blue); color: var(--flour); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: oklch(.945 .02 264); } .btn.full:hover { background: oklch(.37 .165 264); } }
+.btn.down { background: var(--blue-down); color: var(--flour); transform: scale(.97); }
+.btn:disabled { color: var(--ink-2); background: transparent; box-shadow: inset 0 0 0 .03rem var(--steel-3); cursor: default; }
+:focus-visible { outline: .06rem solid var(--ink); outline-offset: .05rem; }
+
+/* ── 版面 ── */
+main > *, .right > * { min-width: 0; }
+main { display: grid; grid-template-columns: minmax(0, 1244fr) minmax(0, 592fr); gap: .36rem; padding: .28rem .28rem .2rem; min-height: 0; }
+.left { display: grid; grid-template-rows: minmax(0, 6.36rem) minmax(0, 1fr); gap: .26rem; min-height: 0; }
+.right { display: grid; grid-template-rows: minmax(0, 1fr) var(--low, 2.72rem); gap: .26rem; min-height: 0; }
+.right .head .btn { font-size: var(--s); height: .62rem; margin: -.12rem 0 -.04rem; }
+.head { display: flex; align-items: center; justify-content: space-between; min-height: .46rem; }
+
+/* ── 層爐：三個爐膛，顏色就是烤色 ── */
+.oven { display: grid; grid-auto-rows: minmax(0, 1fr); gap: .12rem; padding: .14rem; border-radius: .36rem; background: var(--steel); }
+.deck { position: relative; border-radius: .22rem; background: var(--tone, var(--steel-2)); transition: background-color .28s ease; overflow: hidden; }
+.deck::after { content: ""; position: absolute; inset: auto 0 0; height: .07rem; background: var(--floor, var(--steel-3)); }
+.cells { position: absolute; inset: 0; display: grid; grid-template-columns: 4.24rem minmax(0, 1fr); column-gap: .2rem; padding: .13rem 4rem 0 .28rem; text-align: left; width: 100%; }
+.say { display: flex; flex-direction: column; min-width: 0; white-space: nowrap; }
+.say i { font-style: normal; font-weight: 800; }
+.num { display: flex; align-items: baseline; gap: .1rem; font-weight: 800; font-size: var(--xl); line-height: .98; letter-spacing: -.02em; }
+.num small { font-size: var(--m); letter-spacing: 0; }
+.num.zh { font-size: var(--l); line-height: 1.24; letter-spacing: 0; }
+.num.zh.long { display: block; font-size: .58rem !important; line-height: 1.1 !important; margin-top: .04rem; }
+.empty .num.zh { font-size: var(--m); font-weight: 500; }
+.num.ok { letter-spacing: 0; font-size: 1.3rem; line-height: 1.07; }
+.mid { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; white-space: nowrap; }
+.mid b { font-size: var(--m); line-height: 1.1; }
+.mid .bread { height: 1.05rem; width: 3.32rem; margin-bottom: .06rem; }
+.btn::before { content: ""; position: absolute; inset: -.11rem; } /* 指節按偏一點也算 */
+.deck .b1, .deck .b2 { position: absolute; top: .15rem; bottom: .2rem; }
+.deck .b1 { right: .15rem; width: 2.2rem; font-size: var(--m); }
+.deck .b2 { right: 2.52rem; width: 1.36rem; padding: 0; }
+
+.oven.four { --xl: .98rem; } .four .cells { padding-top: .06rem; } .four .num.ok { font-size: .9rem; } .four .num.zh { font-size: .72rem; line-height: 1.2; } .four .num.zh.long { font-size: .42rem !important; } .four .empty .num.zh { font-size: var(--m); }
+.four .mid b { font-size: .44rem; } .four .mid .bread { height: .72rem; width: 2.33rem; } .four .b1, .four .b2 { top: .1rem; bottom: .16rem; }
+.deck .soft { font-size: var(--s); }
+.deck.go { background: var(--blue); color: var(--flour); --floor: var(--blue-down); }
+.deck.go .b2 { background: transparent; color: var(--flour); box-shadow: inset 0 0 0 .045rem var(--flour); }
+.deck.go .b2.down { background: var(--blue-down); }
+.cover { cursor: pointer; }
+.cover.down { background: var(--blue-down); }
+.cover:focus-visible { outline: .07rem solid var(--flour); outline-offset: -.14rem; border-radius: .22rem; }
+.cover .b1 { background: var(--flour); color: var(--blue); box-shadow: none; }
+.deck.empty { --floor: var(--steel-3); }
+.deck.empty .num { color: var(--ink-2); }
+.deck.over { color: var(--flour); }
+.deck.over .b1:not(.down) { background: var(--flour); color: var(--blue); }
+.deck.over .b2:not(.down) { background: transparent; color: var(--flour); box-shadow: inset 0 0 0 .045rem var(--flour); }
+
+/* ── 麵包：同一組圖，發酵看大小，進爐看顏色 ── */
+.bread .c { fill: var(--c, var(--crust)); }
+.bread .d { fill: none; stroke: var(--d, var(--crust-line)); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.bread .s { fill: var(--d, var(--crust-line)); opacity: .22; }
+.bread .h { fill: none; stroke: oklch(1 0 0); opacity: .42; stroke-width: 4.4; stroke-linecap: round; }
+.bread .e { fill: var(--d, var(--crust-line)); }
+.bread .w { fill: oklch(.985 .004 240); }
+.bread .g { fill: oklch(.56 .135 142); }
+.bread .pc { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--grow, 1)); transition: transform 1s linear; }
+.bread .ghost { fill: none; stroke: var(--raw-line); stroke-width: 2.4; stroke-dasharray: 1 7; stroke-linecap: round; }
+.rawdough { --c: var(--raw); --d: var(--raw-line); }
+
+/* ── 發酵架 ── */
+.proof { display: grid; grid-template-columns: 1.92rem minmax(0, 1fr); gap: .3rem; min-height: 0; }
+.proof .head { flex-direction: column; align-items: stretch; padding-top: .1rem; }
+.proof .head p { margin-top: .04rem; color: var(--ink-2); }
+.proof .btn { height: 1.06rem; font-size: var(--s); padding: 0; }
+.rack { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: .24rem; padding: 0 .16rem .11rem; }
+.rack li { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0; white-space: nowrap; padding-top: .04rem; }
+.rack .t { font-size: var(--l); font-weight: 800; line-height: .9; letter-spacing: -.02em; }
+.rack .t.zh { letter-spacing: 0; font-size: .74rem; line-height: 1.08; }
+.rack.five .t { font-size: .66rem; } .rack.five .t.zh { font-size: .58rem; } .rack.five .n { font-size: .45rem; }
+.rack .n { font-size: var(--m); font-weight: 500; line-height: 1.16; }
+.rack .bread { height: .86rem; width: 100%; max-width: 2.46rem; margin: 0 0 -.01rem; align-self: end; }
+.tray::after, .rows li::after { /* 烤盤：兩端翹起的一條線，全畫面的分隔線都是它 */
+  content: ""; position: absolute; inset: auto 0 0; height: .12rem; border: .05rem solid var(--steel-3); border-top: 0; border-radius: 0 0 .1rem .1rem; pointer-events: none;
+}
+
+/* ── 右側兩張清單 ── */
+.rows li { position: relative; display: flex; align-items: center; gap: .15rem; height: var(--h, 1.04rem); padding: .02rem .1rem .1rem; white-space: nowrap; }
+.rows .bread { width: min(1.12rem, var(--h, 1rem) * .76); height: calc(var(--h, 1rem) - .3rem); flex: 0 1 auto; min-width: .5rem; align-self: end; margin-bottom: -.05rem; }
+.rows .n { font-size: var(--m); font-weight: 500; min-width: 0; flex: 1; line-height: 1.1; }
+.rows .n small { display: block; font-size: var(--s); line-height: 1.25; white-space: nowrap; }
+.rows .q.k3 { font-size: .6rem; }
+.rows .q { font-size: min(var(--l), var(--h, 1rem) * .84); font-weight: 800; line-height: 1; letter-spacing: -.02em; text-align: right; min-width: 1.02rem; }
+#low .q, dialog .low .q { min-width: .5rem; }
+.rows .btn { font-size: .44rem; height: min(100% - .04rem, 1.06rem); min-width: 1.8rem; padding: 0 .16rem; margin-right: -.04rem; }
+.rows .kept { color: var(--ink-2); } .rows .kept .q { font-weight: 500; }
+.rows .come { min-width: 1.78rem; text-align: right; }
+.none { font-size: var(--m); color: var(--ink-2); padding: .14rem 0; }
+.w5 { font-size: .45rem !important; } .long { font-size: .38rem !important; white-space: normal; line-height: 1.1 !important; text-wrap: balance; }
+#low .w5 { font-size: .41rem !important; } .mid .w5 { font-size: var(--m) !important; } .rack.five .w5 { font-size: .355rem !important; line-height: 1.7; } .rack.five .long { font-size: .35rem !important; }
+
+/* ── 桌面：時間、剛才按了什麼 ── */
+footer { position: relative; display: flex; align-items: center; gap: .26rem; padding: 0 .28rem; background: var(--steel); white-space: nowrap; }
+.clock { font-size: var(--l); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.day { line-height: 1.16; } .day b { display: block; width: max-content; margin-top: .05rem; padding: 0 .14rem .01rem; border-radius: .08rem; background: var(--ink); color: var(--flour); }
+footer .btn { height: .9rem; font-size: var(--s); }
+.last { margin-left: auto; min-width: 0; text-align: right; }
+.last p:first-child { font-size: var(--m); font-weight: 800; line-height: 1.12; } .last p + p { line-height: 1.2; }
+footer .undo { font-size: var(--m); min-width: 2.2rem; }
+.wiping { --blue: oklch(.5 .018 250); --blue-down: oklch(.42 .018 250); } /* 擦螢幕時藍色全部退掉：看得到，按不動 */
+
+/* ── 展開的面板 ── */
+dialog { border: 0; padding: .36rem .4rem .4rem; margin: auto; width: 14.6rem; max-width: 96vw; max-height: 98vh; border-radius: .36rem; background: var(--flour); color: var(--ink); font: inherit; overflow: auto; }
+dialog::backdrop { background: oklch(.225 .022 262 / .62); }
+dialog h2 { font-size: var(--m); }
+dialog .rows { margin: .16rem 0 .26rem; } dialog .rows li { --h: 1.08rem; }
+dialog .rows .n { flex: 1; } dialog .rows .btn { font-size: var(--s); min-width: 1.9rem; height: .86rem; margin: 0; }
+dialog .rows .at { font-size: var(--m); font-weight: 800; min-width: 1.5rem; }
+dialog .rows .why { color: var(--ink-2); }
+.end { display: flex; justify-content: space-between; gap: .3rem; } .end .btn { height: 1rem; min-width: 2.8rem; } .end .btn:last-child { margin-left: auto; }
+
+/* 沾了麵粉的指節印：告訴你按到了 */
+.puff { position: fixed; width: 1.1rem; height: .8rem; margin: -.4rem 0 0 -.55rem; pointer-events: none; z-index: 9; fill: oklch(.985 .004 240); animation: puff .52s ease forwards; }
+dialog .puff { position: fixed; }
+@keyframes puff { from { opacity: .95; transform: scale(.8); } to { opacity: 0; transform: scale(1.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.down { transform: none; } .bread .pc { transition: none; } 
+  @keyframes puff { from { opacity: .95; } to { opacity: 0; } }
+}
+</style>
+</head>
+<body>
+<h1 class="vh">麵包廚房今日看板</h1>
+<main>
+  <div class="left">
+    <section class="oven" id="oven" aria-label="爐子"></section>
+    <section class="proof" id="proof" aria-label="發酵中"></section>
+  </div>
+  <div class="right">
+    <section id="orders" aria-label="今天預訂"></section>
+    <section id="low" aria-label="快賣完"></section>
+  </div>
+</main>
+<footer id="bar"></footer>
+<div class="vh" role="alert" id="alert"></div>
+<dialog id="sheet" aria-labelledby="sheet-t"></dialog>
+
+<script>
+const $ = s => document.querySelector(s), MIN = 60000, q = new URLSearchParams(location.search);
+const pad = n => String(n).padStart(2, '0'), hm = t => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+/* ── 時間：網址加 ?now=09:42 可以指定從幾點開始（測試用） ── */
+let shift = 0;
+if (/^\d\d?:\d\d$/.test(q.get('now') || '')) { const [h, m] = q.get('now').split(':'), d = new Date(); d.setHours(h, m, 5, 0); shift = d - Date.now(); }
+const now = () => Date.now() + shift;
+
+/* ── 資料 ── */
+const DECK = 設定.爐子, P = n => 品項[n], five = t => Math.ceil(t / (5 * MIN)) * 5 * MIN;
+let uid = 1, S;
+function fresh(src = 今天) {
+  const t = now(), log = [], batches = [];
+  for (const x of src.爐內) { const b = { id: uid++, p: x.品項, trays: x.盤, stage: 'oven', deck: DECK.indexOf(x.層), end: t + x.還要幾分 * MIN }; b.start = b.end - P(b.p).烤幾分 * MIN; b.until = b.start; batches.push(b); log.push({ t: b.start, type: 'in', id: b.id, deck: b.deck, keys: ['b' + b.id], text: `${b.p}進爐了`, sub: `${DECK[b.deck]}，${hm(b.end)} 烤好` }); }
+  for (const x of src.發酵) batches.push({ id: uid++, p: x.品項, trays: x.盤, stage: 'proof', until: x.幾分後 > 0 ? five(t + x.幾分後 * MIN) : t + x.幾分後 * MIN });
+  const half = t => Math.ceil(t / (30 * MIN)) * 30 * MIN;
+  return { batches, log: log.sort((a, b) => a.t - b.t), stock: { ...src.架上 }, orders: src.預訂.map((o, i) => ({ id: i, p: o.品項, qty: o.幾個, have: 0, at: half(t + o.幾分後取 * MIN), stage: 'wait' })) };
+}
+const KEY = 'bakery-board', keepable = !q.has('now') && !q.has('scene');
+function save() { if (keepable) try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), uid, S })); } catch {} }
+function load() { if (keepable) try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Date.now() - v.at < (設定.示範資料 ? 30 : 720) * MIN) { uid = v.uid; return v.S; } } catch {} }
+
+/* ── 查詢 ── */
+const inDeck = d => S.batches.find(b => b.stage === 'oven' && b.deck === d);
+const proofing = () => S.batches.filter(b => b.stage === 'proof').sort((a, b) => a.until - b.until);
+const pieces = b => P(b.p).每盤 * b.trays;
+function assign() { // 發好的麵團配給空著的爐膛；配好就不再換位置
+  const free = DECK.map((_, d) => d).filter(d => !inDeck(d)), map = {}, ready = proofing().filter(b => b.until <= now());
+  for (const b of ready) if (free.includes(b.want) && !map[b.want]) map[b.want] = b;
+  for (const b of ready) if (map[b.want] !== b) { const d = free.find(d => !map[d]); if (d === undefined) b.want = null; else { map[d] = b; b.want = d; } }
+  return map;
+}
+
+/* ── 按下去會發生的事，每一件都改得回來 ── */
+let flash = null, lock = 0, wipe = 0;
+function note(e) { S.log.push({ t: now(), ...e }); if (S.log.length > 40) S.log.shift(); flash = null; }
+const by = id => S.batches.find(b => b.id === +id);
+const DO = {
+  in({ id, deck }) { const b = by(id); if (!b || b.stage !== 'proof' || inDeck(+deck)) return; const t = now(); Object.assign(b, { stage: 'oven', deck: +deck, start: t, end: t + P(b.p).烤幾分 * MIN }); note({ type: 'in', id: b.id, keys: ['b' + b.id], text: `${b.p}進爐了`, sub: `${DECK[deck]}，${hm(b.end)} 烤好` }); },
+  out({ id }) {
+    const b = by(id); if (!b || b.stage !== 'oven') return;
+    let left = pieces(b), kept = 0; const was = [], unit = P(b.p).單位;
+    for (const o of S.orders.filter(o => o.p === b.p && o.stage === 'wait').sort((a, c) => a.at - c.at)) { const n = Math.min(left, o.qty - o.have); if (!n) break; was.push({ id: o.id, n }); o.have += n; left -= n; kept += n; if (o.have === o.qty) o.stage = 'baked'; }
+    const first = S.stock[b.p] === undefined; b.stage = 'out'; S.stock[b.p] = (S.stock[b.p] || 0) + left;
+    note({ type: 'out', id: b.id, was, left, first, keys: ['b' + b.id, ...was.map(w => 'o' + w.id)], text: `${b.p}出爐 ${pieces(b)} ${unit}`, sub: kept ? `先留 ${kept} ${unit}給預訂` : `架上有 ${S.stock[b.p]} ${unit}了` });
+  },
+  more({ id }) { const b = by(id), add = 設定.再烤幾分 * MIN; if (!b || b.stage !== 'oven') return; const prev = b.end; b.end = Math.max(b.end, now()) + add; note({ type: 'more', id: b.id, prev, keys: ['b' + b.id], text: `${b.p}再烤 ${設定.再烤幾分} 分`, sub: `烤到 ${hm(b.end)}` }); },
+  wait({ id, by: m = 設定.再等幾分 }) { const b = by(id); if (!b || b.stage !== 'proof') return; const prev = b.until, base = +m > 0 ? Math.max(b.until, now()) : b.until; b.until = Math.max(now(), base + m * MIN); note({ type: 'wait', id: b.id, prev, keys: ['b' + b.id], text: +m > 0 ? `${b.p}再等 ${m} 分` : `${b.p}提早 ${-m} 分`, sub: `等到 ${hm(b.until)}` }); },
+  ready({ id }) { const b = by(id); if (!b || b.stage !== 'proof') return; const prev = b.until; b.until = Math.min(b.until, now()); note({ type: 'wait', id: b.id, prev, keys: ['b' + b.id], text: `${b.p}發好了`, sub: '可以進爐' }); },
+  mend({ p }) { const b = { id: uid++, p, trays: 1, stage: 'proof', until: five(now() + P(p).發幾分 * MIN) }; S.batches.push(b); note({ type: 'mend', id: b.id, keys: ['b' + b.id], text: `${p}補一盤`, sub: `發酵到 ${hm(b.until)}` }); },
+  keep({ id }) { const o = S.orders[id]; if (o.stage !== 'baked') return; o.stage = 'kept'; note({ type: 'keep', id: o.id, keys: ['o' + o.id], text: `${o.p}留好 ${o.qty} ${P(o.p).單位}`, sub: `${hm(o.at)} 取` }); },
+  move({ deck }) { const m = assign(), from = Object.keys(m)[0]; if (from !== undefined) m[from].want = +deck; },
+  undo({ t }) {
+    const e = S.log.find(x => String(x.t) === String(t)); if (!e || blocked(e)) return;
+    const b = by(e.id); let sub = '';
+    if (e.type === 'in') { Object.assign(b, { stage: 'proof', want: b.deck, deck: null }); sub = `${b.p}還沒進爐`; }
+    if (e.type === 'out') { b.stage = 'oven'; S.stock[b.p] -= e.left; if (e.first && !S.stock[b.p]) delete S.stock[b.p]; for (const w of e.was) { const o = S.orders[w.id]; o.have -= w.n; o.stage = 'wait'; } const m = Math.ceil((b.end - now()) / MIN); sub = `${b.p}放回${DECK[b.deck]}${m > 0 ? `，還要 ${m} 分` : ''}`; }
+    if (e.type === 'more') { b.end = e.prev; sub = `${b.p}照原本的時間`; }
+    if (e.type === 'wait') { b.until = e.prev; sub = `${b.p}等到 ${hm(b.until)}`; }
+    if (e.type === 'mend') { S.batches = S.batches.filter(x => x !== b); sub = `${b.p}先不補`; }
+    if (e.type === 'keep') { S.orders[e.id].stage = 'baked'; sub = `${S.orders[e.id].p}還沒留`; }
+    S.log = S.log.filter(x => x !== e); flash = { text: '改回來了', sub, end: now() + 20000 };
+  },
+  wipe() { wipe = now() + 設定.擦螢幕幾秒 * 1000; },
+  sheet({ v }) { openSheet(v); },
+  close() { $('#sheet').close(); },
+  reset() { S = fresh(); flash = { text: '示範資料重新開始了', sub: '', end: now() + 8000 }; $('#sheet').close(); },
+};
+function blocked(e) { // 這一筆現在改不回來的原因；空字串表示可以改
+  if (S.log.slice(S.log.indexOf(e) + 1).some(x => x.keys.some(k => e.keys.includes(k)))) return '先改回比較新的那筆';
+  if (e.type === 'out' && inDeck(by(e.id).deck)) return `${DECK[by(e.id).deck]}已經放了${inDeck(by(e.id).deck).p}`;
+  return '';
+}
+
+/* ── 麵包的畫法：一組側面圖，尺寸 100×70，底對齊 ── */
+const line = d => `<path class="d" d="${d}"/>`, dots = (a, c, w = 5, h = 5) => a.map(([x, y, r = 0]) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" transform="rotate(${r} ${x} ${y})"/>`).join('');
+const vol = (shade, shine) => `<path class="s" d="${shade}"/><path class="h" d="${shine}"/>`; // 暗部在下、亮部在左上，每種麵包同一個光源
+const ART = {
+  可頌: { body: 'M3 65C5 49 14 35 27 29C35 14 65 14 73 29C86 35 95 49 97 65C91 71 81 68 77 60C68 56 32 56 23 60C19 68 9 71 3 65Z', on: vol('M3 65C4 59 6 53 9 48C16 52 20 50 24 47C40 42 60 42 76 47C80 50 84 52 91 48C94 53 96 59 97 65C91 71 81 68 77 60C68 56 32 56 23 60C19 68 9 71 3 65Z', 'M33 27C37 22 42 20 46 19.6') + line('M27 30C23 40 22 50 23 59M42 20C37 32 36 45 38 56M58 20C63 32 64 45 62 56M73 30C77 40 78 50 77 59') },
+  菠蘿: { body: 'M6 70C1 36 23 13 50 13C77 13 99 36 94 70Z', on: vol('M6 70C5 64 5 58 6 52C26 62 74 62 94 52C95 58 95 64 94 70Z', 'M21 31C27 24 34 20.5 41 19') + line('M17 36L49 68M33 21L78 66M56 15L91 50M83 36L51 68M67 21L22 66M44 15L9 50') },
+  圓麵包: { body: 'M5 70C0 42 22 23 50 23C78 23 100 42 95 70Z', on: vol('M5 70C4 65 4 60 5 55C26 65 74 65 95 55C96 60 96 65 95 70Z', 'M17 41C22 35 28 31.5 34 30') + dots([[42, 33, 20], [50, 29, -10], [58, 33, 30], [47, 39, 60], [56, 41, 10], [65, 40, -30], [37, 41, -20]], 'e', 6, 3.6) },
+  鹽可頌: { body: 'M3 58C6 38 28 25 50 23C72 25 94 38 97 58C94 69 74 70 50 70C26 70 6 69 3 58Z', on: vol('M3 58C3.5 55 4.5 52 6 49C28 61 72 61 94 49C95.5 52 96.5 55 97 58C94 69 74 70 50 70C26 70 6 69 3 58Z', 'M45 28.5C48 27.5 52 27.5 55 28.5') + line('M23 34C18 45 19 57 25 67M40 25C33 40 34 56 41 69M60 25C67 40 66 56 59 69M77 34C82 45 81 57 75 67') + dots([[45, 36, 12], [53, 41, 40], [46, 48, 70], [54, 53, 20]], 'w', 5.5, 5.5) },
+  肉桂捲: { body: 'M12 70C2 60 0 38 14 26C30 12 70 12 86 26C100 38 98 60 88 70Z', on: vol('M12 70C7 65 4 57 4 50C24 66 76 66 96 50C96 57 93 65 88 70Z', 'M17 32C21 27.5 26 24.5 31 23') + line('M53 47C53 42 45 42 45 48C45 56 61 56 61 46C61 34 36 33 35 48C34 65 71 65 72 46C73 25 26 23 23 48C22 56 25 62 29 66') },
+  蔥花: { body: 'M4 60C4 39 26 27 50 27C74 27 96 39 96 60C96 69 78 70 50 70C22 70 4 69 4 60Z', on: vol('M4 60C4 57 4.5 54 6 51C28 62 72 62 94 51C95.5 54 96 57 96 60C96 69 78 70 50 70C22 70 4 69 4 60Z', 'M15 44C19 39.5 24 36.5 29 34.5') + line('M17 51C36 41 64 41 83 51') + dots([[31, 37, 20], [41, 33, -30], [53, 32, 15], [64, 36, 50], [74, 41, -10], [35, 50, 40], [47, 48, -20], [59, 49, 25], [69, 52, -40], [23, 47, -15]], 'g', 7.5, 4.4) },
+  吐司: { h: 98, body: 'M11 98V47C-1 41 0 18 18 12C32 5 68 5 82 12C100 18 101 41 89 47V98Z', on: vol('M11 98V80C32 87 68 87 89 80V98Z', 'M12 27C14 22 18 19 24 17.5') + line('M22 90V42C14 38 14 26 25 22C38 16 62 16 75 22C86 26 86 38 78 42V90') },
+  長棍: { w: 324, h: 52, body: 'M3 31C10 13 60 3 162 3C264 3 314 13 321 31C314 48 264 51 162 51C60 51 10 48 3 31Z', on: vol('M3 31C40 45 284 45 321 31C314 48 264 51 162 51C60 51 10 48 3 31Z', 'M22 20C30 16.5 38 14 47 12.5') + line('M58 13C74 18 84 28 87 40M108 8C124 14 134 26 137 40M160 8C176 14 186 26 189 40M212 8C228 14 238 26 241 40M262 13C274 18 282 26 284 36') },
+};
+const LAY = { 長棍: [[14, 18, .95], [0, 49, .98]], 吐司: [0, 110, 220].map(x => [x, .5, 1.015]) };
+const PAIR = { 長棍: [[4, 18, .62], [0, 43, .66]], 吐司: [[8, 0, .76], [112, 0, .76]] }; // 發酵架上空間小，一種畫兩個
+function bread(p, { ghost = false, one = false, pair = false } = {}) {
+  const k = P(p).畫法, a = ART[k], piece = ([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${ghost ? `<path class="ghost" d="${a.body}"/>` : ''}<g class="pc"><path class="c" d="${a.body}"/>${a.on}</g></g>`;
+  if (one && k === '長棍') return `<svg class="bread" viewBox="0 0 168 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="scale(.52 1.08)"><path class="c" d="${a.body}"/>${a.on}</g></svg>`; // 小圖裡的長棍畫短一點，才看得到
+  if (one) return `<svg class="bread" viewBox="0 0 ${a.w || 100} ${a.h || 70}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${piece([0, 0, 1])}</svg>`;
+  if (pair) return `<svg class="bread" viewBox="0 0 216 76" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${(PAIR[k] || [[0, 1.8, 1.06], [110, 1.8, 1.06]]).map(piece).join('')}</svg>`;
+  return `<svg class="bread" viewBox="0 0 324 100" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${(LAY[k] || [0, 109, 218].map(x => [x, 25.8, 1.06])).map(piece).join('')}</svg>`;
+}
+
+/* ── 烤色：0 是生麵團，1 是剛好，超過就焦 ── */
+const mix = (stops, x) => { let i = 1; while (i < stops.length - 1 && x > stops[i][0]) i++; const [a, b] = [stops[i - 1], stops[i]], f = Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0]))); return `oklch(${[1, 2, 3].map(j => +(a[j] + (b[j] - a[j]) * f).toFixed(4)).join(' ')})`; };
+const TONE = [[0, .962, .016, 90], [.5, .938, .042, 89], [.85, .885, .09, 84], [1, .83, .128, 78]];
+const CRUST = [[0, .90, .05, 88], [.5, .80, .11, 78], [.85, .69, .135, 63], [1, .60, .135, 53]];
+const SCORE = [[0, .66, .075, 74], [.5, .58, .10, 62], [1, .41, .098, 46]];
+const bake = b => { const t = now(), left = b.end - t, over = Math.floor(-left / MIN); return { left: Math.ceil(left / MIN), over, x: Math.min(1, (t - b.start) / (b.end - b.start)), done: left <= 0 }; };
+
+/* ── 畫面 ── */
+const sizeOf = n => { const k = [...n].length; return k > 5 ? ' long' : k === 5 ? ' w5' : ''; };
+const btn = (txt, act, data = {}, cls = '', label = '') => `<button type="button" class="btn ${cls}" data-act="${act}"${Object.entries(data).map(([k, v]) => ` data-${k}="${v}"`).join('')}${label ? ` aria-label="${label}"` : ''}>${txt}</button>`;
+const put = (el, html) => { if (el._h === html) return false; const f = el.contains(document.activeElement) && document.activeElement, act = f && f.dataset.act, k = f && f.dataset.id; el.innerHTML = el._h = html; if (f) (el.querySelector(`[data-act="${act}"][data-id="${k}"]`) || el.querySelector('button') || $('.undo:enabled') || document.body).focus?.({ preventScroll: true }); return true; };
+
+function drawOven() {
+  const map = assign(), next = proofing().find(b => b.until > now()), box = $('#oven');
+  if (!box.children.length) { box.innerHTML = DECK.map(() => '<div class="deck"></div>').join(''); box.classList.toggle('four', DECK.length > 3); }
+  DECK.forEach((name, d) => {
+    const el = box.children[d], b = inDeck(d), g = map[d]; let cls, html; const css = {};
+    if (b) {
+      const k = bake(b), late = k.done && k.over >= 1; cls = late ? 'over' : k.done ? 'done' : 'bake';
+      css.tone = late ? 'oklch(.275 .032 46)' : k.done ? 'var(--gold)' : mix(TONE, k.x); css.c = late ? 'oklch(.46 .085 47)' : mix(CRUST, k.x); css.d = late ? 'oklch(.2 .02 46)' : mix(SCORE, k.x); css.floor = late ? 'oklch(.46 .085 47)' : k.done ? 'var(--crust)' : '';
+      html = `<div class="cells"><div class="say"><i>${name}${late ? '，超過' : k.done ? '' : '，還要'}</i>${k.done && !late ? '<span class="num ok">好了</span>' : `<span class="num">${late ? k.over : k.left}<small>分</small></span>`}</div><div class="mid"><b class="${sizeOf(b.p)}">${b.p}</b>${bread(b.p)}</div></div>`
+        + (k.done || k.left <= 3 ? btn(`再烤<br>${設定.再烤幾分} 分`, 'more', { id: b.id }, 'b2', `${b.p}再烤 ${設定.再烤幾分} 分`) : '') + btn('出爐', 'out', { id: b.id }, 'b1' + (k.done ? ' full' : ''), `${name}${b.p}出爐`);
+      const ring = k.done ? `${b.id}-${k.over}` : ''; if (ring && el._r !== ring) { el.animate([{ filter: 'none' }, { filter: `brightness(${late ? 2.1 : 1.28})` }, { filter: 'none' }], { duration: 720, iterations: 3, easing: 'ease' }); if (k.over < 1) $('#alert').textContent = `${name}${b.p}烤好了`; } el._r = ring;
+    } else if (g) {
+      const late = Math.floor((now() - g.until) / MIN); cls = 'go'; css.c = 'var(--raw)'; css.d = 'var(--raw-line)';
+      html = `<button type="button" class="cells cover" data-act="in" data-id="${g.id}" data-deck="${d}" aria-label="${name}，${g.p}現在進爐"><span class="say"><i>${name}，${late >= 5 ? `晚了 ${late} 分，快進爐` : `現在進爐，烤 ${P(g.p).烤幾分} 分`}</i><span class="num zh${[...g.p].length > 5 ? ' long' : ''}">${g.p}</span></span><span class="mid"><span>上火 ${P(g.p).上火}　下火 ${P(g.p).下火}</span>${bread(g.p)}</span><span class="btn b1">進爐</span></button>` + btn(`再等<br>${設定.再等幾分} 分`, 'wait', { id: g.id }, 'b2', `${g.p}再等 ${設定.再等幾分} 分`);
+    } else {
+      cls = 'empty'; const other = Object.values(map)[0];
+      html = `<div class="cells"><div class="say"><i>${name}</i><span class="num zh">空著</span></div><div class="mid">${!other && next ? `<span>下一盤 ${hm(next.until)}</span><b class="${sizeOf(next.p)}" style="margin-bottom:.42rem">${next.p}</b>` : ''}</div></div>` + (other ? btn('改放<br>這層', 'move', { deck: d }, 'b1 soft', `${other.p}改放${name}`) : '');
+    }
+    if (el._c !== cls) el.className = 'deck ' + (el._c = cls);
+    for (const k of ['tone', 'c', 'd', 'floor']) el.style.setProperty('--' + k, css[k] || ''), css[k] || el.style.removeProperty('--' + k);
+    put(el, html);
+  });
+}
+function drawProof() {
+  const map = assign(), placed = new Set(Object.values(map)), list = proofing().filter(b => !placed.has(b)), show = list.slice(0, 5), rest = list.length - show.length;
+  const grow = b => Math.min(1, Math.max(.5, 1 - .5 * (b.until - now()) / (P(b.p).發幾分 * MIN)));
+  put($('#proof'), `<div class="head"><div><h2>發酵中${list.length ? '，<br>等到' : ''}</h2>${rest ? `<p>還有 ${rest} 盤</p>` : ''}</div>${list.length ? btn('調整時間', 'sheet', { v: 'proof' }) : ''}</div>`
+    + (list.length ? `<ul class="rack tray rawdough${show.length > 4 ? ' five' : ''}">${show.map(b => `<li data-b="${b.id}">${b.until <= now() ? '<span class="t zh">等爐子</span>' : `<span class="t">${hm(b.until)}</span>`}<span class="n${sizeOf(b.p)}">${b.p}</span>${bread(b.p, { ghost: true, pair: true })}</li>`).join('')}</ul>` : '<p class="none">沒有麵團在發酵</p>'));
+  for (const b of show) $(`#proof [data-b="${b.id}"]`)?.style.setProperty('--grow', grow(b).toFixed(3));
+}
+const orderRow = (o, roomy) => {
+  const raw = o.stage === 'wait', unit = P(o.p).單位, say = o.stage === 'baked' ? '烤好了' : o.stage === 'kept' ? '留好了' : o.have ? `還差 ${o.qty - o.have} ${unit}` : `${hm(o.at)} 取`;
+  return `<li class="${o.stage}${raw ? ' rawdough' : ''}">${bread(o.p, { one: true })}<span class="n${sizeOf(o.p)}">${o.p}${roomy ? `<small>${say}</small>` : ''}</span>${o.stage === 'baked' ? btn(`留 ${o.qty} ${unit}`, 'keep', { id: o.id }, 'full', `${o.p}已留好 ${o.qty} ${unit}`) : `${roomy ? '' : `<span>${say}</span>`}<span class="q${o.qty > 99 ? ' k3' : ''}">${o.qty}</span>`}</li>`;
+};
+const lowRow = p => {
+  const c = S.batches.filter(b => b.p === p && b.stage !== 'out').sort((a, b) => (a.stage === 'oven' ? 0 : a.until) - (b.stage === 'oven' ? 0 : b.until))[0], k = c && c.stage === 'oven' && bake(c);
+  return `<li>${bread(p, { one: true })}<span class="n${sizeOf(p)}">${p}</span><span class="q">${S.stock[p]}</span>${c ? `<span class="come">${k ? k.done ? '烤好了' : `還要 ${k.left} 分` : c.until > now() ? `${hm(c.until)} 進爐` : c.want == null ? '等爐子' : '該進爐了'}</span>` : btn('補一盤', 'mend', { p, id: p }, '', `${p}補一盤`)}</li>`;
+};
+const sortedOrders = () => { const r = { baked: 0, wait: 1, kept: 2 }; return [...S.orders].sort((a, b) => r[a.stage] - r[b.stage] || a.at - b.at); };
+const lowList = () => Object.keys(品項).filter(p => S.stock[p] !== undefined && S.stock[p] <= P(p).快賣完).sort((a, b) => S.stock[a] - S.stock[b]);
+function drawLists() {
+  const o = sortedOrders(), l = lowList(), nl = Math.min(3, l.length), low = Math.max(2.72, .54 + nl * .94), room = 9.12 - .26 - low - .5, no = Math.min(o.length, Math.floor(room / .8)); // 9.12rem 是桌面以上的高度
+  $('.right').style.setProperty('--low', low + 'rem'); $('#orders').style.setProperty('--h', Math.min(1.42, room / (no || 1)).toFixed(3) + 'rem'); $('#low').style.setProperty('--h', Math.min(1.09, (low - .52) / (nl || 1)).toFixed(3) + 'rem');
+  put($('#orders'), `<div class="head"><h2>今天預訂${o.length ? '，要留' : ''}</h2>${o.length > no ? btn(`還有 ${o.length - no} 樣`, 'sheet', { v: 'orders' }) : ''}</div>${o.length ? `<ul class="rows">${o.slice(0, no).map(x => orderRow(x, room / no >= 1.15)).join('')}</ul>` : '<p class="none">沒有要留的</p>'}`);
+  put($('#low'), `<div class="head"><h2>快賣完${l.length ? '，只剩' : ''}</h2>${l.length > nl ? btn(`還有 ${l.length - nl} 樣`, 'sheet', { v: 'low' }) : ''}</div>${l.length ? `<ul class="rows">${l.slice(0, nl).map(lowRow).join('')}</ul>` : '<p class="none">都還夠賣</p>'}`);
+}
+function drawBar() {
+  if (flash && now() > flash.end) flash = null;
+  const t = new Date(now()), w = Math.ceil((wipe - now()) / 1000), on = w > 0, e = flash || S.log.at(-1), why = !flash && e ? blocked(e) : '';
+  document.body.classList.toggle('wiping', on);
+  const hot = !flash && e && now() - e.t < 12000;
+  put($('#bar'), `<time class="clock">${hm(t)}</time><p class="day">${t.getMonth() + 1} 月 ${t.getDate()} 日　週${'日一二三四五六'[t.getDay()]}${設定.示範資料 ? '<b>示範資料</b>' : ''}</p>${btn('擦螢幕', 'wipe')}`
+    + `<div class="last" role="status">${on ? `<p>可以擦了，還有 ${w} 秒</p><p>這段時間按什麼都不會動</p>` : e ? `<p>${e.text}</p><p>${flash ? e.sub : `${hm(e.t)}　${e.sub}`}</p>` : '<p></p>'}</div>`
+    + btn('改回來', 'undo', { t: e?.t ?? 0 }, 'undo' + (hot ? ' full' : ''), flash || !e ? '' : `把「${e.text}」改回來`).replace('<button', flash || !e || why ? '<button disabled' : '<button') + btn('前幾筆', 'sheet', { v: 'log' }));
+}
+let sheet = null;
+function openSheet(v) { sheet = { v, ids: v === 'proof' ? proofing().map(b => b.id) : [] }; drawSheet(); $('#sheet').showModal(); $('#sheet .shut')?.focus({ preventScroll: true }); }
+function drawSheet() {
+  if (!sheet) return; const v = sheet.v; let t, rows, extra = '';
+  if (v === 'proof') { t = '調整發酵時間'; rows = sheet.ids.map(by).filter(b => b && b.stage === 'proof').map(b => `<li><span class="n${sizeOf(b.p)}">${b.p}</span><span class="at">${b.until > now() ? hm(b.until) : '發好了'}</span>${b.until > now() ? btn('提早 10 分', 'wait', { id: b.id, by: -10 }) + btn('晚 10 分', 'wait', { id: b.id, by: 10 }) + btn('發好了', 'ready', { id: b.id }) : '<span class="why">回到爐子那邊按進爐</span>'}</li>`); }
+  if (v === 'orders') { t = '今天全部預訂'; rows = sortedOrders().map(x => orderRow(x, false)); }
+  if (v === 'low') { t = '全部快賣完的'; rows = lowList().map(lowRow); }
+  if (v === 'log') { t = '前幾筆，按錯的可以改回來'; rows = S.log.slice(-6).reverse().map(e => { const why = blocked(e); return `<li><span class="at">${hm(e.t)}</span><span class="n">${e.text}</span>${why ? `<span class="why">${why}</span>` : btn('改回來', 'undo', { t: e.t, id: e.t }, '', `把「${e.text}」改回來`)}</li>`; }); if (設定.示範資料) extra = btn('示範資料重新開始', 'reset'); }
+  put($('#sheet'), `<h2 id="sheet-t">${t}</h2>${rows.length ? `<ul class="rows">${rows.join('')}</ul>` : '<p class="none">還沒有按過</p>'}<div class="end">${extra}${btn('關上', 'close', {}, 'full shut')}</div>`);
+}
+function draw() { drawOven(); drawProof(); drawLists(); drawBar(); drawSheet(); }
+
+/* ── 指節按：接觸面大、會滾動，所以自己判斷，不靠瀏覽器的點擊 ── */
+const QUICK = { wait: 1, ready: 1 };
+function run(data) {
+  if (now() < wipe || performance.now() < lock) return; const f = DO[data.act]; if (!f) return;
+  lock = performance.now() + (/^(sheet|close)$/.test(data.act) || (sheet && QUICK[data.act]) ? 300 : 900); // 連按兩下，第二下不算
+  const from = data.act === 'out' && $(`#oven .deck:nth-child(${by(data.id)?.deck + 1})`), tray = from && from.querySelector('.bread')?.cloneNode(true), box = tray && from.querySelector('.bread').getBoundingClientRect();
+  f(data); save(); draw();
+  if (tray && !matchMedia('(prefers-reduced-motion: reduce)').matches) { // 出爐：麵包往外抽
+    Object.assign(tray.style, { position: 'fixed', left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', margin: 0, zIndex: 5, pointerEvents: 'none' }); tray.style.setProperty('--c', 'var(--crust)'); tray.style.setProperty('--d', 'var(--crust-line)');
+    document.body.append(tray); tray.animate([{ transform: 'none' }, { transform: `translateX(${box.width * .9}px)`, opacity: 0 }], { duration: 280, easing: 'cubic-bezier(.77, 0, .175, 1)', fill: 'forwards' }).onfinish = () => tray.remove();
+  }
+}
+let down = null; const SPECK = Array.from({ length: 46 }, (_, i) => { const a = i * 2.4, r = Math.sqrt(i / 46); return `<circle cx="${(55 + Math.cos(a) * r * 46).toFixed(1)}" cy="${(40 + Math.sin(a) * r * 30).toFixed(1)}" r="${(4.6 - r * 3.4 + (i % 3) * .5).toFixed(1)}"/>`; }).join('');
+function puff(x, y, host) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 110 80'); s.setAttribute('class', 'puff'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = SPECK; s.style.left = x + 'px'; s.style.top = y + 'px'; host.append(s); setTimeout(() => s.remove(), 560); }
+addEventListener('pointerdown', e => { const b = e.target.closest?.('button'); if (!b || b.disabled || down || e.button) return; down = { id: e.pointerId, b, x: e.clientX, y: e.clientY, data: { ...b.dataset } }; b.classList.add('down'); });
+addEventListener('pointerup', e => {
+  if (!down || e.pointerId !== down.id) return; const d = down; down = null; d.b.classList.remove('down');
+  if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > parseFloat(getComputedStyle(document.documentElement).fontSize) * .8) return; // 抹過去的不算，擦螢幕不會誤觸
+  if (now() >= wipe) puff(d.x, d.y, $('#sheet').open ? $('#sheet') : document.body);
+  run(d.data);
+});
+addEventListener('pointercancel', () => { down?.b.classList.remove('down'); down = null; });
+addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled && e.detail === 0) run({ ...b.dataset }); }); // 鍵盤與輔助工具
+addEventListener('contextmenu', e => e.preventDefault());
+$('#sheet').addEventListener('close', () => { sheet = null; $('#sheet')._h = ''; });
+
+/* ── 測試用情境：?scene=busy、empty、late、long ── */
+const SCENE = {
+  busy: { ...今天, 爐內: [{ 層: '上層', 品項: '可頌', 盤: 2, 還要幾分: -.2 }, { 層: '中層', 品項: '鹽可頌', 盤: 2, 還要幾分: 6 }, { 層: '下層', 品項: '生吐司', 盤: 2, 還要幾分: 28 }], 發酵: [...今天.發酵, { 品項: '菠蘿麵包', 盤: 2, 幾分後: -4 }, { 品項: '可頌', 盤: 2, 幾分後: 70 }, { 品項: '生吐司', 盤: 2, 幾分後: 82 }], 預訂: [...今天.預訂, ...Object.keys(品項).slice(4).concat('法國長棍').map((p, i) => ({ 品項: p, 幾個: 5 + i * 7, 幾分後取: 60 + i * 40 }))], 架上: { 菠蘿麵包: 0, 紅豆麵包: 2, 蔥花麵包: 1, 肉桂捲: 4, 法國長棍: 2 } },
+  empty: { 爐內: [], 發酵: [], 預訂: [], 架上: {} },
+  late: { ...今天, 爐內: [{ 層: '上層', 品項: '可頌', 盤: 2, 還要幾分: -3.2 }, { 層: '下層', 品項: '生吐司', 盤: 2, 還要幾分: -.1 }], 發酵: [{ 品項: '法國長棍', 盤: 2, 幾分後: -12 }, ...今天.發酵.slice(1)] },
+};
+if (q.get('scene') === 'long') { 品項['黑糖麻糬核桃歐包'] = { ...品項.菠蘿麵包 }; 品項['明太子法國'] = { ...品項.法國長棍 }; SCENE.long = { ...今天, 爐內: [{ 層: '上層', 品項: '黑糖麻糬核桃歐包', 盤: 2, 還要幾分: 11 }, { 層: '下層', 品項: '明太子法國', 盤: 2, 還要幾分: 2 }], 發酵: [{ 品項: '黑糖麻糬核桃歐包', 盤: 2, 幾分後: -1 }, { 品項: '明太子法國', 盤: 2, 幾分後: 20 }, { 品項: '黑糖麻糬核桃歐包', 盤: 2, 幾分後: 30 }, ...今天.發酵.slice(1, 4)], 預訂: [{ 品項: '黑糖麻糬核桃歐包', 幾個: 120, 幾分後取: 30 }, { 品項: '明太子法國', 幾個: 48, 幾分後取: 30 }], 架上: { 黑糖麻糬核桃歐包: 5, 明太子法國: 2 } }; }
+
+S = load() || fresh(SCENE[q.get('scene')] || 今天);
+draw(); setInterval(draw, 1000);
+/* 不讓螢幕自己關掉 */
+const awake = () => navigator.wakeLock?.request('screen').catch(() => {}); awake(); document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && awake());
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

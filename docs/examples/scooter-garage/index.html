@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怠速車業｜聽到怪聲音，先怠速一下｜台北萬華機車行</title>
+<meta name="description" content="台北萬華的機車行，只修油車，各廠牌都修。轉一下油門，先看那個怪聲音大概是什麼、還能不能騎、多少錢。換機油 250 起、煞車皮 350 起、皮帶 900 起、傳動系統保養 1,200 起，都含工。">
+<meta name="theme-color" content="#4a4d4b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="怠速車業｜聽到怪聲音？先怠速一下">
+<meta property="og:description" content="轉一下油門，先看那個怪聲音大概是什麼、還能不能騎、多少錢，再騎過來。台北萬華，週一到週六 9:00–19:00。">
+<!-- 上線後把 og:image 換成完整網址，例如 https://and910805.github.io/haoyanguang/examples/scooter-garage/og.jpg -->
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/scooter-garage/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V16a14 14 0 0 1 28 0v14z' fill='%230f6b60'/%3E%3Cpath d='M5 27V16a11 11 0 0 1 22 0v11z' fill='%23c3cfb3'/%3E%3Cpath d='M16 20 9 9' stroke='%23ff5a0a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap"></noscript>
+<link rel="preload" as="image" href="bar.webp" media="(min-width:1000px)"><link rel="preload" as="image" href="bar-m.webp" media="(max-width:999.9px)">
+
+<script>
+/* ===== 店家設定：要改的東西都在這裡 =====
+   空著的項目，畫面上就不會出現那一列。網址後面加 #check 可以列出還缺哪些。 */
+const 店 = {
+  電話: "",          // 例 "02-1234-5678"
+  LINE: "",          // LINE 官方帳號的完整連結。填了以後，「複製給老闆看」旁邊會多一顆直接傳 LINE 的按鈕
+  地址: "",          // 門牌。填了會出現在「怎麼來」
+  地圖: "",          // Google 地圖的分享連結
+  價目: { 機油: 250, 煞車皮: 350, 皮帶: 900, 傳動: 1200 },   // 都含工，畫面上會加「起」
+  開門: "9:00", 關門: "19:00",
+  營業日: [1, 2, 3, 4, 5, 6],     // 0 是週日。改了這裡，記得把頁面上「週一到週六」「週日休息」的字一起改
+  臨時休息: [],                   // 例 ["2027-02-05", "2027-02-06"]
+};
+</script>
+
+<style>
+:root{
+  --worn:url(data:image/webp;base64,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);
+  --road:#4a4d4b; --line:#efefe8; --line-2:#d3d5cd;
+  --paint:#0b4c45; --paint-lo:#083b36; --paint-hi:#16776b;
+  --black:#17191a; --black-2:#232627; --cap:#d9dcd0;
+  --lcd:#c3cfb3; --lcd-lo:#aab79a; --ink:#141c17; --ink-2:#36423a;
+  --alert:#ff5a0a;
+  --road-font:"WDXL Lubrifont TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --text:"Barlow Semi Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --enter:cubic-bezier(.23,1,.32,1); --pop:cubic-bezier(.34,1.36,.64,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--road);scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.75 var(--text);color:var(--line);background:var(--road) url(road.webp) 50% 0/420px;line-break:strict;overflow-x:clip}
+h1,h2,h3{font-weight:400;font-family:var(--road-font);line-height:1.2}
+a{color:inherit} button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+ul,ol{list-style:none;padding:0} img{display:block}
+[hidden]{display:none!important} b{font-weight:700} .n{font-variant-numeric:tabular-nums}
+.nb{display:inline-block}
+.sr{font-size:16px;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px;border-radius:6px}
+.wrap{position:relative;width:min(100%,1160px);margin:0 auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--line);color:var(--ink);padding:8px 14px}.skip:focus{top:8px}
+
+/* ---------- 頁首與停止線 ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:56px;padding:0 32px;max-width:1300px;margin:0 auto}
+.logo{font:400 31px/1 var(--road-font);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.top nav{display:flex;gap:4px}
+.top nav a{text-decoration:none;font-size:16px;padding:8px 14px;border-radius:6px;white-space:nowrap}
+@media(hover:hover){.top nav a:hover{background:#0004}}
+.stop{height:13px;background:var(--line);-webkit-mask:var(--worn) 0 0/420px;mask:var(--worn) 0 0/420px}
+
+/* ---------- 龍頭 ---------- */
+.hero{position:relative;overflow:hidden}
+.hero h1{position:absolute;inset:0;pointer-events:none;color:var(--line)}
+.hero h1 span{position:absolute;top:calc(var(--e)*3);font-size:calc(var(--e)*8);line-height:1;white-space:nowrap;transform:scaleY(1.55);transform-origin:0 0;-webkit-mask:var(--worn) 0 0/420px;mask:var(--worn) 0 0/420px}
+.hero h1 i{font-style:normal;display:block}
+.hero h1 .l{left:calc(50% - var(--e)*59)} .hero h1 .r{left:calc(50% + var(--e)*32.5)}
+.lead{position:absolute;top:calc(var(--e)*30.4);width:max(var(--e)*25.5,min(var(--e)*29.5,222px));font-size:max(14px,calc(var(--e)*1.6));line-height:1.65}
+@media(max-height:780px){.lead .x{display:none}} /* 矮螢幕：第三行會壓到拉桿，只留兩行 */
+.lead.l{left:calc(50% - var(--e)*58.6)} .lead.r{left:calc(50% + var(--e)*32.8)}
+.hero{--e:clamp(7.6px,min(100vw/128,(100svh - 246px)/56),12.5px)}
+.bike{position:relative;font-size:var(--e);width:125em;height:56.4em;left:50%;margin-left:-62.5em;overflow:visible}
+.bike>img,.bike .grip{position:absolute;pointer-events:none;max-width:none}
+.bike .bar{left:0;top:0;width:125em;height:60em}
+.lever{width:32em;height:11em;top:36em;transition:transform .14s var(--enter)}
+.lever.l{left:.5em;transform-origin:28.52em 5.05em} .lever.r{right:.5em;transform-origin:3.48em 5.05em}
+.pull .lever.l{transform:rotate(-7.5deg)} .pull .lever.r{transform:rotate(7.5deg)}
+.grip{left:100.5em;top:41.5em;width:19.2em;height:12.5em;background:url(grip.webp) 0 0/100% 1400%}
+.bar.m,.lever.m{display:none}
+
+/* 可以操作的範圍 */
+.ctl{position:absolute;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:14px;user-select:none;-webkit-user-select:none}
+.ctl.brake{left:.5em;top:35.5em;width:24em;height:18.5em;cursor:pointer}
+.ctl.gas{right:.5em;top:35.5em;width:24em;height:18.5em;cursor:ns-resize}
+.tag{position:absolute;display:flex;align-items:center;gap:.4em;font-size:max(15px,1.65em);font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none}
+.tag svg{width:1.35em;height:1.35em;flex:none}
+.brake .tag{left:.8em;bottom:-1.05em} .gas .tag{right:.8em;bottom:-1.05em}
+.horn{position:absolute;left:24.9em;top:43.4em;width:7.6em;height:10.4em;border-radius:12px}
+.horn svg{position:absolute;left:1.55em;top:3.35em;width:3.5em;height:3.5em;color:var(--ink)}
+.horn em{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-style:normal;font-size:max(13px,1.35em);line-height:1.25;white-space:nowrap;margin-top:.3em;text-align:center}
+.horn[aria-pressed=true] svg .off{display:none} .horn[aria-pressed=false] svg .on{display:none}
+
+/* 錶面：1em = 0.1 單位，原點在圓心 */
+.pod{position:absolute;left:62.5em;top:29.5em;width:0;height:0}
+.pod>svg{position:absolute;left:-28em;top:-28em;width:56em;height:50em;overflow:visible;pointer-events:none}
+.pod>svg.m{display:none}
+.scale{position:absolute;left:0;top:0}
+.scale button{position:absolute;width:6.4em;height:4.4em;margin:-2.2em 0 0 -3.2em;color:#9da39c;border-radius:6px}
+.scale button span{font-size:max(14px,1.75em);line-height:1;font-weight:700}
+.scale button[aria-checked=true]{color:#fff}
+.scale button{left:calc(sin(var(--a))*23.3em);top:calc(cos(var(--a))*-23.3em);transform:rotate(var(--a))}
+.scale button:nth-child(1){--a:-63deg}.scale button:nth-child(2){--a:-21deg}.scale button:nth-child(3){--a:21deg}.scale button:nth-child(4){--a:63deg}
+.needle{position:absolute;left:-.55em;top:-26em;width:1.1em;height:26em;transform-origin:50% 100%;transform:rotate(-21deg);pointer-events:none}
+.needle::before{content:"";position:absolute;left:0;top:3.7em;width:1.1em;height:3.7em;background:var(--alert);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.lcd{position:absolute;left:-19.1em;top:-19.1em;width:38.2em;height:24.3em;border-radius:19.1em 19.1em 1.6em 1.6em;background:linear-gradient(170deg,#cdd8bd,var(--lcd) 45%,#b6c2a6);color:var(--ink);overflow:hidden;box-shadow:inset 0 .5em 1.1em #0b120c80,inset 0 0 0 .16em #0009,0 .1em 0 #ffffff14;transition:background-color .2s}
+.lcd canvas{position:absolute;inset:0;width:100%;height:100%}
+.lcd p{position:absolute;left:0;right:0;text-align:center;line-height:1.3;white-space:nowrap}
+.lcd .how{top:4.6em;font-size:max(13px,1.5em);top:calc(var(--e)*4)}
+.lcd .cause{top:calc(var(--e)*16.5);font-size:max(15px,1.95em);font-weight:700}
+.lcd .ride{top:calc(var(--e)*19.8);font-size:max(14px,1.72em)}
+.lcd .ride b{display:inline-block;margin-right:.35em}
+.bad .lcd{background:linear-gradient(170deg,#ff7a2e,var(--alert) 45%,#f04f00)}
+.ask{position:absolute;left:-22.4em;top:6.1em;width:23em;font-size:1em;line-height:1.2;color:#c9cdc4;white-space:nowrap}
+.ask span{font-size:max(13px,1.35em)}
+.keys{position:absolute;left:-22.6em;top:8.3em;display:flex;gap:.8em}
+.key{position:relative;width:11.2em;height:7.4em;border-radius:.9em;background:linear-gradient(#e6e9de,#c2c6ba);color:var(--ink);box-shadow:inset 0 .12em 0 #fff,inset 0 -.35em 0 #9da294,0 .35em .5em #000a;transition:transform .1s var(--enter),box-shadow .1s}
+.key span{display:block;font-size:max(16px,2.15em);line-height:1.1;font-weight:700;transform:translateY(-.12em)}
+.key::after{content:"";position:absolute;left:50%;bottom:1.05em;width:2.4em;height:.42em;margin-left:-1.2em;border-radius:1em;background:#8f9588}
+.key[aria-checked=true]{background:linear-gradient(#dbe8c4,#c3d3a8);box-shadow:inset 0 .3em .5em #0006,0 .08em .1em #000a;transform:translateY(.22em)}
+.key[aria-checked=true]::after{background:var(--ink)}
+.key:active{transform:translateY(.28em)}
+.odo{position:absolute;left:1.9em;top:6em;width:20.8em}
+.odo p{font-size:max(13px,1.35em);line-height:1.2;color:#c9cdc4;white-space:nowrap}
+.drums{display:flex;align-items:flex-end;gap:.28em;margin-top:.62em}
+.drum{position:relative;width:3.7em;height:7.1em;border-radius:.35em;overflow:hidden;background:#0c0d0e;box-shadow:0 0 0 .12em #3b3f40}
+.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(#000d,#0000 32%,#fff1 46%,#0000 62%,#000c)}
+.drum ol{position:absolute;left:0;right:0;top:0;transition:transform .62s var(--pop)}
+.drum li{height:1.42em;font:600 5em/1.42 "Barlow Semi Condensed",sans-serif;text-align:center;color:#f3f4ec}
+.drum.z li{color:#565b59}
+.unit{font-size:max(14px,1.75em);line-height:1;margin-left:.3em;padding-bottom:.2em;font-weight:700;white-space:nowrap}
+
+/* ---------- 腿部護板：一整片烤漆 ---------- */
+.shield{position:relative;z-index:2;width:min(100% - 40px,1140px);margin:0 auto;border:solid transparent;border-width:88px 72px;border-image:url(panel.webp) 250 fill/88px 72px stretch;filter:drop-shadow(0 18px 22px #0008)}
+.shield>*{margin-inline:-14px}
+.facts{margin-top:-52px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.5fr) auto;gap:0 44px;align-items:center}
+.facts p{line-height:1.6}
+.facts .where{font-size:17px}
+.facts .where b{display:block;font:400 27px/1.25 var(--road-font)}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;font-size:17px}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #ffffff38;padding:5px 0;white-space:nowrap}
+.plist b{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;min-width:200px;padding:10px 22px;border-radius:9px;background:linear-gradient(#e2ecd0,#c3d3a8);color:var(--ink);font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;box-shadow:inset 0 1px 0 #fff,inset 0 -4px 0 #94a37c,0 5px 10px #0007;transition:transform .1s var(--enter),box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 3px 5px #0005,0 1px 2px #0007}
+@media(hover:hover){.btn:hover{background:linear-gradient(#edf6dc,#cfdfb4)}}
+.go p{font-size:15px;line-height:1.5;margin-top:8px;text-align:center}
+
+/* ---------- 各段共用 ---------- */
+section[id]{scroll-margin-top:72px}
+.sec{padding-top:104px}
+h2{font-size:clamp(38px,4.3vw,54px);letter-spacing:.01em}
+h3{font-size:clamp(28px,2.6vw,34px)}
+.sec p{max-width:34em}
+.hd{display:grid;grid-template-columns:auto minmax(0,29em);justify-content:space-between;align-items:end;gap:8px 40px;margin-bottom:26px}
+
+/* 聲音對照：一整片液晶 */
+.log{background:var(--black);border-radius:18px;padding:12px;box-shadow:inset 0 3px 8px #000c,0 1px 0 #ffffff22;display:grid;gap:3px}
+.log li:first-child .row{border-radius:9px 9px 3px 3px}.log li:last-child .row{border-radius:3px 3px 9px 9px}
+.row{display:grid;grid-template-columns:200px 60px minmax(0,1.15fr) minmax(0,1fr) 104px 96px;align-items:center;gap:0 18px;width:100%;min-height:66px;padding:8px 20px 8px 16px;text-align:left;background:linear-gradient(175deg,#c9d5b9,#bcc8ac);color:var(--ink);font-size:17px;line-height:1.45;border-radius:3px;position:relative;box-shadow:inset 0 2px 5px #0b120c40}
+.row canvas{display:block;width:196px;height:49px}
+.row .w,.row .r{font-weight:700}.row .y{text-align:right;font-weight:600;font-size:19px;white-space:nowrap}
+.row.x{background:linear-gradient(175deg,#ff7426,#fb5607)}
+.row[aria-current=true]{outline:3px solid var(--line);outline-offset:-3px;z-index:1}
+@media(hover:hover){.row:hover{filter:brightness(1.07)}}
+.log+p{margin-top:16px;font-size:16px;color:#dfe5dc}
+
+/* 價目：一排里程表 */
+.price{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 64px;align-items:center}
+.price p{margin-top:16px}
+.meters{display:grid}
+.m1{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:22px;width:100%;padding:13px 4px;text-align:left;border-bottom:1px solid #ffffff2e}
+.m1 .nm{font:400 clamp(27px,2.7vw,36px)/1.15 var(--road-font)}
+.rock{position:relative;width:58px;height:68px;border-radius:10px;background:#0e0f10;box-shadow:0 0 0 1px #ffffff1c,inset 0 2px 4px #000}
+.rock::before{content:"";position:absolute;inset:5px;border-radius:7px;background:linear-gradient(#3a3f40 0 49%,#191b1c 51%);box-shadow:inset 0 2px 0 #ffffff2e,inset 0 -2px 0 #0008;transition:background .12s}
+.rock::after{content:"";position:absolute;left:50%;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:#8b918a;top:15px}
+.m1[aria-pressed=true] .rock::before{background:linear-gradient(#141617 0 49%,#c3d3a8 51%);box-shadow:inset 0 3px 5px #000b}
+.m1[aria-pressed=true] .rock::after{background:var(--ink);top:41px}
+.meters .drums,.total .drums{font-size:8.6px;margin:0}
+.total{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;margin-top:20px;padding:16px 20px 16px 24px;background:var(--black);border-radius:14px;box-shadow:inset 0 3px 8px #000c,0 1px 0 #ffffff22}
+.total p{margin:0;line-height:1.45;font-size:16px;color:#d8dcd2}.total b{display:block;font-size:20px;color:#fff}
+
+/* 手機架與掛勾 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:44px}
+.pair>div{display:grid;grid-template-rows:auto 1fr;justify-items:center}
+.pair h3,.pair p{justify-self:start}
+.pair p{margin-top:8px;max-width:25em}
+.phone{position:relative;width:min(100%,372px);margin-top:26px;font-size:16px}
+.phone img,.bag img{width:100%;height:auto}
+.scr{position:absolute;left:12.9%;top:4.9%;width:74.2%;height:76.6%;border-radius:22px;overflow:hidden;background:#101213;display:flex;flex-direction:column;padding:18px 14px;gap:10px;line-height:1.5}
+.scr .who{font:400 21px/1 var(--road-font);padding:2px 4px 6px}
+.scr .ph{position:relative;aspect-ratio:1;border-radius:14px 14px 14px 4px;overflow:hidden;background:#456}
+.scr .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.scr .ph img.on{opacity:1}
+.scr p{margin:0;background:#2c3132;padding:9px 13px;border-radius:14px 14px 14px 4px;max-width:none}
+.bag{position:relative;width:min(100%,384px);margin-top:26px;transform-origin:50% 14%}
+.bag>span{position:absolute;left:13.500%;top:34%;width:48%;padding:7px 12px 8px;background:#f1f2eae8;color:var(--ink);font-size:16px;line-height:1.4;border-radius:3px}
+.bag>span b{display:block;font:400 25px/1.15 var(--road-font)}
+
+/* ---------- 腳踏板 ---------- */
+.floor{position:relative;z-index:1;width:min(100% - 40px,1140px);margin:-26px auto 0;border:solid transparent;border-width:112px 60px 104px;border-image:url(mat.webp) 210 100 fill/112px 60px 104px stretch;filter:drop-shadow(0 18px 22px #0009)}
+.floor .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px 64px;align-items:center;padding:14px 0}
+.floor dl{margin-top:22px;font-size:18px}
+.floor dl div{display:grid;grid-template-columns:4.2em 1fr;padding:9px 0;border-bottom:1px solid #ffffff26}
+.floor dt{color:#b9beb4}.floor dd{margin:0}
+.slip{background:#f0f1e8;color:var(--ink);border-radius:12px;padding:0 24px 24px;box-shadow:0 6px 14px #000a;overflow:hidden}
+.slip h3{margin:0 -24px;padding:13px 24px 12px;background:var(--paint);color:#fff;font-size:27px}
+#note{white-space:pre-line;font-size:17px;line-height:1.75;padding:18px 0 16px;border-bottom:1px dashed #8d9488;margin-bottom:18px;min-height:13.6em}
+.slip .btn{width:100%}.slip .btn+.btn{margin-top:10px}.slip .say{margin-top:10px;font-size:15px;text-align:center;line-height:1.5}
+
+/* ---------- 路面：機車格 ---------- */
+.park{position:relative;padding:64px 24px 96px}
+.stalls{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,1040px);margin:0 auto;height:250px}
+.stalls::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) 0 0/100% 9px no-repeat,repeating-linear-gradient(90deg,var(--line) 0 9px,#0000 9px calc((100% - 9px)/5));-webkit-mask:var(--worn) 0 0/420px;mask:var(--worn) 0 0/420px}
+.stalls p{grid-column:3;position:relative;justify-self:center;align-self:center;font:400 62px/1 var(--road-font);writing-mode:vertical-rl;letter-spacing:.06em;transform:scaleY(1.12);-webkit-mask:var(--worn) 0 0/420px;mask:var(--worn) 0 0/420px}
+.end{width:min(100%,1040px);margin:44px auto 0;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:baseline;font-size:16px}
+.end .logo{font-size:34px}.end nav{display:flex;flex-wrap:wrap;gap:4px 22px}.end nav a{padding:6px 0}
+
+/* ---------- 捲過第一個畫面後，留在上方的結果 ---------- */
+.dock{position:fixed;z-index:20;top:0;left:0;right:0;height:62px;background:#17191af2;box-shadow:0 6px 16px #0007;transform:translateY(-110%);visibility:hidden;transition:transform .26s var(--enter),visibility 0s .26s}
+.dock.on{transform:none;visibility:visible;transition:transform .3s var(--enter)}
+.dock div{max-width:1140px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:18px;font-size:17px;line-height:1.25;white-space:nowrap}
+.dock .res{text-decoration:none;display:flex;align-content:center;min-height:44px;gap:6px 18px;align-items:center;min-width:0;text-align:left}
+.dock .res b{font-size:20px}.dock .tagx{padding:3px 10px;border-radius:5px;background:var(--lcd);color:var(--ink);font-weight:700}
+.dock.bad .tagx{background:var(--alert)}
+.dock .btn{margin-left:auto;min-height:44px;min-width:0;font-size:17px;padding:6px 18px}
+
+/* ---------- 平板與手機：龍頭往中間收 ---------- */
+@media(max-width:999.9px){
+  .top{height:46px;padding:0 16px}.logo{font-size:27px}.top nav .w{display:none}.top nav a{font-size:16px;padding:10px}
+  .stop{height:10px}
+  .hero{--e:min(100vw/39,13px)}
+  .hero h1{position:relative;inset:auto;height:calc(var(--e)*12.1);width:39em;font-size:var(--e);margin:0 auto}
+  .hero h1 span{font-size:4.65em;transform:scaleY(1.42);top:.24em}
+  .hero h1 i{display:inline}
+  .hero h1 .l{left:.52em}.hero h1 .r{left:auto;right:.52em;top:1.36em}
+  .hero h1 .r{top:1.5em}
+  .lead{display:none}
+  .bike{width:64em;height:52.1em;margin-left:-32em}
+  .d{display:none!important}.bar.m,.lever.m,.pod>svg.m{display:block!important}
+  .bike .bar{width:64em;height:53.5em}
+  .lever{width:27.5em;height:8em;top:36.5em}
+  .lever.l{left:2.5em;transform-origin:24.05em 4.35em}.lever.r{right:2.5em;transform-origin:3.45em 4.35em}
+  .grip{left:41.2em;top:41.1em;width:19em;height:10em;background-image:url(grip-m.webp)}
+  .ctl{border-radius:10px}
+  .ctl.brake{left:9.6em;top:37.6em;width:12.4em;height:14em}.ctl.gas{right:9.6em;top:37.6em;width:18.6em;height:14em}
+  .tag{font-size:max(15px,1.5em)}.brake .tag{left:3.8em;left:calc(var(--e)*3.8);bottom:-.1em}.gas .tag{right:calc(var(--e)*3.8);bottom:-.1em}
+  .horn{left:22.2em;top:40.6em;width:8.4em;height:9.6em}.horn svg{left:2.05em;top:2.9em}.horn em{display:none}
+  .pod{left:32em;top:17.5em}
+  .pod>svg{left:-19em;top:-18em;width:38em;height:38em}
+  .scale{top:9.5em}
+  .scale button{left:calc(sin(var(--a))*22em);top:calc(cos(var(--a))*-22em);width:6em;height:4.4em}
+  .scale button span{font-size:max(14px,1.55em)}
+  .scale button:nth-child(1){--a:-40.5deg}.scale button:nth-child(2){--a:-13.5deg}.scale button:nth-child(3){--a:13.5deg}.scale button:nth-child(4){--a:40.5deg}
+  .needle{top:-14.5em;height:24em}.needle::before{top:3em;height:2.6em;width:1.1em}
+  .lcd{left:-15.7em;top:-9.5em;width:31.4em;height:18.6em;border-radius:0;clip-path:url(#lc)}
+  .lcd::after{content:"";position:absolute;inset:0;background:radial-gradient(circle calc(var(--e)*19) at 50% calc(var(--e)*19),#0000 94%,#0b120c73);pointer-events:none}
+  .lcd .how{font-size:max(13.5px,1.45em);top:calc(var(--e)*2.9)}
+  .lcd .cause{font-size:max(16px,1.75em);top:calc(var(--e)*12.6)}
+  .lcd .ride{font-size:max(14px,1.55em);top:calc(var(--e)*15.3)}
+  .ask{left:-15.6em;top:9.75em}
+  .keys{left:-15.7em;top:12em;gap:.6em}
+  .key{width:8.3em;height:6em;border-radius:.8em}.key span{font-size:max(14px,1.75em);transform:translateY(-.2em)}.key::after{bottom:.8em}
+  .odo{left:2.4em;top:9.7em;width:14em}
+  .drums{gap:.22em;margin-top:.72em}.odo .drum{width:2.35em;height:5.9em}.odo .drum li{font-size:3.3em;height:1.788em;line-height:1.788}
+  .unit{font-size:max(14px,1.45em);margin-left:.2em}
+  .shield{width:min(100% - 16px,760px);border-width:46px 30px;border-image-width:46px 40px}
+  .shield>*{margin-inline:-8px}
+  .facts{margin-top:-27px;grid-template-columns:1fr;gap:4px}
+  .facts .where{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:start;font-size:16px}
+  .facts .where b{font-size:25px;padding-top:3px}.facts .where p{line-height:1.5}
+  .facts #open{display:none}
+  .plist{font-size:16px;gap:0 18px}.plist li{padding:4px 0}
+  .go{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:14px}.go p{text-align:left;margin:0}
+  .sec{padding-top:76px}
+  .hd{grid-template-columns:1fr}
+  .row{grid-template-columns:128px minmax(0,1fr) auto;gap:5px 14px;padding:13px 14px 12px;min-height:0;font-size:16px}
+  .row canvas{width:128px;height:32px}
+  .row .h{grid-column:1/4;order:4}.row .c{grid-column:1/3;order:5;font-weight:700}.row .r{order:6;text-align:right;white-space:nowrap}.row .y{order:3}
+  .price{grid-template-columns:1fr;gap:20px}
+  .m1{gap:14px;padding:11px 0;grid-template-columns:50px minmax(0,1fr) auto}.rock{width:50px;height:58px}.rock::after{height:11px;top:13px}.m1[aria-pressed=true] .rock::after{top:35px}
+  .meters .drums,.total .drums{font-size:6.3px}.meters .unit,.total .unit{font-size:15px}
+  .total{padding:14px 14px 14px 16px;gap:12px}.total p{font-size:15px}
+  .pair{grid-template-columns:1fr;gap:64px}
+  .floor{width:min(100% - 16px,760px);border-width:86px 26px 78px;border-image-width:86px 40px 78px}
+  .floor .in{grid-template-columns:1fr;padding:0}
+  .slip{padding:0 18px 20px}.slip h3{margin:0 -18px;padding-inline:18px}
+  .park{padding:48px 16px 104px}.end nav{gap:4px 12px}.stalls{grid-template-columns:repeat(3,1fr);height:220px}.stalls::before{background:linear-gradient(var(--line),var(--line)) 0 0/100% 8px no-repeat,repeating-linear-gradient(90deg,var(--line) 0 8px,#0000 8px calc((100% - 8px)/3))}.stalls p{grid-column:2;font-size:52px}
+  .dock div{padding:0 12px;gap:10px}.dock .res{text-decoration:none;font-size:15px;gap:2px 10px;flex-wrap:wrap}.dock .res b{font-size:17px}.dock .tagx{padding:1px 7px}.dock .btn{padding:6px 12px;font-size:16px}
+}
+@media(min-width:620px) and (max-width:999.9px){.plist{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr 1fr;gap:0 32px}.shield,.floor{width:min(100% - 48px,860px)}}
+@media(max-width:350px){h2{font-size:33px}.go{grid-template-columns:1fr;gap:8px}.go p{text-align:center}.row{grid-template-columns:104px minmax(0,1fr) auto}.row canvas{width:104px;height:26px}.row .c,.row .r{grid-column:1/4;text-align:left}.bag>span{width:62%}.m1{gap:10px}.m1 .nm{font-size:23px}.meters .drums,.total .drums{font-size:5.5px}.meters .unit,.total .unit{font-size:14px}.total{grid-template-columns:1fr;justify-items:start}.dock .hid{display:none}.row{padding-inline:11px;gap:5px 10px;font-size:15.5px}.top nav a{padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drum ol,.lever,.dock,.dock.on,.key,.btn{transition-duration:.01s;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">跳到聲音對照表</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lc" clipPathUnits="objectBoundingBox"><path d="M0 .52Q0 .43 .035 .385A.605 1.02 0 0 1 .965 .385Q1 .43 1 .52V.93Q1 1 .956 1H.044Q0 1 0 .93Z"/></clipPath></svg>
+<header class="top">
+  <a class="logo" href="#top">怠速車業</a>
+  <nav aria-label="頁內導覽"><a class="w" href="#list">聲音對照</a><a href="#price">價目</a><a class="w" href="#proof">拍照、還零件</a><a href="#come">怎麼來</a></nav>
+</header>
+<div class="stop" id="top"></div>
+<main>
+<section class="hero" id="hero" aria-label="轉油門找聲音">
+  <h1 aria-label="聽到怪聲音？先怠速一下"><span class="l" aria-hidden="true"><i>聽到</i><i>怪聲音？</i></span><span class="r" aria-hidden="true"><i>先怠速</i><i>一下</i></span></h1>
+  <p class="lead l">怠速車業在台北萬華，做了 22 年。<br>只修油車，各廠牌都修。</p>
+  <p class="lead r">照平常那樣轉油門、按煞車，停在會響的那一刻<span class="x">，就看得到還能不能騎、多少錢</span>。</p>
+  <div class="bike" id="bike">
+    <img class="bar d" src="bar.webp" width="2500" height="1200" alt="從騎士的角度往下看，一支墨綠色的機車龍頭：左邊是煞車拉桿，右邊是油門，中間是儀表">
+    <img class="bar m" src="bar-m.webp" width="1280" height="1070" alt="" loading="lazy">
+    <div class="grip" id="grip"></div>
+    <img class="lever l d" src="lever-l.webp" alt=""><img class="lever r d" src="lever-r.webp" alt="">
+    <img class="lever l m" src="m-lever-l.webp" alt="" loading="lazy"><img class="lever r m" src="m-lever-r.webp" alt="" loading="lazy">
+    <div class="pod">
+      <svg class="d" viewBox="-280 -280 560 500" aria-hidden="true"><g id="ticks" stroke="#8b918a" stroke-width="2.4" stroke-linecap="round"></g></svg>
+      <svg class="m" viewBox="-190 -180 380 380" aria-hidden="true"><g id="ticksM" stroke="#8b918a" stroke-width="2" stroke-linecap="round"></g></svg>
+      <div class="scale" role="radiogroup" aria-label="什麼時候會響" id="scale">
+        <button type="button" role="radio" data-when="brake"><span>煞車</span></button>
+        <button type="button" role="radio" data-when="idle"><span>停著</span></button>
+        <button type="button" role="radio" data-when="start"><span>起步</span></button>
+        <button type="button" role="radio" data-when="run"><span>加速</span></button>
+      </div>
+      <div class="needle" id="needle"></div>
+      <div class="lcd" id="lcd" aria-live="polite">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <p class="how" id="how">一直響，一催油門就不見</p>
+        <span class="sr" id="word">喀啦喀啦</span>
+        <p class="cause" id="cause">普利珠、滑件磨鬆了</p>
+        <p class="ride" id="ride"><b>可以騎</b>這幾天找時間來</p>
+      </div>
+      <p class="ask"><span>哪個比較像？</span></p>
+      <div class="keys" id="keys" role="radiogroup" aria-label="哪個聲音比較像">
+        <button class="key" type="button" role="radio"><span>喀啦喀啦</span></button><button class="key" type="button" role="radio"><span>噠噠噠噠</span></button>
+      </div>
+      <div class="odo"><p id="svc">傳動系統保養，含工</p><div class="drums" id="odo" aria-hidden="true"></div><span class="sr" id="odoT">1,200 元起</span></div>
+    </div>
+    <button class="ctl brake" id="brake" type="button" aria-pressed="false" aria-label="按煞車"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>按煞車</span></button>
+    <div class="ctl gas" id="gas" role="slider" tabindex="0" aria-label="油門" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="停著"><span class="tag">轉油門<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c9 1 11 8 9 15M10.500 14.500 16 19.500l5-5"/></svg></span></div>
+    <button class="horn" id="horn" type="button" aria-pressed="false" aria-label="有聲音，按一下打開"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z" fill="currentColor"/><path class="on" d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg><em id="hornT">開聲音</em></button>
+  </div>
+</section>
+
+<div class="shield">
+  <section class="facts" aria-label="營業資訊與價格">
+    <div class="where"><b>台北萬華</b><p><span class="nb">週一到週六 <span class="n">9:00–19:00</span></span><br><span class="nb">中午不休，週日休息</span></p><p id="open"></p></div>
+    <ul class="plist">
+      <li>換機油<b><span data-p="機油">250</span> 起</b></li><li>煞車皮<b><span data-p="煞車皮">350</span> 起</b></li>
+      <li>皮帶<b><span data-p="皮帶">900</span> 起</b></li><li>傳動系統保養<b><span data-p="傳動">1,200</span> 起</b></li>
+    </ul>
+    <div class="go"><button class="btn copy" type="button">複製給老闆看</button><p class="say">到店不用學那個聲音</p></div>
+  </section>
+
+  <section class="sec" id="list">
+    <div class="hd"><h2><span class="nb">不想轉，</span><span class="nb">直接查</span></h2><p>常見的怪聲音就這八種。點一下，上面的儀表會跟著轉過去。</p></div>
+    <ul class="log"><li><button class="row" type="button" data-go="rattle"><span class="s">喀啦喀啦</span><span class="w">停著</span><span class="h"><span class="nb">一直響，</span><span class="nb">一催油門就不見</span></span><span class="c"><span class="nb">普利珠、滑件磨鬆了</span></span><span class="r">可以騎</span><span class="y n"><span data-p="傳動">1,200</span> 起</span></button></li>
+      <li><button class="row" type="button" data-go="tick"><span class="s">噠噠噠噠</span><span class="w">停著</span><span class="h"><span class="nb">又細又規律，</span><span class="nb">催油門就變快</span></span><span class="c"><span class="nb">機油少了，</span><span class="nb">或太久沒換</span></span><span class="r">慢慢騎來</span><span class="y n"><span data-p="機油">250</span> 起</span></button></li>
+      <li><button class="row" type="button" data-go="squeal"><span class="s">吱——</span><span class="w">起步</span><span class="h"><span class="nb">起步尖叫一聲，</span><span class="nb">騎順就停</span></span><span class="c"><span class="nb">皮帶老了，</span><span class="nb">在打滑</span></span><span class="r">可以騎</span><span class="y n"><span data-p="皮帶">900</span> 起</span></button></li>
+      <li><button class="row" type="button" data-go="judder"><span class="s">嘎嘎嘎嘎</span><span class="w">起步</span><span class="h"><span class="nb">起步時整台車跟著抖</span></span><span class="c"><span class="nb">離合器卡灰，</span><span class="nb">或磨平了</span></span><span class="r">可以騎</span><span class="y n"><span data-p="傳動">1,200</span> 起</span></button></li>
+      <li><button class="row x" type="button" data-go="slap"><span class="s">啪啪啪啪</span><span class="w">加速</span><span class="h"><span class="nb">越催越快，</span><span class="nb">在殼裡一直打</span></span><span class="c"><span class="nb">皮帶裂了，</span><span class="nb">在拍外殼</span></span><span class="r">先別騎</span><span class="y n"><span data-p="皮帶">900</span> 起</span></button></li>
+      <li><button class="row" type="button" data-go="hum"><span class="s">嗡——</span><span class="w">加速</span><span class="h"><span class="nb">越快越大聲，</span><span class="nb">放油門還在</span></span><span class="c"><span class="nb">輪子軸承，</span><span class="nb">或輪胎磨偏</span></span><span class="r">慢慢騎來</span><span class="y n">看過再說</span></button></li>
+      <li><button class="row" type="button" data-go="pad"><span class="s">ㄍㄧㄍㄧ</span><span class="w">煞車</span><span class="h"><span class="nb">輕輕按就叫，</span><span class="nb">按重反而小聲</span></span><span class="c"><span class="nb">煞車皮薄了，</span><span class="nb">或卡到灰</span></span><span class="r">可以騎</span><span class="y n"><span data-p="煞車皮">350</span> 起</span></button></li>
+      <li><button class="row x" type="button" data-go="grind"><span class="s">嚓嚓嚓嚓</span><span class="w">煞車</span><span class="h"><span class="nb">鐵在磨鐵，</span><span class="nb">拉桿跟著抖</span></span><span class="c"><span class="nb">煞車皮磨光，</span><span class="nb">在刮碟盤</span></span><span class="r">先別騎</span><span class="y n"><span data-p="煞車皮">350</span> 起</span></button></li></ul>
+    <p>聲音像歸像，還是要現場聽過才準。<span class="nb">聽不出來也沒關係，</span><span class="nb">騎過來給老闆聽。</span></p>
+  </section>
+
+  <section class="sec price" id="price">
+    <div><h2><span class="nb">價目都在這，</span><span class="nb">都含工</span></h2><p>先看好價錢再騎過來。要一起做的都按下去，下面會加給你看。</p></div>
+    <div>
+      <div class="meters">
+        <button class="m1" type="button" aria-pressed="false" data-k="機油"><i class="rock"></i><span class="nm">換機油</span><span class="drums"></span></button>
+        <button class="m1" type="button" aria-pressed="false" data-k="煞車皮"><i class="rock"></i><span class="nm">煞車皮</span><span class="drums"></span></button>
+        <button class="m1" type="button" aria-pressed="false" data-k="皮帶"><i class="rock"></i><span class="nm">皮帶</span><span class="drums"></span></button>
+        <button class="m1" type="button" aria-pressed="false" data-k="傳動"><i class="rock"></i><span class="nm"><span class="nb">傳動</span><span class="nb">系統保養</span></span><span class="drums"></span></button>
+      </div>
+      <div class="total" aria-live="polite"><p><b id="sumT">按開關加起來</b><span id="sumS"><span class="nb">先估個大概，</span><span class="nb">看過車再算準</span></span></p><span class="drums" id="sum" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="proof">
+    <h2><span class="nb">動手前你先看，</span><span class="nb">換掉的你帶走</span></h2>
+    <div class="pair">
+      <div>
+        <div><h3><span class="nb">修之前，</span><span class="nb">先拍照傳給你</span></h3><p><span class="nb">哪裡壞、壞成怎樣，</span><span class="nb">拍下來傳到你手機。</span><span class="nb">你看過了才修。</span></p></div>
+        <div class="phone"><img src="phone.webp" width="800" height="1600" alt="" loading="lazy">
+          <div class="scr"><span class="who">怠速車業</span><div class="ph" id="ph"><img src="roller.webp" data-ph="roller" width="680" height="680" alt="" loading="lazy"><img src="oil.webp" data-ph="oil" width="680" height="680" alt="" loading="lazy"><img src="belt.webp" data-ph="belt" width="680" height="680" alt="" loading="lazy"><img src="bearing.webp" data-ph="bearing" width="680" height="680" alt="" loading="lazy"><img src="pad.webp" data-ph="pad" width="680" height="680" alt="" loading="lazy"></div><p id="phT"></p><p id="phP"></p></div>
+        </div>
+      </div>
+      <div>
+        <div><h3><span class="nb">換下來的，</span><span class="nb">裝袋還你</span></h3><p><span class="nb">舊零件不會直接丟掉。</span><span class="nb">裝進夾鏈袋，</span><span class="nb">掛在車上帶回家。</span></p></div>
+        <div class="bag"><img src="bag.webp" width="800" height="1280" alt="機車掛勾上掛著一個透明夾鏈袋，裡面有舊皮帶、磨薄的煞車皮和三顆磨平的普利珠" loading="lazy"><span><b>你的舊零件</b><span class="nb">皮帶、煞車皮、</span><span class="nb">普利珠</span></span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="floor" id="come">
+  <div class="in">
+    <div>
+      <h2><span class="nb">騎過來，</span><span class="nb">發動給老闆聽</span></h2>
+      <dl>
+        <div><dt>地點</dt><dd id="addr">台北萬華</dd></div>
+        <div><dt>時間</dt><dd>週一到週六 <span class="n">9:00–19:00</span><br>中午不休，週日休息</dd></div>
+        <div><dt>今天</dt><dd id="open2"></dd></div>
+        <div><dt>老闆</dt><dd>做了 22 年</dd></div>
+        <div><dt>修什麼</dt><dd><span class="nb">只修油車，</span><span class="nb">各廠牌都修</span></dd></div>
+      </dl>
+    </div>
+    <div class="slip">
+      <h3>給老闆看的紙條</h3>
+      <p id="note"></p>
+      <button class="btn copy" type="button">複製給老闆看</button><a class="btn" id="line" hidden>用 LINE 傳給老闆</a>
+      <p class="say">到店不用學那個聲音</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="park">
+  <div class="stalls" aria-hidden="true"><p>停這裡</p></div>
+  <div class="end"><a class="logo" href="#top">怠速車業</a><nav aria-label="頁尾導覽"><a href="#top">轉油門</a><a href="#list">聲音對照</a><a href="#price">價目</a><a href="#proof">拍照、還零件</a><a href="#come">怎麼來</a></nav></div>
+</footer>
+<div class="dock" id="dock" aria-hidden="true" inert><div><a class="res" href="#top" aria-label="回到儀表"><b id="dW"></b><span class="tagx" id="dR"></span><span class="hid" id="dP"></span></a><button class="btn copy" type="button">複製給老闆看</button></div></div>
+<script>
+/* ===== 八種聲音 =====
+   騎：0 可以騎　1 慢慢騎過來　2 先別騎　　價：對應店家設定裡的價目，null 表示沒有固定價 */
+const 聲音 = [
+  { id: "rattle", when: "idle",  字: "喀啦喀啦", 怎樣: "一直響，一催油門就不見", 可能: "普利珠、滑件磨鬆了", 騎: 0, 話: "這幾天找時間來", 價: "傳動", 項: "傳動系統保養", 圖: "roller", 圖說: "普利珠本來是圓的，磨到有一面是平的" },
+  { id: "tick",   when: "idle",  字: "噠噠噠噠", 怎樣: "又細又規律，催油門就變快", 可能: "機油少了，或太久沒換", 騎: 1, 話: "先看機油尺，沒油就別發動", 價: "機油", 項: "換機油", 圖: "oil", 圖說: "機油尺擦乾淨再插，看油在哪一格、多黑" },
+  { id: "squeal", when: "start", 字: "吱——", 怎樣: "起步尖叫一聲，騎順就停", 可能: "皮帶老了，在打滑", 騎: 0, 話: "別拖到斷，這幾天來", 價: "皮帶", 項: "換皮帶", 圖: "belt", 圖說: "皮帶內側一格一格的地方，裂到底就要換" },
+  { id: "judder", when: "start", 字: "嘎嘎嘎嘎", 怎樣: "起步時整台車跟著抖", 可能: "離合器卡灰，或磨平了", 騎: 0, 話: "這幾天找時間來", 價: "傳動", 項: "傳動系統保養", 圖: "roller", 圖說: "傳動拆開，會連普利珠一起看有沒有磨平" },
+  { id: "slap",   when: "run",   字: "啪啪啪啪", 怎樣: "越催越快，在殼裡一直打", 可能: "皮帶裂了，在拍外殼", 騎: 2, 話: "斷了會停在半路", 價: "皮帶", 項: "換皮帶", 圖: "belt", 圖說: "皮帶內側一格一格的地方，裂到底就要換" },
+  { id: "hum",    when: "run",   字: "嗡——", 怎樣: "越快越大聲，放油門還在", 可能: "輪子軸承，或輪胎磨偏", 騎: 1, 話: "車子會晃就別騎", 價: null, 項: "要看是哪一顆，到店看過再說", 圖: "bearing", 圖說: "輪子裡的軸承，鋼珠生鏽或鬆了就會嗡嗡叫" },
+  { id: "pad",    when: "brake", 字: "ㄍㄧㄍㄧ", 怎樣: "輕輕按就叫，按重反而小聲", 可能: "煞車皮薄了，或卡到灰", 騎: 0, 話: "這幾天找時間來", 價: "煞車皮", 項: "換煞車皮", 圖: "pad", 圖說: "鐵片上那層就是煞車皮，薄到快見底就要換" },
+  { id: "grind",  when: "brake", 字: "嚓嚓嚓嚓", 怎樣: "鐵在磨鐵，拉桿跟著抖", 可能: "煞車皮磨光，在刮碟盤", 騎: 2, 話: "會越來越煞不住", 價: "煞車皮", 項: "換煞車皮", 圖: "pad", 圖說: "鐵片上那層就是煞車皮，薄到快見底就要換" },
+];
+const 時機 = { brake: "煞車", idle: "停著", start: "起步", run: "加速" }, 能騎 = ["可以騎", "慢慢騎來", "先別騎"];
+const 整句 = { brake: "按煞車的時候", idle: "停著沒動的時候", start: "起步的時候", run: "加速的時候" };
+const GLYPH = {"噠":"0000000000c000e0e03f67fc3f70e03700e0370ffc37f33837f338376330376ffc37e7fc37f3f837f7fc3730e03f77fc3f6ffc3070e030f8e001dffc018ffc0101f8000000000000","喀":"0000000001000003801f3ffc3f7ffc3b7ffc3b660c3b0ff03b1ff83b3c703b7ee03b27c03b07e03b3ffc3bfc3c3f3ffc3f3ff03f3830383830003ff0003ff0003830000000000000","啦":"0000000030600030e03f30603f30603f73fc33fffc33fc0033311c33339c333198333d9833fd9833f1983f71b83f31b83031b03031b00030300077fc00f7fc00e000000000000000","吱":"0000000003800003801f83803fbffc3ffffc39fffc39838039838039838039bff839bff8399838399c703f8c703f8fe03807c03807c0001fe000fefc00f83c006008000000000000","嘎":"000000000000007ffc1f7ffc3f83803fbff83bbff83bbff83bbff83bb8383bbff83bb0183bbff83b86703f873c3ffffc387ff83803f00003e4001fec00fefc007038000000000000","啪":"0000000030600030603f30603f30603f7dfc33fdfc33fdfc33319c33319c33399c333d9c33fdfc33f1fc3f719c3f319c30319c30319c0031fc0031fc00f1fc00e19c000000000000","嗡":"0000000000000013e03f3bf03f723833771c334e4c331c60333ff0333ff0330000337efc337efc33060c3f66cc3f366c3f1e1c303e7c10f7ec00468c001e3c001c38000000000000","ㄍ":"00000000000000600000f0e000e1e001c1c003c3c0038380070700070e000e1e000e1e000f0e0007070003838001c3c001e1c000e0e000f0f0007070007040000000000000000000","ㄧ":"0000000000000000000000000000000000000000000000000000000000000ffff01ffff01ffff0000000000000000000000000000000000000000000000000000000000000000000","嚓":"0000000003000003003f7ffc3f7ffc3f701c3b7e783b7ffc3bf7d83b5ef03bfc603bbff03b7ff83be01c3f7ff83f3ff03e0380383b3000733800e31800e318000300000000000000","—":"0000000000000000000000000000000000000000000000000000000000000000000000000000001ffff81ffff8000000000000000000000000000000000000000000000000000000"};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const Q = new URLSearchParams(location.search), 靜 = matchMedia("(prefers-reduced-motion: reduce)");
+const 元 = n => n.toLocaleString("en-US"), 價 = k => 店.價目[k];
+let now = null, runUntil = 0, picked = { brake: "pad", idle: "rattle", start: "squeal", run: "slap" };
+
+/* ---------- 儀表：指針、油門、煞車 ---------- */
+const 小 = matchMedia("(max-width:999.9px)");
+const 角 = () => 小.matches ? { brake: -40.5, idle: -13.5, start: 13.5, run: 40.5 } : { brake: -63, idle: -21, start: 21, run: 63 };
+const 順 = ["idle", "start", "run"];
+let needle = { a: 0, v: 0, to: 0 }, gas = { t: 0, to: 0 }, raf = 0, last = 0;
+const bike = $("#bike"), grip = $("#grip"), gasEl = $("#gas"), nEl = $("#needle");
+
+function when(w, id, quiet) {
+  picked[w] = id || picked[w]; const s = 聲音.find(x => x.id === picked[w]), changed = now !== s; now = s;
+  const i = 順.indexOf(w); gas.to = Math.max(0, i); needle.to = 角()[w];
+  bike.classList.toggle("pull", w === "brake"); bike.classList.toggle("bad", s.騎 === 2);
+  $("#brake").setAttribute("aria-pressed", w === "brake");
+  gasEl.setAttribute("aria-valuenow", Math.max(0, i)); gasEl.setAttribute("aria-valuetext", 時機[w] + "，" + s.字);
+  for (const b of $$("#scale button")) { const on = b.dataset.when === w; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; }
+  const two = 聲音.filter(x => x.when === w);
+  $$("#keys button").forEach((b, k) => { const x = two[k], on = x === s; b.dataset.id = x.id; b.firstElementChild.textContent = x.字; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+  $("#how").textContent = s.怎樣; $("#word").textContent = 時機[w] + "時" + s.字; $("#cause").textContent = s.可能;
+  $("#ride").innerHTML = `<b>${能騎[s.騎]}</b>${s.話}`;
+  $("#svc").textContent = s.價 ? s.項 + "，含工" : "到店看過再說";
+  drums($("#odo"), s.價 ? 價(s.價) : null); $("#odoT").textContent = s.價 ? 元(價(s.價)) + " 元起" : "";
+  if (changed) { document.dispatchEvent(new CustomEvent("sound", { detail: s })); voided(); }
+  if (!quiet) { run(靜.matches ? 0 : 2600); if (音.開) 音.放(s); }
+  kick();
+}
+function drums(el, v, n = 4) {
+  if (!el.children.length) el.innerHTML = Array.from({ length: n }, () => `<div class="drum"><ol>${[..."0123456789–"].map(d => `<li>${d}</li>`).join("")}</ol></div>`).join("") + '<span class="unit">元起</span>';
+  const s = v == null ? null : String(v).padStart(n, "0"); let lead = true;
+  [...el.children].slice(0, n).forEach((d, i) => { const k = s ? +s[i] : 10; if (k) lead = false; d.classList.toggle("z", !!s && lead); const ol = d.firstElementChild; ol.style.transform = `translateY(${-k * 100 / 11}%)`; ol.style.transitionDelay = (n - 1 - i) * 45 + "ms"; });
+  el.querySelector(".unit").style.visibility = s ? "" : "hidden";
+}
+const run = ms => { runUntil = performance.now() + ms; kick(); }, kick = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+function tick(t) {
+  raf = 0; const dt = Math.min(1 / 30, (t - last) / 1000 || 1 / 60); last = t; let busy = false;
+  if (靜.matches) { needle.a = needle.to; needle.v = 0; if (!gas.hold) gas.t = gas.to; }
+  else {
+    for (let i = 0; i < 2; i++) { const h = dt / 2; needle.v += ((needle.to - needle.a) * 190 - needle.v * 17) * h; needle.a += needle.v * h; }
+    if (Math.abs(needle.to - needle.a) > .05 || Math.abs(needle.v) > .5) busy = true; else { needle.a = needle.to; needle.v = 0; }
+    if (!gas.hold) { gas.t += (gas.to - gas.t) * (1 - Math.exp(-dt * 16)); if (Math.abs(gas.to - gas.t) > .004) busy = true; else gas.t = gas.to; }
+  }
+  const run = t < runUntil; let wob = 0; if (run && now.when !== "brake") wob = Math.sin(t * .045) * .5 + Math.sin(t * .071) * .4;
+  nEl.style.transform = `rotate(${(needle.a + wob).toFixed(2)}deg)`;
+  grip.style.backgroundPosition = `0 ${(Math.round(Math.max(0, Math.min(2, gas.t)) / 2 * 13) / 13 * 100).toFixed(3)}%`;
+  lcd.draw(run ? (t - (runUntil - 2600)) / 1000 : 0, run, Math.min(1, (runUntil - t) / 500));
+  if (busy || run) raf = requestAnimationFrame(tick);
+}
+// 轉油門：往下拉是催，往上推是放
+gasEl.addEventListener("pointerdown", e => { if (e.button) return; gasEl.setPointerCapture(e.pointerId); gas.hold = { y: e.clientY, x: e.clientX, t: now.when === "brake" ? 0 : gas.to, moved: false, id: e.pointerId }; });
+gasEl.addEventListener("pointermove", e => { const h = gas.hold; if (!h || h.id !== e.pointerId) return; const d = e.clientY - h.y; if (!h.moved && Math.abs(d) < 5) return; h.moved = true;
+  let t = h.t + d / 62; if (t < 0) t *= .25; if (t > 2) t = 2 + (t - 2) * .2; gas.t = t; const w = 順[Math.max(0, Math.min(2, Math.round(t)))]; if (w !== now.when) { when(w); navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8); } kick(); });
+const drop = e => { const h = gas.hold; if (!h || h.id !== e.pointerId) return; gas.hold = null; if (!h.moved && e.type === "pointerup") when(順[now.when === "brake" ? 0 : (順.indexOf(now.when) + 1) % 3]); kick(); };
+gasEl.addEventListener("pointerup", drop); gasEl.addEventListener("pointercancel", drop);
+gasEl.addEventListener("keydown", e => { const i = Math.max(0, 順.indexOf(now.when)), k = { ArrowUp: i + 1, ArrowRight: i + 1, ArrowDown: i - 1, ArrowLeft: i - 1, Home: 0, End: 2 }[e.key]; if (k === undefined) return; e.preventDefault(); when(順[Math.max(0, Math.min(2, k))]); });
+$("#brake").addEventListener("click", () => when(now.when === "brake" ? "idle" : "brake"));
+function radios(box, fn) {
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (b) fn(b); });
+  box.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...box.querySelectorAll("button")], b = l[(l.indexOf(document.activeElement) + d + l.length) % l.length]; fn(b); b.focus(); });
+}
+radios($("#scale"), b => when(b.dataset.when)); radios($("#keys"), b => when(now.when, b.dataset.id));
+
+/* ---------- 點陣液晶：字會照那個聲音的樣子動 ---------- */
+function bits(word) { const out = []; let c = 0; for (const ch of word) { const h = GLYPH[ch]; if (h) for (let i = 0; i < 24; i++) { const v = parseInt(h.slice(i * 6, i * 6 + 6), 16); for (let j = 0; j < 24; j++) if (v >> (23 - j) & 1) out.push([c * 24 + j, i, c]); } c++; } return { d: out, w: c * 24, n: c }; }
+const 抖 = { // (欄, 列, 第幾個字, 秒, 字數) → 往右幾格、往下幾格
+  tick: (x, y, c, t) => [0, (t * 9 | 0) % 4 === c ? -2 : 0], rattle: (x, y, c, t) => { const k = Math.sin((t * 13 | 0) * 91.7 + c * 37.1); return [Math.round(k * 1.6), Math.round(Math.sin((t * 13 | 0) * 47.3 + c * 11.9) * 2)]; },
+  squeal: (x, y, c, t) => [0, c ? Math.round(Math.sin(x * .55 - t * 60) * 2.4) : Math.round(Math.sin(t * 90))], judder: (x, y, c, t) => [(t * 22 | 0) % 2 ? 2 : -2, (t * 11 | 0) % 2 ? 1 : 0],
+  slap: (x, y, c, t) => { const p = (t * 5.5) % 1, on = (t * 5.5 | 0) % 4 === c; return [0, on ? Math.round((1 - p) * -4) : 0]; }, hum: (x, y, c, t) => [0, Math.round(Math.sin(x * .16 - t * 7) * (c ? 4 : 1.4))],
+  pad: (x, y, c, t) => [Math.round((12 - y) * .22 * Math.sin(t * 26)), 0], grind: (x, y, c, t) => [Math.round(Math.sin(y * 2.3 + (t * 24 | 0) * 1.7) * 1.4), 0],
+};
+const 波 = { // 每一欄的高低
+  tick: x => Math.exp(-(x % 14) * .5), rattle: x => Math.exp(-(x % 17) * .45) * (.5 + .5 * Math.abs(Math.sin((x / 17 | 0) * 2.7))) + .6 * Math.exp(-((x + 9) % 23) * .5), squeal: x => (.75 + .25 * Math.sin(x * .2)) * (x % 2 ? 1 : .55),
+  judder: x => (x % 12 < 7 ? .9 : .12), slap: x => Math.exp(-(x % 21) * .22), hum: x => .55 + .4 * Math.sin(x * .21), pad: x => (x % 44 < 27 ? .85 * (x % 2 ? 1 : .6) : .06), grind: x => .35 + .6 * Math.abs(Math.sin(x * 12.9898) * Math.cos(x * 4.1)),
+};
+const lcd = {
+  cv: $("#cv"), key: "", size() {
+    const r = this.cv.getBoundingClientRect(), k = Math.min(3, devicePixelRatio || 1), w = Math.round(this.cv.clientWidth * k), h = Math.round(this.cv.clientHeight * k); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+    const e = this.cv.clientWidth * k / (小.matches ? 31.4 : 38.2); return 小.matches ? { e, p: 2.7 * e / 10, top: 4.95 * e, wave: 12.15 * e, W: w } : { e, p: 3.15 * e / 10, top: 6.5 * e, wave: 14.9 * e, W: w };
+  },
+  draw(t, on, amt) {
+    const g = this.cv.getContext("2d"), z = this.size(), p = Math.max(1, Math.round(z.p * 2) / 2), s = p * .84, B = bits(now.字), bad = now.騎 === 2; g.clearRect(0, 0, this.cv.width, this.cv.height);
+    const X0 = Math.round((z.W - 96 * p) / 2), Y0 = Math.round(z.top), x0 = Math.round((z.W - B.w * p) / 2), f = on ? 抖[now.id] : null;
+    g.fillStyle = bad ? "#7a240012" : "#141c170d"; for (let i = 0; i < 24; i++) for (let j = 0; j < 96; j++) g.fillRect(X0 + j * p, Y0 + i * p, s, s); // 沒點亮的格子
+    const pos = B.d.map(([x, y, c]) => { const m = f ? f(x, y, c, t) : [0, 0]; return [x0 + (x + m[0] * amt) * p, Y0 + (y + m[1] * amt) * p]; });
+    g.fillStyle = bad ? "#4a120033" : "#141c1726"; const o = Math.max(1, p * .55); for (const [x, y] of pos) g.fillRect(x + o, y + o, s, s);
+    g.fillStyle = "#141c17"; for (const [x, y] of pos) g.fillRect(x, y, s, s);
+    const n = 96, yb = Math.round(z.wave), wv = 波[now.id], off = on ? t * 42 | 0 : 0; for (let j = 0; j < n; j++) { const h = Math.max(1, Math.round(wv(j + off) * 5 * (on ? 1 : .8))); for (let i = 0; i < h; i++) g.fillRect(X0 + j * p, yb - i * p, s, s); }
+  },
+};
+
+/* ---------- 聲音：全部用算的，按了喇叭才會出聲 ---------- */
+const 音 = {
+  開: false, 庫: {}, ac: null, src: null,
+  做(id) { // 引擎底聲加上那個怪聲，3 秒
+    const R = 22050, N = R * 3, a = new Float32Array(N), s = 聲音.find(x => x.id === id), w = s.when; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
+    const rpm = t => w === "idle" ? 1700 : w === "start" ? 1700 + 2600 * Math.min(1, t / 1.6) : w === "run" ? 3200 + 2300 * Math.min(1, t / 1.8) : 3000 - 1300 * Math.min(1, t / 1.8);
+    let ph = 0, lp = 0, since = 9; for (let i = 0; i < N; i++) { const t = i / R; ph += rpm(t) / 120 / R; if (ph >= 1) { ph--; since = 0; } since += 1 / R; const e = Math.exp(-since * 38); lp += (rnd() * e - lp) * .10; a[i] = (lp * 1.5 + Math.sin(2 * Math.PI * 72 * since) * e * .5) * .42; }
+    const hit = (t0, fs, d, amp, nz) => { const n0 = t0 * R | 0, L = d * 7 * R | 0; let l = 0; for (let k = 0; k < L && n0 + k < N; k++) { const t = k / R, e = Math.exp(-t / d); let v = 0; for (const f of fs) v += Math.sin(2 * Math.PI * f * t); l += (rnd() - l) * .5; a[n0 + k] += (v / fs.length + l * nz) * e * amp; } };
+    const tone = (t0, t1, f, amp, h) => { let p = 0; for (let i = t0 * R | 0; i < Math.min(N, t1 * R); i++) { const t = i / R, u = Math.min(1, (t - t0) / .05, (t1 - t) / .09); p += f(t) / R; let v = 0; for (let k = 1; k <= h; k++) v += Math.sin(2 * Math.PI * p * k) / k; a[i] += v * u * amp; } };
+    if (id === "tick") for (let t = .1; t < 2.9; t += 60 / 850) hit(t, [3100, 4300], .004, .5, .4);
+    if (id === "rattle") for (let t = .1; t < 2.9; t += .055 + .05 * Math.abs(rnd())) hit(t, [880, 2140, 3300], .011, .22 + .3 * Math.abs(rnd()), .7);
+    if (id === "squeal") tone(.25, 1.7, t => 1900 + 520 * Math.min(1, t) + 40 * Math.sin(t * 190) + 30 * rnd(), .30, 3);
+    if (id === "judder") for (let t = .15; t < 2; t += 1 / 11) hit(t, [165, 330, 710], .028, .75, .8);
+    if (id === "slap") for (let t = .1, r = 7; t < 2.9; r = Math.min(13, r + .35), t += 1 / r) hit(t, [190, 420], .016, .8, 1.3);
+    if (id === "hum") tone(.05, 2.95, t => 175 + 95 * Math.min(1, t / 2) + 2 * Math.sin(t * 17), .30, 4);
+    if (id === "pad") { tone(.25, .95, t => 3050 + 60 * Math.sin(t * 240), .24, 2); tone(1.2, 2.2, t => 3150 - 160 * (t - 1.2) + 60 * Math.sin(t * 240), .24, 2); }
+    if (id === "grind") { let b1 = 0, b2 = 0; for (let i = .15 * R | 0; i < 2.6 * R; i++) { const t = i / R, n = rnd(); b1 += (n - b1) * .75; b2 += (n - b2) * .28; const k = 7 - 1.6 * t, m = .25 + .75 * Math.max(0, Math.sin(2 * Math.PI * k * t)); a[i] += ((b1 - b2) * .95 + Math.sin(2 * Math.PI * 2650 * t) * .10) * m * Math.min(1, (t - .15) / .05, (2.6 - t) / .2); } }
+    let m = 0; for (const v of a) m = Math.max(m, Math.abs(v)); for (let i = 0; i < N; i++) a[i] *= .6 / m * Math.min(1, i / 400, (N - i) / 6000); return a;
+  },
+  停() { if (this.src) { const { n, g } = this.src; try { g.gain.setTargetAtTime(0, this.ac.currentTime, .02); n.stop(this.ac.currentTime + .1); } catch {} this.src = null; } },
+  放(s) { this.停(); const ac = this.ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); let b = this.庫[s.id]; if (!b) { const d = this.做(s.id); b = this.庫[s.id] = ac.createBuffer(1, d.length, 22050); b.copyToChannel(d, 0); } const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = b; n.connect(g).connect(ac.destination); n.start(); this.src = { n, g }; if (!靜.matches) run(2900); },
+};
+$("#horn").addEventListener("click", e => { 音.開 = !音.開; const b = e.currentTarget; b.setAttribute("aria-pressed", 音.開); b.setAttribute("aria-label", 音.開 ? "聲音開著，按一下關掉" : "有聲音，按一下打開"); $("#hornT").textContent = 音.開 ? "關聲音" : "開聲音"; 音.開 ? 音.放(now) : 音.停(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; 音.停(); 音.ac?.suspend(); } else { kick(); clock(); } });
+
+/* ---------- 刻度 ---------- */
+for (const [g, R, cy, lim, r0] of [["#ticks", 246, 0, 88, 9], ["#ticksM", 232, 95, 47, 7]]) { let h = ""; const st = lim === 88 ? 5.25 : 3.375; for (let a = 0; a <= lim; a += st) for (const s of a ? [-1, 1] : [1]) { const k = Math.round(a / st), big = k % 8 === 4, r = R - r0; if (Math.abs(k % 8 - 4) < 2) continue; const q = s * a * Math.PI / 180; h += `<path d="M${(Math.sin(q) * R).toFixed(1)} ${(cy - Math.cos(q) * R).toFixed(1)}L${(Math.sin(q) * r).toFixed(1)} ${(cy - Math.cos(q) * r).toFixed(1)}"/>`; } $(g).innerHTML = h; }
+
+/* ---------- 營業時間（台北時間） ---------- */
+function clock() {
+  const d = Q.get("now") ? new Date(Q.get("now") + (/T/.test(Q.get("now")) ? "" : "T10:00") + "+08:00") : new Date(), T = new Date(d.getTime() + 288e5), day = T.getUTCDay(), m = T.getUTCHours() * 60 + T.getUTCMinutes(), 分 = s => { const [a, b] = s.split(":"); return a * 60 + +b; };
+  const 開 = x => 店.營業日.includes(x.getUTCDay()) && !店.臨時休息.includes(x.toISOString().slice(0, 10)), 週 = "日一二三四五六"; let s;
+  const 下次 = () => { for (let i = 1; i < 30; i++) { const x = new Date(T.getTime() + i * 864e5); if (開(x)) return (i === 1 ? "明天" : (i < 7 && x.getUTCDay() > day ? "" : "下") + "週" + 週[x.getUTCDay()]) + " " + 店.開門 + " 開"; } return ""; };
+  if (!開(T)) s = "今天休息，" + 下次(); else if (m < 分(店.開門)) s = "還沒開門，今天 " + 店.開門 + " 開"; else if (m < 分(店.關門)) s = "現在有開，到 " + 店.關門; else s = "今天打烊了，" + 下次();
+  $("#open").textContent = s; $("#open2").textContent = s;
+}
+clock(); setInterval(() => { if (!document.hidden) clock(); }, 60000);
+
+/* ---------- 複製給老闆看 ---------- */
+const 紙條 = s => `我的車${整句[s.when]}會「${s.字.replace(/—+/, "——")}」響，${s.怎樣}。\n可能是：${s.可能}。${能騎[s.騎]}，${s.話}。\n${s.價 ? `${s.項} ${元(價(s.價))} 元起，含工。` : `${s.項}。`}\n怠速車業｜台北萬華｜週一到週六 ${店.開門}–${店.關門}，中午不休`;
+async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;left:0;top:0;opacity:0"; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} a.remove(); return ok; } }
+function voided() { for (const b of $$(".copy")) b.textContent = "複製給老闆看"; for (const p of $$(".say")) p.textContent = "到店不用學那個聲音"; const n = $("#note"); if (n) n.textContent = 紙條(now); }
+document.addEventListener("click", async e => { const b = e.target.closest(".copy"); if (!b) return; const ok = await copy(紙條(now)); for (const x of $$(".copy")) x.textContent = ok ? "複製好了" : "複製給老闆看"; for (const p of $$(".say")) p.textContent = ok ? "存在手機裡，到店拿給老闆看" : "這個瀏覽器不能複製，直接截圖這一頁"; });
+
+/* ---------- 對照表、價目、照片、固定列 ---------- */
+function word(cv, w, p, col) { const k = Math.min(3, devicePixelRatio || 1), c = cv.clientWidth * k / 96, B = bits(w); cv.width = cv.clientWidth * k; cv.height = Math.round(24 * c); const g = cv.getContext("2d"), s = c * .86; g.fillStyle = "#141c1712"; for (let i = 0; i < 24; i++) for (let j = 0; j < 96; j++) g.fillRect(j * c, i * c, s, s); g.fillStyle = "#141c17"; for (const [x, y] of B.d) g.fillRect(x * c, y * c, s, s); }
+for (const b of $$(".row")) { const s = b.querySelector(".s"), t = document.createElement("span"); t.className = "sr"; t.textContent = s.textContent; s.replaceChildren(t, document.createElement("canvas")); }
+const words = () => { for (const b of $$(".row")) word(b.querySelector("canvas"), 聲音.find(x => x.id === b.dataset.go).字); }; words();
+let rw = innerWidth; addEventListener("resize", () => { if (innerWidth !== rw) { rw = innerWidth; words(); } });
+$(".log").addEventListener("click", e => { const b = e.target.closest(".row"); if (!b) return; const s = 聲音.find(x => x.id === b.dataset.go); scrollTo({ top: 0, behavior: 靜.matches ? "auto" : "smooth" }); setTimeout(() => { when(s.when, s.id); $("#scale [aria-checked=true]").focus({ preventScroll: true }); }, 靜.matches ? 0 : 450); });
+
+for (const m of $$(".m1")) { drums(m.querySelector(".drums"), 價(m.dataset.k)); m.insertAdjacentHTML("beforeend", `<span class="sr">${元(價(m.dataset.k))} 元起</span>`); m.querySelector(".drums").setAttribute("aria-hidden", "true"); }
+function 加總() { const on = $$(".m1[aria-pressed=true]"), t = on.reduce((a, m) => a + 價(m.dataset.k), 0); drums($("#sum"), t); $("#sumT").textContent = on.length ? `${on.length === 1 ? "做這一項" : `一起做 ${on.length} 項`}，${元(t)} 元起` : "按開關加起來"; }
+$(".meters").addEventListener("click", e => { const m = e.target.closest(".m1"); if (!m) return; m.setAttribute("aria-pressed", m.getAttribute("aria-pressed") !== "true"); 加總(); }); 加總();
+
+const 分句 = t => t.match(/[^，。]+[，。]?/g).map(x => `<span class="nb">${x}</span>`).join(""); // 只在標點後面換行
+document.addEventListener("sound", ({ detail: s }) => {
+  for (const b of $$(".row")) b.toggleAttribute("aria-current", false), b.dataset.go === s.id && b.setAttribute("aria-current", "true");
+  for (const i of $$("#ph img")) i.classList.toggle("on", i.dataset.ph === s.圖);
+  $("#phT").innerHTML = 分句(s.圖說); $("#phP").innerHTML = 分句(s.價 ? `${s.項} ${元(價(s.價))} 起，含工。要修再跟我說` : "看過才知道換哪一顆，先不用決定");
+  $("#dW").textContent = s.字; $("#dR").textContent = 能騎[s.騎]; $("#dP").textContent = s.價 ? 元(價(s.價)) + " 元起" : "看過再說"; $("#dock").classList.toggle("bad", s.騎 === 2);
+});
+const dock = $("#dock"), 見 = { hero: true, come: false }, 看 = new IntersectionObserver(l => { for (const x of l) 見[x.target.id === "hero" ? "hero" : "come"] = x.isIntersecting; const on = !見.hero && !見.come; dock.classList.toggle("on", on); dock.inert = !on; dock.setAttribute("aria-hidden", !on); }); 看.observe($("#hero")); 看.observe($(".slip .btn"));
+
+/* ---------- 有設定才出現的資料 ---------- */
+if (店.地址) $("#addr").textContent = 店.地址;
+if (店.地圖) $("#addr").insertAdjacentHTML("beforeend", ` <a href="${店.地圖}" target="_blank" rel="noopener">開地圖</a>`);
+if (店.電話) $(".floor dl").insertAdjacentHTML("beforeend", `<div><dt>電話</dt><dd><a href="tel:${店.電話.replace(/[^\d+]/g, "")}">${店.電話}</a></dd></div>`);
+if (店.LINE) { const a = $("#line"); a.hidden = false; a.href = 店.LINE; a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", () => copy(紙條(now))); }
+if (location.hash === "#check") { const 缺 = ["電話", "LINE", "地址", "地圖"].filter(k => !店[k]); alert(缺.length ? "還沒填：" + 缺.join("、") : "都填好了"); }
+
+
+for (const e of $$("[data-p]")) e.textContent = 元(價(e.dataset.p));
+const 起 = 聲音.find(s => s.id === Q.get("s")) || 聲音[0];
+needle.a = 角()[起.when]; gas.t = Math.max(0, 順.indexOf(起.when)); when(起.when, 起.id, true); tick(performance.now());
+小.addEventListener("change", () => { needle.to = 角()[now.when]; kick(); }); addEventListener("resize", kick);
+if (!靜.matches && !Q.has("still")) { needle.a = 角().brake - 12; run(1500); } // 開電門：指針從底掃上來，停在「停著」
+
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

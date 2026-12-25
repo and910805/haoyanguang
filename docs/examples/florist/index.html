@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- 虛構的店，不要被當成真的店搜尋到 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>禮拜三花店｜每週一束花，只在禮拜三送到</title>
+<meta name="description" content="台北大安的花店，只在禮拜三送花。一季 12 次，小束 6,600 元，大束 10,800 元，先試一次 650 元。送台北市與新北市永和、板橋、新店。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="禮拜三，花會到。">
+<meta property="og:description" content="每週一束花，不用自己挑。一季 12 次，小束 6,600 元，大束 10,800 元。">
+<meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/florist/og.jpg"><!-- 上線後換成完整網址，例如 https://and910805.github.io/haoyanguang/examples/florist/og.jpg -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#AEB9B6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23AEB9B6'/%3E%3Cg stroke='%2318221F' stroke-width='2.6'%3E%3Cpath d='M8 8.5h16M10 16h12M4.5 24h23'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 字型用不擋畫面的方式載入：網路慢時先用電腦內建的字，頁面不會空白 -->
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@300;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@300;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="lily.webp" type="image/webp" fetchpriority="high">
+<script>
+/* ───────── 設定區：店家要改的都在這裡 ─────────
+   改完存檔就生效。網址後面加 #check 會列出還沒填的項目。 */
+const SHOP = {
+  // 聯絡方式。填了哪一個，訂花的按鈕就會直接打開它；全部空著時，客人只能複製訂單內容。
+  lineUrl: '',      // LINE 官方帳號的加好友網址
+  formUrl: '',      // Google 表單網址
+  email: '',        // 收訂單的信箱
+  phone: '',        // 電話，顯示在頁尾
+  // 價錢（元）
+  price: { small: 6600, large: 10800, once: 650 },
+  times: 12,        // 一季幾次
+  // 不送花的禮拜三，例如過年。格式 '2027-02-10'，一季會自動往後順延。
+  closed: [],
+  // 最晚幾天前要訂。2 表示禮拜一還能訂這個禮拜三，禮拜二就排到下週。
+  leadDays: 2
+};
+</script>
+<style>
+:root{
+  --water:#AEB9B6;--pale:#D3D9D5;--four:#C8CABF;--night:#1B2526;--paper:#EDEDE5;
+  --ink:#18221F;--ink2:#34413E;--line:rgba(24,34,31,.34);--on:#EFEEE6;--on2:#B9C3C0;
+  --disp:"Chiron Sung HK","Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pad:clamp(20px,5.2vw,76px);
+  --enter:cubic-bezier(.23,1,.32,1);--reveal:cubic-bezier(.22,.61,.36,1);--move:cubic-bezier(.77,0,.175,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{font:400 16px/1.8 var(--body);color:var(--ink);background:var(--water);overflow-x:clip;line-break:strict;font-synthesis:none;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:300;line-height:1.25;letter-spacing:.01em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h2 span,h1 span,.keep{display:inline-block}
+p{max-width:32em}
+p,dd,.names span{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+img{display:block;max-width:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--ink);color:var(--on);text-decoration:none;font-weight:500;white-space:nowrap;transition:background-color .25s ease,transform .12s ease}
+.btn:active{transform:scale(.98)}
+@media (hover:hover){.btn:hover{background:#33443F}}
+
+/* 桌面：一點筆觸，光從左上來 */
+.top,.band,.price,.season,.card,.order,footer{position:relative}
+.top::before,.band::before,.price::before,.season::before,.card::before,.order::before,footer::before{content:"";position:absolute;inset:0;background:url(ground.webp) 0 0/360px;pointer-events:none}
+.top::before{background:linear-gradient(118deg,rgba(255,255,255,.30),rgba(255,255,255,0) 46%,rgba(20,32,32,.13)),url(ground.webp) 0 0/360px}
+.top>*,.band>*,.price>*,.season>*,.card>*,.order>*,footer>*{position:relative}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad) 0}
+.mark{display:inline-flex;align-items:center;gap:12px;font:500 20px/1 var(--disp);text-decoration:none;min-height:44px}
+.mark svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;fill:none}
+header nav{display:flex;gap:32px}
+header nav a{text-decoration:none;padding:10px 0;font-size:15px;border-bottom:1px solid transparent;transition:border-color .2s}
+@media (hover:hover){header nav a:hover{border-color:currentColor}}
+
+/* ── 第一個畫面：禮拜「三」 ── */
+.top{background:var(--water);overflow:clip}
+.hero{display:grid;grid-template-columns:27% 9% 1fr;grid-template-areas:"li san san" "hua hua facts";padding:0 var(--pad) 40px;column-gap:20px}
+h1{display:contents}
+h1 .li,h1 .hua{font-family:var(--disp);font-weight:300;font-size:clamp(70px,8.2vw,132px);line-height:1.08;white-space:nowrap}
+h1 .li{grid-area:li;align-self:center;margin-top:-12%}
+h1 .hua{grid-area:hua;align-self:start;margin-right:-.6em;padding-top:24px}
+.hint{grid-area:li;align-self:end;max-width:15em;font-size:15px;line-height:1.75;color:var(--ink2);margin-bottom:34px;min-height:5.3em}
+.san{grid-area:san;position:relative;container-type:inline-size;aspect-ratio:1/.565;margin-right:calc(var(--pad)*-.45)}
+.stroke{position:absolute;height:33.4%;display:block}
+.stroke .bed{position:absolute;pointer-events:none;top:50%;left:0}
+.stroke img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:20% 45%}
+/* 三枝同一個比例，只有剪的長度不同：上中、中短、下長。--cut 是剪掉多少，每種花剪在沒有葉子的地方 */
+.stroke{left:calc(var(--x) + var(--cut));width:calc(var(--e) - var(--x) - var(--cut))}
+.s1{--x:-9cqw;--e:91cqw;--cut:24cqw;top:-1%}
+.s2{--x:-15cqw;--e:85cqw;--cut:34cqw;top:32%}
+.s3{--x:0cqw;--e:100cqw;--cut:0cqw;top:66%}
+.stroke .bed{width:100cqw;margin-left:calc(var(--cut)*-1);aspect-ratio:1600/664;transform:translateY(-45.5%)}
+.s1 img{clip-path:inset(-5% -5% -5% 24%)}
+.s2 img{clip-path:inset(-5% -5% -5% 34%)}
+.tag{position:absolute;right:100%;margin-right:14px;top:50%;transform:translateY(-50%);display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.6;white-space:nowrap;color:var(--ink)}
+.s3 .tag{right:auto;margin:0;left:0;top:calc(50% - 26px)}
+.tag b{font-weight:500}
+.tag i{font-style:normal;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;color:var(--ink2)}
+.tag small{font-size:14px;color:var(--ink2);position:absolute;left:0;top:calc(100% + 23px)}
+.stroke .bed .lift{position:absolute;inset:0;transition:transform .45s var(--enter)}
+@media (hover:hover){.stroke:hover .lift{transform:translateX(-10px) rotate(-.5deg)}.stroke:hover .tag i{color:var(--ink);text-decoration-thickness:2px}}
+.facts{grid-area:facts;display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 clamp(28px,6vw,92px);align-items:start;padding-top:46px}
+.facts dl{display:contents}
+.facts dt{font-weight:500}
+.facts dd{margin:0}
+.facts .c{line-height:1.75}.facts p{max-width:none;white-space:nowrap}
+.facts .pr{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 22px}
+.facts .btn{margin-top:14px}
+.lead{margin-bottom:2px}
+
+/* 進場：三枝依序往左推一小段，放好。一開始就看得到 */
+@keyframes settle{from{transform:translateX(clamp(18px,4vw,54px)) rotate(.7deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .stroke .lift{animation:settle .8s var(--enter) backwards}
+  .s2 .lift{animation-delay:.12s}.s3 .lift{animation-delay:.24s;animation-duration:.95s}
+}
+
+/* ── 三段時間，也是三橫 ── */
+.band{display:grid;grid-template-columns:minmax(250px,27%) 1fr;column-gap:24px;padding:0 0 0 var(--pad);height:clamp(330px,29vw,460px);overflow:clip}
+.band>div{align-self:center;z-index:1}
+.band h2{font-size:clamp(34px,3.7vw,52px)}
+.band p{margin-top:12px;max-width:16em}
+.band img{position:absolute;top:50%;height:auto}
+.b1{background:var(--night);color:var(--on)}.b1 :focus-visible{outline-color:var(--on)}
+.b1 img{width:69%;right:1%;transform:translateY(-48%)}
+.b2{background:#A7B4B4}.b2 img{width:75%;right:-3%;transform:translateY(-46%)}
+.b3{background:var(--four)}.b3 img{width:71%;right:-3.5%;transform:translateY(-44%)}
+
+/* ── 大小與價錢 ── */
+.price{background:var(--four);padding:clamp(72px,9vw,132px) var(--pad) clamp(72px,8vw,120px)}
+.price>p{margin-top:16px}
+.two{display:grid;grid-template-columns:53fr 66fr;column-gap:32px;align-items:end;margin:clamp(12px,3vw,40px) calc(var(--pad)*-.4) 0}
+.two figure{position:relative}
+.two img{width:100%;height:auto}
+.two figcaption{padding-left:calc(var(--pad)*.4)}
+.two h3{font-size:clamp(26px,2.4vw,34px)}
+.num{font-family:var(--disp);font-weight:300;font-size:clamp(46px,5.2vw,76px);line-height:1.15;display:block}
+.num small{font-family:var(--body);font-weight:400;font-size:16px;margin-left:.4em}
+.pick{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;padding:0 24px;border:1px solid var(--ink);font-weight:500;transition:background-color .2s ease,color .2s ease}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--on)}
+@media (hover:hover){.pick:not([aria-pressed=true]):hover{background:rgba(24,34,31,.08)}}
+.once{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;margin-top:56px;padding-top:26px;border-top:1px solid var(--line)}
+.once h3{font-size:clamp(26px,2.4vw,34px)}
+.once .pick{margin-top:0}
+
+/* ── 一季十二個禮拜三 ── */
+.season{background:var(--pale);padding:clamp(76px,9vw,132px) var(--pad)}
+.sgrid{display:grid;grid-template-columns:minmax(250px,29%) 1fr;gap:28px 48px}
+.season .txt p{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{min-height:44px;padding:0 15px;border:1px solid var(--line);transition:background-color .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);text-decoration:line-through;text-decoration-thickness:1px}
+@media (hover:hover){.chip:not([aria-pressed=true]):hover{border-color:var(--ink)}}
+.msg{min-height:3.6em;margin-top:14px;font-size:15px;color:var(--ink2)}
+.weeks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,38px) clamp(18px,2.6vw,40px)}
+.wk{transition:opacity .5s ease}
+.wk .m{position:relative;aspect-ratio:1/.62;display:block}
+.wk .m img{position:absolute;width:100%;height:auto;left:0;transition:transform .5s var(--enter),opacity .3s ease}
+.wk .m img:nth-child(1){top:-10%;margin-left:-9%}
+.wk .m img:nth-child(2){top:18%;margin-left:-15%}
+.wk .m img:nth-child(3){top:47%}
+.wk .m img.out{transform:translateX(-24%);opacity:0;transition-duration:.26s}
+.wk .m img.in{transform:translateX(24%);opacity:0;transition:none}
+.wk time{display:block;margin-top:6px;font-family:var(--disp);font-size:20px;line-height:1.4}
+.wk.off{opacity:.16}
+
+/* ── 卡片 ── */
+.card{background:var(--water);padding:clamp(80px,10vw,150px) var(--pad);overflow-x:clip}
+.cgrid{display:grid;grid-template-columns:minmax(250px,29%) 1fr;gap:40px 48px;align-items:center}
+.card .txt p{margin-top:18px}
+.paper{position:relative;max-width:680px;width:88%;margin:clamp(70px,9vw,130px) auto 0 0}
+.sheet{position:relative;background:var(--paper);padding:clamp(28px,4vw,54px) clamp(24px,4.4vw,60px) clamp(28px,3.6vw,46px);transform:rotate(-1.1deg);box-shadow:2px 3px 3px rgba(13,20,22,.22),16px 22px 34px rgba(13,20,22,.26)}
+.sheet h3{font-size:clamp(25px,2.6vw,34px)}
+.names{margin:22px 0 0;padding:0;list-style:none}
+.names li{display:grid;grid-template-columns:5.2em 1fr;gap:4px 16px;padding:9px 0;border-top:1px solid rgba(24,34,31,.2)}
+.names b{font:500 19px/1.5 var(--disp)}
+.sheet dl{display:grid;grid-template-columns:5.2em 1fr;gap:9px 16px;border-top:1px solid rgba(24,34,31,.2);padding-top:12px}
+.sheet dt{font:500 19px/1.5 var(--disp)}
+.sheet dd{margin:0}
+.across{position:absolute;width:116%;height:auto;right:-22%;top:0;transform:translateY(-54%) rotate(-4deg);pointer-events:none}
+.src{font-size:14px;line-height:1.7;color:var(--ink2)}.src a{display:inline-block;padding:2px 0}
+
+/* ── 訂花 ── */
+.order{background:var(--pale);padding:clamp(76px,9vw,132px) var(--pad)}
+.ogrid{display:grid;grid-template-columns:1fr minmax(320px,38%);gap:48px clamp(40px,6vw,96px);margin-top:36px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 34px;min-width:0}
+legend,.lab{font-weight:500;padding:0;margin-bottom:12px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 20px;border:1px solid var(--line);line-height:1.5;transition:background-color .2s,color .2s,border-color .2s}
+.opt input:checked+span{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.opt input:focus-visible+span{outline:2px solid var(--ink);outline-offset:4px}
+@media (hover:hover){.opt:hover input:not(:checked)+span{border-color:var(--ink)}}
+/* 送貨的吊牌：左邊打一個洞 */
+.tagopt span{padding-left:38px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 15px),0 15px);background:var(--paper);border:0}
+.tagopt span::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--pale);box-shadow:inset 0 0 0 1px var(--ink2)}
+.tagopt input:checked+span::before{background:var(--pale)}
+textarea{width:100%;min-height:96px;padding:12px 16px;background:var(--paper);border:1px solid #6E7B77;border-radius:0;resize:vertical;line-height:1.7}
+textarea::placeholder{color:#57645F;opacity:1}
+.err{color:#7A1F2C;font-weight:500;margin-top:10px}
+.err::before{content:"！";margin-right:.2em}
+.err:empty{display:none}
+.slip{position:sticky;top:32px;background:var(--paper);padding:34px clamp(22px,2.6vw,38px) 32px;box-shadow:2px 3px 3px rgba(13,20,22,.16),12px 16px 28px rgba(13,20,22,.16)}
+.slip h3{font-size:28px;margin-bottom:14px}
+.slip dl{display:grid;grid-template-columns:4.4em 1fr;gap:6px 12px}
+.slip dt{color:var(--ink2)}.slip dd{margin:0;overflow-wrap:anywhere}
+.slip .sum{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.slip .num{font-size:46px}
+.slip .btn{width:100%;margin-top:16px;padding:0 16px}
+.slip .say{margin-top:14px;font-size:15px;line-height:1.75;color:var(--ink2)}
+.slip .done{color:var(--ink);font-weight:500}
+.slip textarea{margin-top:12px;min-height:170px;font-size:15px}
+
+footer{background:var(--night);color:var(--on);padding:clamp(80px,9vw,130px) var(--pad) 112px;overflow:clip}
+footer :focus-visible{outline-color:var(--on)}
+.fgrid{display:grid;grid-template-columns:minmax(250px,44%) 1fr;gap:40px 48px;align-items:end}
+footer h2{font-size:clamp(38px,4.8vw,66px)}
+footer .next{margin-top:14px;color:var(--on2)}
+footer .fimg{position:absolute;width:62%;height:auto;right:-4%;top:42%;transform:translateY(-60%);opacity:.96}
+.fl{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:clamp(56px,9vw,130px);padding-top:22px;border-top:1px solid rgba(239,238,230,.28)}
+.fl a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+@media (hover:hover){.fl a:hover{text-decoration:underline}}
+footer .src{color:var(--on2);max-width:none;margin-top:14px}
+
+/* 捲過首屏才出現的訂花鈕，放右下角 */
+.float{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:20;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .4s var(--enter),visibility 0s .4s;padding:0 22px;box-shadow:0 0 0 1px rgba(239,238,230,.28),0 8px 22px rgba(13,20,22,.3)}
+.float.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+
+#check{position:fixed;inset:auto 16px 16px auto;z-index:40;max-width:420px;background:var(--paper);padding:22px 26px;border:1px solid var(--ink)}
+#check ul{padding-left:1.2em;margin:8px 0 0}
+
+@media (max-width:1080px){
+  .weeks{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1000px){.hero{grid-template-areas:"li san san" "hint san san" "hua hua hua" "facts facts facts"}h1 .li{align-self:end;margin:0}.hint{grid-area:hint;align-self:start;margin:10px 0 0}.facts{padding-top:14px}}
+@media (max-width:760px){
+  header{padding-top:8px}
+  header nav{gap:0}header nav a:not(:last-child){display:none}header nav a{font-size:16px;font-weight:500}
+  .hero{grid-template-columns:auto 1fr;grid-template-areas:"li hint" "san san" "hua hua" "facts facts";padding-bottom:36px;column-gap:18px}
+  h1 .li,h1 .hua{font-size:clamp(54px,16.4vw,72px);line-height:1.12}
+  h1 .li{margin:4px 0 0;align-self:start}
+  .hint{grid-area:hint;align-self:center;margin:6px 0 0;font-size:14px;line-height:1.6;min-height:4.8em;max-width:14em}
+  .san{margin:0 calc(var(--pad)*-.6) 0 calc(var(--pad)*-.4);aspect-ratio:1/.70}
+  .tag{flex-direction:column;align-items:flex-end;gap:0;margin-right:9px;font-size:14px;line-height:1.5}
+  .s3 .tag{flex-direction:row;align-items:baseline;gap:8px;left:calc(var(--pad)*.4);top:calc(50% - 25px)}
+  h1 .hua{margin-top:2px;padding-top:0}
+  .facts{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding-top:6px;line-height:1.65}
+  .facts .c{line-height:1.65}
+  .facts .btn{width:100%;margin-top:12px}
+  .band{display:flow-root;height:auto;padding:44px 0 0 var(--pad);min-height:0}
+  .band p{max-width:20em;padding-right:var(--pad)}
+  .band img{position:relative;inset:auto;transform:none;margin-top:14px;margin-bottom:22px}
+  .b1 img{width:150%;margin-left:-60%}
+  .b2 img{width:172%;margin-left:-82%}
+  .b3 img{width:158%;margin-left:-70%}
+  .two{grid-template-columns:1fr;row-gap:44px;margin-inline:0}
+  .two img{margin-left:-6%}
+  .two figure:nth-child(1) img{width:90%}
+  .two figure:nth-child(2) img{width:112%}
+  .two figcaption{padding-left:0;margin-top:-8px}
+  .sgrid,.cgrid,.ogrid,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .weeks{gap:20px 16px}
+  .paper{width:auto;margin:96px 0 0}
+  .across{width:122%;right:-13%;transform:translateY(-60%) rotate(-3deg)}
+  .names li,.sheet dl{grid-template-columns:4.4em 1fr;gap:4px 12px}
+  .sheet dl{gap:9px 12px}
+  .slip{position:relative;top:0}
+  .opts{display:grid;grid-template-columns:1fr 1fr}.tagopt span{padding:8px 8px 8px 32px}.tagopt span::before{left:13px}#plans{grid-template-columns:repeat(3,1fr)}#plans span{padding-inline:12px}
+  .msg{min-height:0}
+  footer .fimg{position:relative;width:150%;right:auto;margin-left:-58%;top:auto;transform:none;margin-top:6px}
+  .fl{margin-top:20px}
+}
+@media (max-width:360px){.facts .pr{gap:0 10px}#plans span{padding-inline:9px}}
+@media (min-width:1001px) and (max-height:720px){
+  .hero{padding-bottom:28px}
+  .san{width:min(100%,calc((100svh - 260px)/.565));justify-self:end}
+  h1 .li,h1 .hua{font-size:clamp(64px,7vw,96px)}
+  header{padding-top:10px}
+  .hint{margin-bottom:12px}
+}
+@media (min-width:1500px){.san{width:min(100%,calc((100svh - 300px)/.565));justify-self:end}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wk .m img,.stroke .lift,.float{transition:opacity .2s}.wk .m img.out,.wk .m img.in{transform:none}}
+@media print{.float{display:none}}
+/* 花從左右進出時不撐寬頁面 */
+main,footer{overflow-x:clip}
+</style>
+</head>
+<body>
+<main>
+<div class="top" id="top">
+<header role="banner">
+  <a class="mark" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13M7.5 12h9M2.5 19.5h19"/></svg>禮拜三花店</a>
+  <nav aria-label="主選單"><a href="#how">怎麼送</a><a href="#price">大小與價錢</a><a href="#season">一季十二次</a><a href="#card">卡片</a><a href="#order">訂花</a></nav>
+</header>
+<section class="hero">
+  <h1><span class="sr">禮拜三，花會到。</span><span class="li" aria-hidden="true">禮拜</span><span class="hua" aria-hidden="true">花會到。</span></h1>
+  <p class="hint" id="hint">花不能指定，但可以說不要。<br>按一下不要的那枝。</p>
+  <div class="san" id="san" role="group" aria-label="三枝花排成一個三字，按不要的那枝會換成別的">
+    <button class="stroke s1" type="button" data-slot="0" aria-label="不要飛燕草，換一枝"><span class="bed"><span class="lift"><img src="delph.webp" width="1600" height="664" alt=""></span></span><span class="tag"><b>飛燕草</b><i>不要</i></span></button>
+    <button class="stroke s2" type="button" data-slot="1" aria-label="不要陸蓮，換一枝"><span class="bed"><span class="lift"><img src="ranun.webp" width="1600" height="664" alt=""></span></span><span class="tag"><b>陸蓮</b><i>不要</i></span></button>
+    <button class="stroke s3" type="button" data-slot="2" aria-label="不要百合，換一枝"><span class="bed"><span class="lift"><img src="lily.webp" width="1600" height="664" alt="" fetchpriority="high"></span></span><span class="tag"><b>百合</b><i>不要</i><small>對貓有毒</small></span></button>
+  </div>
+  <div class="facts">
+    <div class="c"><p class="lead">每週一束不一樣的花，不用自己挑。</p>
+      <dl class="pr"><dt>小束，一季 12 次</dt><dd><span data-p="small">6,600</span> 元</dd><dt>大束，一季 12 次</dt><dd><span data-p="large">10,800</span> 元</dd><dt>先試一次</dt><dd><span data-p="once">650</span> 元</dd></dl></div>
+    <div class="c"><p>禮拜三下午四點前送到。<br>只送台北市、永和、板橋、新店。<br>花店在台北大安，沒有門市。</p>
+    <a class="btn" href="#order" data-first>選一個禮拜三開始</a></div>
+  </div>
+</section>
+</div>
+
+<div id="how">
+<section class="band b1"><div><h2><span>禮拜二，</span><span>半夜</span></h2><p>花農到花市。<span class="keep">這週有什麼花，</span><span class="keep">這時候才知道。</span></p></div><img src="night.webp" width="1800" height="713" loading="lazy" alt="兩把用報紙包著的花，一把淡紫色飛燕草，一把陸蓮"></section>
+<section class="band b2"><div><h2><span>禮拜三，</span><span>早上</span></h2><p><span class="keep">剪枝、去葉，</span><span class="keep">一枝一枝配成束，</span><span class="keep">寫好卡片。</span></p></div><img src="morning.webp" width="1764" height="546" loading="lazy" alt="桌上攤開的花枝與剪下來的葉子，右邊正在配成一束"></section>
+<section class="band b3"><div><h2><span>下午</span><span>四點前</span></h2><p>送到你家，或你的辦公桌。</p></div><img src="arrive.webp" width="1840" height="839" loading="lazy" alt="綁好的一束花，旁邊放著一張印有三條橫線的卡片"></section>
+</div>
+
+<section class="price" id="price">
+  <h2><span>兩種大小，</span><span>一季十二次。</span></h2>
+  <p>兩束照同一個比例畫。花材每週不同，這是其中一種配法。</p>
+  <div class="two">
+    <figure><img src="small.webp" width="1325" height="763" loading="lazy" alt="小束：陸蓮、洋桔梗與尤加利，用棉繩綁好"><figcaption><h3>小束</h3><span class="num"><span data-p="small">6,600</span><small>元一季，每次 <span data-e="small">550</span> 元</small></span><button class="pick" type="button" data-plan="small" aria-pressed="true">選小束</button></figcaption></figure>
+    <figure><img src="large.webp" width="1650" height="1100" loading="lazy" alt="大束：繡球、玫瑰、陸蓮、洋桔梗、大理花、飛燕草與尤加利，用棉繩綁好"><figcaption><h3>大束</h3><span class="num"><span data-p="large">10,800</span><small>元一季，每次 <span data-e="large">900</span> 元</small></span><button class="pick" type="button" data-plan="large" aria-pressed="false">選大束</button></figcaption></figure>
+  </div>
+  <div class="once"><h3><span class="keep">還沒決定，</span><span class="keep">先試一次 <span data-p="once">650</span> 元</span></h3><button class="pick" type="button" data-plan="once" aria-pressed="false">選先試一次</button></div>
+</section>
+
+<section class="season" id="season">
+  <div class="sgrid">
+    <div class="txt"><h2><span>一季，</span><span>十二個</span><span>禮拜三。</span></h2>
+      <p>花是舉例，真正送什麼，要等那一週的花市。不要的先按掉，十二束都會避開。</p>
+      <div class="chips" id="chips" role="group" aria-label="不要的花"></div>
+      <p class="msg" id="msg" aria-live="polite"></p></div>
+    <ol class="weeks" id="weeks"></ol>
+  </div>
+</section>
+
+<section class="card" id="card">
+  <div class="cgrid">
+    <div class="txt"><h2><span>每束附</span><span>一張卡片。</span></h2><p><span class="keep">這週的花叫什麼，</span><span class="keep">可以放幾天，</span><span class="keep">水要怎麼換。</span><span class="keep">照著做就好。</span></p>
+      <p class="src">天數與換水方式參考<a href="https://extension.msstate.edu/publications/mississippi-grown-cut-flowers-care-guide" class="keep">密西西比州立大學</a>與<a href="https://extension.psu.edu/give-your-fresh-flowers-some-love" class="keep">賓州州立大學</a><span class="keep">推廣部的切花照顧說明，</span><span class="keep">2026 年 12 月查閱。</span></p></div>
+    <div class="paper"><img class="across" id="across" src="delph.webp" width="1600" height="664" loading="lazy" alt="">
+      <div class="sheet"><h3 id="cdate">禮拜三的花</h3><ul class="names" id="names"></ul>
+      <dl><dt>放幾天</dt><dd>勤換水，一到兩週。先謝的先拿掉，其他的還能再放。</dd><dt>換水</dt><dd>兩三天換一次。瓶子洗乾淨，莖底斜剪一小段，水面下不要有葉子。</dd></dl></div></div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <h2><span>從哪個</span><span>禮拜三開始？</span></h2>
+  <form class="ogrid" id="form" novalidate>
+    <div>
+      <fieldset><legend>第一束</legend><div class="opts" id="dates"></div></fieldset>
+      <fieldset><legend>大小</legend><div class="opts" id="plans"></div></fieldset>
+      <fieldset id="areaF" aria-describedby="areaE"><legend>送到哪裡</legend><div class="opts" id="areas"></div><p class="err" id="areaE" role="alert"></p></fieldset>
+      <label class="lab" for="note">補充</label>
+      <textarea id="note" maxlength="300" placeholder="例如：家裡有貓、不要太香的、管理室可以代收"></textarea>
+    </div>
+    <aside class="slip" aria-label="訂單內容"><h3>訂單</h3><dl id="slip"></dl>
+      <div class="sum"><span id="sumL">一季共</span><span class="num" id="sum"></span></div>
+      <button class="btn" type="submit" id="send">複製訂單</button>
+      <p class="say" id="say" aria-live="polite"></p><div id="fallback"></div></aside>
+  </form>
+</section>
+
+</main>
+<footer>
+  <div class="fgrid"><div><h2><span>下個禮拜三見。</span></h2><p class="next" id="next"></p></div></div>
+  <img class="fimg" src="willow.webp" width="1600" height="664" loading="lazy" alt="">
+  <nav class="fl" aria-label="頁尾"><a href="#top">禮拜三花店</a><a href="#how">怎麼送</a><a href="#price">大小與價錢</a><a href="#season">一季十二次</a><a href="#card">卡片</a><a href="#order">訂花</a><span id="contact" style="display:contents"></span></nav>
+  <p class="src">只送台北市，新北市永和、板橋、新店。沒有門市。百合對貓有毒的說明見 <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/easter-lily">ASPCA</a>。</p>
+</footer>
+<a class="btn float" id="float" href="#order"></a>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+// 花名與卡片上的一句話
+const F={
+  lily:['百合','花開了先摘掉花藥，花粉沾到衣服很難洗。'],
+  ranun:['陸蓮','莖比較軟，水不用太深。'],
+  delph:['飛燕草','怕缺水，每天看一下水位。'],
+  willow:['銀柳','不泡水也可以，會自己慢慢變乾。'],
+  calla:['海芋','水淺淺的就好，莖泡久了會爛。'],
+  rose:['玫瑰','外層有傷的花瓣，剝掉就好。'],
+  euca:['尤加利','會自己乾掉，乾了還能留著。'],
+  lisi:['洋桔梗','謝一朵剪一朵，旁邊的花苞還會開。'],
+  hydra:['繡球','很會喝水，水要加滿。'],
+  oncid:['文心蘭','不要直曬，放涼一點的地方。'],
+  dahlia:['大理花','葉子先拿掉，不要泡在水裡。']
+};
+const IDS=Object.keys(F),MAXNO=6;
+const PLAN={small:['小束','一季 '+SHOP.times+' 次'],large:['大束','一季 '+SHOP.times+' 次'],once:['先試一次','送一束']};
+const AREAS=['台北市','新北市永和','新北市板橋','新北市新店'];
+const nf=n=>n.toLocaleString('en-US');
+const S={hero:['delph','ranun','lily'],no:new Set(),plan:'small',start:0,area:'',note:''};
+
+/* 日期：以台北時間為準。網址加 ?now=2027-01-05 可以試別天 */
+const day=864e5,iso=d=>d.toISOString().slice(0,10);
+const today=(()=>{const q=new URLSearchParams(location.search).get('now');if(q&&!isNaN(Date.parse(q)))return new Date(q.slice(0,10)+'T00:00:00Z');return new Date(new Date(Date.now()+8*36e5).toISOString().slice(0,10)+'T00:00:00Z');})();
+const weds=[];{let d=new Date(+today+SHOP.leadDays*day);while(d.getUTCDay()!==3)d=new Date(+d+day);while(weds.length<SHOP.times+8){if(!SHOP.closed.includes(iso(d)))weds.push(d);d=new Date(+d+7*day);}}
+const md=d=>(d.getUTCMonth()+1)+'/'+d.getUTCDate(),long=d=>(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日',full=d=>d.getUTCFullYear()+' 年 '+long(d);
+
+/* 價錢 */
+$$('[data-p]').forEach(e=>e.textContent=nf(SHOP.price[e.dataset.p]));
+$$('[data-e]').forEach(e=>e.textContent=nf(Math.round(SHOP.price[e.dataset.e]/SHOP.times)));
+
+/* 每一週的三枝花：每個位置有自己的順序，拿掉一種只換那一枝 */
+const ORDER=[['delph','ranun','lily'],['euca','rose','calla'],['willow','lisi','hydra'],['oncid','dahlia','delph'],['ranun','calla','euca'],['delph','hydra','rose'],['willow','ranun','oncid'],['lisi','rose','dahlia'],['euca','calla','willow'],['oncid','lisi','lily'],['hydra','ranun','euca'],['rose','willow','delph']];
+// 每種花剪在哪裡（從尾端算，百分比）：上面那橫、中間那橫。下面那橫不剪
+const CUT={lily:[16.5,17],ranun:[24,34],delph:[24,25],willow:[24,32],calla:[24,36],rose:[24,31],euca:[23,24],lisi:[24,35],hydra:[24,31.5],oncid:[24,36],dahlia:[24,27]};
+const LONG=['lily','delph','euca']; // 葉子長滿整枝，不適合剪短放中間
+const cut=(id,k)=>k<2?CUT[id][k]:0,clip=(id,k)=>k<2?'inset(-5% -5% -5% '+cut(id,k)+'%)':'none';
+const pickFor=(k,ban,from=0)=>{const ok=IDS.map((_,j)=>IDS[(j+from)%IDS.length]).filter(c=>!S.no.has(c)&&!ban.includes(c));return (k===1&&ok.find(c=>!LONG.includes(c)))||ok[0];};
+const trio=w=>{const base=w===0?S.hero:ORDER[w%ORDER.length],u=[];base.forEach((id,k)=>{const bad=S.no.has(id)||u.includes(id);u.push(bad?(pickFor(k,[...u,...base],w*3+k)||pickFor(k,u,w)):id);});return u;};
+
+/* 首屏換花 */
+const strokes=$$('.stroke');
+function label(b,id){b.setAttribute('aria-label','不要'+F[id][0]+'，換一枝');b.querySelector('.tag').innerHTML='<b>'+F[id][0]+'</b><i>不要</i>'+(id==='lily'?'<small>對貓有毒</small>':'');}
+function swap(slot,to){const b=strokes[slot],box=b.querySelector('.lift'),old=[...box.children].pop();S.hero[slot]=to;label(b,to);
+  b.style.setProperty('--cut',cut(to,slot)+'cqw');const n=new Image();n.style.clipPath=clip(to,slot);n.src=to+'.webp';n.width=1600;n.height=664;n.alt='';
+  const go=()=>{box.append(n);if(RM.matches||!n.animate){[...box.children].forEach(c=>c!==n&&c.remove());n.animate&&n.animate([{opacity:0},{opacity:1}],200);return;}
+    const vw=innerWidth;
+    // 捏著尾端抽走，新的從右邊放進來
+    const a=old.animate([{transform:'none',opacity:1},{transform:'translate(-14px,-8px) rotate(-1.2deg)',opacity:1,offset:.22,easing:'cubic-bezier(.6,0,.6,1)'},{transform:`translate(${-Math.min(vw,1100)*.95}px,-26px) rotate(-3deg)`,opacity:0}],{duration:640,fill:'forwards'});a.onfinish=()=>old.remove();
+    n.animate([{transform:`translate(${Math.min(vw,1100)*.62}px,-18px) rotate(3deg)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:820,delay:200,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'});};
+  (n.decode?n.decode().catch(()=>{}):Promise.resolve()).then(go);}
+function nextFor(k){const pref=['calla','willow','rose','euca','lisi','oncid','hydra','dahlia','ranun','delph','lily'].filter(x=>!S.no.has(x)&&!S.hero.includes(x));return (k===1&&pref.find(x=>!LONG.includes(x)))||pref[0];}
+function hint(){const no=[...S.no].map(x=>F[x][0]);$('#hint').innerHTML=no.length?'不要：'+no.slice(0,3).map(n=>'<span class="keep">'+n+'</span>').join('、')+(no.length>3?'<span class="keep">等 '+no.length+' 種</span>':'')+'。<br><button type="button" id="undo" style="text-decoration:underline;text-underline-offset:.3em;min-height:32px">放回來</button>':'花不能指定，但可以說不要。<br>按一下不要的那枝。';}
+function setNo(id,on){if(on&&S.no.size>=MAXNO){$('#msg').textContent=$('#live').textContent='再拿掉就配不成一束了。其他不要的，寫在訂花的補充裡。';return false;}
+  if(on)S.no.add(id);else S.no.delete(id);
+  if(on){const s=S.hero.indexOf(id);if(s>=0){const n=nextFor(s);swap(s,n);$('#live').textContent='拿掉'+F[id][0]+'，換成'+F[n][0]+'。';}else $('#live').textContent='拿掉'+F[id][0]+'。';}else $('#live').textContent=F[id][0]+'放回來了。';
+  draw();return true;}
+strokes.forEach((b,i)=>b.addEventListener('click',()=>{const id=S.hero[i];if(!setNo(id,true)){$('#hint').textContent='再拿掉就配不成一束了。其他不要的，寫在訂花的補充裡。';setTimeout(hint,4200);}}));
+$('#hint').addEventListener('click',e=>{if(e.target.id!=='undo')return;S.no.clear();['delph','ranun','lily'].forEach((id,i)=>{if(S.hero[i]!==id)swap(i,id);});draw();$('#live').textContent='全部放回來了。';strokes[0].focus({preventScroll:true});});
+
+/* 不要的花 */
+$('#chips').innerHTML=['lily',...IDS.filter(x=>x!=='lily')].map(id=>`<button class="chip" type="button" data-id="${id}" aria-pressed="false">${F[id][0]}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setNo(b.dataset.id,!S.no.has(b.dataset.id));});
+
+/* 十二個小小的三 */
+$('#weeks').innerHTML=Array.from({length:SHOP.times},(_,i)=>`<li class="wk"><span class="m">${trio(i).map((x,k)=>`<img src="${x}-s.webp" data-f="${x}" style="clip-path:${clip(x,k)}" width="440" height="183" loading="lazy" alt="">`).join('')}</span><time></time></li>`).join('');
+const wks=$$('.wk');
+function weeks(){wks.forEach((li,i)=>{const t=trio(i),d=weds[S.start+i],im=li.querySelectorAll('img');t.forEach((id,k)=>{const g=im[k];if(g.dataset.f===id)return;g.dataset.f=id;g.classList.add('out');setTimeout(()=>{if(g.dataset.f!==id)return;g.classList.remove('out');g.classList.add('in');g.src=id+'-s.webp';g.style.clipPath=clip(id,k);(g.decode?g.decode().catch(()=>{}):Promise.resolve()).then(()=>{g.offsetWidth;g.classList.remove('in');});},260+i*24);});
+  const tm=li.querySelector('time');tm.dateTime=iso(d);tm.textContent=md(d);li.classList.toggle('off',S.plan==='once'&&i>0);li.querySelector('.m').setAttribute('aria-label',t.map(x=>F[x][0]).join('、'));li.querySelector('.m').setAttribute('role','img');});}
+
+/* 表單 */
+const radio=(n,v,l,sub,c)=>`<label class="opt ${n==='area'?'tagopt':''}"><input type="radio" name="${n}" value="${v}" ${c?'checked':''}><span>${l}${sub?`<small style="font-size:14px">${sub}</small>`:''}</span></label>`;
+$('#dates').innerHTML=weds.slice(0,4).map((d,i)=>radio('start',i,long(d),'',i===0)).join('');
+$('#plans').innerHTML=Object.keys(PLAN).map(k=>radio('plan',k,PLAN[k][0],nf(SHOP.price[k])+' 元',k===S.plan)).join('');
+$('#areas').innerHTML=AREAS.map(a=>radio('area',a,a,'',false)).join('');
+const last=()=>weds[S.start+(S.plan==='once'?0:SHOP.times-1)];
+const rows=()=>{const r=[['第一束',full(weds[S.start])]];if(S.plan!=='once')r.push(['最後一束',full(last())]);r.push(['大小',PLAN[S.plan][0]+(S.plan==='once'?'':'，'+PLAN[S.plan][1])],['送到',S.area||'還沒選'],['不要',S.no.size?[...S.no].map(x=>F[x][0]).join('、'):'沒有']);if(S.note.trim())r.push(['補充',S.note.trim()]);return r;};
+const text=()=>['禮拜三花店，訂花',...rows().map(([a,b])=>a+'：'+b),(S.plan==='once'?'金額：':'一季金額：')+nf(SHOP.price[S.plan])+' 元'].join('\n');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const way=SHOP.lineUrl?['LINE',SHOP.lineUrl]:SHOP.formUrl?['表單',SHOP.formUrl]:SHOP.email?['信箱','mailto:'+SHOP.email]:null;
+const wn=way?(way[0]==='LINE'?' LINE ':way[0]):'';
+const sayDefault=()=>way?'按下後會複製這張訂單，並打開'+wn.trimEnd()+'，貼上送出就好。地址與電話等回覆時再給。':'目前還不能線上送出。複製後，傳給把這個網址給你的人。地址與電話，等對方回覆再給。';
+$('#send').textContent=way?'複製訂單，打開'+wn.trimEnd():'複製訂單';
+function draw(){hint();weeks();
+  $$('.chip').forEach(b=>b.setAttribute('aria-pressed',S.no.has(b.dataset.id)));
+  $('#msg').innerHTML=S.no.has('lily')?'<span class="keep">百合對貓有毒。</span><span class="keep">對貓有害的花不只百合，</span><span class="keep">家裡有貓請寫在補充裡。</span>':S.no.size?'這幾種十二束都不會出現。':'';
+  $$('.pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===S.plan));
+  $$('input[name=plan]').forEach(r=>r.checked=r.value===S.plan);
+  const c=trio(0);$('#cdate').textContent=long(weds[S.start])+'，禮拜三';$('#names').innerHTML=c.map(id=>`<li><b>${F[id][0]}</b><span>${F[id][1]}</span></li>`).join('');const ac=$('#across');if(!ac.src.endsWith('/'+c[0]+'.webp'))ac.src=c[0]+'.webp';
+  $('#slip').innerHTML=rows().map(([a,b])=>`<dt>${a}</dt><dd>${esc(b).replace(/\n/g,'<br>')}</dd>`).join('');
+  $('#sum').innerHTML=nf(SHOP.price[S.plan])+'<small>元</small>';$('#sumL').textContent=S.plan==='once'?'一次':'一季共';
+  const sy=$('#say');sy.className='say';sy.textContent=sayDefault();$('#fallback').innerHTML='';
+  $('#float').textContent='訂'+(S.plan==='once'?'一次':PLAN[S.plan][0])+' '+nf(SHOP.price[S.plan])+' 元';
+  $('#next').textContent=full(weds[0])+'，下午四點前。';}
+$$('.pick').forEach(b=>b.addEventListener('click',()=>{S.plan=b.dataset.plan;draw();$('#live').textContent='選了'+PLAN[S.plan][0]+'，'+nf(SHOP.price[S.plan])+' 元。';}));
+$('#form').addEventListener('change',e=>{const t=e.target;if(t.name==='start')S.start=+t.value;if(t.name==='plan')S.plan=t.value;if(t.name==='area'){S.area=t.value;$('#areaE').textContent='';}draw();});
+$('#note').addEventListener('input',e=>{S.note=e.target.value;draw();});
+$('#form').addEventListener('submit',async e=>{e.preventDefault();
+  if(!S.area){$('#areaE').textContent='先選送到哪裡。目前只送這四個地方。';$('#areaF').scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'});$('#areas input').focus({preventScroll:true});return;}
+  const t=text(),sy=$('#say');let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch{}
+  if(!ok){$('#fallback').innerHTML='<textarea id="ft" readonly aria-label="訂單文字"></textarea>';const x=$('#ft');x.value=t;x.focus();x.select();try{ok=document.execCommand('copy');}catch{}if(ok)$('#fallback').innerHTML='';}
+  sy.className='say done';sy.textContent=ok?(way?'訂單已複製，到'+wn+'貼上送出。':'訂單已複製。還沒有送出，請傳給把這個網址給你的人。'):'這個瀏覽器不能自動複製，請把下面的文字全選，再複製。';
+  if(way&&ok){const u=way[0]==='信箱'?way[1]+'?subject='+encodeURIComponent('訂花')+'&body='+encodeURIComponent(t):way[1];if(way[0]==='信箱')location.href=u;else open(u,'_blank','noopener');}});
+
+/* 聯絡方式：有填才出現 */
+$('#contact').innerHTML=[SHOP.lineUrl&&`<a href="${esc(SHOP.lineUrl)}">LINE</a>`,SHOP.formUrl&&`<a href="${esc(SHOP.formUrl)}">訂花表單</a>`,SHOP.email&&`<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`,SHOP.phone&&`<a href="tel:${esc(SHOP.phone.replace(/[^\d+]/g,''))}">${esc(SHOP.phone)}</a>`].filter(Boolean).join('');
+
+/* 右下角的訂花鈕：首屏那顆離開才出現，到了訂花區就收起來 */
+{const seen=new Map(),fl=$('#float');const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting||(e.target.hasAttribute('data-first')&&e.boundingClientRect.top>0)));const a=seen.get($('[data-first]')),b=seen.get($('#order')),c=seen.get(document.querySelector('footer'));fl.classList.toggle('on',!a&&!b&&!c);});[$('[data-first]'),$('#order'),document.querySelector('footer')].forEach(x=>io.observe(x));}
+
+function check(){const o=$('#check');o&&o.remove();if(location.hash!=='#check')return;const m=[];if(!SHOP.lineUrl&&!SHOP.formUrl&&!SHOP.email)m.push('收訂單的方式：lineUrl、formUrl、email 至少填一個');if(!SHOP.phone)m.push('電話 phone');if(!SHOP.closed.length)m.push('不送花的禮拜三 closed，例如過年');const d=document.createElement('div');d.id='check';d.innerHTML=m.length?'<b>設定區還沒填的</b><ul>'+m.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<b>設定區都填好了</b>';document.body.append(d);}
+addEventListener('hashchange',check);check();draw();
+})();
+</script>
+<script src="../tag.js"></script>
+</body>
+</html>

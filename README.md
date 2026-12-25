@@ -6,6 +6,8 @@
 
 **[打開示範網站](https://and910805.github.io/haoyanguang/)**，拿起鏡片，看同一頁換成 22 種風格。網站本身也是用這個 skill 做的。
 
+**[看各行各業的作品](https://and910805.github.io/haoyanguang/examples/)**，豆花店、牙醫、律師、獨立遊戲……每一件都是能點進去逛的完整網頁，也附上當初那句需求。
+
 [![示範網站：透過鏡片看到的標題變成像素風格](docs/site/img/og.jpg)](https://and910805.github.io/haoyanguang/)
 
 這是一個 skill（安裝後的名稱是 `aesthetic-director`，美感總監）：一份給 AI 讀的做事指引，放進指定資料夾後，AI 遇到相關工作就會照著做。適用 Claude Code、Codex，以及其他支援 Agent Skills 的工具。說明、提問與規則都以繁體中文撰寫。
@@ -83,8 +85,8 @@ git clone https://github.com/and910805/haoyanguang.git
 |---|---|
 | Claude Code（所有專案） | `~/.claude/skills/aesthetic-director` |
 | Claude Code（單一專案） | `<專案>/.claude/skills/aesthetic-director` |
-| Codex（所有專案） | `~/.agents/skills/aesthetic-director` |
-| Codex（單一專案） | `<專案>/.agents/skills/aesthetic-director` |
+| Codex（所有專案，尚未實測） | `~/.agents/skills/aesthetic-director` |
+| Codex（單一專案，尚未實測） | `<專案>/.agents/skills/aesthetic-director` |
 | Claude 桌面版與網頁版 | 在設定的 skill 頁面上傳倉庫根目錄的 [`aesthetic-director.skill`](aesthetic-director.skill)（內容就是 ZIP，介面只收 .zip 時改副檔名即可） |
 
 裝好後開新對話，輸入「我想做一個網站」。它先給你三種風格選，就是裝好了。
