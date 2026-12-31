@@ -7,7 +7,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), rd =
 const { styles } = rd('styles.json'), { libraries } = rd('libraries.json'), { skills } = rd('skills.json'), { items } = rd('components.json'), meta = rd('meta.json');
 const err = [], has = (o, ks, w) => ks.forEach(k => { if (o[k] === undefined || o[k] === '') err.push(`${w} 缺少 ${k}`); });
 for (const [n, a] of [['風格', styles], ['元件庫', libraries], ['skill', skills]]) { const s = new Set(); for (const x of a) { if (s.has(x.id)) err.push(`${n} id 重複：${x.id}`); s.add(x.id); } }
-const L = new Set(libraries.map(l => l.id)), K = new Set(skills.map(s => s.id)), T = new Set(styles.map(s => s.id)), SURF = ['website', 'app', 'mobile', 'slides', 'video', 'graphics'];
+const L = new Set(libraries.map(l => l.id)), K = new Set(skills.map(s => s.id)), T = new Set(styles.map(s => s.id)), SURF = ['website', 'app', 'mobile', 'slides', 'video', 'graphics', 'game'];
 const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 const LAY = new Set([...fs.readFileSync(path.join(ROOT, 'scripts/board.mjs'), 'utf8').matchAll(/^  (\w+): \(\) => `/gm)].map(m => m[1])); // 樣張支援的版面

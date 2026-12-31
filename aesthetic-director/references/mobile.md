@@ -18,6 +18,10 @@
 - 網頁元件庫（React Bits、Aceternity、Magic UI）不能直接用在 React Native。可以借構想，用 Reanimated 重做。
 - 參考真實 App：有 Mobbin 付費帳號用 `mobbin`；沒有就從 `awesome-ios-design-md` 挑一份設計規格。
 
+手錶、電視、桌面小工具、摺疊機、桌面軟體與付費牆看 `devices.md`；App 是遊戲看 `game.md`；上架截圖看 `other-media.md`。
+
+原生元件庫用 `AES libs --fw react-native`、`flutter`、`swiftui`、`compose` 查。Expo 的顏色與間距各頁不一，用 `expo-design-system` 整理。SwiftUI 的液態玻璃用 `swiftui-liquid-glass`，要查 Apple 原文數值用 `apple-hig`（很吃上下文）。
+
 ## 兩個平台各說各的話
 
 | 要做的事 | iOS | Android |

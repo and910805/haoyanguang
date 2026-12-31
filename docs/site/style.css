@@ -36,7 +36,7 @@ a { color: inherit } button { font: inherit; color: inherit; cursor: pointer } i
 
 /* 鏡片：圓框、把手、玻璃。尺寸以半徑 100 畫，縮放到需要的大小 */
 .loupe { position: absolute; z-index: 5; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; transform: translate(var(--x, 0px), var(--y, 0px)) scale(calc(var(--k, 1))); cursor: grab; touch-action: none }
-.hd { transform: rotate(var(--t)) } @media (min-width: 641px) and (max-width: 1100px) { .hero > .loupe .hd { --t: -26deg !important } } .loupe:active { cursor: grabbing } .loupe svg { pointer-events: none; position: absolute; left: -130px; top: -150px; width: 260px; height: 280px; overflow: visible; display: block }
+.hd { transform: rotate(var(--t)) } @media (min-width: 641px) and (max-width: 1400px) { .hero > .loupe .hd { --t: -26deg !important } } .loupe:active { cursor: grabbing } .loupe svg { pointer-events: none; position: absolute; left: -130px; top: -150px; width: 260px; height: 280px; overflow: visible; display: block }
 .loupe svg * { pointer-events: visiblePainted } .loupe.through, .loupe.through svg * { pointer-events: none } .loupe:focus-visible { outline: 0 } .loupe .focus { opacity: 0 } .loupe:focus-visible .focus { opacity: 1 }
 .loupe.ghost { pointer-events: none; z-index: 4 } .loupe.busy, .loupe.busy svg * { pointer-events: none }
 .spec[data-worn] { min-height: var(--mh, 0px) }

@@ -2,7 +2,7 @@
 
 `references/` 的規則整理自下面這些公開專案。製作時由 AI 閱讀每個專案的部分 skill 內文：以 SKILL.md 與參考檔優先，每個專案合計約 50 KB（繁中專案約 70 KB），放不下的檔案沒有讀，所以「參考了什麼」只代表讀到的部分。之後挑出可以照做的部分，去掉彼此矛盾與只適用英文的部分，再用自己的話改寫，並補上繁體中文需要的內容。發布前再把 `references/` 與 `SKILL.md` 的規則逐條跟讀過的原文比對，句子或例子太接近的（約 140 處）都重新寫過；沒讀到的部分無法比對，如果你發現哪一條仍然太像，請告訴我們改掉。除了動態曲線這類參數，沒有收錄任何專案的程式碼。標「只參考觀念」的專案沒有開放重用，或條件比較嚴格。
 
-星數與授權查詢於 2026-12-23。
+星數與授權查詢於 2026-12-23；遊戲、桌面與其他裝置、電子郵件與印刷等三節，以及 iart-ai 的幾筆，查詢於 2026-12-31，其中的規則都另外用反方查核打開來源核對過。
 
 ## 方向、網站、AI 味（website.md、foundations.md）
 
@@ -64,7 +64,10 @@
 | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 4,919 | MIT | 距離與時間的關係 |
 | [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | 1,773 | MIT | 先問目的、缺少過場也是問題 |
 | [Moh4696/open-3d-skills](https://github.com/Moh4696/open-3d-skills) | 821 | MIT | 3D 效能與可重現的截圖 |
-| [iart-ai/motion-design-skills](https://github.com/iart-ai/motion-design-skills) | 353 | MIT | 影片節拍與格數 |
+| [iart-ai/motion-design-skills](https://github.com/iart-ai/motion-design-skills) | 478 | MIT | 影片節拍與格數、調性數值、構圖與運鏡、對拍剪接、logo 動畫、漸層與輸出標記、循環背景 |
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | 3,956 | MIT | 口播配圖時哪些可以早出現 |
+| [iart-ai/javascript-animation-skills](https://github.com/iart-ai/javascript-animation-skills) | 113 | MIT | 切點與聲音的時間差、音量突增 |
+| [iart-ai/freelance-motion-skills](https://github.com/iart-ai/freelance-motion-skills) | 13 | MIT | 多種比例的安全區與重排 |
 | [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills) | 93 | MIT | shader 上限與資源釋放 |
 
 ## 簡報、影片、品牌、圖解（slides-video.md、graphics.md）
@@ -84,6 +87,63 @@
 | [sunchaokun/PPT-Design-Skill](https://github.com/sunchaokun/PPT-Design-Skill) | 556 | MIT | 簡報字級 |
 | [Akxan/ppt-agent-skill](https://github.com/Akxan/ppt-agent-skill) | 278 | MIT | 溢出處理、跨頁核對 |
 | [jdfiss/claude-slides-skill](https://github.com/jdfiss/claude-slides-skill) | 2 | MIT | 只有標題的大綱、先做樣張 |
+
+## 遊戲（game.md）
+
+| 專案 | 星數 | 授權 | 參考了什麼 |
+|---|---|---|---|
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 19,554 | Apache-2.0 | 回饋分三級的數值、停格管理、關卡節奏、鏡頭跟隨、手把走查、驗收截圖 |
+| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | 45,217 | MIT | HUD 資訊四分類與通知排法 |
+| [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | 14,887 | MIT | 先核准角色母圖再做動作 |
+| [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | 4,120 | MIT | 3D 畫質的製作順序、招式五段節奏 |
+| [DeadInternetStudios/wet-pixels](https://github.com/DeadInternetStudios/wet-pixels) | 2,179 | MIT | 腳底支點與滑步檢查 |
+| [kanaworksai-hue/effekseer-vfx-skill](https://github.com/kanaworksai-hue/effekseer-vfx-skill) | 337 | MIT | 特效用灰階與輪廓檢查 |
+| [hanszcy/indie-game-art](https://github.com/hanszcy/indie-game-art) | 70 | 無 | 遮色看版面、方向要能預測沒畫過的東西（只參考觀念） |
+| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | 60 | MIT | 手機 HUD 佔畫面的比例 |
+| [HoangLong256/spritefx](https://github.com/HoangLong256/spritefx) | 44 | MIT | 像素特效的快起慢收、危險與治療的形狀 |
+| [cayden970207/nb3-pixel-craft](https://github.com/cayden970207/nb3-pixel-craft) | 2,269 | 自訂授權 | 像素大小一致、輪廓用色（只參考觀念） |
+| [with-pebbly/aseprite-ai-artist](https://github.com/with-pebbly/aseprite-ai-artist) | 945 | MIT | 地磚接縫與變體 |
+
+平台指引與一手資料：[Xbox Accessibility Guidelines](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101)、[Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/full-list/)、[Apple HIG：遊戲](https://developer.apple.com/design/human-interface-guidelines/designing-for-games)與[遊戲控制](https://developer.apple.com/design/human-interface-guidelines/game-controls)、[Android 手把指南](https://developer.android.com/games/sdk/game-controller/recommended-practices)、[Steam Deck 相容性](https://partner.steamgames.com/doc/steamhardware/compat)、Celeste 的[公開程式碼](https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs)與[作者文章](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html)、[櫻井政博談停格](https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/)、[Squirrel Eiserloh 的鏡頭震動投影片](http://www.mathforgameprogrammers.com/gdc2016/GDC2016_Eiserloh_Squirrel_JuicingYourCameras.pdf)、[Itay Keren 的橫向卷軸鏡頭](https://docs.google.com/document/d/1iNSQIyNpVGHeak6isbP6AHdHD50gs8MNXF1GCf08efg/pub)、[Fix Your Timestep](https://gafferongames.com/post/fix_your_timestep/)、Valve 的 [Team Fortress 2 論文](https://cdn.fastly.steamstatic.com/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf)與 [Dota 2 美術規範](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935)、MDN 的遊戲與 canvas 教學。
+
+## 桌面與其他裝置（devices.md）
+
+| 專案 | 星數 | 授權 | 參考了什麼 |
+|---|---|---|---|
+| [ehmo/platform-design-skills](https://github.com/ehmo/platform-design-skills) | 732 | MIT | Mac 選單列與視窗、手錶、電視、Vision Pro 的數值 |
+| [microsoft/winappCli](https://github.com/microsoft/winappCli) | 1,442 | MIT | Windows 視窗依內容算大小 |
+| [adaptyteam/paywall-expert](https://github.com/adaptyteam/paywall-expert) | 1,281 | MIT | 付費牆五秒測試 |
+| [FloWritesCode/fwc-swiftui-skills](https://github.com/FloWritesCode/fwc-swiftui-skills) | 479 | MIT | 摺線避開哪些內容 |
+| [daveebbelaar/bawa](https://github.com/daveebbelaar/bawa) | 134 | MIT | Mica 與 Acrylic 的分工、快速輸入面板 |
+| [quangpl/browser-extension-skills](https://github.com/quangpl/browser-extension-skills) | 70 | MIT | 擴充功能的畫面限制 |
+| [gfargo/tui-design-skill](https://github.com/gfargo/tui-design-skill) | 54 | MIT | 終端機的雜訊檢查與單欄退路 |
+| [n0an/Widgets-Agent-Skill](https://github.com/n0an/Widgets-Agent-Skill) | 16 | MIT | iOS 小工具的內容量 |
+
+另外參考 Apple、Android、Microsoft、Chrome 的官方文件，以及 [Command Line Interface Guidelines](https://clig.dev/)。
+
+## 電子郵件、印刷、聲音、3D、地圖、貼圖（other-media.md）
+
+| 專案 | 星數 | 授權 | 參考了什麼 |
+|---|---|---|---|
+| [resend/react-email](https://github.com/resend/react-email) | 20,115 | MIT | 信件圖片格式與樣式限制 |
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 8,514 | MIT | 金屬與玻璃的打光、固定條件比較 |
+| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | 8,457 | MIT | 上架截圖一張一件事、縮圖測試 |
+| [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) | 743 | MIT | 前兩張當開場、跨張物件的露出量 |
+| [iart-ai/explainer-video-skills](https://github.com/iart-ai/explainer-video-skills) | 325 | MIT | 等角立體的三面明暗（角度依投影公式更正） |
+| [maplibre/maplibre-agent-skills](https://github.com/maplibre/maplibre-agent-skills) | 175 | MIT | 道路與地名的層次 |
+| [owoevan-dev/sfx-skill](https://github.com/owoevan-dev/sfx-skill) | 136 | MIT | 音效四層 |
+| [digitalkeed/blender-agent-skills](https://github.com/digitalkeed/blender-agent-skills) | 109 | MIT（圖片除外） | 先用素模定構圖 |
+| [framix-team/skill-email-html-mjml](https://github.com/framix-team/skill-email-html-mjml) | 93 | MIT | 深色模式的信件用色 |
+| [SkillMedev/skills](https://github.com/SkillMedev/skills) | 31 | MIT | 出血、用黑、解析度、疊印 |
+| [AlterLab-IEU/AlterLab-FC-Skills](https://github.com/AlterLab-IEU/AlterLab-FC-Skills) | 28 | MIT | 指標位置與字高 |
+| [ArnavPuri/designskills](https://github.com/ArnavPuri/designskills) | 39 | MIT | 信件大小與表格排版 |
+| [CosmoBlk/email-design](https://github.com/CosmoBlk/email-design) | 9 | MIT | 信件單欄與寬度 |
+| [EmailBoutique-Digital-Inc/email-html-qa-skill](https://github.com/EmailBoutique-Digital-Inc/email-html-qa-skill) | 8 | MIT | 深色信箱的 logo、自動連結 |
+| [jal-co/skills](https://github.com/jal-co/skills) | 6 | MIT | 該不該出聲、音量階梯 |
+| [yoelf22/book-typesetting-skill](https://github.com/yoelf22/book-typesetting-skill) | 2 | MIT | 頁數決定書背 |
+| [sam33339999/printable-docs-skill](https://github.com/sam33339999/printable-docs-skill) | 1 | 無 | 瀏覽器印中文 PDF 的字型與頁數（只參考觀念） |
+
+另外參考 Google 的[寄件規定](https://support.google.com/a/answer/14229414)與 [LINE 貼圖規格](https://creator.line.me/en/guideline/sticker/)。
 
 ## 繁體中文（zh-tw.md）
 

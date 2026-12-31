@@ -4,7 +4,7 @@
 |---|---|---|
 | logo、品牌標誌 | `logo-design` | 交 SVG。先確認使用場景與最小尺寸 |
 | 品牌視覺板 | `brandkit` | 需要生圖工具 |
-| 海報、封面 | `canvas-design` | 交 PNG 或 PDF。繁中版是 `canvas-design-tw` |
+| 海報、封面 | `canvas-design` | 交 PNG 或 PDF。繁中版是 `canvas-design-tw`。會印出來的，加讀 `other-media.md` 的「印刷與書」 |
 | 社群圖、橫幅 | `banner-design` | 先確認平台尺寸。成套圖卡用 `guizang-social-card`（AGPL-3.0） |
 | 小紅書圖文、資訊圖 | `huashu-design` | 中文情境 |
 | 架構圖、流程圖 | `diagram-design` | 比通用圖表工具有質感。要可互動用 `archify`；要能在 PPTX、draw.io 繼續改用 `figure-studio` |
@@ -13,6 +13,7 @@
 | 履歷、一頁簡介、白皮書 | `kami` | 輸出 PDF |
 | 整套功能圖示 | `kubai-icons` | 自訂授權，先讀 LICENSE |
 | 需要主圖或底圖素材 | `gpt-image` | API 要付費 |
+| 社群或 App 的插圖、漫畫、3D 產品圖、名片傳單、書、貼圖、上架截圖、展場 | 看 `other-media.md` | |
 | 生成藝術 | `algorithmic-art` | p5.js |
 | 資料圖表 | `dashboard-design` | 或環境內建的圖表 skill |
 

@@ -191,7 +191,8 @@
    "skill": "swiftui-pro",
    "role": "craft",
    "surfaces": [
-    "mobile"
+    "mobile",
+    "app"
    ],
    "platforms": [
     "ios",
@@ -270,9 +271,9 @@
    "when": "Flutter 自適應版面（官方）。視覺方向另由主導 skill 負責。"
   },
   {
-   "id": "animate",
+   "id": "emil-design-eng",
    "repo": "emilkowalski/skills",
-   "skill": "animate",
+   "skill": "emil-design-eng",
    "role": "craft",
    "surfaces": [
     "website",
@@ -823,7 +824,7 @@
    "surfaces": [
     "video"
    ],
-   "when": "依影片類型挑：解說、資料動畫、字卡、發表影片。先用 --list 挑。"
+   "when": "依影片類型挑：解說、資料動畫、發表影片。先用 --list 挑。字卡改用 kinetic-typography。"
   },
   {
    "id": "logo-design",
@@ -1126,13 +1127,12 @@
    "skill": "threejs-game-ui-designer",
    "role": "craft",
    "surfaces": [
-    "website",
-    "app"
+    "game"
    ],
    "topics": [
     "3d"
    ],
-   "when": "Three.js 遊戲介面：血條、選單、暫停與結算畫面、觸控、安全區。同倉庫還有畫質與特效的 skill。"
+   "when": "Three.js 遊戲介面：血條、選單、暫停與結算畫面、觸控、安全區。"
   },
   {
    "id": "shipswift",
@@ -2214,6 +2214,1723 @@
     "icon"
    ],
    "when": "依專案的設計系統畫一套原創圖示，可輸出 React、Vue、Svelte、React Native 或 SVG。"
+  },
+  {
+   "id": "motion-art-direction",
+   "repo": "iart-ai/motion-design-skills",
+   "skill": "motion-art-direction",
+   "role": "lead",
+   "surfaces": [
+    "video",
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "動畫還沒決定調性，或做出來很亂、不一致時，先訂動態語言再動手。",
+   "caution": "iart-motion-skills 整包已含同一份，兩邊不要都裝。SKILL.md 的四種個性表（如 Playful 150–300ms）與 direction-playbook 的基準時間（0.4 秒）不一致，做影片以 playbook 為準。",
+   "mixed": true
+  },
+  {
+   "id": "beat-sync-editing",
+   "repo": "iart-ai/motion-design-skills",
+   "skill": "beat-sync-editing",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion",
+    "sound",
+    "editing"
+   ],
+   "when": "影片要跟音樂對拍、剪接節奏拖或亂、要做變速與匹配剪接時。",
+   "caution": "只教規劃，BPM 與第一拍位置要用其他工具量。",
+   "mixed": true
+  },
+  {
+   "id": "color-motion",
+   "repo": "iart-ai/motion-design-skills",
+   "skill": "color-motion",
+   "role": "craft",
+   "surfaces": [
+    "video",
+    "website",
+    "graphics"
+   ],
+   "topics": [
+    "motion",
+    "color"
+   ],
+   "when": "漸層中段發灰、顏色要動、影片調色，或輸出後顏色跑掉時。",
+   "caution": "@property 顏色預設走 OKLab 的說法不適用 hex／rgb，CSS Color 4 規定這兩者仍走 sRGB。SKILL.md 的 mesh 範例缺 background-size。QuickTime 偏亮或偏暗前後矛盾，只採用寫入標記、不以 QuickTime 定稿。",
+   "mixed": true
+  },
+  {
+   "id": "shot-composition",
+   "repo": "iart-ai/motion-design-skills",
+   "skill": "shot-composition",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion",
+    "camera"
+   ],
+   "when": "要排分鏡構圖、運鏡、前中後景視差，或把橫式改成直式時。",
+   "caution": "9:16 底部只留 18–20%（約 365px），比 video-delivery-specs 的 400px 少，取較保守的值。",
+   "mixed": true
+  },
+  {
+   "id": "logo-animation",
+   "repo": "iart-ai/motion-design-skills",
+   "skill": "logo-animation",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "video",
+    "website",
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "motion",
+    "logo"
+   ],
+   "when": "已有向量 logo，要做片頭、開場畫面、載入循環或網頁揭露動畫。",
+   "caution": "組裝範例用 back.out 回彈，品牌較嚴謹時改掉。結尾停 0.4 秒只是下限。",
+   "mixed": true
+  },
+  {
+   "id": "after-effects",
+   "repo": "iart-ai/motion-design-skills",
+   "skill": "after-effects",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "使用者實際在用 After Effects：表達式、控制器、範本、透明輸出、卡頓。",
+   "needs": "Adobe After Effects（付費）",
+   "caution": "只有操作知識，沒有美感判斷。執行 .jsx 前先存檔。",
+   "mixed": true
+  },
+  {
+   "id": "kinetic-typography",
+   "repo": "iart-ai/kinetic-typography-skills",
+   "skill": "kinetic-typography",
+   "role": "craft",
+   "surfaces": [
+    "video",
+    "website"
+   ],
+   "topics": [
+    "motion",
+    "type"
+   ],
+   "when": "文字本身就是主角：標題卡、歌詞影片、逐行揭露、可變字重。",
+   "caution": "中文不套負字距，也不逐字拆，改依語意分段。範例 HTML 沒附拆行程式，要自己補。"
+  },
+  {
+   "id": "map-animation",
+   "repo": "iart-ai/map-animation-skills",
+   "skill": "map-animation",
+   "role": "craft",
+   "surfaces": [
+    "video",
+    "website"
+   ],
+   "topics": [
+    "motion",
+    "map"
+   ],
+   "when": "影片要用地圖說故事：飛到某地、畫路線、標地點、突顯區域。",
+   "needs": "Remotion 或 D3；實景路線另需 Google Earth Studio 與 After Effects",
+   "caution": "國界與地名人工核對，尤其是台灣。Earth Studio 與底圖各有標示要求。Remotion 對 4 人以上公司收費。"
+  },
+  {
+   "id": "product-demo-video",
+   "repo": "iart-ai/ecommerce-video-skills",
+   "skill": "product-demo-video",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "只有產品截圖、不想錄螢幕，要做游標點擊與局部放大的操作示範。",
+   "needs": "Remotion",
+   "caution": "假視窗外框加漸層底是樣板，照品牌改。截圖先遮個資。Remotion 對 4 人以上公司收費。",
+   "mixed": true
+  },
+  {
+   "id": "caption-animation",
+   "repo": "iart-ai/tiktok-video-skills",
+   "skill": "caption-animation",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion",
+    "type"
+   ],
+   "when": "直式短片要逐詞跳出、目前唸到的詞會變色的字幕。",
+   "needs": "Remotion 與 Whisper",
+   "caution": "中文要先斷詞再合併時間。原文建議用 medium.en 模型，只支援英文，中文要換多語模型。範例裡的 CSS transition 在 Remotion 逐格算圖不可靠，改用影格計算。黃字黑邊照品牌換。",
+   "mixed": true
+  },
+  {
+   "id": "lower-thirds",
+   "repo": "iart-ai/motion-skills",
+   "skill": "lower-thirds",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion",
+    "type"
+   ],
+   "when": "要疊在實拍或直播上的人名條、角標、節目資訊，需要透明背景。",
+   "needs": "Node 18+、ffmpeg、Chrome、playwright-core",
+   "caution": "與 iart-motion-skills 整包擇一安裝。算圖時要連網載入 Google Fonts。",
+   "mixed": true
+  },
+  {
+   "id": "talking-head-b-roll",
+   "repo": "iart-ai/motion-skills",
+   "skill": "talking-head-b-roll",
+   "role": "lead",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "motion",
+    "editing"
+   ],
+   "when": "已有真人對鏡頭講話的影片，要依講稿加上圖表、關鍵字與全螢幕說明。",
+   "needs": "Node 18+、ffmpeg、Chrome、playwright-core；whisper.cpp 或 ElevenLabs 金鑰",
+   "caution": "沒有 whisper.cpp 時會改用 ELEVENLABS_API_KEY 把聲音送到外部，先取得同意。與 iart-motion-skills 整包擇一安裝。",
+   "mixed": true
+  },
+  {
+   "id": "soundtrack",
+   "repo": "iart-ai/javascript-animation-skills",
+   "skill": "soundtrack",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "sound"
+   ],
+   "when": "程式做的動畫要配樂，或要檢查畫面切點有沒有對到音樂、會不會嚇人。",
+   "needs": "同倉庫的 javascript-animation（算圖腳本）、ffmpeg",
+   "caution": "算圖靠同倉庫的 javascript-animation，要一起裝。AI 配樂選用，需 OpenRouter 金鑰且付費。",
+   "mixed": true
+  },
+  {
+   "id": "ascii-animation",
+   "repo": "iart-ai/web-animation-skills",
+   "skill": "ascii-animation",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "graphics",
+    "video"
+   ],
+   "topics": [
+    "effects"
+   ],
+   "when": "要文字字元組成的畫面：終端機開場、駭客復古感、影像轉字元。",
+   "caution": "16 階字元表原文自註有截斷，用 10 階或 70 階。範例預設黑底綠字，主題無關時別用。字元畫面對讀屏隱藏並另給說明。",
+   "mixed": true
+  },
+  {
+   "id": "video-delivery-specs",
+   "repo": "iart-ai/freelance-motion-skills",
+   "skill": "video-delivery-specs",
+   "role": "review",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "editing"
+   ],
+   "when": "同一支片要交多個平台或比例，輸出前核對比例、安全區、字幕與檔案。",
+   "caution": "時長與檔案上限不要採用，查各平台官方頁。取它的版面、安全區與檢查表。",
+   "mixed": true
+  },
+  {
+   "id": "indie-game-art",
+   "repo": "hanszcy/indie-game-art",
+   "skill": "indie-game-art",
+   "role": "lead",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "style"
+   ],
+   "when": "遊戲做得出來但沒有個性、像網頁、動作沒力，要先定出自己的畫面語言。",
+   "caution": "倉庫沒有授權條款，只能連結並讓使用者自行安裝，不可收錄或改寫原文。",
+   "license_note": "倉庫沒有標示授權，只讀來參考，不轉用內容"
+  },
+  {
+   "id": "threejs-game-director",
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "skill": "threejs-game-director",
+   "role": "lead",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "3d",
+    "webgl"
+   ],
+   "when": "從頭做或整體升級一款瀏覽器 3D 遊戲，由它分派玩法、畫質、特效、介面與驗收。",
+   "needs": "同倉庫其他 threejs-* skill、Node；外部生圖或 3D 需自備金鑰",
+   "caution": "已讀 probe_asset_credentials.sh：會 source 使用者的 shell 設定檔，檢查 Tripo、Gemini、ElevenLabs 三把金鑰，只印 SET 或 MISSING。有金鑰時主角素材預設走外部生成，先講好預算或只用程式繪製。"
+  },
+  {
+   "id": "game-art-bible",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "skill": "art-bible",
+   "role": "lead",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "style",
+    "document"
+   ],
+   "when": "已整套採用 Claude Code Game Studios 範本，要在做素材前寫美術聖經。",
+   "needs": "整套範本，而且要先有 game-concept.md 或 game-brief.md，否則會停止",
+   "caution": "星數屬於整套範本；會產生 art-director 子代理，流程重。",
+   "mixed": true
+  },
+  {
+   "id": "game-visuals",
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "skill": "game-visuals",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "effects",
+    "3d"
+   ],
+   "when": "使用者只說得出感覺，例如雨夜、閃亮、電影感、像塑膠，要翻成光影與材質做法。",
+   "mixed": true
+  },
+  {
+   "id": "game-feel",
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "skill": "game-feel",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "motion",
+    "effects"
+   ],
+   "when": "打擊、跳躍、落地、撿東西已經能動，但輕飄飄、沒有份量。",
+   "needs": "範例為 Godot 4.7–4.8 與 Unity 6.3，Phaser 只有簡短對照",
+   "mixed": true
+  },
+  {
+   "id": "game-ui-ux",
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "skill": "game-ui-ux",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "ux",
+    "accessibility"
+   ],
+   "when": "做 HUD、選單、背包或設定畫面，要顧到各種螢幕、手把操作與安全區。",
+   "needs": "範例為 Godot 與 Unity",
+   "caution": "只管版面與操作，不含美術風格。",
+   "mixed": true
+  },
+  {
+   "id": "game-level-design",
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "skill": "level-design",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "排關卡、玩家會迷路或卡關、節奏太平，要先用灰盒確認再上美術。",
+   "needs": "檢查腳本用 Godot 4.7 以上；原則不限引擎",
+   "caution": "檢查腳本是 Godot；純美術需求不要選它。",
+   "mixed": true
+  },
+  {
+   "id": "threejs-aaa-graphics",
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "skill": "threejs-aaa-graphics-builder",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "3d",
+    "webgl",
+    "polish"
+   ],
+   "when": "Three.js 遊戲看起來像方塊原型，要補模型、材質、燈光與場景層次。",
+   "needs": "three.js 專案；截圖檢查需 Node",
+   "caution": "有金鑰時主角素材預設用外部生成；使用者可限定只用程式繪製。"
+  },
+  {
+   "id": "threejs-aaa-vfx",
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "skill": "threejs-aaa-vfx-builder",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "3d",
+    "webgl",
+    "effects"
+   ],
+   "when": "Three.js 遊戲要做技能、爆炸、斬擊、護盾，不想只有發光圓圈和散開的點。",
+   "needs": "three.js、WebGL2；附 TypeScript 模組可複製",
+   "caution": "門檻高，小品遊戲不需要整套。"
+  },
+  {
+   "id": "wet-pixels",
+   "repo": "DeadInternetStudios/wet-pixels",
+   "skill": "pixel",
+   "role": "craft",
+   "surfaces": [
+    "game",
+    "graphics"
+   ],
+   "topics": [
+    "pixel",
+    "motion"
+   ],
+   "when": "整理或繪製像素角色圖，要腳不滑、支點一致，或在 Godot 打光、下雨、倒影。",
+   "needs": "Python 3.10+、Pillow；打光場景需 Godot 4.8 與顯示卡",
+   "caution": "frontmatter 名稱只有 pixel，安裝後容易和其他 skill 撞名。"
+  },
+  {
+   "id": "spritefx",
+   "repo": "HoangLong256/spritefx",
+   "skill": "spritefx",
+   "role": "craft",
+   "surfaces": [
+    "game",
+    "graphics"
+   ],
+   "topics": [
+    "pixel",
+    "effects"
+   ],
+   "when": "要全新設計的像素特效圖集，色盤鎖死，且要能自動檢查節奏與雜點。",
+   "needs": "Python 3.11+、numpy、Pillow；需建立虛擬環境",
+   "caution": "星數少；需建立虛擬環境。作者估單一特效 20–45 分鐘。"
+  },
+  {
+   "id": "pixelfx",
+   "repo": "patch-gg/pixelfx",
+   "skill": "pixelfx",
+   "role": "craft",
+   "surfaces": [
+    "game",
+    "website"
+   ],
+   "topics": [
+    "pixel",
+    "effects"
+   ],
+   "when": "想直接拿現成像素特效改色、改大小，放進網頁遊戲或匯出圖集。",
+   "needs": "Node 18+；要取得整個倉庫",
+   "caution": "工作目錄沒有 pixelfx 時，它會要求 git clone 到專案旁，先徵得同意。"
+  },
+  {
+   "id": "generate2dsprite",
+   "repo": "0x0funky/agent-sprite-forge",
+   "skill": "generate2dsprite",
+   "role": "craft",
+   "surfaces": [
+    "game",
+    "graphics"
+   ],
+   "topics": [
+    "pixel",
+    "generative",
+    "character"
+   ],
+   "when": "願意用生圖模型做 2D 角色、怪物、道具與圖示，要去背切好、可直接進引擎。",
+   "needs": "Python 3.10+、numpy、Pillow；生圖 API 金鑰或已登入的 Codex 等命令列工具；同倉庫其他 skill",
+   "caution": "內文寫明「已設定的金鑰就是擁有者的同意，不逐次詢問」，會直接花錢。使用前先講預算或指定路線。必須連同倉庫的 generate2dmedia、video2dsprite 一起裝。"
+  },
+  {
+   "id": "generate2dmap",
+   "repo": "0x0funky/agent-sprite-forge",
+   "skill": "generate2dmap",
+   "role": "craft",
+   "surfaces": [
+    "game",
+    "graphics"
+   ],
+   "topics": [
+    "generative",
+    "map"
+   ],
+   "when": "要做 2D 地圖、橫向關卡、視差背景或戰鬥場景，而且要能走、有碰撞。",
+   "needs": "Python 3.10+、numpy、Pillow、Node；生圖金鑰或命令列工具",
+   "caution": "與 generate2dsprite 相同：有金鑰就直接使用，不逐次問費用。需要 generate2dmedia；場景動態另需 ffmpeg 5.1 以上。"
+  },
+  {
+   "id": "maneki-vfx",
+   "repo": "francosae/maneki-vfx",
+   "skill": "maneki-vfx",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "effects"
+   ],
+   "when": "Godot 4 遊戲要做斬擊、爆炸、魔法、天氣或全螢幕特效，並看著影格修。",
+   "needs": "Godot 4、有顯示卡與桌面；會在專案安裝外掛",
+   "caution": "install-addon.sh 會寫入專案、啟用外掛，找不到來源時會從網路 clone。需要開視窗算圖，在沙箱裡會要求在沙箱外執行。開 HDR 2D 前要先問。"
+  },
+  {
+   "id": "godot-hud-system",
+   "repo": "jame581/GodotPrompter",
+   "skill": "hud-system",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "components"
+   ],
+   "when": "在 Godot 4 實作血條、分數、傷害數字、小地圖、通知與互動提示。",
+   "needs": "Godot 4.3+",
+   "caution": "純實作，沒有美術判斷；與 game-ui-ux 搭配，不互相取代。",
+   "mixed": true
+  },
+  {
+   "id": "unity-light-scene",
+   "repo": "Unity-Technologies/skills",
+   "skill": "light-scene",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "3d"
+   ],
+   "when": "Unity 場景太暗、太平、沒氣氛，或要換時段、做日夜變化。",
+   "needs": "Unity 6000.0 以上、Unity CLI、開著的編輯器；需讀線上文件",
+   "caution": "授權只限搭配 Unity 使用，不是一般開源授權。會動到專案共用的光照資產。",
+   "mixed": true
+  },
+  {
+   "id": "unity-create-ui",
+   "repo": "Unity-Technologies/skills",
+   "skill": "create-ui",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "components"
+   ],
+   "when": "Unity 要做選單或 HUD，並沿用專案原本的 UI Toolkit 或 uGUI。",
+   "needs": "為 Unity 6000.7 以上撰寫；最好有 Unity CLI",
+   "caution": "為 Unity 6000.7 以上撰寫；授權只限搭配 Unity 使用。",
+   "mixed": true
+  },
+  {
+   "id": "unreal-niagara",
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "skill": "unreal-niagara",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "effects",
+    "3d"
+   ],
+   "when": "Unreal 5 的粒子特效要由遊戲觸發，或特效不出現、走到畫面邊緣就消失。",
+   "needs": "Unreal Engine 5",
+   "caution": "偏技術，不管造型與節奏。",
+   "mixed": true
+  },
+  {
+   "id": "blender-image-to-3d",
+   "repo": "majidmanzarpour/blender-game-skills",
+   "skill": "blender-image-to-3d",
+   "role": "craft",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "3d",
+    "character"
+   ],
+   "when": "有概念圖或照片，要在 Blender 做成可放進遊戲的角色、道具或建築。",
+   "needs": "Blender 4.2+、Python、Pillow",
+   "caution": "會在本機執行多支 Blender 腳本，流程長。"
+  },
+  {
+   "id": "game-vfx-review",
+   "repo": "kanaworksai-hue/effekseer-vfx-skill",
+   "skill": "vfx-review",
+   "role": "review",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "effects"
+   ],
+   "when": "特效做完，想讓沒參與製作的人看連續影格打分，找出最該改的一點。",
+   "needs": "一張有影格編號的連續截圖；原設計搭配同倉庫的 effekseer-vfx",
+   "caution": "輸入與回報指令綁 effekseer-vfx；其他引擎只取評分表。"
+  },
+  {
+   "id": "web-game-playtest",
+   "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+   "skill": "web-game-playtest",
+   "role": "review",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "網頁遊戲交付前，用真的按鍵和點擊玩一小段，截圖確認畫面與分數。",
+   "needs": "Node 22+、Playwright",
+   "caution": "模擬觸控量不出手機效能。",
+   "mixed": true
+  },
+  {
+   "id": "phaser-filters",
+   "repo": "phaserjs/phaser",
+   "skill": "filters-and-postfx",
+   "role": "reference",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "effects",
+    "webgl"
+   ],
+   "when": "用 Phaser 4 做發光、模糊、暈影、像素化或轉場，要查正確的新版寫法。",
+   "needs": "Phaser 4（文件標 4.3.0）",
+   "caution": "API 參考，不教美感。",
+   "mixed": true
+  },
+  {
+   "id": "roblox-ui-layout",
+   "repo": "RoDesignerAI/roblox-skills",
+   "skill": "roblox-ui-layout",
+   "role": "reference",
+   "surfaces": [
+    "game"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "Roblox 介面在手機上被搖桿、跳躍鍵或瀏海擋住，要查可放的位置與大小。",
+   "needs": "Roblox Studio",
+   "caution": "多處提到自家 RoDesigner 與 KitLint 工具，屬推廣；規則不裝也能用。"
+  },
+  {
+   "id": "macos-design-guidelines",
+   "repo": "ehmo/platform-design-skills",
+   "skill": "macos-design-guidelines",
+   "role": "review",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "desktop"
+   ],
+   "when": "原生 Mac 軟體做好了，逐條檢查選單列、視窗、側欄與快速鍵；或專案是 AppKit。",
+   "caution": "約 38KB。部分規則寫得比慣例更死（例如每個選單項目都必須有快速鍵），當檢查清單看，不要照單全收。"
+  },
+  {
+   "id": "watchos-design-guidelines",
+   "repo": "ehmo/platform-design-skills",
+   "skill": "watchos-design-guidelines",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "watch"
+   ],
+   "when": "要做 Apple Watch App 或錶面小工具，抬手兩秒內要看懂。",
+   "caution": "多為作者整理的門檻，不全是 Apple 明文；新機型尺寸要另查。"
+  },
+  {
+   "id": "visionos-design-guidelines",
+   "repo": "ehmo/platform-design-skills",
+   "skill": "visionos-design-guidelines",
+   "role": "lead",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "spatial"
+   ],
+   "when": "要做 Vision Pro App，決定視窗、立體物件與沉浸空間怎麼擺。"
+  },
+  {
+   "id": "tvos-design-guidelines",
+   "repo": "ehmo/platform-design-skills",
+   "skill": "tvos-design-guidelines",
+   "role": "lead",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "tv"
+   ],
+   "when": "要做 Apple TV 或客廳大螢幕介面，用遙控器操作。",
+   "caution": "安全區只寫四邊 60pt；Apple 現行指南是上下 60、左右 80，以 Apple 為準。"
+  },
+  {
+   "id": "react-native-tv",
+   "repo": "callstackincubator/agent-skills",
+   "skill": "react-native-tv-best-practices",
+   "role": "review",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "tv"
+   ],
+   "when": "用 React Native 做電視 App，檢查焦點、安全區與低階機效能。",
+   "needs": "react-native-tvos、Expo TV 或對應電視平台專案",
+   "caution": "偏工程，DRM 與播放占不少篇幅。",
+   "mixed": true
+  },
+  {
+   "id": "swiftui-liquid-glass",
+   "repo": "heyparsadev/liquid-glass-skill",
+   "skill": "liquid-glass",
+   "role": "craft",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "topics": [
+    "style"
+   ],
+   "when": "SwiftUI 要用液態玻璃，判斷哪裡該用、哪裡不該用。",
+   "needs": "Xcode 26 以上；iOS 27 介面要 Xcode 27；檢查程式要 Python 3",
+   "caution": "星數低；檢查程式要 Python 3，執行前先看過。"
+  },
+  {
+   "id": "swiftui-iphone-duo",
+   "repo": "FloWritesCode/fwc-swiftui-skills",
+   "skill": "swiftui-iphone-duo",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "foldable"
+   ],
+   "when": "iPhone App 要支援摺疊的 iPhone Duo，或任意寬度的視窗。",
+   "needs": "Xcode 27.1 以上、iOS 27.1 SDK"
+  },
+  {
+   "id": "apple-hig",
+   "repo": "justinwetch/HIGAgentSkills",
+   "skill": "apple-hig",
+   "role": "reference",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "要查 Apple 介面指南的確切數值與原文條件時。",
+   "needs": "有 Python 3.10 以上時可用路由程式，沒有也能用",
+   "caution": "會要求把 commands/duo.md 複製到使用者層級的指令資料夾，要先徵得同意；每次先讀 16 檔，很吃上下文；回答時要求逐字引用 HIG，引用要短。"
+  },
+  {
+   "id": "ios-widgets",
+   "repo": "n0an/Widgets-Agent-Skill",
+   "skill": "widgets",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "widget"
+   ],
+   "when": "要做 iOS 桌面、鎖定畫面小工具，或動態島即時動態。",
+   "caution": "星數很低。"
+  },
+  {
+   "id": "glance-canonical-layouts",
+   "repo": "android/skills",
+   "skill": "glance-canonical-layouts",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "widget"
+   ],
+   "when": "要做 Android 桌面小工具，直接套 Google 官方版型。",
+   "needs": "Jetpack Glance 1.2.0 以上",
+   "caution": "Snap Scrolling 版型另需 1.3.0-alpha02 以上與 compileSdk 37。",
+   "mixed": true
+  },
+  {
+   "id": "android-adaptive",
+   "repo": "android/skills",
+   "skill": "adaptive",
+   "role": "craft",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "topics": [
+    "foldable"
+   ],
+   "when": "Android App 要在摺疊機、平板、電腦視窗也好看好用。",
+   "needs": "全 Compose 畫面與 Navigation 3",
+   "caution": "偏工程；部分 Grid 介面仍是實驗版，採用前要先問。",
+   "mixed": true
+  },
+  {
+   "id": "wear-compose-m3",
+   "repo": "android/skills",
+   "skill": "wear-compose-m3",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "watch"
+   ],
+   "when": "要做 Wear OS 手錶 App，或從舊版 Material 2.5 升級。",
+   "needs": "Kotlin 2.0 以上、minSdk 25 以上",
+   "caution": "偏元件與遷移，視覺方向要另外定；1.7.x 需 compileSdk 37。",
+   "mixed": true
+  },
+  {
+   "id": "android-xr-glasses",
+   "repo": "android/skills",
+   "skill": "display-glasses-with-jetpack-compose-glimmer",
+   "role": "craft",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "spatial"
+   ],
+   "when": "要做智慧眼鏡鏡片裡的畫面（Android XR）。",
+   "needs": "compileSdk 37 以上、Glimmer 預覽版函式庫",
+   "caution": "函式庫仍是 alpha；不適用頭戴裝置與純語音眼鏡。",
+   "mixed": true
+  },
+  {
+   "id": "winui-design",
+   "repo": "microsoft/winappCli",
+   "skill": "winui-design",
+   "role": "craft",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "desktop"
+   ],
+   "when": "用 WinUI 3 寫 Windows 軟體，要選對控制項並查證介面存在。",
+   "needs": "WinApp CLI 0.7 以上、.NET SDK",
+   "caution": "winapp ask 會把問句送到 Microsoft Learn，不要帶私有名稱或程式碼；find-ui 會下載並快取範例。",
+   "mixed": true
+  },
+  {
+   "id": "windows-design",
+   "repo": "daveebbelaar/bawa",
+   "skill": "windows-design",
+   "role": "lead",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "desktop"
+   ],
+   "when": "要讓 Windows 軟體看起來像系統原生，先定版面與材質。",
+   "caution": "會呼叫同倉庫的 design-system、layout-grid、ux-design、design-kit，單獨裝時這些指引失效。",
+   "mixed": true
+  },
+  {
+   "id": "compose-visuals-footguns",
+   "repo": "maxrave-dev/kotlin-footguns",
+   "skill": "compose-visuals-footguns",
+   "role": "craft",
+   "surfaces": [
+    "mobile",
+    "app"
+   ],
+   "topics": [
+    "motion",
+    "color"
+   ],
+   "when": "Compose 或 KMP 的漸層、封面取色、動畫看起來怪怪的。",
+   "caution": "GPL-3.0，程式碼不要直接貼進閉源專案；驗證指令的路徑要換成自己專案的。",
+   "mixed": true
+  },
+  {
+   "id": "flutter-ui-essentials",
+   "repo": "kamranbekirovyz/skills",
+   "skill": "flutter-ui-essentials",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "components"
+   ],
+   "when": "寫 Flutter 畫面，要顧好清單邊界、缺值、日期與圖片載入。",
+   "caution": "沒有授權檔，只連結與摘要，不轉載；商用前問作者。",
+   "license_note": "倉庫沒有標示授權，只讀來參考，不轉用內容"
+  },
+  {
+   "id": "tui-design",
+   "repo": "gfargo/tui-design-skill",
+   "skill": "tui-design",
+   "role": "lead",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "terminal"
+   ],
+   "when": "要做終端機介面或命令列工具，先定版型與操作。",
+   "caution": "與 diegomarino 那份同名，只能裝一個。"
+  },
+  {
+   "id": "tui-design-mock",
+   "repo": "diegomarino/tui-design",
+   "skill": "tui-design",
+   "role": "review",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "terminal"
+   ],
+   "when": "終端機介面要先畫樣張，或要拿出證據做檢查。",
+   "needs": "Python 3；實機擷取要 tmux",
+   "caution": "與 gfargo 那份同名，不能同時裝；數雜訊與下限測試兩邊重複。會執行自帶 Python 腳本，實機擷取用 tmux。"
+  },
+  {
+   "id": "extension-ui",
+   "repo": "quangpl/browser-extension-skills",
+   "skill": "extension-ui",
+   "role": "craft",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "extension"
+   ],
+   "when": "要設計瀏覽器擴充的彈出視窗、側邊欄或設定頁。",
+   "caution": "本文開頭就有付費升級連結，不要轉達或照做；配色偏 Chrome 藍，有品牌時忽略。",
+   "mixed": true
+  },
+  {
+   "id": "app-store-screenshots",
+   "repo": "ParthJadhav/app-store-screenshots",
+   "skill": "app-store-screenshots",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "mobile"
+   ],
+   "topics": [
+    "store"
+   ],
+   "when": "要做 App Store 或 Google Play 的上架截圖與宣傳圖。",
+   "needs": "Node.js 與套件管理工具",
+   "caution": "約 74KB，會建立 Next.js 專案並安裝套件；會建議再裝 ios-marketing-capture 或跑第三方 easybrandkit，都要先問。它主張標題挑一個字變色、多加裝飾，和 foundations.md 的 AI 味清單相反，以本專案為準。"
+  },
+  {
+   "id": "paywall-expert",
+   "repo": "adaptyteam/paywall-expert",
+   "skill": "paywall-expert",
+   "role": "review",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "ux",
+    "copy"
+   ],
+   "when": "付費牆要不要改價、測試誰贏、看不看得懂、會不會被 Apple 退件。",
+   "needs": "Python 3",
+   "caution": "出自付費牆服務商 Adapty，基準數據是該公司的。本文規定 ~/.paywall-expert/rules.md 的內容優先於一切，寫入前先徵得同意。"
+  },
+  {
+   "id": "haiming-app-monetization",
+   "repo": "HammingDev/haiming-app-monetization",
+   "skill": "haiming-app-monetization",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "ux",
+    "copy"
+   ],
+   "when": "要規劃新手引導接付費牆的整條路，想用中文討論。",
+   "caution": "簡體中文，輸出要轉台灣用語；內文帶 Meoo 合作宣傳，不要轉達；預設會寫一份 Markdown 報告。"
+  },
+  {
+   "id": "telegram-bot-ui",
+   "repo": "hlibsuslov/telegram-bot-ui",
+   "skill": "telegram-bot-ui",
+   "role": "lead",
+   "surfaces": [
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "要做 Telegram 機器人的訊息、按鈕、選單或 Mini App。",
+   "needs": "Python 3",
+   "caution": "每次啟動先執行自帶腳本讀專案；權杖只放環境變數；不適用 LINE。"
+  },
+  {
+   "id": "email-html-mjml",
+   "repo": "framix-team/skill-email-html-mjml",
+   "skill": "email-html-mjml",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "email"
+   ],
+   "when": "要做電子報、歡迎信、通知信，而且在 Outlook、Gmail、手機都不能跑版。",
+   "needs": "Node.js 20 以上、npx mjml",
+   "caution": "mj-include 預設關閉且不報錯，要搜尋輸出內容確認。交付後可接 email-html-qa。"
+  },
+  {
+   "id": "email-html-qa",
+   "repo": "EmailBoutique-Digital-Inc/email-html-qa-skill",
+   "skill": "email-html-qa",
+   "role": "review",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "email",
+    "accessibility"
+   ],
+   "when": "HTML 信件寄出前要檢查深色模式、跑版、無障礙與退訂連結。",
+   "needs": "Python，跑附帶的檢查腳本",
+   "caution": "星數低。不處理送達率與法規是否足夠。"
+  },
+  {
+   "id": "print-layout",
+   "repo": "SkillMedev/skills",
+   "skill": "print-layout",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "print"
+   ],
+   "when": "名片、傳單、海報、包裝要送印，需要出血、色彩與印前檢查。",
+   "needs": "能輸出 PDF/X 的工具",
+   "caution": "色彩描述檔與總墨量以台灣印刷廠給的為準。沒有刀模與盒型內容。",
+   "mixed": true
+  },
+  {
+   "id": "book-typesetting",
+   "repo": "yoelf22/book-typesetting-skill",
+   "skill": "book-typesetting",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "print",
+    "type"
+   ],
+   "when": "書稿要排成可印刷的內頁與書封，或 PDF 被印刷平台退件。",
+   "needs": "Quarto、LaTeX、Ghostscript；書封另需 Inkscape",
+   "caution": "星數極低，預設為美國隨需印刷規格。中文書要加 --cjk，否則中文無聲消失。腳本會用 uv 下載 pikepdf。"
+  },
+  {
+   "id": "book-maker",
+   "repo": "chesley-veko/book_skill",
+   "skill": "book",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "print",
+    "document"
+   ],
+   "when": "要把一個主題做成有封面、目錄、插畫的整本 PDF 手冊或教材。",
+   "needs": "typst、mmdc、codex 或其他生圖工具",
+   "caution": "簡體撰寫，輸出換繁中字型與用語。唯一內建風格仿 Anthropic，對外要換。內容由模型撰寫，付印前人工通讀。它明寫不計 token 用量，先說明成本。"
+  },
+  {
+   "id": "spotkit",
+   "repo": "Devesh-Shirsath/spotkit",
+   "skill": "spotkit",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics"
+   ],
+   "topics": [
+    "illustration"
+   ],
+   "when": "產品功能卡、空狀態、說明文件需要一整套風格一致的小插圖。",
+   "needs": "Python 可跑檢查",
+   "caution": "只附一種風格，原版直接用會撞臉，要換配色、圓角與陰影。"
+  },
+  {
+   "id": "diorama",
+   "repo": "educlopez/diorama",
+   "skill": "diorama",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics"
+   ],
+   "topics": [
+    "illustration",
+    "motion"
+   ],
+   "when": "首頁、文章或 404 想要會動的等角小世界插圖，又不想載入 WebGL。",
+   "needs": "Node.js 20 以上、Chrome 或 Chromium",
+   "caution": "找不到瀏覽器工具時會安裝 playwright-core，先告知。預設 toy 粉彩積木很常見，依產品換主題。"
+  },
+  {
+   "id": "baoyu-comic",
+   "repo": "JimLiu/baoyu-skills",
+   "skill": "baoyu-comic",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "illustration",
+    "generative"
+   ],
+   "when": "要把知識、教學或人物故事畫成多頁漫畫。",
+   "needs": "生圖工具、bun 或 npx",
+   "caution": "原文禁止事後疊字，圖內中文錯字只能重畫。生圖可能付費。",
+   "mixed": true
+  },
+  {
+   "id": "live2d-from-image",
+   "repo": "shino369/live2d-from-image",
+   "skill": "live2d-from-image",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "game",
+    "video"
+   ],
+   "topics": [
+    "character"
+   ],
+   "when": "有一張角色立繪，要做成 VTube Studio 或網頁可用的 Live2D 模型。",
+   "needs": "See-through（CUDA 12–16GB 顯示記憶體，量化版可到 8GB）、PSD2Live、uv、Node.js 24",
+   "caution": "安裝步驟多，首次下載大型模型。選用的 Gemini 路線會上傳作品並可能收費。不要在收到的素材資料夾內執行指令。"
+  },
+  {
+   "id": "draw-your-font",
+   "repo": "danilo-znamerovszkij/draw-your-font",
+   "skill": "draw-your-font",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "type"
+   ],
+   "when": "想把自己的手寫英文字母和數字變成可安裝的字型。",
+   "needs": "Node.js 20.9 以上、清楚的手寫照片",
+   "caution": "內建字集是英文與部分歐洲語言，做不了完整中文字型。首次可能要 npm install。"
+  },
+  {
+   "id": "maplibre-cartography",
+   "repo": "maplibre/maplibre-agent-skills",
+   "skill": "maplibre-cartography",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile",
+    "graphics"
+   ],
+   "topics": [
+    "map"
+   ],
+   "when": "網站或 App 裡的地圖要自訂配色、標籤、道路與圖層順序。",
+   "needs": "MapLibre GL JS",
+   "caution": "中文地名字形要另看同倉庫的 maplibre-fonts-glyphs。原文容許 10px 標籤，中文要放大。"
+  },
+  {
+   "id": "lightroom-style",
+   "repo": "Wyyyyuu/lightroom-style",
+   "skill": "lightroom-style",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "photo",
+    "color"
+   ],
+   "when": "有參考照片，要在 Lightroom 把一組照片調成同樣的色調。",
+   "needs": "Lightroom Classic、Python 3.11 以上",
+   "caution": "首次要裝 Lightroom 外掛，先徵得同意。只在 Windows Classic 13.0.2 測過。工具名稱照 Codex 寫，其他環境要對應。"
+  },
+  {
+   "id": "3d-art-director",
+   "repo": "digitalkeed/blender-agent-skills",
+   "skill": "3d-art-director",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "website",
+    "video"
+   ],
+   "topics": [
+    "3d"
+   ],
+   "when": "要從簡述做出一張 3D 產品圖或風格化小場景。",
+   "needs": "Blender；同倉庫的 3d-lighting、3d-materials 等模組",
+   "caution": "要連同相鄰模組一起裝。gallery 內作品圖不在 MIT 範圍。",
+   "license_note": "MIT（gallery 內的作品圖除外）"
+  },
+  {
+   "id": "blender-lighting-lookdev",
+   "repo": "EL4CTEO/blender-skills",
+   "skill": "blender-lighting-lookdev",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "video"
+   ],
+   "topics": [
+    "3d"
+   ],
+   "when": "3D 產品模型已完成，要打棚燈、做轉盤展示或比較材質。",
+   "needs": "Blender 5.3 相關工作流程、同倉庫的 blender-core",
+   "caution": "重跑會替換自己產生的燈光物件，先另存。需同倉庫的 blender-core。"
+  },
+  {
+   "id": "blueprint",
+   "repo": "Nyxera0x/blueprint",
+   "skill": "blueprint",
+   "role": "lead",
+   "surfaces": [
+    "graphics",
+    "video"
+   ],
+   "topics": [
+    "3d"
+   ],
+   "when": "手上有平面圖或手繪草圖，要做成室內外 3D 圖或建造動畫。",
+   "needs": "Blender 4.2 以上、Python、ffmpeg，建議有 NVIDIA 顯示卡",
+   "caution": "會從 Poly Haven 下載素材。ElevenLabs 配樂選用且收費。算圖久，不可當施工圖。"
+  },
+  {
+   "id": "figma-generate-library",
+   "repo": "figma/mcp-server-guide",
+   "skill": "figma-generate-library",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "mobile"
+   ],
+   "topics": [
+    "figma"
+   ],
+   "when": "要從程式碼在 Figma 建立或補齊變數、元件與深淺色模式。",
+   "needs": "Figma MCP、同倉庫的 figma-use",
+   "caution": "會直接改 Figma 檔案，先在副本試。必須同時載入 figma-use。每次呼叫會附 skill 名稱作紀錄。未標授權，只連結不複製。",
+   "mixed": true,
+   "license_note": "倉庫沒有標示授權，只連結不複製內容"
+  },
+  {
+   "id": "ux-sound",
+   "repo": "jal-co/skills",
+   "skill": "ux-sound",
+   "role": "review",
+   "surfaces": [
+    "app",
+    "website",
+    "mobile",
+    "game"
+   ],
+   "topics": [
+    "sound",
+    "accessibility"
+   ],
+   "when": "想替介面加音效，或現有音效太多太吵，要決定哪些該留。",
+   "needs": "建議搭配 dannyjpwilliams/ui-sound-design-skill；量測需 ffmpeg",
+   "caution": "星數很低。音量是作者經驗值，要實機試聽。搭配的 dannyjpwilliams/ui-sound-design-skill 為 51 星。"
+  },
+  {
+   "id": "sound-effects",
+   "repo": "owoevan-dev/sfx-skill",
+   "skill": "sound-effects",
+   "role": "craft",
+   "surfaces": [
+    "game",
+    "app",
+    "website"
+   ],
+   "topics": [
+    "sound"
+   ],
+   "when": "遊戲或 App 需要一整套原創音效，含按鈕、打擊、腳步與環境音。",
+   "needs": "Python 3.10 以上、NumPy；FFmpeg 可選",
+   "caution": "下載 CC0 錄音前會先問容量。會建議安裝作者另一個最大約 12GB 的音樂 skill，可拒絕。"
+  },
+  {
+   "id": "animated-sticker-studio",
+   "repo": "fantuan-lab/animated-sticker-studio",
+   "skill": "animated-sticker-studio",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "sticker",
+    "character"
+   ],
+   "when": "要用一個角色做整套會動的貼圖，並輸出 LINE、Telegram、Discord 規格。",
+   "needs": "Python 3、Pillow、生圖工具；Telegram 需 ffmpeg",
+   "caution": "hiapi 是付費第三方，可改用自己的生圖工具。字幕預設簡體，要指定繁中。只用自己有權改作的角色。"
+  },
+  {
+   "id": "line-sticker-maker",
+   "repo": "iamvista/line-sticker-maker-skill",
+   "skill": "line-sticker-maker",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "sticker",
+    "character"
+   ],
+   "when": "要做可送審的 LINE 靜態貼圖，從主題企劃到切圖。",
+   "needs": "生圖工具、Python",
+   "caution": "370×320 是上限不是固定尺寸，寬高取偶數，以 LINE 官方頁為準。指定的生圖模型可能已換代。文字後製加上，不讓模型畫。"
+  },
+  {
+   "id": "scrollytelling-dataviz",
+   "repo": "openai/plugins",
+   "skill": "scrollytelling-and-parallax-data-visualization",
+   "role": "craft",
+   "surfaces": [
+    "website"
+   ],
+   "topics": [
+    "dataviz",
+    "scroll"
+   ],
+   "when": "要把數據做成一邊捲動一邊講的專題報導，圖表隨段落改變。",
+   "needs": "同外掛的共用參考檔與圖表 skill",
+   "caution": "大量引用上層共用檔與其他圖表 skill，要裝整個外掛。為 Codex 撰寫。",
+   "mixed": true,
+   "license_note": "倉庫未標授權，該外掛的 plugin.json 標 MIT"
+  },
+  {
+   "id": "exhibition-design",
+   "repo": "AlterLab-IEU/AlterLab-FC-Skills",
+   "skill": "alterlab-vcd-exhibition",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "signage"
+   ],
+   "when": "規劃展場、活動或店面的指標、看板與參觀動線。",
+   "needs": "場地平面圖與尺寸",
+   "caution": "字高每 7.5 公尺 25mm 屬最低可辨，實務放大到兩倍以上再現場試看。無障礙數值依美國 ADA，台灣查國內規範。開頭的誇大履歷可忽略。",
+   "mixed": true
+  },
+  {
+   "id": "mac-design",
+   "repo": "daveebbelaar/bama",
+   "skill": "mac-design",
+   "role": "lead",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "desktop"
+   ],
+   "when": "做原生 macOS 桌面 App，要有 Mac 該有的側欄、工具列、選單列與快速鍵。",
+   "needs": "macOS、Xcode、SwiftUI（macOS 26 以上）",
+   "caution": "會呼叫同倉庫的 design-system、ux-design、layout-grid，建議整組裝；hig.sh 會連網抓 Apple 頁面。",
+   "mixed": true
+  },
+  {
+   "id": "mac-app-icon",
+   "repo": "daveebbelaar/bama",
+   "skill": "app-icon",
+   "role": "craft",
+   "surfaces": [
+    "app",
+    "graphics"
+   ],
+   "topics": [
+    "icon"
+   ],
+   "when": "要做 macOS 的 Liquid Glass App 圖示，並檢查預設、深色、染色、透明四種外觀。",
+   "needs": "macOS、Xcode（actool、ictool）",
+   "caution": "frontmatter 預先允許執行三個腳本，腳本來自同倉庫範本；只適用 macOS 圖示，不含 iOS。",
+   "mixed": true
+  },
+  {
+   "id": "appllama-app-design",
+   "repo": "Appllama/appllama-skills",
+   "skill": "appllama-app-design-skill",
+   "role": "lead",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "ux"
+   ],
+   "when": "用 Expo 或 React Native 做手機畫面，想先研究熱門 App 的做法再動手。",
+   "needs": "Expo / React Native；Appllama MCP 可選",
+   "caution": "第一步就導向自家 Appllama MCP，沒接也能用，不要主動推銷；參考圖有浮水印，不可照抄。"
+  },
+  {
+   "id": "icon-design",
+   "repo": "Jaksenc/icon-design",
+   "skill": "icon-design",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app",
+    "graphics"
+   ],
+   "topics": [
+    "icon"
+   ],
+   "when": "現有圖示庫缺幾個圖，要補畫風格一致的，或檢查圖示粗細與對齊不一。",
+   "needs": "執行附帶的 icon_tool.py 檢查"
+  },
+  {
+   "id": "charles-store-screenshots",
+   "repo": "LemonFace0309/charles-skills",
+   "skill": "charles-store-screenshots",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "mobile"
+   ],
+   "topics": [
+    "store"
+   ],
+   "when": "上架截圖要連成一幅跨張的畫面，並自動檢查接縫有沒有裁壞。",
+   "needs": "Python 3、Playwright、Pillow、Chrome；生成素材要 OPENAI_API_KEY，去背要 FAL_KEY",
+   "caution": "生成素材與去背才需要 API 金鑰並會產生費用；會讀上層資料夾的 .env。Google Play 版不可放評分、獎項與下載數。字數以英文計。",
+   "mixed": true
+  },
+  {
+   "id": "mobile-native",
+   "repo": "emilkowalski/skills",
+   "skill": "mobile-native",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "網站或 PWA 在手機上用起來像網頁，不像裝好的 App，要逐項修掉。",
+   "needs": "最好有實機測試",
+   "caution": "多數問題只有實機才重現。",
+   "mixed": true
+  },
+  {
+   "id": "fix-layout-shift",
+   "repo": "emilkowalski/skills",
+   "skill": "fix-layout-shift",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "頁面載入時內容會跳、按鈕在點下前移位，或數字更新時文字抖動。",
+   "needs": "可控制的瀏覽器，用來限速與錄影",
+   "caution": "整站檢查會在專案安裝 playwright-core 與 ffmpeg，先問使用者。",
+   "mixed": true
+  },
+  {
+   "id": "react-view-transitions",
+   "repo": "vercel-labs/agent-skills",
+   "skill": "vercel-react-view-transitions",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "motion"
+   ],
+   "when": "React 或 Next.js 要做換頁、共用元素、列表重排的轉場，不想加動畫套件。",
+   "needs": "Next.js App Router，或 React 19.3 以上",
+   "mixed": true,
+   "license_note": "SKILL.md 標示 MIT，倉庫沒有授權檔"
+  },
+  {
+   "id": "viewport-audit",
+   "repo": "jakubkrehel/skills",
+   "skill": "viewport-audit",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "完工前要從 320px 一路檢查到寬螢幕，找出各寬度的破版並附修改前後圖。",
+   "needs": "agent-browser 或專案已裝的 Playwright",
+   "caution": "設了 disable-model-invocation，要使用者自己呼叫；截圖存到桌面；修法引用同系列的 better-layout 等。",
+   "mixed": true
+  },
+  {
+   "id": "better-layout",
+   "repo": "jakubkrehel/skills",
+   "skill": "better-layout",
+   "role": "craft",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "polish"
+   ],
+   "when": "畫面看起來亂、分組不清，或翻成其他語言後版面撐破。",
+   "caution": "數值只在專案沒有自己的間距系統時才套用。",
+   "mixed": true
+  },
+  {
+   "id": "better-accessibility",
+   "repo": "jakubkrehel/skills",
+   "skill": "better-accessibility",
+   "role": "review",
+   "surfaces": [
+    "website",
+    "app"
+   ],
+   "topics": [
+    "accessibility"
+   ],
+   "when": "要檢查並修正鍵盤操作、焦點、表單與螢幕報讀，每項都對應 WCAG 2.2 條文。",
+   "mixed": true
+  },
+  {
+   "id": "expo-design-system",
+   "repo": "expo/skills",
+   "skill": "expo-design-system",
+   "role": "craft",
+   "surfaces": [
+    "mobile"
+   ],
+   "topics": [
+    "components"
+   ],
+   "when": "Expo App 的顏色、間距、字級各頁不一，要整理成共用設計變數與元件。",
+   "needs": "Expo / React Native",
+   "mixed": true
+  },
+  {
+   "id": "react-email",
+   "repo": "resend/react-email",
+   "skill": "react-email",
+   "role": "craft",
+   "surfaces": [
+    "graphics",
+    "website"
+   ],
+   "topics": [
+    "email"
+   ],
+   "when": "產品要寄歡迎信、訂單確認或重設密碼信，用 React 寫並相容各種信箱。",
+   "needs": "Node、React",
+   "caution": "作者是寄信服務 Resend，寄送段落導向自家服務；星數屬於套件本身。",
+   "mixed": true
+  },
+  {
+   "id": "email-design",
+   "repo": "CosmoBlk/email-design",
+   "skill": "email-design",
+   "role": "lead",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "email"
+   ],
+   "when": "要設計電子報或行銷信，先決定調性與版型，不想做成千篇一律的樣板。",
+   "needs": "可接寄信平台，非必要",
+   "caution": "星數低、半年多沒更新；偏向 Nitrosend，連上時會先讀帳號品牌資料；參考品牌只學語彙；寄送前必須由使用者確認。"
+  },
+  {
+   "id": "hire-your-mck",
+   "repo": "brianlee0113/hire-your-mck",
+   "skill": "hire-your-mck",
+   "role": "lead",
+   "surfaces": [
+    "slides"
+   ],
+   "topics": [
+    "dataviz"
+   ],
+   "when": "要做董事會或策略提案的顧問式簡報，圖表可編輯，每個數字都查得到出處。",
+   "needs": "Python：python-pptx、openpyxl、jsonschema、pillow",
+   "caution": "verify.py 會連網重開來源頁；成品不可使用麥肯錫名稱或標誌；本文是英文。"
+  },
+  {
+   "id": "native-ui-tw",
+   "repo": "stevenke1981/ui-visual-design",
+   "skill": "ui-visual-design",
+   "role": "craft",
+   "surfaces": [
+    "app"
+   ],
+   "topics": [
+    "desktop",
+    "extension"
+   ],
+   "when": "要繁中指引來美化 Windows 原生視窗（Win32、Qt、Tauri）或擴充功能小視窗。",
+   "needs": "Python 3；截圖工具要 Node 22 與 Chrome 或 Edge",
+   "caution": "沒有星數，個人作品；截圖腳本要 Node 22。"
+  },
+  {
+   "id": "ui-microcopy",
+   "repo": "KoukeNeko/ui-microcopy",
+   "skill": "ui-microcopy",
+   "role": "review",
+   "surfaces": [
+    "app",
+    "website"
+   ],
+   "topics": [
+    "copy"
+   ],
+   "when": "檢查按鈕、狀態、錯誤訊息等介面文字，抓出多話、編造與中國用語。",
+   "needs": "Python 3",
+   "caution": "本文要求先讀作者本機的 ~/.claude/rules/ui-microcopy.md 且以它為準，倉庫裡沒有這個檔，跳過即可。沒有授權檔，只連結不轉載。本文是英文。",
+   "license_note": "倉庫沒有標示授權，只讀來參考，不轉用內容"
+  },
+  {
+   "id": "printable-docs-tw",
+   "repo": "sam33339999/printable-docs-skill",
+   "skill": "printable-docs",
+   "role": "craft",
+   "surfaces": [
+    "graphics"
+   ],
+   "topics": [
+    "print",
+    "document"
+   ],
+   "when": "要做能印成 PDF 的中文 A4 文件，如報價單、週報、合約、會議記錄。",
+   "needs": "Python 3、Chrome；驗證指令以 macOS 為準",
+   "caution": "倉庫主體沒有授權檔，商用前要問作者。Chrome 路徑與數頁數指令只適用 macOS，Windows 要改寫。",
+   "license_note": "倉庫沒有標示授權，只讀來參考，不轉用內容"
+  },
+  {
+   "id": "html-slide-deck-tw",
+   "repo": "keanu77/htmlpptskill",
+   "skill": "html-slide-deck",
+   "role": "craft",
+   "surfaces": [
+    "slides"
+   ],
+   "topics": [
+    "document"
+   ],
+   "when": "演講或上課要離線可播的網頁簡報，含 QR、觀眾投票與講義輸出。",
+   "needs": "Node 20 以上、Playwright、pptxgenjs、Python 3",
+   "caution": "本文要求全程遵守 fixed-rules.md，裡面寫死作者的署名與醫療規則，也禁止刪頁，使用前要改掉。講者版投票檔含 ADMIN_KEY，不可外流；投票要部署 Cloudflare，先問。"
+  },
+  {
+   "id": "slide-deck-tw",
+   "repo": "yazelin/slide-deck-skill",
+   "skill": "slide-deck",
+   "role": "craft",
+   "surfaces": [
+    "slides"
+   ],
+   "topics": [
+    "document"
+   ],
+   "when": "簡報要在現場操作真實網站，需要雙螢幕講者台、備援影片與講義。",
+   "needs": "Node；匯出 PDF 需瀏覽器",
+   "caution": "投影片會自動加上假的瀏覽器視窗列，和本專案的 AI 味清單衝突；結尾有自家 Larch 外掛介紹，用不到就略過。"
+  },
+  {
+   "id": "short-video-editor-tw",
+   "repo": "phoebe-sky/tw-social-short-video-editor",
+   "skill": "tw-social-short-video-editor",
+   "role": "craft",
+   "surfaces": [
+    "video"
+   ],
+   "topics": [
+    "editing"
+   ],
+   "when": "把真人口播影片剪成 9:16 短影音，加繁中字幕並避開平台介面遮擋。",
+   "needs": "ffmpeg、Python、faster-whisper；雲端轉錄可選",
+   "caution": "本文是英文且以 Codex 為對象；雲端轉錄會把音訊傳給 OpenAI，需逐檔同意；首次使用會下載模型。"
   }
  ]
 }

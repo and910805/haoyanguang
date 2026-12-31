@@ -37,9 +37,11 @@ const SYN = {
 function terms(q) {
   let s = q.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase(); const out = []; // GradualBlur 也要找得到
   for (const [zh, en] of Object.entries(SYN).sort((a, b) => b[0].length - a[0].length))
-    if (s.includes(zh)) { out.push(en.split(' ')); s = s.replaceAll(zh, ' '); }
+    if (s.includes(zh)) { out.push(Object.assign(en.split(' '), { zh })); s = s.replaceAll(zh, ' '); }
   for (const w of s.split(/[^a-z0-9-]+/).filter(w => w.length > 1)) out.push([w]);
-  const unknown = s.replace(/[\x00-\x7f\s，。、]/g, '');
+  // 對照表沒有的中文，只要元件庫的中文說明裡有，就直接比對說明
+  const goods = load('libraries.json').libraries.map(l => l.good).join('\n'); let unknown = '';
+  for (const w of s.match(/[\u4e00-\u9fff]+/g) || []) if (w.length > 1 && goods.includes(w)) out.push(Object.assign([], { zh: w })); else unknown += w;
   return { groups: out, unknown };
 }
 const split = n => n.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[-_/]/g, ' ').toLowerCase();
@@ -48,7 +50,7 @@ function score(name, desc, groups, partial) {
   let total = 0, hit = 0; const n = split(name), d = (desc || '').toLowerCase();
   for (const g of groups) {
     let best = 0;
-    g.forEach((w, i) => { const v = hasWord(n, w) ? 6 : new RegExp(`(^|\\s)${w.replace(/[^a-z0-9 -]/g, '')}`).test(n) ? 4 : w.length > 3 && new RegExp(`[^s\\s]${w.replace(/[^a-z0-9 -]/g, '')}`).test(n) ? 2.5 : hasWord(d, w) ? 2 : 0; best = Math.max(best, v ? v - i * 0.2 : 0); });
+    g.forEach((w, i) => { const v = hasWord(n, w) ? 6 : new RegExp(`(^|\\s)${w.replace(/[^a-z0-9 -]/g, '')}`).test(n) ? 4 : w.length > 3 && new RegExp(`[^s\\s]${w.replace(/[^a-z0-9 -]/g, '')}`).test(n) ? 2.5 : hasWord(d, w) ? 2 : 0; best = Math.max(best, v ? v - i * 0.2 : 0); }); if (!best && g.zh && d.includes(g.zh)) best = 2;
     if (best) hit++; total += best;
   }
   return hit === groups.length ? total : hit && partial ? total * 0.1 : 0;
@@ -57,15 +59,16 @@ function score(name, desc, groups, partial) {
 const meta = tryLoad('meta.json', { repos: {}, registries: {} });
 const starText = r => { const m = meta.repos?.[r]; return m ? `★${m.stars >= 1000 ? (m.stars / 1000).toFixed(m.stars < 10000 ? 1 : 0) + 'k' : m.stars}，更新 ${m.pushed}，${m.license || '授權未標示'}` : ''; };
 const installSkill = s => s.install || (s.skill ? `npx skills add ${s.repo} --skill ${s.skill}` : `npx skills add ${s.repo} --list`);
-const FW = { rn: 'react-native', expo: 'react-native', next: 'react', nextjs: 'react', nuxt: 'vue', sveltekit: 'svelte', astro: 'html', 'html/js': 'html', 'swiftui/uikit': 'swiftui', ios: 'swiftui' };
-const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'html', 'react-native', 'flutter', 'swiftui', 'remotion'];
+const FW = { rn: 'react-native', expo: 'react-native', next: 'react', nextjs: 'react', nuxt: 'vue', sveltekit: 'svelte', astro: 'html', 'html/js': 'html', 'swiftui/uikit': 'swiftui', ios: 'swiftui', android: 'compose', kmp: 'compose', phaser: 'html', threejs: 'html', three: 'html', wpf: 'windows', winui: 'windows', avalonia: 'windows', tui: 'terminal', cli: 'terminal' };
+const FWS = ['react', 'vue', 'svelte', 'solid', 'angular', 'html', 'react-native', 'flutter', 'swiftui', 'remotion', 'compose', 'windows', 'rust', 'terminal', 'godot', 'unity', 'unreal'];
+const onFw = (l, fw, kind) => l.fw.includes(fw) || (l.fw.includes('any') && (kind || ['godot', 'unity', 'unreal'].includes(fw))); // 素材、字型、圖庫不分框架，指定類別時才列
 const fwOf = v => { const f = FW[String(v).toLowerCase()] || String(v).toLowerCase(); if (!FWS.includes(f)) die(`元件目錄沒有「${v}」。--fw 可用：${FWS.join(' ')}`); return f; };
 
 const commands = {
   help() {
     console.log(`美感總監查詢工具
   detect [資料夾]                      偵測專案技術棧、既有設計檔、已安裝的 skill
-  styles [--surface website]           列出風格（website app mobile slides video graphics）
+  styles [--surface website]           列出風格（website app mobile game slides video graphics）
   style <id> [id…] [--surface mobile]  看風格的完整規格，可以一次列幾個來比
   find <關鍵字> [--fw react] [--lib id] [--style id] [--kind effects] [--not blur,glow] [--n 12]
                                        跨元件庫找元件，中英文皆可，例：find "液態金屬 按鈕"
@@ -85,18 +88,19 @@ const commands = {
       const d = { ...p.dependencies, ...p.devDependencies };
       out.framework = [['expo', 'react-native (Expo)'], ['react-native', 'react-native'], ['remotion', 'remotion'], ['next', 'react (Next.js)'], ['nuxt', 'vue (Nuxt)'], ['@sveltejs/kit', 'svelte (SvelteKit)'], ['@angular/core', 'angular'], ['solid-js', 'solid'], ['vue', 'vue'], ['svelte', 'svelte'], ['astro', 'astro'], ['react', 'react']].find(([k]) => d[k])?.[1] || 'html/js';
       out.styling = ['tailwindcss', 'nativewind', 'styled-components', '@emotion/react', 'sass', 'daisyui'].filter(k => d[k]).map(k => `${k}@${d[k]}`);
-      out.motion = ['motion', 'framer-motion', 'gsap', 'animejs', 'lenis', 'three', '@react-three/fiber', 'react-native-reanimated', 'lottie-web'].filter(k => d[k]);
+      out.motion = ['motion', 'framer-motion', 'gsap', 'animejs', 'lenis', 'three', '@react-three/fiber', 'phaser', 'pixi.js', 'react-native-reanimated', 'lottie-web'].filter(k => d[k]);
       out.base = ['@mui/material', 'antd', '@chakra-ui/react', '@heroui/react', '@mantine/core', 'element-plus', 'vuetify', '@radix-ui/react-slot', '@base-ui-components/react', '@base-ui/react'].filter(k => d[k]);
     } else if (has('pubspec.yaml')) out.framework = 'flutter';
     else if (files.some(f => /\.(xcodeproj|xcworkspace)$/.test(f)) || has('Package.swift')) out.framework = 'swiftui/uikit';
     else if (has('build.gradle') || has('build.gradle.kts')) out.framework = 'android';
     else if (files.some(f => f.endsWith('.html'))) out.framework = 'html';
+    const engine = has('project.godot') ? 'godot' : has('ProjectSettings/ProjectVersion.txt') || (has('ProjectSettings') && has('Assets')) ? 'unity' : files.some(f => f.endsWith('.uproject')) ? 'unreal' : null; if (engine) out.framework = engine;
     if (has('components.json')) out.base.push('shadcn (components.json)');
     const real = new Set(fs.readdirSync(dir)); out.designFiles = [...['DESIGN.md', 'design.md'].filter(f => real.has(f)), ...['docs/DESIGN.md', 'PRODUCT.md', '.interface-design/system.md', 'tokens.json', 'tailwind.config.js', 'tailwind.config.ts', 'src/theme.ts'].filter(has)];
     const mono = out.framework === 'html/js' && (has('pnpm-workspace.yaml') || (() => { try { return !!JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8').replace(/^\uFEFF/, '')).workspaces; } catch { return false; } })());
     if (mono) { const subs = ['apps', 'packages'].flatMap(g => { try { return fs.readdirSync(path.join(dir, g)).filter(e => has(`${g}/${e}/package.json`)).map(e => `${g}/${e}`); } catch { return []; } }); console.log(`這是 monorepo 根目錄，下面的結果不準，請對子專案再執行一次 detect：${subs.join('、') || '（找不到 apps 或 packages）'}`); }
     console.log(`技術棧：${out.framework === 'astro' ? 'astro（查元件用 --fw html；有裝 React、Vue、Svelte 整合就改用該框架）' : out.framework || '未知（空資料夾或新專案）'}`);
-    for (const [k, l] of [['styling', '樣式'], ['base', '基底元件'], ['motion', '動畫']]) if (out[k].length) console.log(`${l}：${out[k].join('、')}`);
+    for (const [k, l] of [['styling', '樣式'], ['base', '基底元件'], ['motion', '動畫與遊戲引擎']]) if (out[k].length) console.log(`${l}：${out[k].join('、')}`);
     const css = ['app/globals.css', 'src/app/globals.css', 'src/index.css', 'src/style.css', 'src/app.css', 'src/styles/globals.css', 'src/styles/global.css', 'app/assets/css/main.css', 'assets/css/main.css', 'global.css'];
     try { const c = JSON.parse(fs.readFileSync(path.join(dir, 'components.json'), 'utf8')).tailwind?.css; if (c) css.unshift(c); } catch {}
     const vars = [...new Set(css.map(f => path.posix.normalize(f)))].filter(f => has(f) && /(@theme|:root)[^{]*\{[^}]*--[\w-]+\s*:/.test(fs.readFileSync(path.join(dir, f), 'utf8'))).concat(['constants/Colors.ts', 'constants/theme.ts', 'src/constants/theme.ts'].filter(has));
@@ -111,7 +115,7 @@ const commands = {
 
   styles() {
     const all = load('styles.json').styles.filter(s => !opt.surface || s.surfaces.includes(opt.surface));
-    if (!all.length) die('沒有符合的風格。surface 可用：website app mobile slides video graphics');
+    if (!all.length) die('沒有符合的風格。surface 可用：website app mobile game slides video graphics。桌面軟體用 app，電子郵件與印刷用 graphics');
     let fam = ''; for (const s of [...all].sort((a, b) => a.family.localeCompare(b.family, 'zh-Hant'))) {
       if (s.family !== fam) console.log(`\n【${fam = s.family}】`);
       console.log(`${s.id}｜${s.zh}｜${s.line}\n    適合：${s.fits.join('、')}　避免：${s.avoid.join('、')}`);
@@ -140,7 +144,7 @@ const commands = {
     const L = load('libraries.json').libraries, C = tryLoad('components.json', { items: {} }).items, fw = opt.lib && !opt.fw ? null : fwOf(opt.fw || 'react'), n = +opt.n || 12;
     const styleLibs = opt.style ? load('styles.json').styles.find(s => s.id === opt.style)?.use.libs || [] : [];
     if (opt.lib) { const k = v => String(v).toLowerCase().replace(/[^a-z0-9]/g, ''); opt.lib = L.find(l => k(l.id) === k(opt.lib) || k(l.name) === k(opt.lib))?.id || die(`沒有「${opt.lib}」這個元件庫，執行 libs 看清單`); }
-    const pick = L.filter(l => (!fw || l.fw.includes(fw)) && (!opt.lib || l.id === opt.lib) && (!opt.kind || l.kind === opt.kind));
+    const pick = L.filter(l => (!fw || onFw(l, fw, opt.kind)) && (!opt.lib || l.id === opt.lib) && (!opt.kind || l.kind === opt.kind));
     if (!pick.length) die(`沒有符合條件的元件庫${opt.kind ? `。--kind 可用：${[...new Set(L.map(l => l.kind))].join(' ')}` : ''}`);
     const not = typeof opt.not === 'string' && new RegExp(opt.not.split(',').map(s => s.trim().replace(/[^\w\u4e00-\u9fff-]/g, '')).filter(Boolean).join('|'), 'i'), res = [], collect = partial => { for (const l of pick) {
       for (let [name, desc] of C[l.id] || []) { if (l.fwSuffix) { if (!name.endsWith('-react')) continue; name = name.replace(/react$/, fw || 'react'); desc = (desc || '').replace(/ \(React\)/, ''); } if (not && not.test(name + ' ' + desc)) continue; const v = score(name, desc, groups, partial); if (v) res.push({ l, name, desc, v: v + l.weight * 0.8 - (meta.registries?.[l.registry]?.status === 'degraded' ? 1 : 0) + (styleLibs.includes(l.id) || l.styles?.includes(opt.style) ? 3 : 0) }); }
@@ -154,7 +158,7 @@ const commands = {
     if (unknown) console.log(`（「${unknown}」沒有對照到，下面只用其餘 ${groups.length} 個詞比對，可改用英文再查一次）`);
     if (!top.length) return console.log(`內建索引沒有「${query}」。減少關鍵字、換同義詞，或執行 wide "${query}" 連網查`);
     for (const r of top) {
-      const h = meta.registries?.[r.l.registry]?.status, lic = r.l.license_note || meta.repos?.[r.l.repo]?.license, by = r.name && r.l.itemInstallBy?.[fw], cmd = by ? by.replace('{name}', r.name) : !r.name ? r.l.install || r.l.url : r.l.itemInstall ? r.l.itemInstall.replace('{name}', r.name) : `npx shadcn@latest add ${r.l.registry}/${r.name}`;
+      const h = meta.registries?.[r.l.registry]?.status, lic = r.l.license_note || meta.repos?.[r.l.repo]?.license, byFw = r.l.itemInstallBy?.[fw], by = byFw && (r.name || !byFw.includes('{name}')) ? byFw : null, cmd = by ? by.replace('{name}', r.name) : !r.name ? r.l.install || r.l.url : r.l.itemInstall ? r.l.itemInstall.replace('{name}', r.name) : `npx shadcn@latest add ${r.l.registry}/${r.name}`;
       const wrong = fw && !['react', 'remotion'].includes(fw) && !r.l.fwSuffix && !by && /react/i.test(cmd.replace('react-native', ''));
       console.log(`${r.l.name}（${r.l.url}）/ ${r.name || '整個套件'}${h && h !== 'healthy' ? `　⚠ ${h}` : ''}${lic ? `　授權：${lic}` : ''}\n    ${r.desc || '（無說明，安裝前先看官網示範）'}\n    ${wrong ? `目錄只有 React 版的安裝指令，${fw} 版的套件名稱到官網查：${r.l.url}` : cmd}`);
     }
@@ -163,7 +167,7 @@ const commands = {
 
   libs() {
     const fw = opt.fw && fwOf(opt.fw), L = load('libraries.json'), C = tryLoad('components.json', { items: {} }).items;
-    const show = L.libraries.filter(l => (!fw || l.fw.includes(fw)) && (!opt.kind || l.kind === opt.kind)); if (!show.length) die(`沒有符合的元件庫。--kind 可用：${[...new Set(L.libraries.filter(l => !fw || l.fw.includes(fw)).map(l => l.kind))].join(' ')}`);
+    const show = L.libraries.filter(l => (!fw || onFw(l, fw, opt.kind)) && (!opt.kind || l.kind === opt.kind)).sort((x, y) => x.fw.includes('any') - y.fw.includes('any')); if (!show.length) die(`沒有符合的元件庫。--kind 可用：${[...new Set(L.libraries.filter(l => !fw || onFw(l, fw, true)).map(l => l.kind))].join(' ')}`);
     for (const l of show) console.log(`${l.name}（${l.id}，${l.kind}，${l.fw.join('/')}${C[l.id] ? `，${C[l.id].length} 個元件` : ''}）${l.good}\n    ${l.url}　${l.repo ? starText(l.repo) : ''}${l.license_note ? `\n    授權：${l.license_note}` : ''}`);
     if (!opt.fw && !opt.kind) { console.log('\n更大的索引：'); for (const h of L.hubs) console.log(`${h.name}　${h.url}\n    ${h.good}`); }
   },

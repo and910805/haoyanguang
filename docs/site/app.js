@@ -118,9 +118,9 @@
   /* 點圖放大 */
   { const z = $('#zoom'), im = $('img', z); $$('.open').forEach(b => { b.setAttribute('aria-label', '放大：' + $('img', b).alt); b.addEventListener('click', () => { const s = $('img', b); im.src = s.currentSrc || s.src; im.alt = s.alt; im.classList.toggle('wide', s.clientWidth > s.clientHeight); z.showModal(); }); }); z.addEventListener('click', () => z.close()); }
 
-  /* 配鏡：依場景亮起要拿的那幾片。對照表在 references/picks.md、mobile.md、slides-video.md */
+  /* 配鏡：依場景亮起要拿的那幾片。對照表在 references/picks.md、mobile.md、game.md、slides-video.md */
   const job = { 主導: '主導：定整體方向', 工藝: '工藝：做好一件事', 檢查: '檢查：做完挑毛病', 文案: '文案：改文字' }, note = { 'frontend-design': '定下整體的設計方向，避開一看就是 AI 做的樣子。', 'speak-human-tw': '檢查文案有沒有 AI 腔、中國用語和半形標點。' };
-  const sc = [['這個網站', ['frontend-design', 'speak-human-tw']], ['沒有官網的小店', ['gmap-landing-page', 'animate', 'web-design-guidelines']], ['後台與報表', ['interface-design', 'dashboard-design', 'impeccable']], ['Expo 手機 App', ['mobile-design', 'expo-native-ui', 'animate-expo']], ['比賽簡報', ['slides-tw']], ['產品發表影片', ['cinetic']]];
+  const sc = [['這個網站', ['frontend-design', 'speak-human-tw']], ['沒有官網的小店', ['gmap-landing-page', 'emil-design-eng', 'web-design-guidelines']], ['後台與報表', ['interface-design', 'dashboard-design', 'impeccable']], ['Expo 手機 App', ['mobile-design', 'expo-native-ui', 'animate-expo']], ['比賽簡報', ['slides-tw']], ['產品發表影片', ['cinetic']], ['瀏覽器小遊戲', ['indie-game-art', 'game-feel', 'web-game-playtest']]];
   const by = Object.fromEntries(K.map(k => [k.id, k])), star = (n) => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1).replace('.0', '') + ' 萬' : n.toLocaleString('en-US');
   const deal = K.map((k, i) => ({ k, o: (i * 61 + 40) % K.length })).sort((a, b) => a.o - b.o).map(x => x.k);
   $('#field').innerHTML = deal.map(k => `<i title="${k.id}" data-id="${k.id}"></i>`).join('');

@@ -1,22 +1,22 @@
 {
  "repos": {
   "alchaincyf/huashu-design": {
-   "stars": 32714,
-   "pushed": "2026-12-22",
+   "stars": 33062,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "Leonxlnx/taste-skill": {
-   "stars": 132574,
-   "pushed": "2026-12-23",
+   "stars": 135530,
+   "pushed": "2026-12-28",
    "license": "MIT"
   },
   "Nutlope/hallmark": {
-   "stars": 72180,
+   "stars": 73871,
    "pushed": "2026-11-11",
    "license": "MIT"
   },
   "Dammyjay93/interface-design": {
-   "stars": 6226,
+   "stars": 6281,
    "pushed": "2026-06-20",
    "license": "MIT"
   },
@@ -26,117 +26,117 @@
    "license": "MIT"
   },
   "oil-oil/oil-ui": {
-   "stars": 4799,
-   "pushed": "2026-12-22",
+   "stars": 4981,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "AThevon/genjutsu": {
-   "stars": 1046,
-   "pushed": "2026-12-23",
+   "stars": 1082,
+   "pushed": "2026-12-30",
    "license": "自訂授權"
   },
   "ivan-magda/mobile-design-skills": {
-   "stars": 29,
+   "stars": 30,
    "pushed": "2026-12-20",
    "license": "MIT"
   },
   "nextlevelbuilder/ui-ux-pro-max-skill": {
-   "stars": 167642,
-   "pushed": "2026-12-23",
+   "stars": 176709,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "anthropics/skills": {
-   "stars": 211037,
+   "stars": 213808,
    "pushed": "2026-12-22",
    "license": null
   },
   "emilkowalski/skills": {
-   "stars": 67502,
-   "pushed": "2026-12-17",
+   "stars": 69467,
+   "pushed": "2026-12-28",
    "license": "MIT"
   },
   "ceorkm/mobile-app-ui-design": {
-   "stars": 759,
+   "stars": 789,
    "pushed": "2026-10-28",
    "license": null
   },
   "twostraws/SwiftUI-Agent-Skill": {
-   "stars": 6814,
+   "stars": 6869,
    "pushed": "2026-10-26",
    "license": "MIT"
   },
   "hamen/material-3-skill": {
-   "stars": 1683,
-   "pushed": "2026-07-15",
+   "stars": 1695,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "dickwu/apple-design-skill": {
-   "stars": 9361,
-   "pushed": "2026-12-22",
+   "stars": 10451,
+   "pushed": "2026-12-23",
    "license": "MIT"
   },
   "Wholiver/swiftui-design-skill": {
-   "stars": 226,
+   "stars": 228,
    "pushed": "2026-05-01",
    "license": "MIT"
   },
   "expo/skills": {
-   "stars": 4442,
+   "stars": 4500,
    "pushed": "2026-12-18",
    "license": "MIT"
   },
   "flutter/agent-plugins": {
-   "stars": 3262,
+   "stars": 3295,
    "pushed": "2026-12-21",
    "license": "BSD-3-Clause"
   },
   "greensock/gsap-skills": {
-   "stars": 20337,
+   "stars": 20747,
    "pushed": "2026-07-29",
    "license": "MIT"
   },
   "vercel-labs/agent-skills": {
-   "stars": 36251,
-   "pushed": "2026-12-11",
+   "stars": 36564,
+   "pushed": "2026-12-28",
    "license": null
   },
   "CloudAI-X/threejs-skills": {
-   "stars": 5566,
-   "pushed": "2026-12-21",
+   "stars": 5880,
+   "pushed": "2026-12-23",
    "license": "MIT"
   },
   "Jakubantalik/transitions.dev": {
-   "stars": 7609,
-   "pushed": "2026-12-22",
+   "stars": 8704,
+   "pushed": "2026-12-27",
    "license": "自訂授權"
   },
   "Jakubantalik/Libraries.dev": {
-   "stars": 5602,
-   "pushed": "2026-12-21",
+   "stars": 5709,
+   "pushed": "2026-12-24",
    "license": "MIT"
   },
   "oil-oil/oil-motion": {
-   "stars": 3404,
+   "stars": 3450,
    "pushed": "2026-12-05",
    "license": "MIT"
   },
   "iart-ai/webgl-animation-skills": {
-   "stars": 93,
+   "stars": 103,
    "pushed": "2026-12-08",
    "license": "MIT"
   },
   "abdiraimov-otabek/dashboard-design-skill": {
-   "stars": 1650,
+   "stars": 1749,
    "pushed": "2026-12-09",
    "license": "MIT"
   },
   "jakubkrehel/skills": {
-   "stars": 14523,
-   "pushed": "2026-12-19",
+   "stars": 14799,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "LottieFiles/motion-design-skill": {
-   "stars": 4919,
+   "stars": 5328,
    "pushed": "2026-11-23",
    "license": "MIT"
   },
@@ -146,487 +146,487 @@
    "license": "MIT"
   },
   "shadcn-ui/ui": {
-   "stars": 131368,
-   "pushed": "2026-12-19",
+   "stars": 132086,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "pbakaus/impeccable": {
-   "stars": 129850,
-   "pushed": "2026-12-23",
+   "stars": 134081,
+   "pushed": "2026-12-29",
    "license": "Apache-2.0"
   },
   "dominikmartn/nothing-design-skill": {
-   "stars": 2968,
+   "stars": 2978,
    "pushed": "2026-11-10",
    "license": "MIT"
   },
   "erkamyaman/unslop-anything": {
-   "stars": 5106,
-   "pushed": "2026-12-22",
+   "stars": 5426,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "zanwei/design-dna": {
-   "stars": 2315,
+   "stars": 2387,
    "pushed": "2026-08-28",
    "license": "MIT"
   },
   "dominikmartn/hue": {
-   "stars": 995,
+   "stars": 1002,
    "pushed": "2026-11-10",
    "license": "MIT"
   },
   "arvindrk/extract-design-system": {
-   "stars": 421,
+   "stars": 438,
    "pushed": "2026-09-05",
    "license": "MIT"
   },
   "Meliwat/awesome-ios-design-md": {
-   "stars": 683,
+   "stars": 699,
    "pushed": "2026-05-21",
    "license": "MIT"
   },
   "dembrandt/dembrandt": {
-   "stars": 4350,
-   "pushed": "2026-12-20",
+   "stars": 4389,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "kzhrknt/awesome-design-md-jp": {
-   "stars": 1070,
-   "pushed": "2026-12-23",
+   "stars": 1078,
+   "pushed": "2026-12-31",
    "license": "MIT"
   },
   "VoltAgent/awesome-design-md": {
-   "stars": 144568,
+   "stars": 149415,
    "pushed": "2026-12-21",
    "license": "MIT"
   },
   "op7418/guizang-ppt-skill": {
-   "stars": 31652,
+   "stars": 31907,
    "pushed": "2026-10-30",
    "license": "AGPL-3.0"
   },
   "zarazhangrui/frontend-slides": {
-   "stars": 34986,
+   "stars": 35331,
    "pushed": "2026-06-23",
    "license": "MIT"
   },
   "remotion-dev/skills": {
-   "stars": 10069,
-   "pushed": "2026-12-21",
-   "license": null
+   "stars": 10662,
+   "pushed": "2026-12-30",
+   "license": "自訂授權"
   },
   "mobbin/skills": {
-   "stars": 139,
+   "stars": 150,
    "pushed": "2026-11-26",
    "license": "MIT"
   },
   "Leonxlnx/cinetic": {
-   "stars": 10786,
-   "pushed": "2026-12-19",
+   "stars": 16420,
+   "pushed": "2026-12-26",
    "license": "MIT"
   },
   "Vincentwei1021/video-shotcraft": {
-   "stars": 28512,
-   "pushed": "2026-12-23",
+   "stars": 30023,
+   "pushed": "2026-12-29",
    "license": "Apache-2.0"
   },
   "iart-ai/motion-skills": {
-   "stars": 3561,
+   "stars": 3956,
    "pushed": "2026-12-09",
    "license": "MIT"
   },
   "kaankiziltug/logo-design-skill": {
-   "stars": 9861,
+   "stars": 10414,
    "pushed": "2026-12-07",
    "license": "MIT"
   },
   "heygen-com/hyperframes": {
-   "stars": 112396,
-   "pushed": "2026-12-23",
+   "stars": 117110,
+   "pushed": "2026-12-31",
    "license": "Apache-2.0"
   },
   "cathrynlavery/diagram-design": {
-   "stars": 83665,
-   "pushed": "2026-12-22",
+   "stars": 84893,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "DavidHDev/react-bits": {
-   "stars": 54874,
-   "pushed": "2026-12-23",
+   "stars": 55599,
+   "pushed": "2026-12-29",
    "license": "自訂授權"
   },
   "Leonxlnx/imagegen-skills": {
-   "stars": 175,
+   "stars": 185,
    "pushed": "2026-10-19",
    "license": "MIT"
   },
   "ibelick/motion-primitives": {
-   "stars": 7315,
+   "stars": 7376,
    "pushed": "2026-09-28",
    "license": "MIT"
   },
   "nolly-studio/cult-ui": {
-   "stars": 8191,
+   "stars": 8297,
    "pushed": "2026-10-29",
    "license": "MIT"
   },
   "imskyleen/animate-ui": {
-   "stars": 5503,
+   "stars": 5728,
    "pushed": "2026-12-21",
    "license": "自訂授權"
   },
   "magicuidesign/magicui": {
-   "stars": 24433,
-   "pushed": "2026-12-23",
+   "stars": 24950,
+   "pushed": "2026-12-31",
    "license": "MIT"
   },
   "educlopez/smoothui": {
-   "stars": 1161,
-   "pushed": "2026-12-21",
+   "stars": 1208,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "danielpetho/fancy": {
-   "stars": 3379,
+   "stars": 3404,
    "pushed": "2026-11-23",
    "license": "MIT"
   },
   "karthikmudunuri/eldoraui": {
-   "stars": 1977,
+   "stars": 1980,
    "pushed": "2026-09-26",
    "license": "MIT"
   },
   "kokonut-labs/kokonutui": {
-   "stars": 2518,
-   "pushed": "2026-12-21",
+   "stars": 2553,
+   "pushed": "2026-12-31",
    "license": "MIT"
   },
   "TheOrcDev/8bitcn-ui": {
-   "stars": 2104,
+   "stars": 2113,
    "pushed": "2026-12-21",
    "license": "MIT"
   },
   "cosscom/ui": {
-   "stars": 11369,
-   "pushed": "2026-12-04",
+   "stars": 11412,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "saadeghi/daisyui": {
-   "stars": 43237,
+   "stars": 43310,
    "pushed": "2026-12-10",
    "license": "MIT"
   },
   "heroui-inc/heroui": {
-   "stars": 31475,
-   "pushed": "2026-12-23",
+   "stars": 31506,
+   "pushed": "2026-12-30",
    "license": "Apache-2.0"
   },
   "shadcnblocks/kibo": {
-   "stars": 4014,
+   "stars": 4022,
    "pushed": "2026-05-04",
    "license": "MIT"
   },
   "DavidHDev/vue-bits": {
-   "stars": 4735,
+   "stars": 4751,
    "pushed": "2026-12-15",
    "license": "自訂授權"
   },
   "recharts/recharts": {
-   "stars": 27954,
-   "pushed": "2026-12-22",
+   "stars": 28000,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "unovue/shadcn-vue": {
-   "stars": 10930,
-   "pushed": "2026-12-16",
+   "stars": 10958,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "huntabyte/shadcn-svelte": {
-   "stars": 9297,
-   "pushed": "2026-12-21",
+   "stars": 9309,
+   "pushed": "2026-12-28",
    "license": "MIT"
   },
   "unovue/inspira-ui": {
-   "stars": 5151,
+   "stars": 5162,
    "pushed": "2026-11-27",
    "license": "MIT"
   },
   "uiverse-io/galaxy": {
-   "stars": 15722,
+   "stars": 15827,
    "pushed": "2024-09-02",
    "license": "MIT"
   },
   "founded-labs/react-native-reusables": {
-   "stars": 8767,
+   "stars": 8778,
    "pushed": "2026-11-17",
    "license": "MIT"
   },
   "pqoqubbw/icons": {
-   "stars": 8405,
+   "stars": 8468,
    "pushed": "2026-12-14",
    "license": "MIT"
   },
   "tabler/tabler-icons": {
-   "stars": 23103,
-   "pushed": "2026-12-22",
+   "stars": 23177,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "gluestack/gluestack-ui": {
-   "stars": 5392,
+   "stars": 5401,
    "pushed": "2026-12-13",
    "license": null
   },
   "lucide-icons/lucide": {
-   "stars": 26690,
-   "pushed": "2026-12-23",
+   "stars": 26883,
+   "pushed": "2026-12-30",
    "license": "自訂授權"
   },
   "phosphor-icons/core": {
-   "stars": 435,
+   "stars": 441,
    "pushed": "2026-01-06",
    "license": "MIT"
   },
   "juliangarnier/anime": {
-   "stars": 76360,
+   "stars": 76770,
    "pushed": "2026-12-16",
    "license": "MIT"
   },
   "motiondivision/motion": {
-   "stars": 37224,
-   "pushed": "2026-12-22",
+   "stars": 37922,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "greensock/GSAP": {
-   "stars": 32849,
+   "stars": 33448,
    "pushed": "2026-11-04",
    "license": null
   },
   "formkit/auto-animate": {
-   "stars": 14026,
+   "stars": 14039,
    "pushed": "2026-11-24",
    "license": "MIT"
   },
   "darkroomengineering/lenis": {
-   "stars": 17973,
-   "pushed": "2026-12-22",
+   "stars": 18104,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "barvian/number-flow": {
-   "stars": 7917,
-   "pushed": "2026-09-20",
+   "stars": 8276,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "pmndrs/react-three-fiber": {
-   "stars": 34594,
+   "stars": 34816,
    "pushed": "2026-12-08",
    "license": "MIT"
   },
   "airbnb/lottie-web": {
-   "stars": 33324,
+   "stars": 33558,
    "pushed": "2025-09-01",
    "license": "MIT"
   },
   "paper-design/shaders": {
-   "stars": 4259,
+   "stars": 4344,
    "pushed": "2026-12-18",
    "license": "Apache-2.0"
   },
   "rive-app/rive-react": {
-   "stars": 1207,
+   "stars": 1213,
    "pushed": "2026-12-21",
    "license": "MIT"
   },
   "jnsahaj/tweakcn": {
-   "stars": 10666,
+   "stars": 10682,
    "pushed": "2026-09-03",
    "license": "Apache-2.0"
   },
   "radix-ui/colors": {
-   "stars": 1781,
+   "stars": 1798,
    "pushed": "2025-12-17",
    "license": "MIT"
   },
   "heydamir/unslop": {
-   "stars": 33065,
-   "pushed": "2026-12-18",
+   "stars": 35642,
+   "pushed": "2026-12-26",
    "license": "CC-BY-4.0"
   },
   "elayadesign/ai-design-skills": {
-   "stars": 17878,
+   "stars": 18087,
    "pushed": "2026-11-01",
    "license": "MIT"
   },
   "ConardLi/garden-skills": {
-   "stars": 17064,
+   "stars": 17294,
    "pushed": "2026-12-13",
    "license": "MIT"
   },
   "figma/mcp-server-guide": {
-   "stars": 2652,
+   "stars": 2683,
    "pushed": "2026-12-17",
    "license": null
   },
   "tw93/Waza": {
-   "stars": 7760,
-   "pushed": "2026-12-21",
+   "stars": 7799,
+   "pushed": "2026-12-27",
    "license": "MIT"
   },
   "garrytan/gstack": {
-   "stars": 145466,
-   "pushed": "2026-12-23",
+   "stars": 146596,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "addyosmani/agent-skills": {
-   "stars": 126333,
-   "pushed": "2026-12-22",
+   "stars": 127604,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "nateherkai/scroll-craft": {
-   "stars": 6648,
+   "stars": 6828,
    "pushed": "2026-09-30",
    "license": "MIT"
   },
   "plugin87/ux-ui-agent-skills": {
-   "stars": 3347,
-   "pushed": "2026-11-18",
+   "stars": 3406,
+   "pushed": "2026-12-24",
    "license": "MIT"
   },
   "kylezantos/design-motion-principles": {
-   "stars": 1773,
+   "stars": 1796,
    "pushed": "2026-05-30",
    "license": "MIT"
   },
   "Owl-Listener/designer-skills": {
-   "stars": 3771,
+   "stars": 3864,
    "pushed": "2026-11-30",
    "license": "MIT"
   },
   "google-labs-code/stitch-skills": {
-   "stars": 18778,
+   "stars": 19202,
    "pushed": "2026-12-22",
    "license": "Apache-2.0"
   },
   "nexu-io/open-design": {
-   "stars": 113154,
-   "pushed": "2026-12-23",
+   "stars": 114159,
+   "pushed": "2026-12-31",
    "license": "Apache-2.0"
   },
   "superdesigndev/superdesign-skill": {
-   "stars": 1191,
+   "stars": 1230,
    "pushed": "2026-08-21",
    "license": "MIT"
   },
   "majidmanzarpour/threejs-game-skills": {
-   "stars": 3950,
+   "stars": 4120,
    "pushed": "2026-12-10",
    "license": "MIT"
   },
   "tt-a1i/archify": {
-   "stars": 113479,
-   "pushed": "2026-12-23",
+   "stars": 115946,
+   "pushed": "2026-12-30",
    "license": "Apache-2.0"
   },
   "xikhar/papercraft": {
-   "stars": 5143,
+   "stars": 5595,
    "pushed": "2026-12-20",
    "license": "MIT"
   },
   "xikhar/pixelcore": {
-   "stars": 3471,
-   "pushed": "2026-12-19",
+   "stars": 4012,
+   "pushed": "2026-12-27",
    "license": "MIT"
   },
   "JimLiu/baoyu-skills": {
-   "stars": 28648,
+   "stars": 28857,
    "pushed": "2026-11-20",
    "license": "MIT"
   },
   "signerlabs/ShipSwift": {
-   "stars": 3308,
-   "pushed": "2026-11-12",
+   "stars": 3321,
+   "pushed": "2026-12-24",
    "license": "MIT"
   },
   "wuyoscar/GPT-Image2-Skill": {
-   "stars": 6404,
-   "pushed": "2026-12-15",
+   "stars": 6444,
+   "pushed": "2026-12-27",
    "license": "MIT"
   },
   "nolangz/pixel2motion": {
-   "stars": 2820,
-   "pushed": "2026-12-10",
+   "stars": 2847,
+   "pushed": "2026-12-24",
    "license": "MIT"
   },
   "kubai087/kubai-icons": {
-   "stars": 2283,
-   "pushed": "2026-12-23",
+   "stars": 2506,
+   "pushed": "2026-12-30",
    "license": "自訂授權"
   },
   "JDhruv14/line-art-animation": {
-   "stars": 1752,
+   "stars": 1838,
    "pushed": "2026-11-28",
    "license": "MIT"
   },
   "op7418/guizang-social-card-skill": {
-   "stars": 8629,
+   "stars": 8717,
    "pushed": "2026-10-30",
    "license": "AGPL-3.0"
   },
   "tw93/Kami": {
-   "stars": 12884,
-   "pushed": "2026-12-05",
+   "stars": 13349,
+   "pushed": "2026-12-26",
    "license": "MIT"
   },
   "chuspeeism/dashi-ppt-skill": {
-   "stars": 12020,
+   "stars": 12162,
    "pushed": "2026-11-06",
    "license": "AGPL-3.0"
   },
   "lewislulu/html-ppt-skill": {
-   "stars": 9511,
+   "stars": 9585,
    "pushed": "2026-09-14",
    "license": "MIT"
   },
   "ningzimu/image-to-editable-ppt-skill": {
-   "stars": 3770,
+   "stars": 3813,
    "pushed": "2026-12-12",
    "license": "MIT"
   },
   "romanticamaj/cinematic-deck": {
-   "stars": 121,
+   "stars": 125,
    "pushed": "2026-12-10",
    "license": "MIT"
   },
   "alchaincyf/huashu-art-motion": {
-   "stars": 9001,
-   "pushed": "2026-12-22",
+   "stars": 9324,
+   "pushed": "2026-12-27",
    "license": "MIT"
   },
   "alexgreensh/anidoodle": {
-   "stars": 3350,
+   "stars": 3489,
    "pushed": "2026-12-07",
    "license": "Apache-2.0"
   },
   "latent-spaces/brag": {
-   "stars": 24733,
+   "stars": 25308,
    "pushed": "2026-12-21",
    "license": "MIT"
   },
   "Vincentwei1021/anything2explainer": {
-   "stars": 4239,
+   "stars": 4381,
    "pushed": "2026-12-23",
    "license": "自訂授權"
   },
   "XiaoyeCodes/code-animation-prompts": {
-   "stars": 2164,
+   "stars": 2254,
    "pushed": "2026-11-05",
    "license": "自訂授權"
   },
   "Raymondhou0917/speak-human-tw": {
-   "stars": 1296,
-   "pushed": "2026-12-23",
+   "stars": 1317,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "acchuang/zh-tw-humanizer": {
-   "stars": 23,
+   "stars": 25,
    "pushed": "2026-12-22",
    "license": "MIT"
   },
@@ -636,12 +636,12 @@
    "license": "MIT"
   },
   "muchuanhung/make-demo-video": {
-   "stars": 83,
-   "pushed": "2026-12-23",
+   "stars": 84,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "chenjackle45/html-visualizer": {
-   "stars": 97,
+   "stars": 98,
    "pushed": "2026-10-27",
    "license": "MIT"
   },
@@ -676,8 +676,8 @@
    "license": "MIT"
   },
   "bheadwei/claude-GUNDAM-zh-tw": {
-   "stars": 12,
-   "pushed": "2026-12-09",
+   "stars": 14,
+   "pushed": "2026-12-30",
    "license": "自訂授權"
   },
   "NeriakTo/fe-design-skill": {
@@ -687,7 +687,7 @@
   },
   "Wcc723/claude-skill-design-gallery": {
    "stars": 8,
-   "pushed": "2026-07-07",
+   "pushed": "2026-12-25",
    "license": null
   },
   "yuipan0611/frontend-launch-checklist": {
@@ -712,355 +712,1055 @@
   },
   "Ashur5457/academic-slide-style": {
    "stars": 0,
-   "pushed": "2026-12-22",
+   "pushed": "2026-12-27",
    "license": "MIT"
   },
   "voidful/michelin": {
    "stars": 7,
-   "pushed": "2026-07-20",
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "wheresryan22/anatomy": {
-   "stars": 32723,
+   "stars": 33568,
    "pushed": "2026-10-18",
    "license": "MIT"
   },
   "Vincentwei1021/video-talkcraft": {
-   "stars": 2940,
+   "stars": 3028,
    "pushed": "2026-12-23",
    "license": "自訂授權"
   },
   "alchaincyf/huashu-motion": {
-   "stars": 3829,
+   "stars": 3962,
    "pushed": "2026-12-10",
    "license": "MIT"
   },
   "NiazMorshed2007/reanimate": {
-   "stars": 4262,
+   "stars": 4525,
    "pushed": "2026-10-31",
    "license": "MIT"
   },
   "doorlessai/stickman-video-director": {
-   "stars": 13265,
-   "pushed": "2026-12-21",
+   "stars": 15683,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "mankidev/antialgorithm": {
-   "stars": 2169,
+   "stars": 2703,
    "pushed": "2026-12-23",
    "license": "MIT"
   },
   "felipebasurto/unslop-ui": {
-   "stars": 1276,
-   "pushed": "2026-12-16",
+   "stars": 1397,
+   "pushed": "2026-12-23",
    "license": "MIT"
   },
   "oil-oil/beautify-github-readme": {
-   "stars": 2116,
+   "stars": 2133,
    "pushed": "2026-12-17",
    "license": "MIT"
   },
   "Trystan-SA/product-engineer-skills": {
-   "stars": 2087,
+   "stars": 2094,
    "pushed": "2026-11-23",
    "license": "MIT"
   },
   "Gabberflast/academic-pptx-skill": {
-   "stars": 1932,
+   "stars": 1975,
    "pushed": "2026-07-14",
    "license": "MIT"
   },
   "sunchaokun/PPT-Design-Skill": {
-   "stars": 556,
+   "stars": 570,
    "pushed": "2026-09-16",
    "license": "MIT"
   },
   "adithya-s-k/manim_skill": {
-   "stars": 1464,
+   "stars": 1484,
    "pushed": "2026-01-23",
    "license": "MIT"
   },
   "imxv/Pretty-mermaid-skills": {
-   "stars": 1622,
+   "stars": 1629,
    "pushed": "2026-08-22",
    "license": "MIT"
   },
   "bybit-exchange/svg-diagram": {
-   "stars": 705,
+   "stars": 712,
    "pushed": "2026-09-03",
    "license": "MIT"
   },
   "Moh4696/open-3d-skills": {
-   "stars": 821,
+   "stars": 951,
    "pushed": "2026-11-30",
    "license": "MIT"
   },
   "joeseesun/qiaomu-design": {
-   "stars": 709,
+   "stars": 713,
    "pushed": "2026-10-13",
    "license": "MIT"
   },
   "meodai/skill.color-expert": {
-   "stars": 712,
+   "stars": 723,
    "pushed": "2026-10-21",
    "license": "CC-BY-4.0"
   },
   "fatihaydost/brand-identity-skill": {
-   "stars": 614,
-   "pushed": "2026-12-09",
+   "stars": 654,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "educlopez/ui-craft": {
-   "stars": 535,
-   "pushed": "2026-12-18",
+   "stars": 543,
+   "pushed": "2026-12-30",
    "license": "MIT"
   },
   "skydashnet/material-design-3-ui-skill": {
-   "stars": 508,
+   "stars": 527,
    "pushed": "2026-09-30",
    "license": "MIT"
   },
   "content-designer/ux-writing-skill": {
-   "stars": 291,
-   "pushed": "2026-05-26",
+   "stars": 300,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "dembrandt/dembrandt-skills": {
-   "stars": 265,
-   "pushed": "2026-12-21",
+   "stars": 272,
+   "pushed": "2026-12-29",
    "license": "MIT"
   },
   "Community-Access/accessibility-agents": {
-   "stars": 479,
-   "pushed": "2026-12-23",
+   "stars": 484,
+   "pushed": "2026-12-26",
    "license": "MIT"
   },
   "caylent/tufte-data-viz": {
-   "stars": 254,
+   "stars": 268,
    "pushed": "2026-11-19",
    "license": "MIT"
   },
   "sergiobanhos/generate-icons": {
-   "stars": 379,
+   "stars": 414,
    "pushed": "2026-11-26",
+   "license": "MIT"
+  },
+  "iart-ai/motion-design-skills": {
+   "stars": 478,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "iart-ai/kinetic-typography-skills": {
+   "stars": 79,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "iart-ai/ecommerce-video-skills": {
+   "stars": 25,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "iart-ai/map-animation-skills": {
+   "stars": 56,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "iart-ai/tiktok-video-skills": {
+   "stars": 66,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "iart-ai/javascript-animation-skills": {
+   "stars": 113,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "hanszcy/indie-game-art": {
+   "stars": 70,
+   "pushed": "2026-11-26",
+   "license": null
+  },
+  "iart-ai/web-animation-skills": {
+   "stars": 162,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "iart-ai/freelance-motion-skills": {
+   "stars": 13,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "Donchitos/Claude-Code-Game-Studios": {
+   "stars": 45217,
+   "pushed": "2026-11-09",
+   "license": "MIT"
+  },
+  "DeadInternetStudios/wet-pixels": {
+   "stars": 2179,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "HoangLong256/spritefx": {
+   "stars": 44,
+   "pushed": "2026-11-03",
+   "license": "MIT"
+  },
+  "gamedev-skills/awesome-gamedev-agent-skills": {
+   "stars": 19554,
+   "pushed": "2026-12-30",
+   "license": "Apache-2.0"
+  },
+  "0x0funky/agent-sprite-forge": {
+   "stars": 14887,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "patch-gg/pixelfx": {
+   "stars": 14638,
+   "pushed": "2026-11-13",
+   "license": "MIT"
+  },
+  "francosae/maneki-vfx": {
+   "stars": 151,
+   "pushed": "2026-11-29",
+   "license": "MIT"
+  },
+  "jame581/GodotPrompter": {
+   "stars": 1117,
+   "pushed": "2026-12-26",
+   "license": "MIT"
+  },
+  "kanaworksai-hue/effekseer-vfx-skill": {
+   "stars": 337,
+   "pushed": "2026-12-28",
+   "license": "MIT"
+  },
+  "majidmanzarpour/blender-game-skills": {
+   "stars": 402,
+   "pushed": "2026-12-03",
+   "license": "MIT"
+  },
+  "Unity-Technologies/skills": {
+   "stars": 1453,
+   "pushed": "2026-12-19",
+   "license": "自訂授權"
+  },
+  "phaserjs/phaser": {
+   "stars": 41244,
+   "pushed": "2026-12-10",
+   "license": "MIT"
+  },
+  "RoDesignerAI/roblox-skills": {
+   "stars": 60,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "ehmo/platform-design-skills": {
+   "stars": 732,
+   "pushed": "2026-12-23",
+   "license": "MIT"
+  },
+  "callstackincubator/agent-skills": {
+   "stars": 1763,
+   "pushed": "2026-10-08",
+   "license": "MIT"
+  },
+  "FloWritesCode/fwc-swiftui-skills": {
+   "stars": 479,
+   "pushed": "2026-12-19",
+   "license": "MIT"
+  },
+  "heyparsadev/liquid-glass-skill": {
+   "stars": 25,
+   "pushed": "2026-10-11",
+   "license": "MIT"
+  },
+  "justinwetch/HIGAgentSkills": {
+   "stars": 889,
+   "pushed": "2026-10-17",
+   "license": "MIT"
+  },
+  "n0an/Widgets-Agent-Skill": {
+   "stars": 16,
+   "pushed": "2026-09-08",
+   "license": "MIT"
+  },
+  "maxrave-dev/kotlin-footguns": {
+   "stars": 3909,
+   "pushed": "2026-10-29",
+   "license": "GPL-3.0"
+  },
+  "android/skills": {
+   "stars": 11235,
+   "pushed": "2026-12-24",
+   "license": "Apache-2.0"
+  },
+  "daveebbelaar/bawa": {
+   "stars": 134,
+   "pushed": "2026-11-01",
+   "license": "MIT"
+  },
+  "gfargo/tui-design-skill": {
+   "stars": 54,
+   "pushed": "2026-11-29",
+   "license": "MIT"
+  },
+  "kamranbekirovyz/skills": {
+   "stars": 147,
+   "pushed": "2026-11-30",
+   "license": null
+  },
+  "microsoft/winappCli": {
+   "stars": 1442,
+   "pushed": "2026-12-31",
+   "license": "MIT"
+  },
+  "quangpl/browser-extension-skills": {
+   "stars": 70,
+   "pushed": "2026-12-24",
+   "license": "MIT"
+  },
+  "diegomarino/tui-design": {
+   "stars": 28,
+   "pushed": "2026-10-08",
+   "license": "MIT"
+  },
+  "ParthJadhav/app-store-screenshots": {
+   "stars": 8457,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "HammingDev/haiming-app-monetization": {
+   "stars": 273,
+   "pushed": "2026-09-10",
+   "license": "MIT"
+  },
+  "adaptyteam/paywall-expert": {
+   "stars": 1281,
+   "pushed": "2026-12-24",
+   "license": "MIT"
+  },
+  "hlibsuslov/telegram-bot-ui": {
+   "stars": 31,
+   "pushed": "2026-12-11",
+   "license": "MIT"
+  },
+  "yoelf22/book-typesetting-skill": {
+   "stars": 2,
+   "pushed": "2026-07-29",
+   "license": "MIT"
+  },
+  "framix-team/skill-email-html-mjml": {
+   "stars": 93,
+   "pushed": "2026-08-10",
+   "license": "MIT"
+  },
+  "EmailBoutique-Digital-Inc/email-html-qa-skill": {
+   "stars": 8,
+   "pushed": "2026-09-01",
+   "license": "MIT"
+  },
+  "chesley-veko/book_skill": {
+   "stars": 31,
+   "pushed": "2026-06-03",
+   "license": "MIT"
+  },
+  "SkillMedev/skills": {
+   "stars": 31,
+   "pushed": "2026-10-13",
+   "license": "MIT"
+  },
+  "Devesh-Shirsath/spotkit": {
+   "stars": 186,
+   "pushed": "2026-10-08",
+   "license": "MIT"
+  },
+  "educlopez/diorama": {
+   "stars": 81,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "danilo-znamerovszkij/draw-your-font": {
+   "stars": 917,
+   "pushed": "2026-12-22",
+   "license": "MIT"
+  },
+  "shino369/live2d-from-image": {
+   "stars": 312,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "Wyyyyuu/lightroom-style": {
+   "stars": 19,
+   "pushed": "2026-09-17",
+   "license": "MIT"
+  },
+  "digitalkeed/blender-agent-skills": {
+   "stars": 109,
+   "pushed": "2026-12-15",
+   "license": "自訂授權"
+  },
+  "Nyxera0x/blueprint": {
+   "stars": 606,
+   "pushed": "2026-11-24",
+   "license": "MIT"
+  },
+  "EL4CTEO/blender-skills": {
+   "stars": 8514,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "maplibre/maplibre-agent-skills": {
+   "stars": 175,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "jal-co/skills": {
+   "stars": 6,
+   "pushed": "2026-07-29",
+   "license": "MIT"
+  },
+  "owoevan-dev/sfx-skill": {
+   "stars": 136,
+   "pushed": "2026-12-31",
+   "license": "MIT"
+  },
+  "fantuan-lab/animated-sticker-studio": {
+   "stars": 82,
+   "pushed": "2026-11-12",
+   "license": "MIT"
+  },
+  "iamvista/line-sticker-maker-skill": {
+   "stars": 13,
+   "pushed": "2026-03-20",
+   "license": "MIT"
+  },
+  "AlterLab-IEU/AlterLab-FC-Skills": {
+   "stars": 28,
+   "pushed": "2026-03-30",
+   "license": "MIT"
+  },
+  "openai/plugins": {
+   "stars": 13669,
+   "pushed": "2026-12-23",
+   "license": null
+  },
+  "daveebbelaar/bama": {
+   "stars": 2378,
+   "pushed": "2026-11-05",
+   "license": "MIT"
+  },
+  "Jaksenc/icon-design": {
+   "stars": 1204,
+   "pushed": "2026-12-09",
+   "license": "MIT"
+  },
+  "LemonFace0309/charles-skills": {
+   "stars": 743,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "CosmoBlk/email-design": {
+   "stars": 9,
+   "pushed": "2026-05-06",
+   "license": "MIT"
+  },
+  "Appllama/appllama-skills": {
+   "stars": 6494,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "resend/react-email": {
+   "stars": 20115,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "brianlee0113/hire-your-mck": {
+   "stars": 2615,
+   "pushed": "2026-12-20",
+   "license": "MIT"
+  },
+  "stevenke1981/ui-visual-design": {
+   "stars": 0,
+   "pushed": "2026-10-08",
+   "license": "MIT"
+  },
+  "KoukeNeko/ui-microcopy": {
+   "stars": 1,
+   "pushed": "2026-10-06",
+   "license": null
+  },
+  "keanu77/htmlpptskill": {
+   "stars": 37,
+   "pushed": "2026-12-20",
+   "license": "MIT"
+  },
+  "sam33339999/printable-docs-skill": {
+   "stars": 1,
+   "pushed": "2026-06-15",
+   "license": null
+  },
+  "phoebe-sky/tw-social-short-video-editor": {
+   "stars": 1,
+   "pushed": "2026-08-11",
+   "license": "MIT"
+  },
+  "yazelin/slide-deck-skill": {
+   "stars": 15,
+   "pushed": "2026-10-20",
+   "license": "MIT"
+  },
+  "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0": {
+   "stars": 84,
+   "pushed": "2023-09-16",
+   "license": "自訂授權"
+  },
+  "TakWolf/fusion-pixel-font": {
+   "stars": 3660,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "game-icons/icons": {
+   "stars": 1386,
+   "pushed": "2026-04-23",
+   "license": "自訂授權"
+  },
+  "ACh-K/Cubic-11": {
+   "stars": 1820,
+   "pushed": "2026-06-27",
+   "license": "自訂授權"
+  },
+  "pixijs/pixijs": {
+   "stars": 49404,
+   "pushed": "2026-12-23",
+   "license": "MIT"
+  },
+  "pixijs/filters": {
+   "stars": 1180,
+   "pushed": "2026-12-09",
+   "license": "MIT"
+  },
+  "Alchemist0823/three.quarks": {
+   "stars": 1641,
+   "pushed": "2026-11-18",
+   "license": "MIT"
+  },
+  "KilledByAPixel/LittleJS": {
+   "stars": 4459,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "pmndrs/postprocessing": {
+   "stars": 3272,
+   "pushed": "2026-12-31",
+   "license": "Zlib"
+  },
+  "ramokz/phantom-camera": {
+   "stars": 3755,
+   "pushed": "2026-12-06",
+   "license": "MIT"
+  },
+  "pmndrs/drei": {
+   "stars": 10401,
+   "pushed": "2026-12-08",
+   "license": "MIT"
+  },
+  "pmndrs/uikit": {
+   "stars": 3289,
+   "pushed": "2026-12-11",
+   "license": "自訂授權"
+  },
+  "effekseer/Effekseer": {
+   "stars": 3035,
+   "pushed": "2026-10-30",
+   "license": "MIT"
+  },
+  "Orama-Interactive/Pixelorama": {
+   "stars": 11643,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "deepnight/ldtk": {
+   "stars": 5249,
+   "pushed": "2026-11-24",
+   "license": "MIT"
+  },
+  "piskelapp/piskel": {
+   "stars": 13130,
+   "pushed": "2026-12-22",
+   "license": "Apache-2.0"
+  },
+  "mapeditor/tiled": {
+   "stars": 13221,
+   "pushed": "2026-12-20",
+   "license": "自訂授權"
+  },
+  "KilledByAPixel/ZzFX": {
+   "stars": 875,
+   "pushed": "2026-12-18",
+   "license": "MIT"
+  },
+  "chr15m/jsfxr": {
+   "stars": 594,
+   "pushed": "2026-05-05",
+   "license": "Unlicense"
+  },
+  "goldfire/howler.js": {
+   "stars": 25533,
+   "pushed": "2025-11-23",
+   "license": "MIT"
+  },
+  "Tonejs/Tone.js": {
+   "stars": 15220,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "maximilianfeix/plinkfx": {
+   "stars": 186,
+   "pushed": "2026-12-10",
+   "license": "自訂授權"
+  },
+  "heroui-inc/heroui-native": {
+   "stars": 3748,
+   "pushed": "2026-12-28",
+   "license": "Apache-2.0"
+  },
+  "callstack/react-native-paper": {
+   "stars": 14521,
+   "pushed": "2026-12-22",
+   "license": "MIT"
+  },
+  "tamagui/tamagui": {
+   "stars": 14355,
+   "pushed": "2026-12-26",
+   "license": "MIT"
+  },
+  "callstack/liquid-glass": {
+   "stars": 1755,
+   "pushed": "2026-09-15",
+   "license": "MIT"
+  },
+  "wcandillon/react-native-skia": {
+   "stars": 8832,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "gorhom/react-native-bottom-sheet": {
+   "stars": 9113,
+   "pushed": "2026-05-09",
+   "license": "MIT"
+  },
+  "software-mansion/react-native-reanimated": {
+   "stars": 11182,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "bdlukaa/fluent_ui": {
+   "stars": 3497,
+   "pushed": "2026-12-31",
+   "license": "BSD-3-Clause"
+  },
+  "nank1ro/flutter-shadcn-ui": {
+   "stars": 2871,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "duobaseio/forui": {
+   "stars": 2503,
+   "pushed": "2026-12-31",
+   "license": "自訂授權"
+  },
+  "composablehorizons/compose-unstyled": {
+   "stars": 1293,
+   "pushed": "2026-12-12",
+   "license": "MIT"
+  },
+  "macosui/macos_ui": {
+   "stars": 2143,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "chrisbanes/haze": {
+   "stars": 2779,
+   "pushed": "2026-12-26",
+   "license": "Apache-2.0"
+  },
+  "twostraws/Inferno": {
+   "stars": 2953,
+   "pushed": "2026-05-17",
+   "license": "自訂授權"
+  },
+  "EmergeTools/Pow": {
+   "stars": 4454,
+   "pushed": "2026-04-13",
+   "license": "MIT"
+  },
+  "exyte/Chat": {
+   "stars": 1924,
+   "pushed": "2026-11-27",
+   "license": "MIT"
+  },
+  "kikipoulet/SukiUI": {
+   "stars": 2729,
+   "pushed": "2026-12-04",
+   "license": "MIT"
+  },
+  "lepoco/wpfui": {
+   "stars": 9838,
+   "pushed": "2026-11-17",
+   "license": "MIT"
+  },
+  "vadimdemedes/ink": {
+   "stars": 40431,
+   "pushed": "2026-12-28",
+   "license": "MIT"
+  },
+  "microsoft/fluentui": {
+   "stars": 20498,
+   "pushed": "2026-12-30",
+   "license": "自訂授權"
+  },
+  "longbridge/gpui-kit": {
+   "stars": 24167,
+   "pushed": "2026-12-31",
+   "license": "自訂授權"
+  },
+  "anomalyco/opentui": {
+   "stars": 14326,
+   "pushed": "2026-12-18",
+   "license": "MIT"
+  },
+  "charmbracelet/lipgloss": {
+   "stars": 12181,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "Textualize/textual": {
+   "stars": 37980,
+   "pushed": "2026-12-14",
+   "license": "MIT"
+  },
+  "ymlin520/tw-newsletter-template": {
+   "stars": 0,
+   "pushed": "2026-12-23",
+   "license": "MIT"
+  },
+  "ratatui/ratatui": {
+   "stars": 23736,
+   "pushed": "2026-12-26",
+   "license": "MIT"
+  },
+  "mjmlio/mjml": {
+   "stars": 18332,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "bombshell-dev/clack": {
+   "stars": 8186,
+   "pushed": "2026-12-27",
+   "license": "自訂授權"
+  },
+  "russellsamora/scrollama": {
+   "stars": 6021,
+   "pushed": "2025-11-13",
+   "license": "MIT"
+  },
+  "maplibre/maplibre-gl-js": {
+   "stars": 12454,
+   "pushed": "2026-12-30",
+   "license": "自訂授權"
+  },
+  "google/model-viewer": {
+   "stars": 8502,
+   "pushed": "2026-12-29",
+   "license": "Apache-2.0"
+  },
+  "mantinedev/mantine": {
+   "stars": 32158,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "pagedjs/pagedjs": {
+   "stars": 1594,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "mui/base-ui": {
+   "stars": 11792,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "unovue/reka-ui": {
+   "stars": 7027,
+   "pushed": "2026-12-31",
+   "license": "MIT"
+  },
+  "nuxt/ui": {
+   "stars": 7177,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "apache/echarts": {
+   "stars": 68167,
+   "pushed": "2026-12-31",
+   "license": "Apache-2.0"
+  },
+  "starwind-ui/starwind-ui": {
+   "stars": 782,
+   "pushed": "2026-12-30",
+   "license": "MIT"
+  },
+  "airbnb/visx": {
+   "stars": 21155,
+   "pushed": "2026-06-22",
+   "license": "MIT"
+  },
+  "xyflow/xyflow": {
+   "stars": 39555,
+   "pushed": "2026-12-29",
+   "license": "MIT"
+  },
+  "emilkowalski/sonner": {
+   "stars": 13870,
+   "pushed": "2026-12-21",
+   "license": "MIT"
+  },
+  "davidjerleke/embla-carousel": {
+   "stars": 8728,
+   "pushed": "2026-12-28",
+   "license": "MIT"
+  },
+  "catdad/canvas-confetti": {
+   "stars": 12892,
+   "pushed": "2025-10-25",
+   "license": "ISC"
+  },
+  "rough-stuff/rough": {
+   "stars": 21714,
+   "pushed": "2026-12-15",
+   "license": "MIT"
+  },
+  "konstaui/konsta": {
+   "stars": 4323,
+   "pushed": "2026-12-02",
    "license": "MIT"
   }
  },
  "registries": {
   "@react-bits": {
    "status": "healthy",
-   "score": 98.809
+   "score": 98.706
   },
   "@aceternity": {
    "status": "degraded",
-   "score": 81.378
+   "score": 84.629
   },
   "@magicui": {
    "status": "healthy",
-   "score": 98.747
+   "score": 98.648
   },
   "@motion-primitives": {
    "status": "healthy",
-   "score": 98.509
+   "score": 98.414
   },
   "@cult-ui": {
    "status": "healthy",
-   "score": 91.261
+   "score": 93.301
   },
   "@animate-ui": {
    "status": "healthy",
-   "score": 98.798
+   "score": 98.696
   },
   "@kokonutui": {
    "status": "healthy",
-   "score": 96.188
+   "score": 96.088
   },
   "@smoothui": {
    "status": "healthy",
-   "score": 98.757
+   "score": 98.664
   },
   "@fancy": {
    "status": "healthy",
-   "score": 98.588
+   "score": 98.609
   },
   "@eldoraui": {
    "status": "healthy",
-   "score": 98.656
+   "score": 98.557
   },
   "@skiper-ui": {
    "status": "healthy",
-   "score": 98.509
+   "score": 98.414
   },
   "@ui-layouts": {
    "status": "healthy",
-   "score": 98.766
+   "score": 98.664
   },
   "@paceui": {
    "status": "healthy",
-   "score": 96.222
+   "score": 93.223
   },
   "@eased": {
    "status": "healthy",
-   "score": 98.741
+   "score": 98.644
   },
   "@bjork-ui": {
    "status": "healthy",
-   "score": 98.726
+   "score": 98.625
   },
   "@crucible": {
    "status": "healthy",
-   "score": 98.656
+   "score": 98.557
   },
   "@microinteractions": {
    "status": "healthy",
-   "score": 98.264
+   "score": 98.177
   },
   "@canvas-ui": {
    "status": "healthy",
-   "score": 96.28
+   "score": 96.178
   },
   "@viberdy": {
    "status": "healthy",
-   "score": 98.726
+   "score": 98.625
   },
   "@dresscode": {
    "status": "healthy",
-   "score": 98.645
+   "score": 98.672
   },
   "@8bitcn": {
    "status": "healthy",
-   "score": 98.702
+   "score": 98.607
   },
   "@boldkit": {
    "status": "healthy",
-   "score": 98.656
+   "score": 98.557
   },
   "@neobrutal-ui": {
    "status": "healthy",
-   "score": 98.605
+   "score": 98.507
   },
   "@s7ui": {
    "status": "healthy",
-   "score": 98.343
+   "score": 98.578
   },
   "@nostalgia-ui": {
    "status": "healthy",
-   "score": 98.591
+   "score": 98.513
   },
   "@1st-pouf": {
    "status": "healthy",
-   "score": 97.085
+   "score": 98.507
   },
   "@liquikit": {
    "status": "healthy",
-   "score": 98.509
+   "score": 98.414
   },
   "@liquid-glass": {
    "status": "healthy",
-   "score": 98.122
+   "score": 98.177
   },
   "@glassyui": {
    "status": "healthy",
-   "score": 98.509
+   "score": 98.414
   },
   "@ephemera": {
    "status": "healthy",
-   "score": 98.509
+   "score": 98.414
   },
   "@bevel": {
    "status": "healthy",
-   "score": 98.688
+   "score": 98.588
   },
   "@termcn": {
    "status": "healthy",
-   "score": 96.266
+   "score": 96.164
   },
   "@materialcn": {
    "status": "healthy",
-   "score": 98.605
+   "score": 98.507
   },
   "@coss": {
    "status": "healthy",
-   "score": 96.117
+   "score": 96.166
   },
   "@kibo-ui": {
    "status": "healthy",
-   "score": 96.009
+   "score": 95.914
   },
   "@blocks-so": {
    "status": "healthy",
-   "score": 93.605
+   "score": 93.507
   },
   "@ai-elements": {
    "status": "degraded",
-   "score": 86.188
+   "score": 87.159
   },
   "@prompt-kit": {
    "status": "healthy",
-   "score": 98.264
+   "score": 98.177
   },
   "@assistant-ui": {
    "status": "healthy",
-   "score": 98.715
+   "score": 98.619
   },
   "@evilcharts": {
    "status": "healthy",
-   "score": 98.761
+   "score": 98.659
   },
   "@chartory": {
    "status": "healthy",
-   "score": 98.726
+   "score": 98.451
   },
   "@bklit": {
    "status": "healthy",
-   "score": 96.105
+   "score": 96.022
   },
   "@klar": {
    "status": "healthy",
-   "score": 98.547
+   "score": 98.606
   },
   "@vue-bits": {
    "status": "healthy",
-   "score": 98.738
+   "score": 98.636
   },
   "@svelte-bits": {
    "status": "healthy",
-   "score": 98.738
+   "score": 98.636
   },
   "@t0": {
    "status": "healthy",
-   "score": 97.628
+   "score": 98.183
   },
   "@glassyui-native": {
    "status": "healthy",
-   "score": 98.264
+   "score": 98.177
   },
   "@snapcn": {
    "status": "healthy",
-   "score": 98.694
+   "score": 98.6
   },
   "@remocn": {
    "status": "healthy",
-   "score": 98.781
+   "score": 98.7
   },
   "@lucide-animated": {
    "status": "healthy",
-   "score": 98.78
+   "score": 98.678
   },
   "@doodle-icons": {
    "status": "healthy",
-   "score": 88.829
+   "score": 96.642
   },
   "@svgl": {
    "status": "healthy",
-   "score": 96.294
+   "score": 96.191
   },
   "@soundcn": {
    "status": "healthy",
-   "score": 98.799
+   "score": 98.696
   }
  },
- "updated": "2026-12-23",
+ "updated": "2026-12-31",
  "skills": {
   "banner-design": {
    "lang": "en",
@@ -1092,7 +1792,7 @@
   },
   "huashu-design": {
    "lang": "zh-Hans",
-   "kb": 21
+   "kb": 18
   },
   "genjutsu-paint": {
    "lang": "en",
@@ -1140,7 +1840,7 @@
   },
   "improve-animations": {
    "lang": "en",
-   "kb": 9
+   "kb": 5
   },
   "choreograph": {
    "lang": "en",
@@ -1156,23 +1856,19 @@
   },
   "gestures": {
    "lang": "en",
-   "kb": 9
+   "kb": 12
   },
   "material-3": {
    "lang": "en",
-   "kb": 31
+   "kb": 38
   },
   "animation-vocabulary": {
    "lang": "en",
-   "kb": 13
+   "kb": 14
   },
   "swiftui-pro": {
    "lang": "en",
    "kb": 6
-  },
-  "animate": {
-   "lang": "en",
-   "kb": 12
   },
   "flutter-build-responsive-layout": {
    "lang": "en",
@@ -1352,7 +2048,7 @@
   },
   "waza-ui": {
    "lang": "en",
-   "kb": 15
+   "kb": 9
   },
   "threejs-game-ui": {
    "lang": "en",
@@ -1408,19 +2104,19 @@
   },
   "kami": {
    "lang": "en",
-   "kb": 22
+   "kb": 20
   },
   "kubai-icons": {
    "lang": "zh-Hans",
-   "kb": 9
+   "kb": 12
   },
   "pixel2motion": {
    "lang": "en",
-   "kb": 28
+   "kb": 31
   },
   "archify": {
    "lang": "en",
-   "kb": 24
+   "kb": 20
   },
   "line-art-animation": {
    "lang": "en",
@@ -1492,7 +2188,7 @@
   },
   "make-demo-video": {
    "lang": "zh-Hant",
-   "kb": 53
+   "kb": 54
   },
   "ux-santoryu": {
    "lang": "zh-Hant",
@@ -1536,7 +2232,7 @@
   },
   "michelin": {
    "lang": "zh-Hant",
-   "kb": 14
+   "kb": 15
   },
   "gmap-landing-page": {
    "lang": "zh-Hant",
@@ -1556,7 +2252,7 @@
   },
   "academic-slide-style": {
    "lang": "zh-Hant",
-   "kb": 8
+   "kb": 10
   },
   "taste-skill-tw": {
    "lang": "zh-Hant",
@@ -1588,7 +2284,7 @@
   },
   "stickman-video": {
    "lang": "en",
-   "kb": 19
+   "kb": 20
   },
   "antialgorithm": {
    "lang": "en",
@@ -1660,7 +2356,7 @@
   },
   "ux-writing": {
    "lang": "en",
-   "kb": 15
+   "kb": 7
   },
   "dataviz-a11y": {
    "lang": "en",
@@ -1673,6 +2369,434 @@
   "generate-icons": {
    "lang": "en",
    "kb": 12
+  },
+  "expo-design-system": {
+   "lang": "en",
+   "kb": 19
+  },
+  "mobile-native": {
+   "lang": "en",
+   "kb": 17
+  },
+  "fix-layout-shift": {
+   "lang": "en",
+   "kb": 15
+  },
+  "react-view-transitions": {
+   "lang": "en",
+   "kb": 14
+  },
+  "better-layout": {
+   "lang": "en",
+   "kb": 9
+  },
+  "viewport-audit": {
+   "lang": "en",
+   "kb": 12
+  },
+  "better-accessibility": {
+   "lang": "en",
+   "kb": 10
+  },
+  "figma-generate-library": {
+   "lang": "en",
+   "kb": 25
+  },
+  "threejs-aaa-vfx": {
+   "lang": "en",
+   "kb": 8
+  },
+  "threejs-aaa-graphics": {
+   "lang": "en",
+   "kb": 5
+  },
+  "threejs-game-director": {
+   "lang": "en",
+   "kb": 10
+  },
+  "baoyu-comic": {
+   "lang": "en",
+   "kb": 17
+  },
+  "beat-sync-editing": {
+   "lang": "en",
+   "kb": 14
+  },
+  "motion-art-direction": {
+   "lang": "en",
+   "kb": 7
+  },
+  "shot-composition": {
+   "lang": "en",
+   "kb": 13
+  },
+  "logo-animation": {
+   "lang": "en",
+   "kb": 8
+  },
+  "kinetic-typography": {
+   "lang": "en",
+   "kb": 8
+  },
+  "color-motion": {
+   "lang": "en",
+   "kb": 12
+  },
+  "after-effects": {
+   "lang": "en",
+   "kb": 7
+  },
+  "map-animation": {
+   "lang": "en",
+   "kb": 13
+  },
+  "product-demo-video": {
+   "lang": "en",
+   "kb": 12
+  },
+  "caption-animation": {
+   "lang": "en",
+   "kb": 10
+  },
+  "lower-thirds": {
+   "lang": "en",
+   "kb": 6
+  },
+  "talking-head-b-roll": {
+   "lang": "en",
+   "kb": 10
+  },
+  "soundtrack": {
+   "lang": "en",
+   "kb": 5
+  },
+  "ascii-animation": {
+   "lang": "en",
+   "kb": 9
+  },
+  "video-delivery-specs": {
+   "lang": "en",
+   "kb": 12
+  },
+  "indie-game-art": {
+   "lang": "en",
+   "kb": 9
+  },
+  "game-art-bible": {
+   "lang": "en",
+   "kb": 25
+  },
+  "wet-pixels": {
+   "lang": "en",
+   "kb": 11
+  },
+  "game-feel": {
+   "lang": "en",
+   "kb": 11
+  },
+  "game-ui-ux": {
+   "lang": "en",
+   "kb": 11
+  },
+  "game-level-design": {
+   "lang": "en",
+   "kb": 12
+  },
+  "game-visuals": {
+   "lang": "en",
+   "kb": 5
+  },
+  "unreal-niagara": {
+   "lang": "en",
+   "kb": 9
+  },
+  "web-game-playtest": {
+   "lang": "en",
+   "kb": 5
+  },
+  "spritefx": {
+   "lang": "en",
+   "kb": 14
+  },
+  "pixelfx": {
+   "lang": "en",
+   "kb": 12
+  },
+  "maneki-vfx": {
+   "lang": "en",
+   "kb": 27
+  },
+  "unity-light-scene": {
+   "lang": "en",
+   "kb": 18
+  },
+  "godot-hud-system": {
+   "lang": "en",
+   "kb": 12
+  },
+  "unity-create-ui": {
+   "lang": "en",
+   "kb": 15
+  },
+  "blender-image-to-3d": {
+   "lang": "en",
+   "kb": 22
+  },
+  "game-vfx-review": {
+   "lang": "en",
+   "kb": 5
+  },
+  "generate2dsprite": {
+   "lang": "en",
+   "kb": 22
+  },
+  "generate2dmap": {
+   "lang": "en",
+   "kb": 16
+  },
+  "react-native-tv": {
+   "lang": "en",
+   "kb": 11
+  },
+  "roblox-ui-layout": {
+   "lang": "en",
+   "kb": 48
+  },
+  "phaser-filters": {
+   "lang": "en",
+   "kb": 16
+  },
+  "swiftui-liquid-glass": {
+   "lang": "en",
+   "kb": 16
+  },
+  "swiftui-iphone-duo": {
+   "lang": "en",
+   "kb": 16
+  },
+  "apple-hig": {
+   "lang": "en",
+   "kb": 9
+  },
+  "android-adaptive": {
+   "lang": "en",
+   "kb": 22
+  },
+  "ios-widgets": {
+   "lang": "en",
+   "kb": 26
+  },
+  "wear-compose-m3": {
+   "lang": "en",
+   "kb": 45
+  },
+  "android-xr-glasses": {
+   "lang": "en",
+   "kb": 29
+  },
+  "glance-canonical-layouts": {
+   "lang": "other",
+   "kb": 24
+  },
+  "tvos-design-guidelines": {
+   "lang": "en",
+   "kb": 19
+  },
+  "compose-visuals-footguns": {
+   "lang": "en",
+   "kb": 25
+  },
+  "windows-design": {
+   "lang": "en",
+   "kb": 11
+  },
+  "flutter-ui-essentials": {
+   "lang": "en",
+   "kb": 18
+  },
+  "macos-design-guidelines": {
+   "lang": "en",
+   "kb": 37
+  },
+  "tui-design-mock": {
+   "lang": "en",
+   "kb": 19
+  },
+  "winui-design": {
+   "lang": "en",
+   "kb": 14
+  },
+  "app-store-screenshots": {
+   "lang": "en",
+   "kb": 72
+  },
+  "extension-ui": {
+   "lang": "en",
+   "kb": 5
+  },
+  "tui-design": {
+   "lang": "en",
+   "kb": 12
+  },
+  "paywall-expert": {
+   "lang": "en",
+   "kb": 9
+  },
+  "haiming-app-monetization": {
+   "lang": "zh-Hans",
+   "kb": 9
+  },
+  "telegram-bot-ui": {
+   "lang": "en",
+   "kb": 9
+  },
+  "email-html-mjml": {
+   "lang": "en",
+   "kb": 11
+  },
+  "book-typesetting": {
+   "lang": "en",
+   "kb": 11
+  },
+  "book-maker": {
+   "lang": "zh-Hans",
+   "kb": 8
+  },
+  "email-html-qa": {
+   "lang": "en",
+   "kb": 13
+  },
+  "spotkit": {
+   "lang": "en",
+   "kb": 10
+  },
+  "print-layout": {
+   "lang": "en",
+   "kb": 8
+  },
+  "watchos-design-guidelines": {
+   "lang": "en",
+   "kb": 17
+  },
+  "diorama": {
+   "lang": "en",
+   "kb": 16
+  },
+  "live2d-from-image": {
+   "lang": "en",
+   "kb": 20
+  },
+  "visionos-design-guidelines": {
+   "lang": "en",
+   "kb": 22
+  },
+  "draw-your-font": {
+   "lang": "en",
+   "kb": 7
+  },
+  "maplibre-cartography": {
+   "lang": "en",
+   "kb": 15
+  },
+  "3d-art-director": {
+   "lang": "en",
+   "kb": 6
+  },
+  "blender-lighting-lookdev": {
+   "lang": "en",
+   "kb": 5
+  },
+  "lightroom-style": {
+   "lang": "en",
+   "kb": 10
+  },
+  "blueprint": {
+   "lang": "en",
+   "kb": 8
+  },
+  "sound-effects": {
+   "lang": "en",
+   "kb": 26
+  },
+  "ux-sound": {
+   "lang": "en",
+   "kb": 22
+  },
+  "animated-sticker-studio": {
+   "lang": "en",
+   "kb": 5
+  },
+  "line-sticker-maker": {
+   "lang": "en",
+   "kb": 11
+  },
+  "exhibition-design": {
+   "lang": "en",
+   "kb": 18
+  },
+  "mac-app-icon": {
+   "lang": "en",
+   "kb": 6
+  },
+  "icon-design": {
+   "lang": "en",
+   "kb": 3
+  },
+  "mac-design": {
+   "lang": "en",
+   "kb": 10
+  },
+  "appllama-app-design": {
+   "lang": "en",
+   "kb": 20
+  },
+  "charles-store-screenshots": {
+   "lang": "en",
+   "kb": 14
+  },
+  "email-design": {
+   "lang": "en",
+   "kb": 21
+  },
+  "react-email": {
+   "lang": "en",
+   "kb": 14
+  },
+  "scrollytelling-dataviz": {
+   "lang": "en",
+   "kb": 9
+  },
+  "hire-your-mck": {
+   "lang": "en",
+   "kb": 22
+  },
+  "native-ui-tw": {
+   "lang": "zh-Hant",
+   "kb": 7
+  },
+  "ui-microcopy": {
+   "lang": "en",
+   "kb": 10
+  },
+  "slide-deck-tw": {
+   "lang": "zh-Hant",
+   "kb": 9
+  },
+  "printable-docs-tw": {
+   "lang": "zh-Hant",
+   "kb": 11
+  },
+  "html-slide-deck-tw": {
+   "lang": "zh-Hant",
+   "kb": 13
+  },
+  "short-video-editor-tw": {
+   "lang": "en",
+   "kb": 7
+  },
+  "emil-design-eng": {
+   "lang": "en",
+   "kb": 14
   }
  }
 }
