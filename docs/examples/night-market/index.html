@@ -6,10 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>收攤帳：今天賺多少</title>
 <meta name="theme-color" content="#0B5A3B">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap">
-
+<!-- 字型來源 https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap -->
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-900.woff2" crossorigin>
+<style>
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:500;font-display:swap;src:url(font/chiron-goround-tc-500.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E26,U+4E2D,U+4E4B,U+4E5D,U+4E5F,U+4E82,U+4E86,U+4E8C,U+4E94,U+4E9B,U+4EA4,U+4EBA,U+4EC0,U+4ECA,U+4ED6,U+4EE5,U+4EF6,U+4F46,U+4F4D-4F4F,U+4F5C,U+4F86,U+4FEE,U+500B,U+504F,U+505C,U+5074,U+5099,U+50F9,U+5143,U+5148,U+514D,U+5165,U+5167,U+5169,U+516B,U+516D,U+5176,U+518D,U+51B0,U+51CC,U+51FA,U+5206-5207,U+522A,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+5305,U+5340-5341,U+5343,U+5348,U+534A,U+5361,U+539F,U+53BB,U+53EA,U+53EF,U+5403,U+540C,U+5473,U+548C,U+54C1,U+54EA,U+55AE,U+5668,U+56DB,U+56DE,U+56FA,U+5716,U+5728,U+5740,U+578B,U+584A,U+5851,U+5854,U+586B,U+58D3,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5931,U+597D,U+59CB,U+5B57-5B58,U+5B63,U+5B83,U+5B8C,U+5B9A,U+5BB6,U+5BB9,U+5BEC,U+5C0B,U+5C0F,U+5C11,U+5C31,U+5C4F,U+5C55,U+5C64,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5E33,U+5E36,U+5E38,U+5E3D,U+5E55,U+5E73-5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EAB,U+5F0F,U+5F71,U+5F7C,U+5F88,U+5F8C,U+5F97,U+5FA9,U+5FC3,U+5FC5,U+5FEB,U+614B,U+6210,U+6216,U+624B,U+624D,U+6253,U+6279,U+627E,U+628A,U+62C9,U+62DB,U+6309,U+6372,U+6389,U+6392,U+63A5,U+63DB,U+641C,U+64FA,U+6524,U+652F,U+6536,U+6539,U+653E,U+6563,U+6574,U+6578,U+6587,U+6599,U+65AF-65B0,U+65B9,U+65BC,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+6668,U+6700,U+6703,U+6708-6709,U+671F,U+672C,U+674F-6750,U+675F,U+677F,U+683C,U+6846,U+684C,U+6876,U+689D,U+695A,U+69CB,U+6A23,U+6A5F,U+6AAF,U+6B04,U+6B21,U+6B63-6B64,U+6BB5,U+6BCF,U+6BD4,U+6C7A,U+6C92,U+6C99,U+6CB9,U+6D88,U+6E05,U+6E1B,U+6E90,U+6ED1,U+6EFF,U+700F,U+7248,U+724C,U+72C0,U+73FE,U+7406,U+74E6,U+751C,U+751F,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76C6,U+76EE,U+76F4,U+770B,U+771F,U+77EE,U+78B0,U+78BA,U+793A,U+79D2,U+79DF,U+7A2E,U+7A7A,U+7A97,U+7AF9,U+7B2C,U+7B46,U+7B49,U+7B97,U+7BC4,U+7C64,U+7C73,U+7CFB,U+7D19-7D1A,U+7D30,U+7D50,U+7D71,U+7DB2,U+7DE3,U+7E2E,U+7F6E,U+8089,U+80F8,U+80FD,U+817F,U+81A0,U+81E8,U+81EA,U+81F4,U+820A,U+8272,U+82B1,U+83C7,U+842C,U+8457,U+84CB,U+865B,U+87A2,U+8840,U+884C,U+885B,U+888B,U+88AB,U+88DC-88DD,U+88E1,U+8981,U+8996,U+89BD,U+8A18,U+8A2D,U+8AAA,U+8ABF,U+8B8A,U+8C46,U+8CA8,U+8CB7,U+8CC7,U+8CE0,U+8CE3,U+8CFA,U+8D77,U+8DDF,U+8ECA,U+8FA3,U+9000,U+9019,U+9023,U+9031-9032,U+903C,U+904E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+91CD,U+91CF,U+91D1,U+9215,U+9322,U+9375,U+9577,U+9589,U+958B,U+9593,U+95DC,U+96DE,U+96F6,U+9760,U+9762,U+97FF,U+9801,U+984D,U+98DF,U+98EF,U+9918,U+9AA8,U+9AD8,U+9B5A,U+9B77,U+9B91,U+9EBC,U+9EC3,U+9ECF,U+9EDE,U+9F4A,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1D,U+FF1F,U+FF5E}
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:900;font-display:swap;src:url(font/chiron-goround-tc-900.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E26,U+4E2D,U+4E4B,U+4E5D,U+4E5F,U+4E82,U+4E86,U+4E8C,U+4E94,U+4E9B,U+4EA4,U+4EBA,U+4EC0,U+4ECA,U+4ED6,U+4EE5,U+4EF6,U+4F46,U+4F4D-4F4F,U+4F5C,U+4F86,U+4FEE,U+500B,U+504F,U+505C,U+5074,U+5099,U+50F9,U+5143,U+5148,U+514D,U+5165,U+5167,U+5169,U+516B,U+516D,U+5176,U+518D,U+51B0,U+51CC,U+51FA,U+5206-5207,U+522A,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+5305,U+5340-5341,U+5343,U+5348,U+534A,U+5361,U+539F,U+53BB,U+53EA,U+53EF,U+5403,U+540C,U+5473,U+548C,U+54C1,U+54EA,U+55AE,U+5668,U+56DB,U+56DE,U+56FA,U+5716,U+5728,U+5740,U+578B,U+584A,U+5851,U+5854,U+586B,U+58D3,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5931,U+597D,U+59CB,U+5B57-5B58,U+5B63,U+5B83,U+5B8C,U+5B9A,U+5BB6,U+5BB9,U+5BEC,U+5C0B,U+5C0F,U+5C11,U+5C31,U+5C4F,U+5C55,U+5C64,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5E33,U+5E36,U+5E38,U+5E3D,U+5E55,U+5E73-5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EAB,U+5F0F,U+5F71,U+5F7C,U+5F88,U+5F8C,U+5F97,U+5FA9,U+5FC3,U+5FC5,U+5FEB,U+614B,U+6210,U+6216,U+624B,U+624D,U+6253,U+6279,U+627E,U+628A,U+62C9,U+62DB,U+6309,U+6372,U+6389,U+6392,U+63A5,U+63DB,U+641C,U+64FA,U+6524,U+652F,U+6536,U+6539,U+653E,U+6563,U+6574,U+6578,U+6587,U+6599,U+65AF-65B0,U+65B9,U+65BC,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+6668,U+6700,U+6703,U+6708-6709,U+671F,U+672C,U+674F-6750,U+675F,U+677F,U+683C,U+6846,U+684C,U+6876,U+689D,U+695A,U+69CB,U+6A23,U+6A5F,U+6AAF,U+6B04,U+6B21,U+6B63-6B64,U+6BB5,U+6BCF,U+6BD4,U+6C7A,U+6C92,U+6C99,U+6CB9,U+6D88,U+6E05,U+6E1B,U+6E90,U+6ED1,U+6EFF,U+700F,U+7248,U+724C,U+72C0,U+73FE,U+7406,U+74E6,U+751C,U+751F,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76C6,U+76EE,U+76F4,U+770B,U+771F,U+77EE,U+78B0,U+78BA,U+793A,U+79D2,U+79DF,U+7A2E,U+7A7A,U+7A97,U+7AF9,U+7B2C,U+7B46,U+7B49,U+7B97,U+7BC4,U+7C64,U+7C73,U+7CFB,U+7D19-7D1A,U+7D30,U+7D50,U+7D71,U+7DB2,U+7DE3,U+7E2E,U+7F6E,U+8089,U+80F8,U+80FD,U+817F,U+81A0,U+81E8,U+81EA,U+81F4,U+820A,U+8272,U+82B1,U+83C7,U+842C,U+8457,U+84CB,U+865B,U+87A2,U+8840,U+884C,U+885B,U+888B,U+88AB,U+88DC-88DD,U+88E1,U+8981,U+8996,U+89BD,U+8A18,U+8A2D,U+8AAA,U+8ABF,U+8B8A,U+8C46,U+8CA8,U+8CB7,U+8CC7,U+8CE0,U+8CE3,U+8CFA,U+8D77,U+8DDF,U+8ECA,U+8FA3,U+9000,U+9019,U+9023,U+9031-9032,U+903C,U+904E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+91CD,U+91CF,U+91D1,U+9215,U+9322,U+9375,U+9577,U+9589,U+958B,U+9593,U+95DC,U+96DE,U+96F6,U+9760,U+9762,U+97FF,U+9801,U+984D,U+98DF,U+98EF,U+9918,U+9AA8,U+9AD8,U+9B5A,U+9B77,U+9B91,U+9EBC,U+9EC3,U+9ECF,U+9EDE,U+9F4A,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1D,U+FF1F,U+FF5E}
+</style>
+<!-- 字型結束 -->
 <script>
 /* ───────── 設定區：示範資料都在這裡，改數字就會跟著變 ───────── */
 const DATA = {
@@ -104,7 +108,7 @@ svg { display: block; overflow: visible; }
 /* ───────── 手機畫面 ───────── */
 .phone { height: 100dvh; }
 .screen { position: relative; height: 100%; overflow: hidden; background: var(--counter); container: screen / size; }
-.scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.scroll { will-change: scroll-position; background: var(--counter); /* 一開始就自己一層，第一次捲動才不會卡一下；底色跟外框一樣，字才會一樣清楚 */ height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
 .scroll, .sheet { scrollbar-width: none; }
 .scroll > * { flex: none; }
 .bar { display: none; }
@@ -427,9 +431,10 @@ const LOOK = {
     for (let i = 0; i < 4; i++) o += `<ellipse cx="${f1((r() - .5) * s * 1.4)}" cy="${f1((r() - .65) * s * .9)}" rx="1.5" ry=".8" fill="#D3A951"/>`;
     return o; } },
 };
-let uid = 0, lowRows = 1, lastW = 0;
+let uid = 0, lowRows = 1, lastW = 0, bare = false; // bare：只畫空盆，用來先量高度
 function pan({ look, ratio, w, h, seed, lip = 7, scale = 1, foot = 0, scraps = 0, spots = null }) {
   const r = rng(seed), L = LOOK[look], id = 'p' + (++uid), s = L.s * scale, g = L.gap * scale, all = [];
+  if (bare) return `<svg viewBox="0 0 ${w} ${h}"></svg>`;
   const x0 = lip + s * .7, x1 = w - lip - s * .7, y0 = lip + s * .6, y1 = h - lip - s * .6;
   for (let y = y0; y <= y1 + g * .4; y += g * .86) for (let x = x0; x <= x1 + g * .4; x += g) all.push([Math.min(x1, x + (r() - .5) * g * .7), Math.min(y1, y + (r() - .5) * g * .7)]);
   const want = ratio <= 0 ? scraps : Math.max(1, Math.round(all.length * ratio));
@@ -470,27 +475,30 @@ function drawMoney() {
   if (shown && cost !== was.cost) { const e = $('vSpent'); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); }
   shown = { sales: S.sales, cost, net };
 }
+const fill = (el, key, html) => { key = JSON.stringify([bare, key]); if (el._k === key) return; el._k = key; el.innerHTML = html(); }; // 內容一樣就不重畫：記一筆冰塊，不必把每盆料重新畫一次
+const wide = matchMedia('(min-width: 1000px) and (min-height: 640px)'); // 兩側的大盆只有這麼寬才看得到
 function drawStock(dropId) {
   const need = S.stock.filter(s => s.need), todo = need.filter(s => !s.bought), ok = S.stock.filter(s => !s.need);
   $('hStock').textContent = todo.length ? `明天要補 ${todo.length} 樣` : need.length ? '要補的都買齊了' : '明天不用補貨';
   const rows = [], big = $('screen').clientWidth / parseFloat(getComputedStyle($('screen')).fontSize) < 17, n = Math.ceil(need.length / (big ? 1 : 3)); let i = 0;
   for (let k = 0; k < n; k++) { const c = Math.ceil((need.length - i) / (n - k)); rows.push(need.slice(i, i += c)); }
   $('low').hidden = !need.length; lowRows = n;
-  $('low').innerHTML = rows.map(row => `<div class="row" style="--n:${row.length}">` + row.map(s => {
+  fill($('low'), [panH, $('low').clientWidth, rows], () => rows.map(row => `<div class="row" style="--n:${row.length}">` + row.map(s => {
     const w = Math.round((($('low').clientWidth || 358) - 10 * (row.length - 1)) / row.length), k = S.stock.indexOf(s), qty = s.full - s.left;
     const well = `<span class="well${dropId === k ? ' drop' : ''}">` + pan({ look: s.look, ratio: s.bought ? 1 : s.left / s.full * .85, w, h: panH, foot: 20, seed: 77 + k * 131, scraps: s.look === 'basil' ? 1 : 0 });
     if (s.bought) return `<div class="pan done"><span class="name">${s.name}</span><span class="left">補了 ${s.bought} ${s.unit}</span>${well}</span></div>`;
     return `<button class="pan" type="button" data-stock="${k}"><span class="name">${s.name}</span><span class="left">${s.left ? `剩 ${s.left} ${s.unit}` : '用完了'}</span>${well}<span class="tag">補 ${qty} ${s.unit}</span></span></button>`;
-  }).join('') + '</div>').join('');
+  }).join('') + '</div>').join(''));
   [['sideL', 0, 9], ['sideR', 2, 33]].forEach(([id, k, seed]) => { // 桌面兩側是同一批料的放大，數量跟手機裡一致
-    const s = S.stock[k]; if (s) $(id).innerHTML = pan({ look: s.look, ratio: s.bought || !s.need ? 1 : s.left / s.full, w: 310, h: 400, seed, lip: 11, scale: 1.7, spots: s.look === 'basil' && [[92, 96], [134, 132], [226, 196], [62, 268], [176, 322]] });
+    const s = S.stock[k]; if (s && wide.matches && !bare) fill($(id), s, () => pan({ look: s.look, ratio: s.bought || !s.need ? 1 : s.left / s.full, w: 310, h: 400, seed, lip: 11, scale: 1.7, spots: s.look === 'basil' && [[92, 96], [134, 132], [226, 196], [62, 268], [176, 322]] }));
     $(id).classList.toggle('drop', dropId === k);
   });
   $('enoughWrap').hidden = !ok.length;
   const all = !need.length, w = all ? 82 : 55; // 都夠賣時，小盆放大，把檯面用滿
   $('enough').classList.toggle('all', all);
-  $('enough').innerHTML = '<li class="lead">還夠賣</li>' + ok.map(s => `<li>${pan({ look: s.look, ratio: 1, w, h: all ? 92 : 44, seed: 501 + S.stock.indexOf(s) * 97, lip: all ? 5 : 3.5, scale: all ? .95 : .72 })}<span>${s.name}</span></li>`).join('');
+  fill($('enough'), [all, ok], () => '<li class="lead">還夠賣</li>' + ok.map(s => `<li>${pan({ look: s.look, ratio: 1, w, h: all ? 92 : 44, seed: 501 + S.stock.indexOf(s) * 97, lip: all ? 5 : 3.5, scale: all ? .95 : .72 })}<span>${s.name}</span></li>`).join(''));
 }
+wide.addEventListener('change', () => drawStock());
 function drawLedger() {
   $('ledgerHint').textContent = S.spent.length ? '按一筆可以改或刪' : '今天還沒花錢。按下面的黃牌，第一筆就會出現在這裡。';
   $('items').innerHTML = S.spent.map(x => `<li><button class="item" type="button" data-item="${x.id}"><span>${x.name}${x.fresh ? '<small>剛剛</small>' : ''}</span><span class="num">${money(x.amt)}</span></button></li>`).join('');
@@ -614,7 +622,8 @@ function fit() {
 }
 $('demo').hidden = !DATA.demo;
 frame(); addEventListener('resize', frame);
-drawTags(); drawMoney(); drawStock(); drawLedger(); drawDate(); setInterval(drawDate, 30000);
+drawTags(); drawMoney(); drawLedger(); drawDate(); setInterval(drawDate, 30000);
+bare = true; drawStock(); bare = false; fit(); drawStock(); // 先用空盆把高度量好，料只畫一次
 new ResizeObserver(fit).observe($('screen')); new ResizeObserver(fit).observe($('dock'));
 </script>
 <script src="../tag.js"></script>

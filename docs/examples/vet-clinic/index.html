@@ -6,8 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>今日看診</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312282b'/%3E%3Cpath d='M6 8l5 4h10l5-4v12c0 5-4 7-10 7S6 25 6 20z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap">
+<!-- 字型來源 https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap -->
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-900.woff2" crossorigin>
+<script>(s=>{const f=e=>{if(!/[^\x00-\xff]/.test(e.target.value||''))return;removeEventListener('input',f,true);for(const u of ['https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap']){const l=document.createElement('link');l.rel='stylesheet';l.href=u;s.before(l)}};addEventListener('input',f,true)})(document.currentScript)</script>
+<style>
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:500;font-display:swap;src:url(font/chiron-goround-tc-500.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3000-3002,U+3007-300F,U+4E00-4E01,U+4E03,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E45,U+4E4B,U+4E5D,U+4E86,U+4E8C,U+4E94,U+4EA4,U+4EBA,U+4ECA,U+4ED9,U+4EE3,U+4EE5,U+4EF6,U+4F38,U+4F4D,U+4F5C,U+4F60,U+4F86,U+500B,U+5019,U+5047,U+504F,U+505C,U+5074,U+5076,U+50B3,U+5143,U+5148,U+514B,U+514D,U+5167-5169,U+516B,U+516D,U+518D,U+51FA,U+5206,U+5217,U+5230,U+524D,U+525B,U+5269-526A,U+529B,U+52D5,U+5340-5341,U+5343,U+5348,U+534A,U+539F,U+53BB,U+53D6,U+53E5,U+53EA-53EB,U+53EF-53F0,U+53F3,U+5403,U+5409,U+540C-540D,U+5410,U+5433,U+5468,U+548C,U+54AC,U+54C1,U+54EA,U+5510,U+5538,U+555F,U+5668,U+56DB,U+56DE,U+570B,U+5713,U+5716,U+5728,U+5730,U+5750,U+578B,U+57FA,U+5834,U+584A,U+586B,U+58D3,U+58EB,U+5916,U+591A,U+5927,U+5929-592A,U+5976,U+597D,U+59CB,U+59D3,U+5B50,U+5B57,U+5B83,U+5B8B-5B8C,U+5B9A,U+5BB6,U+5BB9,U+5BE6,U+5BEB-5BEC,U+5BF8,U+5C0B,U+5C0F,U+5C11,U+5C16,U+5C31,U+5C3A,U+5C3E,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5E03,U+5E2B,U+5E55,U+5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EFA,U+5F0F,U+5F6D,U+5F71,U+5F80,U+5F88,U+5F8C,U+5F97,U+5F9E,U+5FC3,U+614B,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+62B1,U+62C9,U+62D4,U+62FF,U+6307,U+6309,U+6316,U+6372,U+6389,U+6392,U+63A5,U+63DB,U+641C,U+6539,U+653E,U+6574,U+6578,U+6587,U+6591,U+6599,U+65AF-65B0,U+65B9,U+65BD,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+6691,U+66F4,U+66FE,U+6700,U+6703,U+6708-6709,U+671F,U+672B-672C,U+6735,U+675C,U+675F,U+6771,U+6797,U+67E5,U+67EF,U+67F4,U+6817,U+6839,U+6846,U+689D,U+69CB,U+6A02,U+6A23,U+6A58,U+6A6B,U+6AC3,U+6B21,U+6B63,U+6B65,U+6BB5,U+6BCF,U+6BD4,U+6BDB,U+6BEF,U+6C0F,U+6C34,U+6C5F,U+6C92,U+6CD5,U+6D2A,U+6D88,U+6E2C,U+6E6F,U+6E90,U+6EAB,U+6EF4,U+6F3F,U+6F58,U+6FDF,U+700F,U+708E,U+718A,U+723E,U+7248,U+7259,U+7269,U+727D,U+72AC,U+72C0,U+72D7,U+7375,U+73FE,U+7406,U+74DC,U+7528,U+7531-7532,U+756B,U+7576,U+75AB,U+7662,U+767D-767E,U+7684,U+76AE,U+76F4,U+770B,U+771F,U+77E5,U+77ED-77EE,U+7897,U+78B0,U+78BC,U+793A,U+79D2,U+79FB,U+7A2E,U+7A31,U+7A7A,U+7A97,U+7AD9,U+7B2C,U+7B49,U+7B97,U+7BA1,U+7BC4,U+7C60,U+7C64,U+7C73,U+7C97,U+7CD5,U+7CEC,U+7D00,U+7D04,U+7D2E,U+7D30,U+7D50,U+7D66,U+7D93,U+7DDA,U+7DE3,U+7E2E,U+7E69,U+7F6E,U+7F8E,U+8033,U+8089,U+809A,U+80A5,U+80C3,U+80FD,U+8116,U+812B,U+8173,U+8178,U+819A,U+81D8,U+81EA,U+81ED,U+8272,U+829D,U+82B1,U+82D7,U+8336,U+8349,U+842C,U+8449,U+8457,U+8521,U+856D,U+864E,U+865B,U+86CB,U+87A2,U+87F2,U+8853,U+8868,U+88AB,U+88DD,U+88E1,U+896A,U+897F,U+8981,U+898B,U+8996,U+89BD,U+89D2,U+8A2D,U+8A31,U+8A3A,U+8A62,U+8A66,U+8A71,U+8AAA,U+8ACB,U+8B8A,U+8C46,U+8C93,U+8CB4,U+8CC7,U+8CD3,U+8D70,U+8D77,U+8D85,U+8DB4,U+8DDF,U+8EAB,U+8F2A,U+9019-901A,U+9023,U+9031-9032,U+903C,U+904E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90ED,U+90FD,U+912D,U+91AB,U+91CD,U+91CF,U+91D1,U+9215,U+9304,U+9418,U+9435,U+9577,U+9580,U+9589,U+958B,U+9593,U+95DC,U+963F,U+9662,U+9673,U+96BB,U+96E2,U+96F6,U+96FB,U+9760,U+9762,U+97FF,U+9801,U+982D,U+984F,U+98EF,U+9918,U+9945,U+9996,U+99AC,U+9A45,U+9AD4,U+9AD8,U+9B06,U+9B25,U+9B4F,U+9EBB,U+9EC3,U+9ED1,U+9EDE,U+9F3B,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5E}
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:900;font-display:swap;src:url(font/chiron-goround-tc-900.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3000-3002,U+3007-300F,U+4E00-4E01,U+4E03,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E45,U+4E4B,U+4E5D,U+4E86,U+4E8C,U+4E94,U+4EA4,U+4EBA,U+4ECA,U+4ED9,U+4EE3,U+4EE5,U+4EF6,U+4F38,U+4F4D,U+4F5C,U+4F60,U+4F86,U+500B,U+5019,U+5047,U+504F,U+505C,U+5074,U+5076,U+50B3,U+5143,U+5148,U+514B,U+514D,U+5167-5169,U+516B,U+516D,U+518D,U+51FA,U+5206,U+5217,U+5230,U+524D,U+525B,U+5269-526A,U+529B,U+52D5,U+5340-5341,U+5343,U+5348,U+534A,U+539F,U+53BB,U+53D6,U+53E5,U+53EA-53EB,U+53EF-53F0,U+53F3,U+5403,U+5409,U+540C-540D,U+5410,U+5433,U+5468,U+548C,U+54AC,U+54C1,U+54EA,U+5510,U+5538,U+555F,U+5668,U+56DB,U+56DE,U+570B,U+5713,U+5716,U+5728,U+5730,U+5750,U+578B,U+57FA,U+5834,U+584A,U+586B,U+58D3,U+58EB,U+5916,U+591A,U+5927,U+5929-592A,U+5976,U+597D,U+59CB,U+59D3,U+5B50,U+5B57,U+5B83,U+5B8B-5B8C,U+5B9A,U+5BB6,U+5BB9,U+5BE6,U+5BEB-5BEC,U+5BF8,U+5C0B,U+5C0F,U+5C11,U+5C16,U+5C31,U+5C3A,U+5C3E,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5E03,U+5E2B,U+5E55,U+5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EFA,U+5F0F,U+5F6D,U+5F71,U+5F80,U+5F88,U+5F8C,U+5F97,U+5F9E,U+5FC3,U+614B,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+62B1,U+62C9,U+62D4,U+62FF,U+6307,U+6309,U+6316,U+6372,U+6389,U+6392,U+63A5,U+63DB,U+641C,U+6539,U+653E,U+6574,U+6578,U+6587,U+6591,U+6599,U+65AF-65B0,U+65B9,U+65BD,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+6691,U+66F4,U+66FE,U+6700,U+6703,U+6708-6709,U+671F,U+672B-672C,U+6735,U+675C,U+675F,U+6771,U+6797,U+67E5,U+67EF,U+67F4,U+6817,U+6839,U+6846,U+689D,U+69CB,U+6A02,U+6A23,U+6A58,U+6A6B,U+6AC3,U+6B21,U+6B63,U+6B65,U+6BB5,U+6BCF,U+6BD4,U+6BDB,U+6BEF,U+6C0F,U+6C34,U+6C5F,U+6C92,U+6CD5,U+6D2A,U+6D88,U+6E2C,U+6E6F,U+6E90,U+6EAB,U+6EF4,U+6F3F,U+6F58,U+6FDF,U+700F,U+708E,U+718A,U+723E,U+7248,U+7259,U+7269,U+727D,U+72AC,U+72C0,U+72D7,U+7375,U+73FE,U+7406,U+74DC,U+7528,U+7531-7532,U+756B,U+7576,U+75AB,U+7662,U+767D-767E,U+7684,U+76AE,U+76F4,U+770B,U+771F,U+77E5,U+77ED-77EE,U+7897,U+78B0,U+78BC,U+793A,U+79D2,U+79FB,U+7A2E,U+7A31,U+7A7A,U+7A97,U+7AD9,U+7B2C,U+7B49,U+7B97,U+7BA1,U+7BC4,U+7C60,U+7C64,U+7C73,U+7C97,U+7CD5,U+7CEC,U+7D00,U+7D04,U+7D2E,U+7D30,U+7D50,U+7D66,U+7D93,U+7DDA,U+7DE3,U+7E2E,U+7E69,U+7F6E,U+7F8E,U+8033,U+8089,U+809A,U+80A5,U+80C3,U+80FD,U+8116,U+812B,U+8173,U+8178,U+819A,U+81D8,U+81EA,U+81ED,U+8272,U+829D,U+82B1,U+82D7,U+8336,U+8349,U+842C,U+8449,U+8457,U+8521,U+856D,U+864E,U+865B,U+86CB,U+87A2,U+87F2,U+8853,U+8868,U+88AB,U+88DD,U+88E1,U+896A,U+897F,U+8981,U+898B,U+8996,U+89BD,U+89D2,U+8A2D,U+8A31,U+8A3A,U+8A62,U+8A66,U+8A71,U+8AAA,U+8ACB,U+8B8A,U+8C46,U+8C93,U+8CB4,U+8CC7,U+8CD3,U+8D70,U+8D77,U+8D85,U+8DB4,U+8DDF,U+8EAB,U+8F2A,U+9019-901A,U+9023,U+9031-9032,U+903C,U+904E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90ED,U+90FD,U+912D,U+91AB,U+91CD,U+91CF,U+91D1,U+9215,U+9304,U+9418,U+9435,U+9577,U+9580,U+9589,U+958B,U+9593,U+95DC,U+963F,U+9662,U+9673,U+96BB,U+96E2,U+96F6,U+96FB,U+9760,U+9762,U+97FF,U+9801,U+982D,U+984F,U+98EF,U+9918,U+9945,U+9996,U+99AC,U+9A45,U+9AD4,U+9AD8,U+9B06,U+9B25,U+9B4F,U+9EBB,U+9EC3,U+9ED1,U+9EDE,U+9F3B,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5E}
+</style>
+<!-- 字型結束 -->
 <script>
 /* ───────── 設定區：上線前改這裡 ───────── */
 const CFG = {
@@ -384,7 +391,7 @@ const q = new URLSearchParams(location.search), calm = matchMedia('(prefers-redu
 let shift = 0; // ?now=23:58 可以假裝現在是幾點，測試用
 if (/^\d\d?:\d\d$/.test(q.get('now') || '')) { const d = new Date(), [h, m] = q.get('now').split(':'); d.setHours(h, m, 0, 0); shift = d - Date.now(); }
 const now = () => Date.now() + shift, mins = t => Math.max(0, Math.floor((now() - t) / MIN));
-const hm = t => new Date(t).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+const clockFmt = new Intl.DateTimeFormat('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false }), hm = t => clockFmt.format(t); // 只建一次，每次重建很慢
 const full = p => p.sur + p.name, OTHER = { 狗: '貓', 貓: '狗' };
 
 let roomScale = 1.5, pets = [], events = [], said = '', find = '', lastPress = 0;
@@ -478,11 +485,16 @@ function standing(p, len, s, flip, word = true) { // 會咬人三個字寫在身
 const BASE = { 狗: 120, 貓: 106 };
 const flipOf = sp => (sp === '狗') !== (CFG.dogSide === 'left');
 
+let box = null; // 版面尺寸：每次更新畫面前一次量完，中間不再邊寫邊量
+function measure() {
+  const vw = innerWidth, fixed = getComputedStyle(document.body).overflowY === 'hidden';
+  box = { vw, fixed, midH: fixed ? $('#mid').clientHeight : 0, laneH: fixed ? $('#left').clientHeight - 44 : 0, laneW: $('#left').clientWidth, insideW: vw > 900 ? $('#inside').clientWidth : 0 };
+}
 function sides() {
   const L = CFG.dogSide === 'left' ? '狗' : '貓', nL = queue('狗').length, nC = queue('貓').length;
-  const box = $('#left'), laneH = box.clientHeight - 44, fixed = getComputedStyle(document.body).overflowY === 'hidden';
-  const most = Math.max(nL, nC, 1), row = fixed ? Math.min(112, Math.max(46, Math.floor((laneH - 2) / Math.max(most, 4)))) : innerWidth <= 560 ? 116 : 88;
-  const tight = row < 66, name = tight ? 96 : 132, w = (innerWidth <= 560 ? box.clientWidth : box.clientWidth - name - 84 - 24) - (tight ? 56 : 0);
+  const { vw, fixed, laneH, laneW } = box;
+  const most = Math.max(nL, nC, 1), row = fixed ? Math.min(112, Math.max(46, Math.floor((laneH - 2) / Math.max(most, 4)))) : vw <= 560 ? 116 : 88;
+  const tight = row < 66, name = tight ? 96 : 132, w = (vw <= 560 ? laneW : laneW - name - 84 - 24) - (tight ? 56 : 0);
   const s = tight ? .6 : Math.min(1.3, Math.max(.9, (row - 20) / 64), w * .5 / 120);
   const longest = Math.max(0, ...inState('wait').map(p => mins(p.since))), span = Math.max(60, Math.ceil(longest / 30) * 30);
   const k = (w - 120 * s - 6) / span;
@@ -501,8 +513,8 @@ function sides() {
 }
 function rooms() {
   const heads = ['狗', '貓'].map(sp => queue(sp)[0]).filter(Boolean).sort((a, b) => a.since - b.since); let empty = 0;
-  const busy = inState('room').length, n = CFG.rooms.length, one = ($('#mid').clientHeight - 44 - 16 * (n - 1)) / n, fixed = getComputedStyle(document.body).overflowY === 'hidden', slim = fixed && one < 186; // 三間以上每間變矮，改用橫的排法
-  const s = innerWidth <= 560 ? 1.4 : slim ? 1.05 : fixed ? Math.min(1.95, Math.max(1.4, (one - 116) / 64)) : 1.5;
+  const busy = inState('room').length, n = CFG.rooms.length, { vw, fixed } = box, one = (box.midH - 44 - 16 * (n - 1)) / n, slim = fixed && one < 186; // 三間以上每間變矮，改用橫的排法
+  const s = vw <= 560 ? 1.4 : slim ? 1.05 : fixed ? Math.min(1.95, Math.max(1.4, (one - 116) / 64)) : 1.5;
   roomScale = s;
   put('#mid', `<header><h2>現在輪到</h2><p>${busy === n ? '診間都在看' : `空 ${n - busy} 間`}</p></header><div class="${cls('rooms', slim && 'slim')}">${CFG.rooms.map((room, i) => {
     const p = pets.find(x => x.at === 'room' && x.room === i);
@@ -535,8 +547,8 @@ const knifeScene = p => {
     <path d="M0 ${f} H204" stroke="var(--ink)" stroke-width="5"/>`);
 };
 function inside() {
-  const D = inState('drip').sort((a, b) => (a.until ?? 9e15) - (b.until ?? 9e15)), O = inState('surgery'), n = Math.max(1, D.length) + Math.max(1, O.length), cw = ($('#inside').clientWidth - 24 - 12 * (n - 2)) / n;
-  careScale = innerWidth <= 900 ? 1 : Math.min(1, Math.max(.7, cw / 206));
+  const D = inState('drip').sort((a, b) => (a.until ?? 9e15) - (b.until ?? 9e15)), O = inState('surgery'), n = Math.max(1, D.length) + Math.max(1, O.length), cw = (box.insideW - 24 - 12 * (n - 2)) / n;
+  careScale = box.vw <= 900 ? 1 : Math.min(1, Math.max(.7, cw / 206));
   const drip = p => { const done = p.until && p.until <= now(); return `<article class="${cls('care', p.bite && 'bites', mark(p))}" data-id="${p.id}">${dripScene(p)}<div class="txt"><h3 class="${cls('nm', full(p).length > 3 && careScale < .85 && 'slim')}">${nm(p)}</h3>${p.bite ? '<span class="vh">會咬人</span>' : ''}
     ${p.until ? done ? `<p class="left"><b>打完了</b></p><p>${hm(p.until)}，等醫師看</p>` : `<p class="left"><small>剩</small> ${left(p)} <small>分</small></p><p>約 ${hm(p.until)} 打完</p>`
       : `<p class="left">${mins(p.since)} <small>分</small></p><p>要打幾分鐘？</p><div class="ask">${[30, 60, 120].map(n => B('est', p, n, '', n)).join('')}</div>`}</div>
@@ -548,7 +560,7 @@ function inside() {
     <section style="flex:${Math.max(1, O.length)} 1 0"><header><h2>手術中</h2>${O.length ? `<p>${O.length} 隻</p>` : ''}</header><div class="rail">${O.map(op).join('') || '<p class="none">現在沒有</p>'}</div></section>`);
 }
 function ready() {
-  const todo = toCall(), ok = inState('ready').filter(told), n = todo.length + ok.length, mini = innerWidth > 900 && n > 4, small = n === 4;
+  const todo = toCall(), ok = inState('ready').filter(told), n = todo.length + ok.length, mini = box.vw > 900 && n > 4, small = n === 4;
   const line = p => { const s = p.at === 'ready' && told(p), c = lastCall(p), o = Pets.sit(p.sp, 'currentColor', 'var(--here)', p.bite ? 'bite' : '', p.from === 'surgery' ? '#fff' : null, p.from === 'drip' ? 'var(--fluid)' : null), k = mini ? .56 : small ? .78 : s ? .9 : 1;
     const misses = p.calls.filter(x => !x.ok).length;
     return `<li class="${cls('home', p.bite && 'bites', mark(p))}" data-id="${p.id}"><div class="sit pet">${svg(o, k)}</div>
@@ -561,7 +573,7 @@ function ready() {
 const undoBtn = e => latest(e.pet) === e ? `<button type="button" data-do="undo" data-id="${e.pet}" data-key="undo-${e.id}">改回來<span class="vh">，${esc(full(pets.find(p => p.id === e.pet)))} ${esc(e.text)}</span></button>` : '';
 function foot() {
   const gone = pets.filter(p => p.at === 'gone').length;
-  put('#recent', events.filter(e => latest(e.pet) === e).slice(0, innerWidth > 1800 ? 4 : 3).map(e => `<li><time>${hm(e.t)}</time><b>${esc(full(pets.find(p => p.id === e.pet)))}</b><span>${esc(e.text)}</span>${undoBtn(e)}</li>`).join(''));
+  put('#recent', events.filter(e => latest(e.pet) === e).slice(0, box.vw > 1800 ? 4 : 3).map(e => `<li><time>${hm(e.t)}</time><b>${esc(full(pets.find(p => p.id === e.pet)))}</b><span>${esc(e.text)}</span>${undoBtn(e)}</li>`).join(''));
   put('#say', said || '剛才按的'); put('#gone', `今天已離開 ${gone} 隻`);
   if ($('#all').open) put('#allList', events.map(e => { const p = pets.find(x => x.id === e.pet); return `<li><time>${hm(e.t)}</time><b>${esc(full(p))}</b><span>${esc(e.text)}</span>${undoBtn(e) || '<span></span>'}</li>`; }).join(''));
 }
@@ -578,7 +590,7 @@ function put(sel, html) { if (last[sel] === html) return; last[sel] = html; $(se
 let held = false;
 function render() {
   const key = document.activeElement?.dataset?.key;
-  head(); rooms(); sides(); inside(); ready(); foot();
+  measure(); head(); rooms(); sides(); inside(); ready(); foot();
   if (key && document.activeElement?.dataset?.key !== key) (document.querySelector(`[data-key="${CSS.escape(key)}"]`) || $('#all[open] #allList button, #recent button'))?.focus({ preventScroll: true });
 }
 

@@ -40,9 +40,16 @@ window.SHOP = {
 <meta property="og:title" content="傘先別丟，換一支骨 80 元">
 <meta property="og:description" content="阿滿修傘，台南東菜市場裡面，早上 7 點到 11 點，星期一休息。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D5068'/%3E%3Cg fill='none' stroke-width='6.5' stroke-linecap='round'%3E%3Cpath stroke='%23F7FAF9' d='M32 12C21 13 11 20 8 34M32 13v34c0 9-11 9-11 1'/%3E%3Cpath stroke='%23FFC524' d='M32 12c11 1 21 8 24 22'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;900&display=swap">
+<script>/* 先排好第一個畫面，底下的段落等開好再排（見最後一段程式）。從書籤的 #段落 進來、或重新整理時不用 */
+if (!location.hash && (performance.getEntriesByType('navigation')[0] || {}).type === 'navigate') document.documentElement.classList.add('soon');</script>
+<!-- 字型來源 https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;900&display=swap -->
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-900.woff2" crossorigin>
+<style>
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:400;font-display:swap;src:url(font/chiron-goround-tc-400.woff2) format('woff2');unicode-range:U+20-7E,U+A0,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E1F,U+4E2D,U+4E3B,U+4E45,U+4E4B,U+4E5D,U+4E5F,U+4E86,U+4E8C,U+4E94,U+4EA4,U+4EAB,U+4EBA,U+4EC0,U+4ECA,U+4ED6,U+4EE5,U+4EF6,U+4F11,U+4F4D,U+4F5C,U+4F86,U+4F8B,U+4F9D,U+4FEE,U+500B,U+5019,U+504F,U+505A,U+505C,U+5098,U+50CF,U+50F9,U+5143,U+5148,U+514D,U+5165,U+5168-5169,U+516B,U+516D,U+5176,U+518D,U+51FA,U+5206,U+5217,U+5225,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+52E2,U+5340-5341,U+5343,U+5348,U+534A,U+5357,U+53BB,U+53CB,U+53CD,U+53E3,U+53EA,U+53EF-53F0,U+53F3,U+540A,U+540C,U+548C,U+54C1,U+54EA,U+554F,U+5668,U+56DB,U+56DE,U+5716,U+5728,U+5730,U+573E,U+5740,U+5783,U+578B,U+5834,U+586B,U+58D3,U+58DE,U+5916,U+591A,U+5927,U+5929,U+594F,U+597D,U+59CB,U+59FF,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5B9A,U+5BB6,U+5BC6,U+5BEC,U+5BF8,U+5C0B,U+5C0E-5C0F,U+5C11,U+5C31,U+5C3A,U+5C4F,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5DF7,U+5E02-5E03,U+5E36,U+5E38,U+5E55,U+5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5F0F,U+5F15,U+5F71,U+5F80,U+5F88,U+5F8C,U+5F97,U+5F9E,U+5FC3,U+5FC5,U+606F,U+60F3,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+628A,U+62AC,U+62C6,U+62FF,U+6307,U+6309,U+6372,U+6389,U+6392,U+63A7-63A8,U+63DB,U+641C,U+6490,U+6524,U+652F,U+6536,U+6539,U+653E,U+6574,U+6578,U+6587,U+6599,U+65B0,U+65B7,U+65B9,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642-6643,U+665A,U+66F4,U+66F8,U+6700,U+6703,U+6708-6709,U+671F,U+675F,U+6771,U+67D0,U+67E5,U+683C,U+6876,U+689D,U+69CB,U+6A19,U+6A23,U+6A5F,U+6A94,U+6AA2,U+6B21,U+6B62,U+6B64,U+6B6A,U+6BB5,U+6BCF,U+6C92,U+6DCB,U+6E05,U+6E2C,U+6E90,U+6E96,U+6EFF,U+700F,U+7063,U+70BA,U+7167,U+7247-7248,U+724C,U+7387,U+73FE,U+7406,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76EE,U+76F4,U+770B,U+771F,U+7834,U+78B0,U+78BA,U+793A,U+79D2,U+7A0B,U+7A7A,U+7AD9,U+7B26,U+7B2C,U+7B49,U+7B97,U+7BC0,U+7BC4,U+7C64,U+7D04,U+7D30,U+7D50,U+7D66,U+7D93,U+7DB2,U+7DDA,U+7DE3,U+7E2E,U+7E69,U+7F6E,U+80FD,U+81C9,U+81E8,U+81EA,U+820A,U+822A,U+8272,U+82B1,U+83DC,U+842C,U+843D,U+8457,U+8655,U+865B,U+865F,U+87A2,U+884C,U+88AB,U+88DD,U+88E1,U+897F,U+8981,U+898B,U+89BD,U+89E3,U+8A18,U+8A2D,U+8A3B,U+8A66,U+8A71,U+8A8D,U+8AAA,U+8B8A,U+8B93,U+8CC7,U+8D70,U+8D77,U+8D81,U+8DDF,U+8DEF,U+8DF3,U+8F15,U+8F38,U+8F49,U+9019,U+9031-9032,U+903C,U+904E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+91CD,U+91CF,U+9215,U+9322,U+9577,U+9580,U+958B,U+9593,U+963F,U+96A8,U+96E8,U+96F6,U+96FB,U+9752,U+9760,U+9762,U+97FF,U+9801,U+9805,U+982D,U+984C,U+985E,U+986F,U+98FE,U+9918,U+9996,U+99AC,U+99D0,U+9AA8,U+9AD8,U+9EBC,U+9EDE,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5C,U+FF5E}
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:900;font-display:swap;src:url(font/chiron-goround-tc-900.woff2) format('woff2');unicode-range:U+20-7E,U+A0,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E1F,U+4E2D,U+4E3B,U+4E45,U+4E4B,U+4E5D,U+4E5F,U+4E86,U+4E8C,U+4E94,U+4EA4,U+4EAB,U+4EBA,U+4EC0,U+4ECA,U+4ED6,U+4EE5,U+4EF6,U+4F11,U+4F4D,U+4F5C,U+4F86,U+4F8B,U+4F9D,U+4FEE,U+500B,U+5019,U+504F,U+505A,U+505C,U+5098,U+50CF,U+50F9,U+5143,U+5148,U+514D,U+5165,U+5168-5169,U+516B,U+516D,U+5176,U+518D,U+51FA,U+5206,U+5217,U+5225,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+52E2,U+5340-5341,U+5343,U+5348,U+534A,U+5357,U+53BB,U+53CB,U+53CD,U+53E3,U+53EA,U+53EF-53F0,U+53F3,U+540A,U+540C,U+548C,U+54C1,U+54EA,U+554F,U+5668,U+56DB,U+56DE,U+5716,U+5728,U+5730,U+573E,U+5740,U+5783,U+578B,U+5834,U+586B,U+58D3,U+58DE,U+5916,U+591A,U+5927,U+5929,U+594F,U+597D,U+59CB,U+59FF,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5B9A,U+5BB6,U+5BC6,U+5BEC,U+5BF8,U+5C0B,U+5C0E-5C0F,U+5C11,U+5C31,U+5C3A,U+5C4F,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5DF7,U+5E02-5E03,U+5E36,U+5E38,U+5E55,U+5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5F0F,U+5F15,U+5F71,U+5F80,U+5F88,U+5F8C,U+5F97,U+5F9E,U+5FC3,U+5FC5,U+606F,U+60F3,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+628A,U+62AC,U+62C6,U+62FF,U+6307,U+6309,U+6372,U+6389,U+6392,U+63A7-63A8,U+63DB,U+641C,U+6490,U+6524,U+652F,U+6536,U+6539,U+653E,U+6574,U+6578,U+6587,U+6599,U+65B0,U+65B7,U+65B9,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642-6643,U+665A,U+66F4,U+66F8,U+6700,U+6703,U+6708-6709,U+671F,U+675F,U+6771,U+67D0,U+67E5,U+683C,U+6876,U+689D,U+69CB,U+6A19,U+6A23,U+6A5F,U+6A94,U+6AA2,U+6B21,U+6B62,U+6B64,U+6B6A,U+6BB5,U+6BCF,U+6C92,U+6DCB,U+6E05,U+6E2C,U+6E90,U+6E96,U+6EFF,U+700F,U+7063,U+70BA,U+7167,U+7247-7248,U+724C,U+7387,U+73FE,U+7406,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76EE,U+76F4,U+770B,U+771F,U+7834,U+78B0,U+78BA,U+793A,U+79D2,U+7A0B,U+7A7A,U+7AD9,U+7B26,U+7B2C,U+7B49,U+7B97,U+7BC0,U+7BC4,U+7C64,U+7D04,U+7D30,U+7D50,U+7D66,U+7D93,U+7DB2,U+7DDA,U+7DE3,U+7E2E,U+7E69,U+7F6E,U+80FD,U+81C9,U+81E8,U+81EA,U+820A,U+822A,U+8272,U+82B1,U+83DC,U+842C,U+843D,U+8457,U+8655,U+865B,U+865F,U+87A2,U+884C,U+88AB,U+88DD,U+88E1,U+897F,U+8981,U+898B,U+89BD,U+89E3,U+8A18,U+8A2D,U+8A3B,U+8A66,U+8A71,U+8A8D,U+8AAA,U+8B8A,U+8B93,U+8CC7,U+8D70,U+8D77,U+8D81,U+8DDF,U+8DEF,U+8DF3,U+8F15,U+8F38,U+8F49,U+9019,U+9031-9032,U+903C,U+904E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+91CD,U+91CF,U+9215,U+9322,U+9577,U+9580,U+958B,U+9593,U+963F,U+96A8,U+96E8,U+96F6,U+96FB,U+9752,U+9760,U+9762,U+97FF,U+9801,U+9805,U+982D,U+984C,U+985E,U+986F,U+98FE,U+9918,U+9996,U+99AC,U+99D0,U+9AA8,U+9AD8,U+9EBC,U+9EDE,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5C,U+FF5E}
+</style>
+<!-- 字型結束 -->
 <style>
 :root{
   --storm:#1D5068; --rain:#5B8EA2; --mist:#C6DBE1; --paper:#E9F0F0; --ink:#10242F; --white:#F7FAF9; --yellow:#FFC524;
@@ -180,6 +187,8 @@ main{background:var(--paper)}
 .more a{display:inline-flex;align-items:center;min-height:44px;font-weight:900;text-underline-offset:5px}
 .where .btn{margin-top:24px;width:100%}
 @media (min-width:640px){.where .btn{width:auto}}
+
+.soon .count,.soon .parts,.soon .where{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
 /* 手機底部常駐 */
 .bar{position:fixed;inset:auto 0 0;z-index:9;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .25s var(--ease-enter),visibility 0s .25s}
@@ -380,13 +389,15 @@ apart.innerHTML = '<defs>'
   + cloths.map((f, i) => { const a = i * 45, p = at(a - 22.5, 268), q = at(a + 22.5, 268), m = at(a, 214), p2 = at(a - 20.6, 252), q2 = at(a + 20.6, 252), m2 = at(a, 203); return `<g data-a="${a}" data-r="${[2, -3, 1, 3, -2, 2, -1, -3][i]}"><path fill="${f}" d="M${Q} ${Q}L${p}Q${m} ${q}Z"/><path d="M${p2}Q${m2} ${q2}" fill="none" stroke="#FFC524" stroke-width="2.500" stroke-dasharray="7 6"/></g>`; }).join('')
   + cloths.map((_, i) => { const a = i * 45 - 67.5, b = at(a, 40), z = at(a, 266), j = at(a, 132); return i === 1 ? '' : `<g data-a="${a}" data-r="0"><path d="M${b}L${z}" stroke="#10242F" stroke-width="15" stroke-linecap="round"/><circle cx="${j[0]}" cy="${j[1]}" r="4" fill="#FFC524"/><circle cx="${z[0]}" cy="${z[1]}" r="12" fill="#10242F"/></g>`; }).join('')
   + `<circle cx="${Q}" cy="${Q}" r="38" fill="#10242F"/><circle cx="${Q}" cy="${Q}" r="22" fill="none" stroke="#FFC524" stroke-width="6"/><circle cx="${Q}" cy="${Q}" r="9" fill="#FFC524"/>`;
-const bits = $$('g[data-a]', apart);
+const bits = $$('g[data-a]', apart).map(g => ({ g, c: Math.cos(g.dataset.a * Math.PI / 180), s: Math.sin(g.dataset.a * Math.PI / 180), k: +g.dataset.r, o: at(+g.dataset.a, 160).join(' ') }));
+let pulled = -1, below = document.documentElement.classList.contains('soon'); // below：剛開好、人還在最上面，不用量
 function pull() {
-  const q = apart.getBoundingClientRect(), p = calm.matches || q.top > innerHeight ? 1 : clamp((innerHeight - q.top - q.height * .15) / (innerHeight * .55)), e = p * p * (3 - 2 * p), d = mix(0, 74, e);
-  bits.forEach(g => { const a = g.dataset.a * Math.PI / 180, k = +g.dataset.r, [x, y] = at(+g.dataset.a, 160); g.setAttribute('transform', `translate(${(d * Math.cos(a)).toFixed(1)} ${(d * Math.sin(a)).toFixed(1)}) rotate(${(k * e).toFixed(2)} ${x} ${y})`); });
+  const q = below ? null : apart.getBoundingClientRect(), p = calm.matches || below || q.top > innerHeight ? 1 : clamp((innerHeight - q.top - q.height * .15) / (innerHeight * .55)), e = p * p * (3 - 2 * p), d = mix(0, 74, e);
+  if (e === pulled) return; pulled = e;
+  bits.forEach(b => b.g.setAttribute('transform', `translate(${(d * b.c).toFixed(1)} ${(d * b.s).toFixed(1)}) rotate(${(b.k * e).toFixed(2)} ${b.o})`));
 }
 let due = 0; const later = () => { if (!due) due = requestAnimationFrame(() => { due = 0; pull(); }); };
-addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); pull();
+addEventListener('scroll', () => { below = false; later(); }, { passive: true }); addEventListener('resize', later); pull();
 
 /* ---------- 手機底部常駐：過了首屏出現，到地點段收起來 ---------- */
 const bar = $('#bar'), vis = new Map(), io = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); bar.classList.toggle('show', !vis.get($('.facts .btn')) && !vis.get($('.count .btn')) && !vis.get($('.where .btn')) && scrollY > 200); });
@@ -397,43 +408,54 @@ const hero = $('.hero'), svg = $('#glyph svg'), umb = $('#umb'), old = $('#old')
 const BX = 748.75, BY = 155;
 const outBack = x => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2, out = x => 1 - (1 - x) ** 3;
 const turn = (pts, r, dx, dy) => { const c = Math.cos(r * Math.PI / 180), s = Math.sin(r * Math.PI / 180); return pts.map(([x, y]) => [BX + (x - BX) * c - (y - BY) * s + dx, BY + (x - BX) * s + (y - BY) * c + dy]); };
-let t = 0, goal = 0, wet = 0, sway = 0;
+let t = 0, goal = 0, wet = 0, sway = 0, G = 0; // G：大字的寬度，量一次記著，不要每格去量版面
+const man4 = t => { const h = seg(t, .52, .96), e = h < 1 ? h : 1, hop = Math.abs(Math.sin(e * Math.PI * 2)) * (e < .5 ? 90 : 46) * (e < 1 ? 1 : 0); return { x: mix(655, 310, e), y: mix(268, 185, out(e)) - hop, r: mix(9, 0, e) - Math.sin(e * Math.PI * 2) * 9 }; };
 const newPose = t => { const e = outBack(seg(t, .2, .5)); return { on: t > .2, x: mix(330, 0, e), y: mix(-210, 0, e), r: mix(48, 0, e) }; };
 const oldPose = t => { const f = seg(t, 0, .32); return { x: 24 + 30 * f, y: 38 + 900 * f * f, r: 40 + 60 * f }; };
 const tip = p => turn([[930, 390]], p.r, p.x, p.y)[0], string = $('#string'), teeth = $('.tooth', umb);
 function pose() {
-  const f = seg(t, 0, .32), n = newPose(t), h = seg(t, .52, .96);
+  const f = seg(t, 0, .32), n = newPose(t);
   const o = oldPose(t); old.setAttribute('transform', `translate(${o.x} ${o.y}) rotate(${o.r} ${BX} ${BY})`);
   old.style.visibility = f >= 1 ? 'hidden' : '';
   neu.style.visibility = n.on ? '' : 'hidden';
   neu.setAttribute('transform', `translate(${n.x} ${n.y}) rotate(${n.r} ${BX} ${BY})`);
   const k = seg(t, .48, .8), hit = k > 0 && k < 1 ? Math.sin(k * Math.PI * 3) * (1 - k) * .022 : 0;
   umb.setAttribute('transform', `translate(500 800) scale(${1 + hit} ${1 - hit}) translate(-500 -800)`);
-  const e = h < 1 ? h : 1, hop = Math.abs(Math.sin(e * Math.PI * 2)) * (e < .5 ? 90 : 46) * (e < 1 ? 1 : 0);
-  p4.setAttribute('transform', `translate(${mix(655, 310, e)} ${mix(268, 185, out(e)) - hop}) rotate(${mix(9, 0, e) - Math.sin(e * Math.PI * 2) * 9} 355 322)`);
-  const done = t > .5; teeth.style.visibility = done ? 'hidden' : '';
-  tagT.textContent = done ? '換好了' : '換這支';
-  const [ax, ay] = tip(oldPose(0)), [zx, zy] = tip(newPose(1)), m = seg(t, .12, .5), g = 1 - (1 - m) ** 3, w = seg(t, .12, .9), sw = Math.sin(w * Math.PI * 4) * 12 * (1 - w) + Math.sin(sway * 2.6) * 3 * clamp(wet / 2), tx = mix(ax, zx, g) - sw * 2, s = svg.getBoundingClientRect().width / 1120;
+  const p = man4(t); p4.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${p.r} 355 322)`);
+  const done = t > .5, say = done ? '換好了' : '換這支'; teeth.style.visibility = done ? 'hidden' : '';
+  if (tagT.textContent !== say) tagT.textContent = say;
+  hang();
+}
+const [ax, ay] = tip(oldPose(0)), [zx, zy] = tip(newPose(1));
+function hang() { // 吊繩和吊牌：下雨時一直輕輕晃
+  const m = seg(t, .12, .5), g = 1 - (1 - m) ** 3, w = seg(t, .12, .9), sw = Math.sin(w * Math.PI * 4) * 12 * (1 - w) + Math.sin(sway * 2.6) * 3 * clamp(wet / 2), tx = mix(ax, zx, g) - sw * 2;
   string.setAttribute('d', `M${mix(ax, zx, g)} ${mix(ay, zy, g)}L${tx} 648`);
-  tag.style.left = tx / 11.2 + '%'; tag.style.transform = `translateX(-50%) rotate(${sw}deg)`;
+  tag.style.transform = `translateX(calc(-50% + ${(tx - 700) / 1120 * G}px)) rotate(${sw}deg)`; // CSS 的 left 是 62.5%，也就是 700/1120
 }
 
 /* ---------- 雨：落到傘面、標題、淋雨的人頭上就停 ---------- */
 const cv = $('#rain'), cx = cv.getContext('2d');
-let W = 0, H = 0, D = 1, cols = [], roof = [], seed = 7, last = 0, raf = 0, seen = true;
+let W = 0, H = 0, D = 1, cols = [], roof = [], still = [], box = null, roofT = -1, seed = 7, last = 0, hung = 0, raf = 0, seen = true;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const bez = (p, n = 22) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [0, 1].map(k => v * v * v * p[0][k] + 3 * v * v * u * p[1][k] + 3 * v * u * u * p[2][k] + u * u * u * p[3][k]); });
 const L = bez([[500, 70], [330, 80], [150, 180], [70, 390]]), R1 = bez([[500, 70], [585, 75], [672.5, 102.5], [748.75, 155]]), R2 = bez([[748.75, 155], [825, 207.5], [890, 285], [930, 390]]);
-function shelter() {
-  const b = hero.getBoundingClientRect(), g = svg.getBoundingClientRect(), s = g.width / 1120, ox = g.left - b.left, oy = g.top - b.top;
-  roof = cols.map(() => H + 60);
-  const block = (pts, half) => { const q = pts.map(([x, y]) => [ox + x * s, oy + (y - half) * s]), pad = half * s * .8;
-    cols.forEach((c, i) => { for (let k = 0; k < q.length - 1; k++) { const [a, d] = q[k][0] < q[k + 1][0] ? [q[k], q[k + 1]] : [q[k + 1], q[k]]; if (c.x < a[0] - pad || c.x > d[0] + pad) continue; const u = clamp((c.x - a[0]) / ((d[0] - a[0]) || 1)); roof[i] = Math.min(roof[i], mix(a[1], d[1], u)); } }); };
-  block(L, 34); block(R1, 34);
-  const f = seg(t, 0, .32); const o = oldPose(t); if (f < 1) block(turn(R2, o.r, o.x, o.y), 34);
-  const n = newPose(t); if (n.on) block(turn(R2, n.r, n.x, n.y), 34);
-  const m = p4.getBoundingClientRect(); cols.forEach((c, i) => { if (c.x > m.left - b.left && c.x < m.right - b.left) roof[i] = Math.min(roof[i], m.top - b.top + 6 * s + Math.abs(c.x - (m.left + m.right) / 2 + b.left) * .9); });
-  for (const e of $$('.say .k, .facts dd .k, .facts dd:not(:has(.k))')) { const q = e.getBoundingClientRect(); cols.forEach((c, i) => { if (c.x > q.left - b.left - 10 && c.x < q.right - b.left + 10) roof[i] = Math.min(roof[i], q.top - b.top + q.height * .06); }); }
+const block = (roof, pts, half) => { const { ox, oy, s } = box, q = pts.map(([x, y]) => [ox + x * s, oy + (y - half) * s]), pad = half * s * .8, xs = q.map(p => p[0]), lo = Math.min(...xs) - pad, hi = Math.max(...xs) + pad;
+  for (let i = 0; i < cols.length; i++) { const x = cols[i].x; if (x < lo || x > hi) continue;
+    for (let k = 0; k < q.length - 1; k++) { const [a, d] = q[k][0] < q[k + 1][0] ? [q[k], q[k + 1]] : [q[k + 1], q[k]]; if (x < a[0] - pad || x > d[0] + pad) continue; const u = clamp((x - a[0]) / ((d[0] - a[0]) || 1)); roof[i] = Math.min(roof[i], mix(a[1], d[1], u)); } } };
+function measure() { // 量版面只在尺寸或字型變了的時候做：標題、文字、左邊和中間的傘面都不會動，先算好
+  const b = hero.getBoundingClientRect(), g = svg.getBoundingClientRect(), s = g.width / 1120, p = p4.getBBox();
+  G = g.width; box = { ox: g.left - b.left, oy: g.top - b.top, s, p: [[p.x, p.y], [p.x + p.width, p.y], [p.x, p.y + p.height], [p.x + p.width, p.y + p.height]] };
+  still = cols.map(() => H + 60); block(still, L, 34); block(still, R1, 34);
+  for (const e of $$('.say .k, .facts dd .k, .facts dd:not(:has(.k))')) { const q = e.getBoundingClientRect(); cols.forEach((c, i) => { if (c.x > q.left - b.left - 10 && c.x < q.right - b.left + 10) still[i] = Math.min(still[i], q.top - b.top + q.height * .06); }); }
+  roofT = -1;
+}
+function shelter() { // 會動的只有右邊那支骨和淋雨的人，t 有變才重算
+  if (roofT === t) return; roofT = t; roof = still.slice();
+  const f = seg(t, 0, .32), o = oldPose(t); if (f < 1) block(roof, turn(R2, o.r, o.x, o.y), 34);
+  const n = newPose(t); if (n.on) block(roof, turn(R2, n.r, n.x, n.y), 34);
+  const { ox, oy, s, p } = box, m = man4(t), c = Math.cos(m.r * Math.PI / 180), z = Math.sin(m.r * Math.PI / 180), q = p.map(([x, y]) => [ox + (m.x + 355 + (x - 355) * c - (y - 322) * z) * s, oy + (m.y + 322 + (x - 355) * z + (y - 322) * c) * s]);
+  const l = Math.min(...q.map(a => a[0])), r = Math.max(...q.map(a => a[0])), top = Math.min(...q.map(a => a[1]));
+  cols.forEach((k, i) => { if (k.x > l && k.x < r) roof[i] = Math.min(roof[i], top + 6 * s + Math.abs(k.x - (l + r) / 2) * .9); });
 }
 function size() {
   D = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * D; cv.height = H * D; seed = 7;
@@ -450,13 +472,16 @@ function draw(dt, v) {
   } });
   cx.stroke();
 }
-function tick(now) {
-  const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+// 裝飾動畫的節奏：高更新率的螢幕一秒約 60 格，中間讓瀏覽器休息；60Hz 的螢幕照舊每格畫。t 是這一格的時間
+let quick = false, prev = 0;
+const pace = now => { if (now - prev > 0 && now - prev < 10) quick = true; prev = now; raf = 1; quick ? setTimeout(() => requestAnimationFrame(tick), Math.max(0, now + 12 - performance.now())) : requestAnimationFrame(tick); };
+function tick(now) { // 只有雨在下時放慢，換傘骨的時候每格都畫
+  const dt = Math.min((now - last) / 1000, 1 / 30), was = t; last = now;
   if (t !== goal) { t = goal > t ? Math.min(goal, t + dt / 1.4) : Math.max(goal, t - dt / 1.1); }
-  sway += dt; if (!calm.matches) pose();
+  sway += dt; if (!calm.matches) { if (t !== was) pose(); else if (now - hung > 15 || wet <= dt) hang(); if (t !== was || now - hung > 15) hung = now; } // 吊牌晃得很慢，不必跟雨一樣密
   wet = Math.max(0, wet - dt);
   const v = calm.matches ? 0 : clamp(wet / 1.2); draw(dt, v * v * (3 - 2 * v));
-  raf = seen && (wet > 0 || t !== goal) ? requestAnimationFrame(tick) : 0;
+  if (!seen || (wet <= 0 && t === goal)) raf = 0; else if (t === goal) pace(now); else raf = requestAnimationFrame(tick);
 }
 const go = s => { wet = Math.max(wet, s); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 function toggle() {
@@ -465,11 +490,20 @@ function toggle() {
 }
 tag.addEventListener('click', toggle);
 S.pose = x => { wet = 0; t = goal = x; pose(); draw(0, 0); }; // 檢查用：在主控台輸入 SHOP.pose(0.4) 停在那一格
-size(); pose(); draw(0, 0);
-new ResizeObserver(() => { size(); draw(0, 0); }).observe(hero);
-document.fonts?.ready.then(() => draw(0, 0));
+size(); measure(); pose(); draw(0, 0);
+let fit = hero.clientWidth + 'x' + hero.clientHeight;
+new ResizeObserver(() => { const k = hero.clientWidth + 'x' + hero.clientHeight; if (k === fit) return; fit = k; size(); measure(); hang(); draw(0, 0); }).observe(hero);
+const again = () => { measure(); hang(); draw(0, 0); };
+document.fonts?.ready.then(again); document.fonts?.addEventListener('loadingdone', again);
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && (wet > 0 || t !== goal)) go(0); }).observe(hero);
 if (!calm.matches) go(6);
+
+/* ---------- 開好之後，趁空檔把底下的段落一段一段排好 ---------- */
+const soon = $$('.soon .count,.soon .parts,.soon .where'), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+const next = () => { const e = soon.shift(); if (!e) { document.documentElement.classList.remove('soon'); $$('.count,.parts,.where').forEach(e => e.style.contentVisibility = ''); below = false; return pull(); } e.style.contentVisibility = 'visible'; idle(next, { timeout: 400 }); };
+if (soon.length) { addEventListener('load', () => idle(next, { timeout: 400 }));
+  const now = () => { while (soon.length) soon.shift().style.contentVisibility = 'visible'; }; // 這時就按了東西，馬上全部排好，跳到段落才會準
+  addEventListener('pointerdown', now, { capture: true, once: true }); addEventListener('keydown', now, { capture: true, once: true }); }
 })();
 </script>
 <script src="../tag.js"></script>

@@ -10,8 +10,14 @@
 <meta property="og:title" content="好眼光｜要有好眼光，先來驗個光"><meta property="og:description" content="叫 AI 做網站、App 或簡報，它會先給你看三種風格，選了才動手。">
 <meta property="og:image" content="https://and910805.github.io/haoyanguang/site/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#D6D7D3"><link rel="icon" type="image/svg+xml" href="site/img/icon.svg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;800&display=swap">
+<!-- 字型來源 https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;800&display=swap -->
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/chiron-goround-tc-800.woff2" crossorigin>
+<style>
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:400;font-display:swap;src:url(font/chiron-goround-tc-400.woff2) format('woff2')}
+@font-face{font-family:'Chiron GoRound TC';font-style:normal;font-weight:800;font-display:swap;src:url(font/chiron-goround-tc-800.woff2) format('woff2')}
+</style>
+<!-- 字型結束 -->
 <link rel="stylesheet" href="site/style.css">
 <noscript><style>.tray, .test, .votes, .case, .scenes, details, .js, .seg, legend, #copy { display: none } .peek .after { clip-path: inset(0 0 0 50%) }</style></noscript>
 </head>
@@ -81,10 +87,10 @@
   </div>
   <div class="drawer">
     <div class="wrap">
-      <div class="txt"><h3>配鏡：挑用得到的 skill</h3><p>好眼光整理了一份 <b data-n="skills">164</b> 個設計 skill 的目錄，每次只挑用得到的幾個：先看適不適合，再比星數。全部裝起來反而更亂，就像三副眼鏡疊著戴。</p><p>這些是別人寫給 AI 讀的做法。要下載哪一個，會先告訴你來源，你同意才用。一個都不下載，靠內建的規則也做得完。</p></div>
+      <div class="txt"><h3>配鏡：挑用得到的 skill</h3><p>好眼光整理了一份 <b data-n="skills">270</b> 個設計 skill 的目錄，每次只挑用得到的幾個：先看適不適合，再比星數。全部裝起來反而更亂，就像三副眼鏡疊著戴。</p><p>這些是別人寫給 AI 讀的做法。要下載哪一個，會先告訴你來源，你同意才用。一個都不下載，靠內建的規則也做得完。</p></div>
       <div class="scenes" id="scenes" role="radiogroup" aria-label="要做什麼"></div>
       <div class="case"><ol class="picked" id="picked" aria-live="polite"></ol><div class="lot" aria-hidden="true"><p class="fine">一個圓點是一個 skill，亮的是這次會用的</p><div class="field" id="field"></div></div></div>
-      <details id="all"><summary>看全部 <span data-n="skills">164</span> 個</summary><p class="fine">依倉庫星數排序，資料日期 <span data-n="date">2026-12-23</span>。其中 <span data-n="zh">28</span> 個是繁體中文寫的。另外收錄 <span data-n="libs">79</span> 個元件庫、<span data-n="comps">7,593</span> 個元件。skill 沒有逐一實際跑過，用之前會先讀。</p><div class="box" id="box" tabindex="0" role="region" aria-label="全部 skill 清單"><ul class="list" id="list"></ul></div></details>
+      <details id="all"><summary>看全部 <span data-n="skills">270</span> 個</summary><p class="fine">依倉庫星數排序，資料日期 <span data-n="date">2026-12-31</span>。其中 <span data-n="zh">32</span> 個是繁體中文寫的。另外收錄 <span data-n="libs">154</span> 個元件庫、<span data-n="comps">7,626</span> 個元件。skill 沒有逐一實際跑過，用之前會先讀。</p><div class="box" id="box" tabindex="0" role="region" aria-label="全部 skill 清單"><ul class="list" id="list"></ul></div></details>
     </div>
   </div>
   <div class="wrap">

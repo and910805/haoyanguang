@@ -24,5 +24,7 @@ const groups = CATS.map(([id, t]) => [t, W.filter((w) => w.cat === id)]).filter(
 const tested = W.filter((w) => w.test).length, url = 'https://and910805.github.io/haoyanguang/examples/';
 const html = fs.readFileSync(path.join(here, 'template.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => ({ chart, groups, n: W.length, tested, fresh: W.length - tested, url, first: FIRST, fname: esc(one.name), fkind: one.kind, fmade: esc(one.made),
   data: JSON.stringify(Object.fromEntries(W.map((w) => [w.slug, { n: w.name, k: w.kind, m: w.made, x: w.x ?? 50 }]))).replace(/</g, '\\u003c') })[k] ?? m);
-fs.writeFileSync(path.join(here, 'index.html'), html);
+// 字型區塊由 fonts.py 產生，重建時沿用；文字有改就再跑一次 python fonts.py .
+const out = path.join(here, 'index.html'), old = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').match(/<!-- 字型來源 [\s\S]*?<!-- 字型結束 -->\r?\n/)?.[0] : '';
+fs.writeFileSync(out, old ? html.replace(/<link rel="preconnect"[^>]*gstatic[^>]*>\r?\n<link[^>]*fonts\.googleapis[^>]*>\r?\n/, () => old) : html);
 console.log(W.length, '件', all.filter((w) => !by[w.slug]).map((w) => w.slug).join(' ') && '還沒有：' + all.filter((w) => !by[w.slug]).map((w) => w.slug).join(' '), W.filter((w) => !w.made).map((w) => '缺說明 ' + w.slug).join(' '));

@@ -13,18 +13,29 @@
     a:focus-visible, a.open { max-width: 260px } a:focus-visible { outline: 2px solid #E9EAE6; outline-offset: -4px }
     @media (prefers-reduced-motion: reduce) { a { transition: none } } @media print { a { display: none } }
   </style><a class="open" href="../" aria-label="回示範頁。這家店是虛構的"><i>←</i><b>回示範頁</b><span>店家是虛構的</span></a>`;
-  const place = () => {
-    const vh = innerHeight, hard = [], soft = [], near = (b) => b.width > 0 && b.height > 0 && b.left < W + 6 && b.right > 0 && b.bottom > 0 && b.top < vh;
-    for (const e of document.querySelectorAll('a,button,input,select,textarea,summary,label,[role=button],[role=slider],[tabindex]')) { const b = e.getBoundingClientRect(); if (near(b) && b.width * b.height < innerWidth * vh * .4 && getComputedStyle(e).visibility !== 'hidden') hard.push(b); }
+  // 位置由瀏覽器排好版之後交過來（IntersectionObserver），不自己去量，免得逼整頁重排；只有真的靠左的字才再細量
+  const place = then => {
+    const tap = new Set(document.querySelectorAll('a,button,input,select,textarea,summary,label,[role=button],[role=slider],[tabindex]')), words = new Map();
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), g = document.createRange(); let n = 0;
-    while (w.nextNode() && n++ < 4000) if (w.currentNode.data.trim()) { g.selectNodeContents(w.currentNode); for (const b of g.getClientRects()) if (near(b)) soft.push(b); }
-    let best = 0, low = Infinity; const hit = (L, y, x) => L.reduce((s, b) => s + Math.max(0, Math.min(b.right, x) - Math.max(b.left, 0)) * Math.max(0, Math.min(b.bottom, y + H + 3) - Math.max(b.top, y - 3)), 0);
-    // 按鈕最不能壓，再來是縮起後會一直壓著的字，最後才是展開那四秒的字；差不多時偏下方
-    for (let y = vh - H - 8; y >= 8; y -= 6) { const s = hit(hard, y, W) * 6 + hit(soft, y, 24) * 8 + hit(soft, y, W) + (vh - y) * .6; if (s < low) { low = s; best = y; } }
-    h.style.top = best + 'px'; h.style.visibility = 'visible';
+    while (w.nextNode() && n++ < 4000) { const d = w.currentNode, p = d.parentElement; if (d.data.trim()) words.has(p) ? words.get(p).push(d) : words.set(p, [d]); }
+    const io = new IntersectionObserver(list => {
+      io.disconnect();
+      const vh = innerHeight, hard = [], soft = [], near = b => b.width > 0 && b.height > 0 && b.left < W + 6 && b.right > 0 && b.bottom > 0 && b.top < vh;
+      for (const { target: e, boundingClientRect: b } of list) {
+        if (!near(b)) continue;
+        if (tap.has(e) && b.width * b.height < innerWidth * vh * .4 && getComputedStyle(e).visibility !== 'hidden') hard.push(b);
+        for (const d of words.get(e) || []) { g.selectNodeContents(d); for (const c of g.getClientRects()) if (near(c)) soft.push(c); }
+      }
+      let best = 0, low = Infinity; const hit = (L, y, x) => L.reduce((s, b) => s + Math.max(0, Math.min(b.right, x) - Math.max(b.left, 0)) * Math.max(0, Math.min(b.bottom, y + H + 3) - Math.max(b.top, y - 3)), 0);
+      // 按鈕最不能壓，再來是縮起後會一直壓著的字，最後才是展開那四秒的字；差不多時偏下方
+      for (let y = vh - H - 8; y >= 8; y -= 6) { const s = hit(hard, y, W) * 6 + hit(soft, y, 24) * 8 + hit(soft, y, W) + (vh - y) * .6; if (s < low) { low = s; best = y; } }
+      h.style.top = best + 'px'; h.style.visibility = 'visible'; then?.();
+    });
+    for (const e of new Set([...tap, ...words.keys()])) io.observe(e);
   };
-  let t = 0, last = innerWidth + 'x' + innerHeight;
-  const go = () => { document.body.append(h); setTimeout(() => { place(); setTimeout(() => r.querySelector('a').classList.remove('open'), 4000); }, 700); };
+  let t = 0, last = '';
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : setTimeout;
+  const go = () => { document.body.append(h); setTimeout(() => idle(() => { last = innerWidth + 'x' + innerHeight; place(() => setTimeout(() => r.querySelector('a').classList.remove('open'), 4000)); }), 700); };
   document.readyState === 'complete' ? go() : addEventListener('load', go);
   addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const k = innerWidth + 'x' + innerHeight; if (k !== last && scrollY < 40) place(); else h.style.top = Math.min(parseFloat(h.style.top) || 0, innerHeight - H - 8) + 'px'; last = k; }, 200); });
 })();

@@ -39,10 +39,18 @@ var 設定 = {
 <meta property="og:image" content="https://and910805.github.io/haoyanguang/examples/night-run/og.png">
 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-190 -40 1000 1000'%3E%3Crect x='-190' y='-40' width='1000' height='1000' fill='%232f3a6e'/%3E%3Cpath fill='%23f7f4ec' d='M34 877H44Q59 877 69 866.5Q79 856 79 841V317Q79 300 83 291Q87 281 92 281Q97 281 101 291Q104 301 104 317V879Q104 893 114 903Q124 913 139 913H151Q166 913 176.5 903Q187 893 187 879V317Q187 301 190 291Q193 281 197 281Q207 281 207 245V224Q207 188 197 188Q193 188 190 178Q187 167 187 153V35Q187 21 176.5 10.5Q166 0 151 0H139Q124 0 114 10.5Q104 21 104 35V153Q104 169 101 178Q97 187 92 187Q86 187 83 178Q79 170 79 153V74Q79 60 69 50Q59 40 44 40H34Q20 40 10 50Q0 60 0 74V841Q0 856 10 866.5Q20 877 34 877ZM265 326H279Q294 326 304 316Q314 306 314 291V122Q314 107 323.5 97Q333 87 349 87H548Q563 87 573 97Q583 107 583 122V291Q583 306 593 316Q603 326 618 326H632Q647 326 657 316Q667 306 667 291V35Q667 20 657 10Q647 0 632 0H265Q250 0 240 10Q230 20 230 35V291Q230 306 240 316Q250 326 265 326ZM370 205H528Q543 205 553 195Q563 185 563 170V157Q563 142 553 132Q543 122 528 122H370Q355 122 345 132Q335 142 335 157V170Q335 185 345 195Q355 205 370 205ZM370 324H528Q543 324 553 314Q563 304 563 289V274Q563 259 553 249Q543 239 528 239H370Q355 239 345 249Q335 259 335 274V289Q335 304 345 314Q355 324 370 324ZM264 592H567Q582 592 599.5 585Q617 578 628 567L643 552Q653 542 660 523.5Q667 505 667 491V379Q667 365 657 355Q647 345 633 345H264Q250 345 240 355Q230 365 230 379V556Q230 571 240 581.5Q250 592 264 592ZM333 509Q325 509 319 498.5Q313 488 313 473V463Q313 448 319 437.5Q325 427 333 427Q341 427 347 437.5Q353 448 353 463V473Q353 488 347 498.5Q341 509 333 509ZM447 509Q439 509 432.5 498.5Q426 488 426 473V463Q426 448 432.5 437.5Q439 427 447 427Q457 427 463 437.5Q469 448 469 463V473Q469 488 463 498.5Q457 509 447 509ZM564 509Q556 509 549.5 498.5Q543 488 543 473V463Q543 448 549.5 437.5Q556 427 564 427Q572 427 577.5 437.5Q583 448 583 463V473Q583 488 577.5 498.5Q572 509 564 509ZM336 820 335 822Q334 822 330.5 822Q327 822 321 823Q314 824 307.5 824.5Q301 825 294 825H264Q250 825 240 835Q230 845 230 860V883Q230 897 240 907.5Q250 918 264 918H313Q329 918 348 913.5Q367 909 379 901L408 885Q421 877 439 877Q457 877 470 883L507 902Q520 909 539.5 913.5Q559 918 573 918H633Q647 918 657 907.5Q667 897 667 883V860Q667 845 657 835Q647 825 633 825H594Q559 825 546 820Q540 817 546 810Q550 805 564 797L638 758Q650 750 658.5 734.5Q667 719 667 704V647Q667 633 657 622.5Q647 612 633 612H264Q250 612 240 622.5Q230 633 230 647V661Q230 675 240 685Q250 695 264 695H539L564 696Q566 697 574 697Q573 698 570.5 699Q568 700 565 702Q564 703 558.5 706Q553 709 543 714L463 755Q452 763 430 763Q415 763 400 758L354 738Q340 732 320.5 728Q301 724 287 724H264Q250 724 240 734Q230 744 230 760Q229 781 242.5 788Q256 795 283 798Q305 799 320 806Q336 816 336 820Z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<script>/* 先排好第一個畫面，底下的段落等開好再排（見最後一段程式）。從書籤的 #段落 進來、或重新整理時不用 */
+if(!location.hash&&(performance.getEntriesByType('navigation')[0]||{}).type==='navigate')document.documentElement.classList.add('soon')</script>
+<!-- 字型來源 https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap -->
+<link rel="preload" as="font" type="font/woff2" href="font/wdxl-lubrifont-tc-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/noto-sans-tc-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/noto-sans-tc-700.woff2" crossorigin>
+<style>
+@font-face{font-family:'WDXL Lubrifont TC';font-style:normal;font-weight:400;font-display:swap;src:url(font/wdxl-lubrifont-tc-400.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E45,U+4E4B,U+4E58,U+4E5D,U+4E5F,U+4E82,U+4E86,U+4E8B-4E8C,U+4E94,U+4E9B,U+4EA4,U+4EAB,U+4EBA,U+4EC0,U+4ECA,U+4EE5,U+4EF6,U+4EFD,U+4F0D,U+4F11,U+4F4D-4F4E,U+4F5C,U+4F60,U+4F86,U+4F8B,U+4F9D,U+4FC2,U+500B,U+504F,U+505C,U+5074,U+5091,U+5143,U+5148-5149,U+514D,U+5165,U+5167-5169,U+516B-516D,U+518D,U+51FA,U+5206,U+5217,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+52D9,U+52E2,U+5340-5341,U+5343,U+5348,U+534A,U+539F,U+53BB,U+53D6,U+53E3,U+53EA,U+53EF-53F0,U+53F3,U+5408,U+540C-540D,U+544A,U+548C,U+54C1,U+54EA,U+55AE,U+5668,U+56CA,U+56DB,U+56DE,U+56FA,U+5712,U+5716,U+5728,U+5730,U+5740,U+578B,U+5824,U+5831,U+586B,U+58D3,U+591A,U+591C,U+5927,U+5929,U+592E,U+594F,U+597D,U+5982,U+59CB,U+59FF,U+5B50,U+5B57,U+5B83,U+5B9A,U+5BA2,U+5BB6,U+5BB9,U+5BC6,U+5BEB-5BEC,U+5C0B,U+5C0F,U+5C11,U+5C31,U+5C4F,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5DFE,U+5E02,U+5E36,U+5E55,U+5E73-5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EFA,U+5F0F,U+5F15,U+5F35,U+5F4E,U+5F62,U+5F71,U+5F80,U+5F88,U+5F8B-5F8C,U+5F97,U+5F9E,U+5FAA,U+5FC3,U+5FEB,U+606F,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+628A,U+6298,U+62C9,U+62FF,U+6309,U+6372,U+6389,U+638C,U+6392,U+63A5,U+63A8,U+63D0,U+63D2,U+63DB,U+640D,U+641C,U+6536,U+6539,U+653E,U+6574,U+6578,U+6587,U+6599,U+65B0,U+65B9,U+65BC,U+65C1,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+66C6,U+66F2,U+66F4,U+66F8,U+6700,U+6703,U+6708-6709,U+670D,U+671F,U+672C,U+675F,U+6771,U+683C,U+689D,U+69CB,U+6A21,U+6A23,U+6A5F,U+6A94,U+6B21,U+6B63-6B65,U+6BB5,U+6BCF,U+6BD4,U+6BDB,U+6C11,U+6C23,U+6C34,U+6C42,U+6C92,U+6CB3,U+6D41,U+6D88,U+6DF1,U+6E90,U+6E96,U+6ED1,U+6EF4,U+6F06,U+6FD5,U+700F,U+7063,U+70BA,U+7167,U+7248,U+72C0,U+7387,U+7406,U+74B0,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76DF,U+76EE,U+76F4,U+770B,U+771F,U+77ED,U+78B0,U+78E8,U+793A,U+793E,U+79D2,U+7A0B,U+7A31,U+7A7A,U+7AD9,U+7AEF,U+7B2C,U+7B49,U+7B97,U+7BC0,U+7BC4,U+7C64,U+7C97,U+7CCA,U+7D04-7D05,U+7D30,U+7D50,U+7D61,U+7D66,U+7D93,U+7DB2,U+7DCA,U+7DDA,U+7DE3,U+7E2E,U+7F3A,U+7F69,U+7F6E,U+7F72,U+7FA4,U+806F,U+8072,U+80CC,U+80FD,U+8173,U+817F,U+819D,U+81A0,U+81C9,U+81EA,U+8207,U+8209-820A,U+842C,U+843D,U+8457,U+865B,U+865F,U+87A2,U+884C,U+8863,U+88AB,U+88DD,U+88E1,U+8932,U+897F,U+8981,U+898B,U+898F,U+89BD,U+89D2,U+89E3,U+8A08,U+8A2D,U+8A3B,U+8AAA,U+8B8A,U+8B93,U+8C61,U+8CA0,U+8CB4,U+8CBB-8CBC,U+8CC7,U+8D77,U+8D81,U+8D85,U+8DD1,U+8DDD,U+8DDF,U+8DEF,U+8DF3,U+8E0F,U+8EAB,U+8F03,U+8F09,U+8F2A,U+9001,U+9019,U+901F,U+9031-9032,U+903C,U+904A,U+904E,U+906E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+914D,U+9192,U+91CC-91CD,U+91CF,U+9215,U+9375,U+9418,U+9577,U+9580,U+9589,U+958B,U+9593,U+95DC,U+963F,U+964D,U+966A,U+968A,U+9694,U+96A8,U+96C4,U+96C6,U+96E2,U+96E8,U+96F6,U+9760,U+9762,U+97FF,U+9801,U+9805,U+9810,U+9813,U+982D,U+985E,U+986F,U+98FE,U+9918,U+9996,U+99AC,U+9AD8,U+9B06,U+9EBC,U+9ED1,U+9EDE,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5C,U+FF5E}
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:400;font-display:swap;src:url(font/noto-sans-tc-400.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E45,U+4E4B,U+4E58,U+4E5D,U+4E5F,U+4E82,U+4E86,U+4E8B-4E8C,U+4E94,U+4E9B,U+4EA4,U+4EAB,U+4EBA,U+4EC0,U+4ECA,U+4EE5,U+4EF6,U+4EFD,U+4F0D,U+4F11,U+4F4D-4F4E,U+4F5C,U+4F60,U+4F86,U+4F8B,U+4F9D,U+4FC2,U+500B,U+504F,U+505C,U+5074,U+5091,U+5143,U+5148-5149,U+514D,U+5165,U+5167-5169,U+516B-516D,U+518D,U+51FA,U+5206,U+5217,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+52D9,U+52E2,U+5340-5341,U+5343,U+5348,U+534A,U+539F,U+53BB,U+53D6,U+53E3,U+53EA,U+53EF-53F0,U+53F3,U+5408,U+540C-540D,U+544A,U+548C,U+54C1,U+54EA,U+55AE,U+5668,U+56CA,U+56DB,U+56DE,U+56FA,U+5712,U+5716,U+5728,U+5730,U+5740,U+578B,U+5824,U+5831,U+586B,U+58D3,U+591A,U+591C,U+5927,U+5929,U+592E,U+594F,U+597D,U+5982,U+59CB,U+59FF,U+5B50,U+5B57,U+5B83,U+5B9A,U+5BA2,U+5BB6,U+5BB9,U+5BC6,U+5BEB-5BEC,U+5C0B,U+5C0F,U+5C11,U+5C31,U+5C4F,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5DFE,U+5E02,U+5E36,U+5E55,U+5E73-5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EFA,U+5F0F,U+5F15,U+5F35,U+5F4E,U+5F62,U+5F71,U+5F80,U+5F88,U+5F8B-5F8C,U+5F97,U+5F9E,U+5FAA,U+5FC3,U+5FEB,U+606F,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+628A,U+6298,U+62C9,U+62FF,U+6309,U+6372,U+6389,U+638C,U+6392,U+63A5,U+63A8,U+63D0,U+63D2,U+63DB,U+640D,U+641C,U+6536,U+6539,U+653E,U+6574,U+6578,U+6587,U+6599,U+65B0,U+65B9,U+65BC,U+65C1,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+66C6,U+66F2,U+66F4,U+66F8,U+6700,U+6703,U+6708-6709,U+670D,U+671F,U+672C,U+675F,U+6771,U+683C,U+689D,U+69CB,U+6A21,U+6A23,U+6A5F,U+6A94,U+6B21,U+6B63-6B65,U+6BB5,U+6BCF,U+6BD4,U+6BDB,U+6C11,U+6C23,U+6C34,U+6C42,U+6C92,U+6CB3,U+6D41,U+6D88,U+6DF1,U+6E90,U+6E96,U+6ED1,U+6EF4,U+6F06,U+6FD5,U+700F,U+7063,U+70BA,U+7167,U+7248,U+72C0,U+7387,U+7406,U+74B0,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76DF,U+76EE,U+76F4,U+770B,U+771F,U+77ED,U+78B0,U+78E8,U+793A,U+793E,U+79D2,U+7A0B,U+7A31,U+7A7A,U+7AD9,U+7AEF,U+7B2C,U+7B49,U+7B97,U+7BC0,U+7BC4,U+7C64,U+7C97,U+7CCA,U+7D04-7D05,U+7D30,U+7D50,U+7D61,U+7D66,U+7D93,U+7DB2,U+7DCA,U+7DDA,U+7DE3,U+7E2E,U+7F3A,U+7F69,U+7F6E,U+7F72,U+7FA4,U+806F,U+8072,U+80CC,U+80FD,U+8173,U+817F,U+819D,U+81A0,U+81C9,U+81EA,U+8207,U+8209-820A,U+842C,U+843D,U+8457,U+865B,U+865F,U+87A2,U+884C,U+8863,U+88AB,U+88DD,U+88E1,U+8932,U+897F,U+8981,U+898B,U+898F,U+89BD,U+89D2,U+89E3,U+8A08,U+8A2D,U+8A3B,U+8AAA,U+8B8A,U+8B93,U+8C61,U+8CA0,U+8CB4,U+8CBB-8CBC,U+8CC7,U+8D77,U+8D81,U+8D85,U+8DD1,U+8DDD,U+8DDF,U+8DEF,U+8DF3,U+8E0F,U+8EAB,U+8F03,U+8F09,U+8F2A,U+9001,U+9019,U+901F,U+9031-9032,U+903C,U+904A,U+904E,U+906E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+914D,U+9192,U+91CC-91CD,U+91CF,U+9215,U+9375,U+9418,U+9577,U+9580,U+9589,U+958B,U+9593,U+95DC,U+963F,U+964D,U+966A,U+968A,U+9694,U+96A8,U+96C4,U+96C6,U+96E2,U+96E8,U+96F6,U+9760,U+9762,U+97FF,U+9801,U+9805,U+9810,U+9813,U+982D,U+985E,U+986F,U+98FE,U+9918,U+9996,U+99AC,U+9AD8,U+9B06,U+9EBC,U+9ED1,U+9EDE,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5C,U+FF5E}
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:700;font-display:swap;src:url(font/noto-sans-tc-700.woff2) format('woff2');unicode-range:U+20-7E,U+B0,U+B7,U+D7,U+F7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2032-2033,U+2190-2193,U+2212,U+2500,U+3001-3002,U+3007-300F,U+4E00,U+4E03,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E45,U+4E4B,U+4E58,U+4E5D,U+4E5F,U+4E82,U+4E86,U+4E8B-4E8C,U+4E94,U+4E9B,U+4EA4,U+4EAB,U+4EBA,U+4EC0,U+4ECA,U+4EE5,U+4EF6,U+4EFD,U+4F0D,U+4F11,U+4F4D-4F4E,U+4F5C,U+4F60,U+4F86,U+4F8B,U+4F9D,U+4FC2,U+500B,U+504F,U+505C,U+5074,U+5091,U+5143,U+5148-5149,U+514D,U+5165,U+5167-5169,U+516B-516D,U+518D,U+51FA,U+5206,U+5217,U+5230,U+524D,U+525B,U+5269,U+52A0,U+52D5,U+52D9,U+52E2,U+5340-5341,U+5343,U+5348,U+534A,U+539F,U+53BB,U+53D6,U+53E3,U+53EA,U+53EF-53F0,U+53F3,U+5408,U+540C-540D,U+544A,U+548C,U+54C1,U+54EA,U+55AE,U+5668,U+56CA,U+56DB,U+56DE,U+56FA,U+5712,U+5716,U+5728,U+5730,U+5740,U+578B,U+5824,U+5831,U+586B,U+58D3,U+591A,U+591C,U+5927,U+5929,U+592E,U+594F,U+597D,U+5982,U+59CB,U+59FF,U+5B50,U+5B57,U+5B83,U+5B9A,U+5BA2,U+5BB6,U+5BB9,U+5BC6,U+5BEB-5BEC,U+5C0B,U+5C0F,U+5C11,U+5C31,U+5C4F,U+5C55,U+5DE6,U+5DEE,U+5DF1-5DF2,U+5DFE,U+5E02,U+5E36,U+5E55,U+5E73-5E74,U+5E7E,U+5E95,U+5E97,U+5EA6,U+5EFA,U+5F0F,U+5F15,U+5F35,U+5F4E,U+5F62,U+5F71,U+5F80,U+5F88,U+5F8B-5F8C,U+5F97,U+5F9E,U+5FAA,U+5FC3,U+5FEB,U+606F,U+6162,U+6210,U+6216,U+624B,U+624D,U+6253,U+627E,U+628A,U+6298,U+62C9,U+62FF,U+6309,U+6372,U+6389,U+638C,U+6392,U+63A5,U+63A8,U+63D0,U+63D2,U+63DB,U+640D,U+641C,U+6536,U+6539,U+653E,U+6574,U+6578,U+6587,U+6599,U+65B0,U+65B9,U+65BC,U+65C1,U+65E5,U+65E9,U+660E,U+661F,U+6628,U+662F,U+6642,U+665A,U+66C6,U+66F2,U+66F4,U+66F8,U+6700,U+6703,U+6708-6709,U+670D,U+671F,U+672C,U+675F,U+6771,U+683C,U+689D,U+69CB,U+6A21,U+6A23,U+6A5F,U+6A94,U+6B21,U+6B63-6B65,U+6BB5,U+6BCF,U+6BD4,U+6BDB,U+6C11,U+6C23,U+6C34,U+6C42,U+6C92,U+6CB3,U+6D41,U+6D88,U+6DF1,U+6E90,U+6E96,U+6ED1,U+6EF4,U+6F06,U+6FD5,U+700F,U+7063,U+70BA,U+7167,U+7248,U+72C0,U+7387,U+7406,U+74B0,U+7528,U+7531,U+7559,U+756B,U+7576,U+767E,U+7684,U+76DF,U+76EE,U+76F4,U+770B,U+771F,U+77ED,U+78B0,U+78E8,U+793A,U+793E,U+79D2,U+7A0B,U+7A31,U+7A7A,U+7AD9,U+7AEF,U+7B2C,U+7B49,U+7B97,U+7BC0,U+7BC4,U+7C64,U+7C97,U+7CCA,U+7D04-7D05,U+7D30,U+7D50,U+7D61,U+7D66,U+7D93,U+7DB2,U+7DCA,U+7DDA,U+7DE3,U+7E2E,U+7F3A,U+7F69,U+7F6E,U+7F72,U+7FA4,U+806F,U+8072,U+80CC,U+80FD,U+8173,U+817F,U+819D,U+81A0,U+81C9,U+81EA,U+8207,U+8209-820A,U+842C,U+843D,U+8457,U+865B,U+865F,U+87A2,U+884C,U+8863,U+88AB,U+88DD,U+88E1,U+8932,U+897F,U+8981,U+898B,U+898F,U+89BD,U+89D2,U+89E3,U+8A08,U+8A2D,U+8A3B,U+8AAA,U+8B8A,U+8B93,U+8C61,U+8CA0,U+8CB4,U+8CBB-8CBC,U+8CC7,U+8D77,U+8D81,U+8D85,U+8DD1,U+8DDD,U+8DDF,U+8DEF,U+8DF3,U+8E0F,U+8EAB,U+8F03,U+8F09,U+8F2A,U+9001,U+9019,U+901F,U+9031-9032,U+903C,U+904A,U+904E,U+906E,U+9078,U+9084,U+908A,U+90A3,U+90E8,U+90FD,U+914D,U+9192,U+91CC-91CD,U+91CF,U+9215,U+9375,U+9418,U+9577,U+9580,U+9589,U+958B,U+9593,U+95DC,U+963F,U+964D,U+966A,U+968A,U+9694,U+96A8,U+96C4,U+96C6,U+96E2,U+96E8,U+96F6,U+9760,U+9762,U+97FF,U+9801,U+9805,U+9810,U+9813,U+982D,U+985E,U+986F,U+98FE,U+9918,U+9996,U+99AC,U+9AD8,U+9B06,U+9EBC,U+9ED1,U+9EDE,U+FF01,U+FF05,U+FF08-FF09,U+FF0B-FF0D,U+FF0F-FF1B,U+FF1F,U+FF5C,U+FF5E}
+</style>
+<!-- 字型結束 -->
 <style>
 :root{
   --road:oklch(.305 .092 271);
@@ -110,6 +118,7 @@ dl.plain dd{font-weight:700}
 @media (hover:hover){.btn:hover{background:var(--yellow)}.btn.line:hover{background:var(--paint);color:var(--ink)}}
 
 section,footer{position:relative}
+.soon .meet,.soon .rain,.soon .day,.soon .end{content-visibility:auto;contain-intrinsic-size:auto 800px}
 main,footer{overflow-x:clip}
 .wrap{padding-left:var(--edge);padding-right:var(--right);position:relative}
 .glow{position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,oklch(.80 .13 72/.62),oklch(.70 .12 58/.30) 45%,transparent)}
@@ -119,7 +128,7 @@ main,footer{overflow-x:clip}
 .team .head{display:grid;grid-template-columns:7fr 5fr;gap:24px 48px;align-items:end}
 .lane{position:relative;margin:32px var(--river-w) 0 0}
 .lane .a{left:-14%;width:66%;bottom:-62%;height:196%}
-.lane .b{left:50%;width:62%;bottom:-34%;height:140%;opacity:.62}
+.lane .b{left:50%;width:62%;bottom:-34%;height:140%;background:radial-gradient(ellipse 50% 50% at 50% 50%,oklch(.80 .13 72/.3844),oklch(.70 .12 58/.186) 45%,transparent)} /* 等於上面的光乘 .62；不用 opacity，第一次捲到這裡才不會頓一下 */
 .track{position:relative;height:clamp(250px,33vw,430px);overflow:hidden}
 .track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .track .edge{position:absolute;left:0;right:0;bottom:44px;height:var(--line);background:var(--paint)}
@@ -488,39 +497,48 @@ var Fig=(function(){
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'}));a.download='河堤夜跑-'+r.iso+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4e3)});
 
   /* 首屏：兩個影子跑 6 個循環，慢下來停在原本的姿勢，之後跟著捲動踏步 */
-  var you=$('#you'),mate=$('#mate'),h0=0,hs=0;
-  function heroDraw(){var u=h0+hs;you.setAttribute('d',Fig.back(.94+u,{build:1.06}));mate.setAttribute('d',Fig.back(.97+u,{hair:'cap',build:1.02}))}
+  var h0=0,hs=0,hu=NaN,hq=0,ht=0,hrun=0;
+  $$('.shades use').forEach(function(u){var g=$('#pair').cloneNode(true);g.removeAttribute('id');g.setAttribute('filter',u.getAttribute('filter')); // <use> 每改一次形狀就要整份重建，換成直接畫的
+    $$('path',g).forEach(function(p){p.setAttribute('class',p.id);p.removeAttribute('id')});u.parentNode.replaceChild(g,u)});
+  var you=$$('.shades .you'),mate=$$('.shades .mate'),put=function(L,d){L.forEach(function(e){e.setAttribute('d',d)})};
+  function heroDraw(){hq=0;var u=h0+hs;if(u===hu)return;hu=u;put(you,Fig.back(.94+u,{build:1.06}));put(mate,Fig.back(.97+u,{hair:'cap',build:1.02}))}
+  // 裝飾動畫的節奏：高更新率的螢幕一秒約 60 格，中間讓瀏覽器休息；60Hz 的螢幕照舊每格畫。t 是這一格的時間
+  var quick=false,prev=0;
+  function pace(f,t){if(t-prev>0&&t-prev<10)quick=true;prev=t;if(quick)setTimeout(function(){requestAnimationFrame(f)},Math.max(0,t+12-performance.now()));else requestAnimationFrame(f);return 1}
+  function heroSoon(t){if(t-ht<10.5)hq=requestAnimationFrame(heroSoon);else{ht=t;heroDraw()}} // 影子有模糊和遮罩，重畫很貴：高更新率的螢幕隔一格畫
   if(!calm){
     var t0=0,T=4600,N=6,last=0,slow=0;
-    requestAnimationFrame(function go(t){t0=t0||t;if(last&&t-last>70)slow++;last=t;
+    hrun=1;requestAnimationFrame(function go(t){t0=t0||t;if(last&&t-last>70)slow++;last=t;
       var x=Math.min(1,(t-t0)/T),y=x<.72?x*1.163:1-Math.pow((1-x)/.28,2)*.163;
-      if(slow>14){h0=Math.round(h0);heroDraw();return} // 機器跑不動就停
-      h0=N*y;heroDraw();if(x<1)requestAnimationFrame(go);else{h0=0;heroDraw()}});
-    addEventListener('scroll',function(){if(scrollY<innerHeight){hs=scrollY/260;requestAnimationFrame(heroDraw)}},{passive:true});
+      if(slow>14){hrun=0;h0=Math.round(h0);heroDraw();return} // 機器跑不動就停
+      h0=N*y;if(scrollY<innerHeight||x===1)heroDraw();if(x<1)pace(go,t);else{hrun=0;h0=0;heroDraw()}});
+    addEventListener('scroll',function(){if(scrollY<innerHeight){hs=scrollY/260;if(!hrun&&!hq)hq=requestAnimationFrame(heroSoon)}},{passive:true});
   }
 
   /* 隊伍：最左邊是最後面 */
   var tr=$('#track'),ln=$('#line'),inp=$('#p'),shown=+inp.value,ph=0,run=0,raf=0;
   var crew=[{hair:'cap',build:1.02,h:1.03},{build:1.08,h:.97},{hair:'tail',h:.95},{hair:'bob',build:1.12,h:.93},{build:1.14,h:1.02},{hair:'bun',h:.94},{hair:'cap',build:.98,h:1.02}];
   ln.innerHTML=crew.map(function(){return '<path/>'}).join('');var ps=$$('path',ln);
-  function trackDraw(){var w=tr.clientWidth,H=tr.clientHeight-44,small=w<620,k=(H*.80)/100,sp=small?40:Math.max(62,w*.088),x0=small?46:w*.075;
+  var tw_=0,th_=0,tags=[$('#t-mate'),$('#t-you'),0,0,0,0,$('#t-lead')],set=function(e,k,v){if(e['_'+k]!==v)e.setAttribute(k,e['_'+k]=v)}; // 沒變的不寫
+  function trackSize(){tw_=tr.clientWidth;th_=tr.clientHeight-44}
+  function trackDraw(){var w=tw_,H=th_,small=w<620,k=(H*.80)/100,sp=small?40:Math.max(62,w*.088),x0=small?46:w*.075;
     var far=Math.pow((shown-7)/3,1.35)*(small?w*.92:w*.66);
     crew.forEach(function(c,i){var hide=small&&i>2&&i<5,n=small&&i>4?i-2:i,x=x0+n*sp+(i&&small?14:0)+(i>1?sp*.4+far*(1+(n-2)*.05):0);
-      ps[i].style.display=hide||x>w+90?'none':'';
-      ps[i].setAttribute('transform','translate('+x.toFixed(1)+' '+(H+1)+') skewX(-10) scale('+(k*.86*(c.build||1)).toFixed(3)+' '+(k*c.h).toFixed(3)+')');
-      ps[i].setAttribute('d',Fig.side(ph*(i<2?1:1.06)+[.02,.07,.44,.8,.2,.63,.3][i],c));
-      var tag=i===0?'#t-mate':i===1?'#t-you':i===6?'#t-lead':0;if(tag){var e=$(tag);e.style.transform='translateX('+(i===0&&small?Math.max(x,38):x).toFixed(1)+'px)';e.style.visibility=x>w-16?'hidden':''}})}
+      var off=hide||x>w+90;ps[i].style.display=off?'none':'';
+      set(ps[i],'transform','translate('+x.toFixed(1)+' '+(H+1)+') skewX(-10) scale('+(k*.86*(c.build||1)).toFixed(3)+' '+(k*c.h).toFixed(3)+')');
+      if(!off)set(ps[i],'d',Fig.side(ph*(i<2?1:1.06)+[.02,.07,.44,.8,.2,.63,.3][i],c));
+      var e=tags[i];if(e){e.style.transform='translateX('+(i===0&&small?Math.max(x,38):x).toFixed(1)+'px)';e.style.visibility=x>w-16?'hidden':''}})}
   function tick(t){var v=+inp.value,dt=Math.min(40,t-(tick.l||t));tick.l=t;
     shown+=(v-shown)*(1-Math.exp(-dt/220));if(Math.abs(v-shown)<.004)shown=v;
     run=Math.max(0,run-dt);ph+=dt/1000*1.25*Math.min(1,run/500);trackDraw();
-    if(run>0||shown!==v)raf=requestAnimationFrame(tick);else{raf=0;tick.l=0}}
+    if(run>0||shown!==v)raf=pace(tick,t);else{raf=0;tick.l=0}}
   function jog(ms){run=Math.max(run,ms);if(!raf)raf=requestAnimationFrame(tick)}
   function fm(n){return n%1?Math.floor(n)+' 分半':n+' 分'}
   function words(){var v=+inp.value,tot=v*C.公里,late=(v-C.隊伍配速)*C.公里,r=function(n){return n%1?Math.floor(n)+' 分半':n+' 分鐘'};
     $('#say').innerHTML='<span class="nb">一公里 <b>'+Math.floor(v)+'</b> '+(v%1?'分半':'分')+'，</span><span class="nb">五公里大約 <b>'+Math.floor(tot)+'</b> '+(tot%1?'分半':'分鐘')+'。</span><br>'+(late?'<span class="nb">你比隊伍晚 '+r(late)+'到，</span><span class="nb">那個人也晚 '+r(late)+'到。</span>':'<span class="nb">你跟隊伍一樣快，</span><span class="nb">那個人還是在你旁邊。</span>');
     inp.setAttribute('aria-valuetext','一公里 '+fm(v))}
   inp.addEventListener('input',function(){words();if(calm){shown=+inp.value;trackDraw()}else jog(1400)});
-  words();trackDraw();addEventListener('resize',trackDraw);
+  words();trackSize();trackDraw();addEventListener('resize',function(){trackSize();trackDraw()});
 
   /* 雨：剛開始滴雨，路面一點一點變深。右下比較密。亂數固定，每次都一樣 */
   (function(){var sd=20,R=function(){sd=(sd*16807)%2147483647;return sd/2147483647},o='',f=function(n){return n.toFixed(1)};
@@ -533,10 +551,16 @@ var Fig=(function(){
   if('IntersectionObserver' in window&&!calm){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
       if(e.target===tr)jog(3600);
-      else{var s=0,wv=$('#wave');requestAnimationFrame(function g(t){s=s||t;var x=Math.min(1,(t-s)/2400);wv.setAttribute('d',Fig.stand({hair:'cap',wave:1,wide:.6,w:Math.sin(x*6*Math.PI)*3.4*(1-x*x)}));if(x<1)requestAnimationFrame(g)})}})},{threshold:.45});
+      else{var s=0,wv=$('#wave');requestAnimationFrame(function g(t){s=s||t;var x=Math.min(1,(t-s)/2400);wv.setAttribute('d',Fig.stand({hair:'cap',wave:1,wide:.6,w:Math.sin(x*6*Math.PI)*3.4*(1-x*x)}));if(x<1)pace(g,t)})}})},{threshold:.45});
     io.observe(tr);io.observe($('.end .who'))}
   var bar=$('#bar'),dayOn=0,heroOn=1;
   if('IntersectionObserver' in window&&runs.length){var bo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.id==='day')dayOn=e.isIntersecting;else heroOn=e.isIntersecting});bar.classList.toggle('on',!heroOn&&!dayOn)},{threshold:.08});bo.observe($('.hero'));bo.observe($('#day'))}
+
+  /* 開好之後，趁空檔把底下的段落一段一段排好 */
+  (function(){var all=$$('.soon .meet,.soon .rain,.soon .day,.soon .end'),list=all.slice(),idle=window.requestIdleCallback||function(f){setTimeout(f,60)};if(!all.length)return;
+    function next(){var e=list.shift();if(!e){document.documentElement.classList.remove('soon');all.forEach(function(e){e.style.contentVisibility=''});return}e.style.contentVisibility='visible';idle(next,{timeout:400})}
+    function now(){while(list.length)list.shift().style.contentVisibility='visible'} // 這時就按了東西，馬上全部排好，跳到段落才會準
+    addEventListener('load',function(){idle(next,{timeout:400})});addEventListener('pointerdown',now,{capture:true,once:true});addEventListener('keydown',now,{capture:true,once:true})})();
 
   /* 網址加 #check：列出還缺的設定 */
   function check(){var o=$('#check');if(o)o.remove();if(location.hash!=='#check')return;
